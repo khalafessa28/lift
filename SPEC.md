@@ -1,7 +1,11 @@
-# Lift — Personal Workout Tracker for iPhone & iPad
+# Lift — Personal Nutrition, Activity & Workout Tracker for iPhone
 
 > Product & technical specification. This is the single source of truth for what the app does.
 > It describes **behaviour**, not code. Implement everything from this document.
+>
+> v1 is built for one person (the owner) on iPhone. The owner's goal is **body recomposition**
+> (lose fat, build muscle) while starting gym training. Nutrition (§10–§13) comes first,
+> then the workout tracker (§2–§7).
 
 ---
 
@@ -26,10 +30,12 @@
 | Concern | Choice |
 |---|---|
 | Language / UI | Swift 6, SwiftUI |
-| Targets | iPhone + iPad (one universal app). Minimum iOS/iPadOS 18 |
+| Targets | iPhone (v1). iPad layout deferred to phase 3. Minimum iOS 26 |
 | Persistence | SwiftData |
 | Sync | SwiftData + CloudKit **private** database (automatic, same Apple ID) |
-| Health | HealthKit — read/write body mass, write workouts |
+| Health | HealthKit — read step count, read/write body mass, write workouts (phase 1B+) |
+| Food data | Bundled read-only `foods.json` (§10.2); user foods in SwiftData |
+| On-device AI (phase 2) | FoundationModels, only where Apple Intelligence is available; never required |
 | Charts | Swift Charts |
 | Rest timer on lock screen | ActivityKit (Live Activity + Dynamic Island) |
 | Widgets | WidgetKit ("Today's workout") — phase 3 |
@@ -92,6 +98,32 @@ Settings           unit (kg | lb), weekStart (sat | sun | mon), ownedPlates, bar
                    ownedEquipment, appLockEnabled, healthSyncEnabled, defaultRest
 ```
 
+Nutrition & body (phase 1A):
+
+```
+UserProfile        sex, birthYear, heightCm, activity, goal (recomposition | fatLoss | muscleGain),
+                   stepGoal, proteinPerKg, fatPerKg, kcal/protein/carbs/fat overrides (optional),
+                   weightUnit, healthEnabled, reminderEnabled, reminderHour, onboardingDone
+                   (one row; the workout `Settings` fields join it in phase 1B)
+
+FoodItem           user-created food: foodId (String), nameEn, nameAr, servingName, servingGrams,
+                   kcal, protein, carbs, fat (per serving), barcode?, isArchived
+
+FoodLogEntry       date, slot (breakfast | lunch | dinner | snack), foodId? (nil = quick add),
+                   title, titleAr, servings, servingLabel, source (food | quick | meal | import),
+                   kcal, protein, carbs, fat  (totals — a snapshot taken at logging time)
+
+MealTemplate       name, slot?, items -> [MealTemplateItem]
+MealTemplateItem   order, foodId?, title, titleAr, servings, kcal, protein, carbs, fat (snapshot)
+
+BodyMeasurement    date, waistCm
+```
+
+Same principle as workouts: a food log entry is an **immutable snapshot** of what was eaten.
+Editing or deleting a food later never changes past days. Targets, gaps, suggestions and
+streaks are **always derived** on demand from the log, the profile and the latest weight.
+Steps are never stored — they are read from HealthKit when needed.
+
 Key principle: a finished workout is an **immutable log of what happened** (editable by the
 user, but never rewritten by the app). The **next prescription is always derived** from the log
 on demand — no stored counters. Fixing a typo in an old set immediately fixes the next target.
@@ -102,7 +134,24 @@ Each `WorkoutEntry` stamps the plan it was built from (`planned*` fields) so the
 
 ## 4. Features by phase
 
-### Phase 1 — MVP (usable in the gym)
+### Phase 1A — Nutrition & activity (first)
+1. **Onboarding / profile** — sex, birth year, height, weight, activity, goal, step goal;
+   shows the computed daily targets with a "why this number?" line each, all overridable (§10).
+2. **Food library** — bundled foods (AR/EN search) + my foods + saved meals (§10.2).
+3. **Diary** — log by meal slot, change servings, delete, quick-add macros, custom food from a
+   nutrition label, save a slot as a meal, copy yesterday, move between days.
+4. **Today screen** — calories + protein/carbs/fat vs target and remaining; the **coach card**
+   (gaps and compensation, §11); top meal suggestions with one-tap logging; steps vs goal;
+   latest weight + quick log; streaks.
+5. **Progress screen** — daily protein / fat / calories vs target (7 / 30 days), weight with
+   7-day average, waist, period insights (§11.2), expected results (§13).
+6. **HealthKit** — read steps; read/write body mass (opt-in).
+7. **Reminder** — one local evening notification, only when a protein gap remains (§12).
+8. **Export / import** nutrition + body data as JSON (also used to import past logs).
+9. Arabic + English, full RTL check. A visible note that targets are general estimates,
+   not medical advice.
+
+### Phase 1B — Workout MVP (usable in the gym)
 1. **Library** — browse, search, view exercise detail (images + instructions).
 2. **Routines** — create/edit routines, assign to weekdays, reorder items, set sets/reps/rest.
 3. **Starter plans** — Push/Pull/Legs, Upper/Lower, Full Body 3×, 5×5. Loading one creates
@@ -132,6 +181,11 @@ Each `WorkoutEntry` stamps the plan it was built from (`planned*` fields) so the
 7. **Plate calculator** (section 7).
 8. **RIR column** (optional, Settings), colour-coded 0–5.
 9. **Supersets, warm-up sets, drop sets** in the workout UI.
+10. **Adaptive TDEE** from logged intake + weight trend once ≥ 14 days of both exist (§13).
+11. **Expected results** for weight, waist and strength (§13), including training days in
+    the compensation advisor.
+12. **On-device meal ideas** with FoundationModels (only where available; the rule-based
+    engine of §11 stays the default and the fallback).
 
 ### Phase 3 — Native polish
 1. **iPad layout** — `NavigationSplitView`: routines/history in the sidebar, workout or detail
@@ -142,6 +196,7 @@ Each `WorkoutEntry` stamps the plan it was built from (`planned*` fields) so the
 5. **iCloud sync** verified between iPhone and iPad (enable CloudKit container last,
    once the schema is stable).
 6. **Muscle map** — volume per muscle over the last 7 days, and "untrained for N days".
+7. **Barcode** — scan a barcode with VisionKit and link it to a user food (local only, no lookup).
 
 ### Later (optional)
 - Apple Watch companion for logging sets from the wrist.
@@ -247,3 +302,94 @@ if the exact target isn't possible. Show as a simple visual bar.
 - App launches and runs a full workout in Arabic (RTL) and English on iPhone and iPad simulators.
 - No network calls observed (run once with the network link conditioner set to 100% loss — app
   must be fully functional).
+- Phase 1A: every nutrition engine rule in §10–§13 has a test (targets incl. floors and overrides,
+  gap flags, suggestion ranking, every compensation path and cap, streaks, projection range).
+
+---
+
+## 10. Daily targets
+
+### 10.1 Energy & macros
+- **BMR** — Mifflin-St Jeor: `10·kg + 6.25·cm − 5·age + 5` (male) / `− 161` (female).
+- **TDEE** = BMR × activity factor: sedentary 1.2, light 1.375, moderate 1.55, active 1.725,
+  very active 1.9.
+- **Calories** by goal: recomposition TDEE × 0.90, fat loss × 0.80, muscle gain × 1.10.
+  Never below BMR (if it would be, use BMR and say so).
+- **Protein** = proteinPerKg × weight (default 2.0, allowed 1.6–2.2).
+- **Fat** = fatPerKg × weight (default 0.8, never below 0.6).
+- **Carbs** = what's left: `(kcal − 4·protein − 9·fat) / 4`, never below 0. If nothing is left,
+  fat drops toward its 0.6 g/kg floor first, then carbs are 0.
+- Weight used = average of the last 7 days of weigh-ins (or the latest one).
+- Any of kcal / protein / carbs / fat can be overridden. Non-overridden carbs stay the remainder;
+  if carbs are overridden but kcal is not, kcal = `4p + 4c + 9f`.
+- Each target carries a reason (BMR, activity, goal adjustment, BMR floor, g/kg, remainder,
+  overridden) shown as the "why this number?" line.
+
+### 10.2 Food library
+- Bundled `Resources/Foods/foods.json`, read-only, never in SwiftData. Each food: `id`,
+  `nameEn`, `nameAr`, `category`, values **per 100 g** (`kcal`, `protein`, `carbs`, `fat`),
+  `servings[]` (`nameEn`, `nameAr`, `grams`), `approximate` (composite dishes), `source`.
+- Values from USDA FoodData Central (public domain). Gulf/Arab composite dishes are computed
+  from their ingredients and marked approximate. Generated by `Scripts/foods/build_foods.py`
+  from `Scripts/foods/foods.csv`.
+- Search by Arabic or English name; Arabic search ignores diacritics and treats
+  أ/إ/آ = ا, ة = ه, ى = ي.
+
+## 11. Gaps, suggestions & compensation
+
+### 11.1 Day status
+For a day: eaten totals, remaining = target − eaten, and flags:
+- `proteinShort` — protein < 90 % of target (end-of-day judgement; during the day the UI shows
+  "remaining").
+- `fatOver` — fat > 110 % of target. `carbsOver` — carbs > 110 % of target.
+- `calorieOver` — kcal > target + 100.
+
+### 11.2 Period insights (7 / 30 days, logged days only)
+Average intake vs target, days short on protein, days over on fat / calories, and weekdays where
+fat runs ≥ 20 % above the period average and above target (e.g. weekends). Ranked by importance;
+"on track" when nothing stands out. Example: "Protein short on 22 of 30 days — 45 g a day on
+average."
+
+### 11.3 Meal suggestions (rule-based, offline)
+Candidates: bundled foods (typical serving, also ×1.5 and ×2), my foods, saved meals (×1 only).
+Excluded: anything not allowed for the slot. Score (higher is better):
+- **protein fill** — `min(p, remainingP) / remainingP`, weight 0.5 (skipped if ≤ 5 g left);
+- **protein density** — `4p / kcal`, weight 0.3;
+- **familiarity** — how often it was logged in the last 30 days (0–1), weight 0.1;
+- **calorie overshoot** penalty — `(kcal − remainingKcal) / kcal` when over, weight 0.6;
+- **fat overshoot** penalty — `(fat − remainingFat) / max(fat, 1)` when over, weight 0.4.
+Top 3 distinct foods, ties broken by id. Each carries reasons: fills N g protein, keeps you under
+your fat / calories, high protein per calorie, a usual choice, or a warning that it goes over.
+
+### 11.4 Compensation advisor
+Inputs: eaten, targets, BMR, weight, steps today, step goal, meals still to come.
+Surplus = eaten kcal − target kcal; fat excess = eaten fat − target fat.
+In order:
+1. **Adjust the rest of the day** — if fat excess > 5 g and meals remain: keep remaining meals
+   lean (fat budget 0, calorie budget = what is left). If fat is over but calories are within
+   target, say so: no extra activity is needed if the remaining meals stay lean.
+2. **Extra steps** — if surplus ≥ 100 kcal: net walking cost ≈ `0.0004 kcal × kg` per step;
+   steps = surplus / cost, rounded up to 500, on top of the step goal. Max 6,000 extra steps.
+3. **Cardio** alternative — net kcal/min = `(MET − 1) × 3.5 × kg / 200`; stationary bike
+   (MET 6.8) by default; minutes rounded up to 5. Max 45 min.
+4. **Spread over the coming days** — whatever the day caps cannot cover: reduce the next days by
+   ≤ 150 kcal each (never below BMR), up to 7 days.
+Under 100 kcal surplus there is no activity advice. The advice text is explicit that it
+compensates the extra **calories** (most of which came from fat), it never suggests skipping
+meals, and it never goes below BMR.
+
+## 12. Steps & motivation
+- Steps today and per day from HealthKit (`stepCount`); default goal 8,000 (editable).
+- Streaks (consecutive days, today counts once achieved and never breaks a streak while in
+  progress): protein goal reached (≥ 90 %), step goal reached, day logged (≥ 50 % of target kcal).
+- Evening reminder (local, opt-in, default 20:00): scheduled for today only when protein
+  remaining > 20 g at the last refresh, with two suggestion names; removed once the gap closes.
+
+## 13. Expected results
+- **Phase 1A**: weekly weight change expected from the average logged intake vs TDEE, using
+  7,700 kcal ≈ 1 kg, shown as a **range** (TDEE ± 10 %), plus the observed trend
+  (slope of weigh-ins over the last 28 days, needs ≥ 4 weigh-ins over ≥ 14 days).
+  For recomposition the text explains that the scale may move slowly and that waist and
+  strength are the better signals.
+- **Phase 2**: adaptive TDEE (intake − 7,700 × observed weekly change / 7), strength trend
+  from the progression engine, waist trend.
