@@ -1,0 +1,173 @@
+import Foundation
+import SwiftData
+import Testing
+@testable import Lift
+
+@MainActor
+@Suite("Repository, coach and transfer")
+struct RepositoryAndCoachTests {
+    let container: ModelContainer
+    let repo: NutritionRepository
+    let library: FoodLibrary
+    let calendar: Calendar
+
+    init() throws {
+        container = try Persistence.makeContainer(inMemory: true)
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "UTC")!
+        calendar = c
+        repo = NutritionRepository(context: container.mainContext, calendar: c)
+        library = try FoodLibrary.loadBundled()
+    }
+
+    func at(day: Int, hour: Int) -> Date {
+        calendar.date(from: DateComponents(year: 2026, month: 11, day: day, hour: hour))!
+    }
+
+    func setUpOwner() {
+        let p = repo.profile()
+        p.sex = .male
+        p.birthYear = 1996
+        p.heightCm = 180
+        p.activity = .moderate
+        p.goal = .recomposition
+        repo.logWeight(kg: 85, date: at(day: 8, hour: 7))
+    }
+
+    @Test func profileIsASingleton() {
+        let a = repo.profile()
+        let b = repo.profile()
+        #expect(a === b)
+    }
+
+    @Test func logsSnapshotsAndTotals() throws {
+        let chicken = try #require(library.food(id: "chicken-breast-grilled"))
+        repo.logLibraryFood(chicken, serving: chicken.defaultServing, quantity: 1, slot: .lunch, date: at(day: 8, hour: 13))
+        repo.quickAdd(title: "Shake", protein: 30, carbs: 10, fat: 2, slot: .snack, date: at(day: 8, hour: 17))
+        repo.quickAdd(title: "Yesterday", protein: 10, carbs: 10, fat: 10, slot: .snack, date: at(day: 7, hour: 17))
+
+        let totals = repo.totals(on: at(day: 8, hour: 0))
+        #expect(abs(totals.protein - 76.5) < 0.001)                   // 46.5 + 30
+        #expect(repo.entries(on: at(day: 8, hour: 0)).count == 2)
+        #expect(repo.entries(on: at(day: 8, hour: 0)).last?.kcal == 178) // 120 + 40 + 18
+    }
+
+    @Test func rescaleKeepsProportions() {
+        let e = repo.quickAdd(title: "x", protein: 20, carbs: 10, fat: 5, slot: .snack, date: at(day: 8, hour: 9))
+        e.rescale(to: 2)
+        #expect(e.protein == 40)
+        #expect(e.kcal == 2 * (80 + 40 + 45))
+    }
+
+    @Test func copyDayKeepsTimeOfDay() {
+        repo.quickAdd(title: "Breakfast", protein: 20, carbs: 30, fat: 10, slot: .breakfast, date: at(day: 7, hour: 8))
+        let copied = repo.copyDay(from: at(day: 7, hour: 0), to: at(day: 8, hour: 0))
+        #expect(copied.count == 1)
+        #expect(copied[0].date == at(day: 8, hour: 8))
+        #expect(copied[0].slot == .breakfast)
+    }
+
+    @Test func savedMealsLogAsSnapshots() {
+        let a = repo.quickAdd(title: "Eggs", protein: 12, carbs: 1, fat: 10, slot: .breakfast, date: at(day: 7, hour: 8))
+        let b = repo.quickAdd(title: "Bread", protein: 5, carbs: 30, fat: 1, slot: .breakfast, date: at(day: 7, hour: 8))
+        let meal = repo.saveMeal(name: "My breakfast", slot: .breakfast, from: [a, b])
+        #expect(meal.totals.protein == 17)
+        let logged = repo.logMeal(meal, slot: .breakfast, date: at(day: 8, hour: 8))
+        #expect(logged.count == 2)
+        #expect(repo.totals(on: at(day: 8, hour: 0)).protein == 17)
+    }
+
+    @Test func noWeightMeansNoTargets() {
+        let coach = DailyCoach(repository: repo, library: library)
+        let s = coach.snapshot(now: at(day: 8, hour: 12))
+        #expect(s.needsWeight)
+        #expect(s.suggestions.isEmpty)
+    }
+
+    @Test func coachFlagsProteinGapAndSuggestsLeanProtein() {
+        setUpOwner()
+        // Breakfast high in fat, low in protein.
+        repo.quickAdd(title: "Pastries", protein: 10, carbs: 60, fat: 45, slot: .breakfast, date: at(day: 8, hour: 9))
+        let coach = DailyCoach(repository: repo, library: library)
+        let s = coach.snapshot(now: at(day: 8, hour: 12), stepsToday: 3000)
+
+        #expect(s.targets?.macros.protein == 170)          // 2.0 g/kg × 85 (age 30 in 2026)
+        #expect(s.slot == .lunch)
+        #expect(s.mealsLeft == [.lunch, .dinner])
+        #expect(s.suggestions.count == 3)
+        // Lean, protein-dense suggestions first.
+        #expect(s.suggestions.allSatisfy { 4 * $0.macros.protein / $0.macros.kcal >= 0.3 })
+        #expect(s.suggestions.allSatisfy { $0.reasons.contains { if case .fillsProtein = $0 { true } else { false } } })
+    }
+
+    @Test func coachAdvisesCompensationForSurplus() {
+        setUpOwner()
+        repo.quickAdd(title: "Feast", protein: 120, carbs: 300, fat: 140, slot: .dinner, date: at(day: 8, hour: 20))
+        let coach = DailyCoach(repository: repo, library: library)
+        let s = coach.snapshot(now: at(day: 8, hour: 21), stepsToday: 5000)
+        let plan = try! #require(s.compensation)
+        #expect(plan.surplusKcal > 100)
+        #expect(plan.actions.contains { if case .extraSteps = $0 { true } else { false } })
+        #expect(s.status?.flags.contains(.fatOver) == true)
+    }
+
+    @Test func coachLogsASuggestion() throws {
+        setUpOwner()
+        let coach = DailyCoach(repository: repo, library: library)
+        let s = coach.snapshot(now: at(day: 8, hour: 12))
+        let first = try #require(s.suggestions.first)
+        coach.log(first, slot: s.slot, date: at(day: 8, hour: 12))
+        #expect(abs(repo.totals(on: at(day: 8, hour: 0)).protein - first.macros.protein) < 0.001)
+    }
+
+    @Test func streaksAndWeekInsights() {
+        setUpOwner()
+        for d in 1...7 {   // a week of low protein, ending yesterday
+            repo.quickAdd(title: "Day", protein: 110, carbs: 300, fat: 70, kcal: 2400, slot: .lunch,
+                          date: at(day: d, hour: 13))
+        }
+        let coach = DailyCoach(repository: repo, library: library)
+        let s = coach.snapshot(now: at(day: 8, hour: 8))
+        #expect(s.streaks.logged == 7)
+        #expect(s.streaks.protein == 0)
+        #expect(s.lastWeek?.insights.first == .proteinShortOften(days: 7, of: 7, averageGapGrams: 60))
+        #expect(s.expectedWeeklyChangeKg != nil)
+    }
+
+    @Test func exportImportRoundTripAndDeduplicates() throws {
+        setUpOwner()
+        repo.quickAdd(title: "Lunch", protein: 40, carbs: 60, fat: 20, slot: .lunch, date: at(day: 8, hour: 13))
+        let food = FoodItem(nameEn: "Bar", nameAr: "بار", servingName: "1 bar", servingGrams: 60,
+                            macros: Macros(kcal: 200, protein: 20, carbs: 20, fat: 7))
+        repo.context.insert(food)
+        repo.logWaist(cm: 92, date: at(day: 8, hour: 7))
+        let data = try DataTransfer.export(repo, now: at(day: 8, hour: 22))
+
+        let other = try Persistence.makeContainer(inMemory: true)
+        let target = NutritionRepository(context: other.mainContext, calendar: calendar)
+        let first = try DataTransfer.importData(data, into: target, applyProfile: true)
+        #expect(first.entries == 1)
+        #expect(first.foods == 1)
+        #expect(first.weights == 1)
+        #expect(first.waist == 1)
+        #expect(target.profile().heightCm == 180)
+
+        let again = try DataTransfer.importData(data, into: target)
+        #expect(again.entries == 0)
+        #expect(again.skippedDuplicates == 1)
+        #expect(again.weights == 0)
+    }
+
+    @Test func importsDailyTotalsWithoutCalories() throws {
+        let json = """
+        {"version":1,"entries":[
+          {"date":"2026-10-01T12:00:00Z","slot":"lunch","title":"Daily total","protein":95,"carbs":250,"fat":85}
+        ]}
+        """
+        let summary = try DataTransfer.importData(Data(json.utf8), into: repo)
+        #expect(summary.entries == 1)
+        let e = try #require(repo.entries(from: .distantPast, to: .distantFuture).first)
+        #expect(e.kcal == 4 * 95 + 4 * 250 + 9 * 85)
+        #expect(e.source == .import)
+    }
+}
