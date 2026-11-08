@@ -1,0 +1,10 @@
+# Personal health data — never commit
+PersonalData/
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+.claude/settings.local.json
