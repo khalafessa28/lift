@@ -38,3 +38,15 @@ final class BodyMeasurement {
         self.waistCm = waistCm
     }
 }
+
+/// The owner's own answer to "is today's log complete?" — overrides the automatic rule (SPEC §15.2).
+@Model
+final class DayCompletion {
+    var day: Date = Date.now
+    var complete: Bool = true
+
+    init(day: Date, complete: Bool) {
+        self.day = day
+        self.complete = complete
+    }
+}

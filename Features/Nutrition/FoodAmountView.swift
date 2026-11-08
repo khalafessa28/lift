@@ -48,7 +48,7 @@ struct FoodAmountView: View {
                     Button {
                         log()
                     } label: {
-                        Text("Add to \(String(localized: slot.title).lowercased(with: L10n.locale))")
+                        Text("Add to \(String(localized: slot.title(in: model.profile.mealPattern)).lowercased(with: L10n.locale))")
                             .font(.headline)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 6)

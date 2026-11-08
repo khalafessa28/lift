@@ -100,8 +100,9 @@ struct RepositoryAndCoachTests {
         let s = coach.snapshot(now: at(day: 8, hour: 12), stepsToday: 3000)
 
         #expect(s.targets?.macros.protein == 170)          // 2.0 g/kg × 85 (age 30 in 2026)
-        #expect(s.slot == .lunch)
-        #expect(s.mealsLeft == [.lunch, .dinner])
+        // Default pattern: two meals (morning + maghrib) — the maghrib meal is next.
+        #expect(s.slot == .dinner)
+        #expect(s.mealsLeft == [.dinner])
         #expect(s.suggestions.count == 4)
         // Lean, protein-dense suggestions first.
         #expect(s.suggestions.allSatisfy { 4 * $0.macros.protein / $0.macros.kcal >= 0.3 })
@@ -132,7 +133,7 @@ struct RepositoryAndCoachTests {
         setUpOwner()
         for d in 1...7 {   // a week of low protein, ending yesterday
             repo.quickAdd(title: "Day", protein: 110, carbs: 300, fat: 70, kcal: 2400, slot: .lunch,
-                          date: at(day: d, hour: 13))
+                          date: at(day: d, hour: 13), source: .import)   // a whole-day total = complete day
         }
         let coach = DailyCoach(repository: repo, library: library)
         let s = coach.snapshot(now: at(day: 8, hour: 8))
@@ -140,6 +141,31 @@ struct RepositoryAndCoachTests {
         #expect(s.streaks.protein == 0)
         #expect(s.lastWeek?.insights.first == .proteinShortOften(days: 7, of: 7, averageGapGrams: 60))
         #expect(s.expectedWeeklyChangeKg != nil)
+    }
+
+    @Test func weekBalanceCountsOnlyCompleteDays() {
+        setUpOwner()
+        let p = repo.profile()
+        p.goal = .fatLoss
+        p.weeklyRateKg = 0.5
+        p.goalStartDate = at(day: 1, hour: 0)
+        // Nov 2–7: two meals each (complete), 1,000 kcal under a 2,836 TDEE. Nov 8 morning: one meal (incomplete).
+        for d in 2...7 {
+            repo.quickAdd(title: "Morning", protein: 60, carbs: 120, fat: 40, kcal: 1000, slot: .breakfast, date: at(day: d, hour: 10))
+            repo.quickAdd(title: "Maghrib", protein: 60, carbs: 120, fat: 40, kcal: 836, slot: .dinner, date: at(day: d, hour: 18))
+        }
+        repo.quickAdd(title: "Morning", protein: 50, carbs: 100, fat: 30, kcal: 900, slot: .breakfast, date: at(day: 8, hour: 10))
+        let coach = DailyCoach(repository: repo, library: library)
+        let s = coach.snapshot(now: at(day: 8, hour: 12))
+        #expect(!s.dayComplete)
+        #expect(s.targets?.macros.kcal == 2290)                 // fat loss 0.5 kg/week
+        let c = try! #require(s.cumulative)
+        #expect(c.countedDays == 6)                            // today is not complete yet
+        #expect(abs(c.delta - 6 * 1000.5) < 1)                 // burn 2836.5 − 1836
+        #expect(s.week != nil)
+        if case .needsData = s.calibration {} else { Issue.record("one weigh-in can't calibrate") }
+        repo.setCompletion(true, on: at(day: 8, hour: 0))
+        #expect(coach.snapshot(now: at(day: 8, hour: 12)).dayComplete)
     }
 
     @Test func exportImportRoundTripAndDeduplicates() throws {

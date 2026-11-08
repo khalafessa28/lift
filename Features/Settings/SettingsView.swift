@@ -28,8 +28,42 @@ struct SettingsView: View {
                     Picker("Activity", selection: $profile.activity) {
                         ForEach(ActivityLevel.allCases, id: \.self) { Text($0.title).tag($0) }
                     }
-                    Picker("Goal", selection: $profile.goal) {
+                }
+
+                Section {
+                    Picker("Goal", selection: Binding(get: { profile.goal }, set: { newGoal in
+                        profile.goal = newGoal
+                        if !newGoal.paceOptions.isEmpty, !newGoal.paceOptions.contains(profile.weeklyRateKg) {
+                            profile.weeklyRateKg = newGoal.paceOptions.first ?? 0.5
+                        }
+                        profile.goalStartDate = .now
+                    })) {
                         ForEach(NutritionGoal.allCases, id: \.self) { Text($0.title).tag($0) }
+                    }
+                    if profile.goal.usesPace {
+                        Picker("Pace", selection: Binding(get: { profile.weeklyRateKg }, set: {
+                            profile.weeklyRateKg = $0
+                            profile.goalStartDate = .now
+                        })) {
+                            ForEach(profile.goal.paceOptions, id: \.self) { Text(PaceText.option($0)).tag($0) }
+                        }
+                        OverrideField(title: "Target weight (kg)", value: $profile.targetWeightKg)
+                    }
+                    Toggle("Calibrate from weigh-ins", isOn: $profile.calibrationEnabled)
+                } header: {
+                    Text("Goal")
+                } footer: {
+                    Text("The cumulative deficit restarts when the goal or pace changes. Calibration compares what you log with your weight trend, so approximate portions still add up.")
+                }
+
+                Section("Meals") {
+                    Picker("Meals a day", selection: $profile.mealsPerDay) {
+                        Text("Two: morning and maghrib").tag(2)
+                        Text("Three: breakfast, lunch, dinner").tag(3)
+                    }
+                    if profile.mealsPerDay == 2 {
+                        HourPicker(title: "Morning meal", hour: $profile.morningMealHour, range: 5...13)
+                        HourPicker(title: "Maghrib meal", hour: $profile.eveningMealHour, range: 15...22)
                     }
                 }
 
@@ -78,7 +112,7 @@ struct SettingsView: View {
                         set: { on in Task { await model.setReminder(enabled: on) } }))
                     if profile.reminderEnabled {
                         Picker("Time", selection: $profile.reminderHour) {
-                            ForEach(16...22, id: \.self) { h in
+                            ForEach(12...22, id: \.self) { h in
                                 Text(timeLabel(hour: h)).tag(h)
                             }
                         }

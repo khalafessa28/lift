@@ -31,6 +31,8 @@ struct ResultsView: View {
                     }
                     .pickerStyle(.segmented)
 
+                    GoalProgressCard(snapshot: snapshot, targetWeightKg: model.profile.targetWeightKg, unit: unit)
+                    WeekBudgetCard(snapshot: snapshot)
                     expected(snapshot: snapshot, unit: unit)
 
                     if let target {

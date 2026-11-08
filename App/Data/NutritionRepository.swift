@@ -107,6 +107,44 @@ struct NutritionRepository {
         }
     }
 
+    // MARK: Day completeness (SPEC §15.2)
+
+    func completionOverride(on day: Date) -> DayCompletion? {
+        let start = calendar.startOfDay(for: day)
+        let end = calendar.date(byAdding: .day, value: 1, to: start) ?? start
+        var descriptor = FetchDescriptor<DayCompletion>(predicate: #Predicate { $0.day >= start && $0.day < end })
+        descriptor.fetchLimit = 1
+        return try? context.fetch(descriptor).first
+    }
+
+    /// `nil` clears the override and returns to the automatic rule.
+    func setCompletion(_ complete: Bool?, on day: Date) {
+        let existing = completionOverride(on: day)
+        switch (existing, complete) {
+        case let (row?, value?): row.complete = value
+        case let (nil, value?): context.insert(DayCompletion(day: calendar.startOfDay(for: day), complete: value))
+        case let (row?, nil): context.delete(row)
+        case (nil, nil): break
+        }
+    }
+
+    func isComplete(entries: [FoodLogEntry], on day: Date, pattern: MealPattern) -> Bool {
+        DayCompleteness.isComplete(loggedSlots: Set(entries.map(\.slot)), pattern: pattern,
+                                   hasDayTotal: entries.contains { $0.source == .import },
+                                   override: completionOverride(on: day)?.complete)
+    }
+
+    /// Complete logged days in the `days` days ending on `endDay`, oldest first.
+    func completeDayRecords(days: Int, endingOn endDay: Date, pattern: MealPattern) -> [DayRecord] {
+        let end = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: endDay)) ?? endDay
+        let start = calendar.date(byAdding: .day, value: -days, to: end) ?? end
+        let grouped = Dictionary(grouping: entries(from: start, to: end)) { calendar.startOfDay(for: $0.date) }
+        return grouped
+            .filter { isComplete(entries: $0.value, on: $0.key, pattern: pattern) }
+            .map { DayRecord(date: $0.key, eaten: $0.value.map(\.macros).sum()) }
+            .sorted { $0.date < $1.date }
+    }
+
     // MARK: Foods & meals
 
     func customFoods(includeArchived: Bool = false) -> [FoodItem] {

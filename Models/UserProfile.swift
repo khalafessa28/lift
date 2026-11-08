@@ -14,6 +14,17 @@ final class UserProfile {
     var stepGoal: Int = 8000
     var proteinPerKg: Double = 2.0
     var fatPerKg: Double = 0.8
+    /// Pace for fat loss / muscle gain, kg per week (SPEC §15.1).
+    var weeklyRateKg: Double = 0.5
+    var targetWeightKg: Double?
+    /// When the current goal / pace started — the cumulative balance counts from here.
+    var goalStartDate: Date?
+    /// Meal pattern (SPEC §12): two meals (morning + maghrib) by default.
+    var mealsPerDay: Int = 2
+    var morningMealHour: Int = 10
+    var eveningMealHour: Int = 18
+    /// Calibrate calories from weigh-ins (SPEC §15.3).
+    var calibrationEnabled: Bool = true
     var kcalOverride: Double?
     var proteinOverride: Double?
     var carbsOverride: Double?
@@ -21,7 +32,7 @@ final class UserProfile {
     var weightUnitRaw: String = WeightUnit.kg.rawValue
     var healthEnabled: Bool = false
     var reminderEnabled: Bool = false
-    var reminderHour: Int = 20
+    var reminderHour: Int = 17
     var onboardingDone: Bool = false
     var createdAt: Date = Date.now
 
@@ -48,7 +59,11 @@ final class UserProfile {
     }
 
     var targetSettings: TargetSettings {
-        TargetSettings(proteinPerKg: proteinPerKg, fatPerKg: fatPerKg)
+        TargetSettings(proteinPerKg: proteinPerKg, fatPerKg: fatPerKg, weeklyRateKg: weeklyRateKg)
+    }
+
+    var mealPattern: MealPattern {
+        MealPattern(mealsPerDay: mealsPerDay, morningHour: morningMealHour, eveningHour: eveningMealHour)
     }
 
     var targetOverrides: TargetOverrides {

@@ -5,7 +5,7 @@ import SwiftData
 enum Persistence {
     static var models: [any PersistentModel.Type] {
         [UserProfile.self, FoodItem.self, FoodLogEntry.self, MealTemplate.self, MealTemplateItem.self,
-         BodyWeight.self, BodyMeasurement.self]
+         BodyWeight.self, BodyMeasurement.self, DayCompletion.self]
     }
 
     static func makeContainer(inMemory: Bool = false) throws -> ModelContainer {

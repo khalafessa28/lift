@@ -21,7 +21,7 @@ struct QuickAddView: View {
                 Section {
                     TextField("Name (optional)", text: $title)
                     Picker("Meal", selection: $slot) {
-                        ForEach(MealSlot.allCases, id: \.self) { Text($0.title).tag($0) }
+                        ForEach(model.profile.mealPattern.visibleSlots, id: \.self) { Text($0.title(in: model.profile.mealPattern)).tag($0) }
                     }
                 }
                 Section {

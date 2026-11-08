@@ -35,12 +35,65 @@ struct EnergyEngineTests {
         #expect(t.proteinReasons == [.proteinPerKg(gramsPerKg: 2.0)])
     }
 
-    @Test(arguments: [(NutritionGoal.fatLoss, -20), (.muscleGain, 10), (.recomposition, -10)])
-    func goalAdjustmentPercent(goal: NutritionGoal, percent: Int) {
+    @Test func recompositionIsTenPercentBelowTDEE() {
+        let t = EnergyEngine.targets(for: man)
+        #expect(t.kcalReasons.contains(.goalAdjustment(goal: .recomposition, percent: -10)))
+        #expect(t.weeklyChangeKg == -0.26)        // (2550 − 2836.5) × 7 / 7700
+    }
+
+    @Test func maintainUsesTDEE() {
         var p = man
-        p.goal = goal
+        p.goal = .maintain
         let t = EnergyEngine.targets(for: p)
-        #expect(t.kcalReasons.contains(.goalAdjustment(goal: goal, percent: percent)))
+        #expect(t.macros.kcal == 2840)            // 2836.5 → 2840
+        #expect(t.kcalReasons.contains(.maintain))
+        #expect(t.weeklyChangeKg == 0)
+    }
+
+    @Test func fatLossFollowsPace() {
+        var p = man
+        p.goal = .fatLoss
+        let t = EnergyEngine.targets(for: p, settings: TargetSettings(weeklyRateKg: 0.5))
+        // 0.5 kg × 7700 / 7 = 550 kcal/day → 2286.5 → 2290
+        #expect(t.macros.kcal == 2290)
+        #expect(t.kcalReasons.contains(.lossPace(kgPerWeek: 0.5, kcalPerDay: 550)))
+        #expect(t.weeklyChangeKg == -0.5)
+        #expect(abs(t.plannedDailyDeficit - 546.5) < 0.01)
+    }
+
+    @Test func fatLossIsCappedByBodyWeightAndTDEEShare() {
+        var p = man
+        p.goal = .fatLoss
+        let t = EnergyEngine.targets(for: p, settings: TargetSettings(weeklyRateKg: 1.0))
+        // 1 % of 85 kg = 0.85 kg/week → 935 kcal; 25 % of TDEE = 709 kcal wins.
+        #expect(t.kcalReasons.contains(.rateCapped(kgPerWeek: 0.85)))
+        #expect(t.kcalReasons.contains(.deficitCapped(percent: 25)))
+        #expect(t.kcalReasons.contains(.lossPace(kgPerWeek: 0.64, kcalPerDay: 709)))
+        #expect(t.macros.kcal == 2130)            // 2836.5 − 709.1
+    }
+
+    @Test func muscleGainFollowsPaceAndIsCapped() {
+        var p = man
+        p.goal = .muscleGain
+        let slow = EnergyEngine.targets(for: p, settings: TargetSettings(weeklyRateKg: 0.25))
+        #expect(slow.macros.kcal == 3110)         // 2836.5 + 275
+        #expect(slow.kcalReasons.contains(.gainPace(kgPerWeek: 0.25, kcalPerDay: 275)))
+        let fast = EnergyEngine.targets(for: p, settings: TargetSettings(weeklyRateKg: 1.0))
+        #expect(fast.kcalReasons.contains(.rateCapped(kgPerWeek: 0.5)))
+        #expect(fast.macros.kcal == 3390)         // + 550
+        #expect(fast.weeklyChangeKg == 0.5)
+    }
+
+    @Test func calibrationScalesCaloriesNotProtein() {
+        var p = man
+        p.goal = .fatLoss
+        let t = EnergyEngine.targets(for: p, settings: TargetSettings(weeklyRateKg: 0.5), calibration: 0.8)
+        #expect(t.macros.kcal == 1830)            // 2286.5 × 0.8
+        #expect(t.macros.protein == 170)
+        #expect(t.macros.fat == 68)
+        #expect(t.macros.carbs == 135)            // (1830 − 680 − 612) / 4 = 134.5
+        #expect(t.kcalReasons.contains(.calibrated(percent: 80)))
+        #expect(t.weeklyChangeKg == -0.5)         // real-units pace is unchanged
     }
 
     @Test func caloriesNeverBelowBMR() {

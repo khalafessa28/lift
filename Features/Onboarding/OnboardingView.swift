@@ -1,11 +1,12 @@
 import SwiftUI
 
-/// First run: the assistant asks one thing at a time, then shows the daily targets with their reasons.
+/// First run: the assistant asks one thing at a time — including the goal, its pace and the meal
+/// pattern — then shows the daily targets with their reasons (SPEC §4, §12, §15).
 struct OnboardingView: View {
     @Environment(AppModel.self) private var model
 
     enum Step: Int, CaseIterable {
-        case welcome, name, sex, age, height, weight, activity, targets, health
+        case welcome, name, sex, age, height, weight, activity, goal, pace, meals, targets, health
     }
 
     @State private var step: Step = .welcome
@@ -15,15 +16,21 @@ struct OnboardingView: View {
     @State private var heightCm = 175
     @State private var weight: Double?
     @State private var activity: ActivityLevel = .light
+    @State private var goal: NutritionGoal = .fatLoss
+    @State private var pace = 0.5
+    @State private var targetWeight: Double?
+    @State private var mealsPerDay = 2
+    @State private var morningHour = 10
+    @State private var eveningHour = 18
     @State private var speakingSince = Date.now
 
     var body: some View {
         ZStack {
             AssistantBackground()
-            VStack(spacing: 20) {
+            VStack(spacing: 16) {
                 AssistantOrb(mood: step == .targets ? .happy : .calm, speakingSince: speakingSince)
-                    .frame(width: 200, height: 200)
-                    .padding(.top, 24)
+                    .frame(width: 170, height: 170)
+                    .padding(.top, 12)
 
                 VStack(spacing: 8) {
                     Text(title).font(.title2.weight(.semibold)).multilineTextAlignment(.center)
@@ -35,13 +42,17 @@ struct OnboardingView: View {
                 .id(step)
                 .transition(.blurReplace)
 
-                content
-                    .padding(.horizontal, 20)
-                    .frame(maxHeight: .infinity, alignment: .top)
+                ScrollView {
+                    content
+                        .padding(.horizontal, 20)
+                        .padding(.bottom, 8)
+                }
+                .scrollIndicators(.hidden)
+                .scrollBounceBehavior(.basedOnSize)
+                .frame(maxHeight: .infinity, alignment: .top)
 
                 Button(action: next) {
                     Text(step == .health ? "Start" : "Continue")
-                        .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 8)
                 }
@@ -63,6 +74,9 @@ struct OnboardingView: View {
         case .height: String(localized: "How tall are you?")
         case .weight: String(localized: "What do you weigh today?")
         case .activity: String(localized: "How active is a normal day?")
+        case .goal: String(localized: "What's your goal?")
+        case .pace: goal == .fatLoss ? String(localized: "How fast do you want to lose?") : String(localized: "How fast do you want to gain?")
+        case .meals: String(localized: "How many meals in a normal day?")
         case .targets: String(localized: "Your daily targets")
         case .health: String(localized: "Steps from Apple Health")
         }
@@ -74,7 +88,10 @@ struct OnboardingView: View {
         case .sex: String(localized: "Resting burn is estimated differently for men and women.")
         case .weight: String(localized: "Weigh in the morning, before eating, for comparable numbers.")
         case .activity: String(localized: "Not counting the gym — that comes later.")
-        case .targets: String(localized: "Built for recomposition: lose fat and build muscle. You can change them any time in Settings.")
+        case .goal: String(localized: "Calories follow the goal: a deficit to lose, a surplus to gain, maintenance to hold.")
+        case .pace: String(localized: "Every kilo is about 7,700 kcal, so the pace sets the daily deficit. Slower keeps more muscle.")
+        case .meals: String(localized: "Suggestions and the day's budget are split across your meals.")
+        case .targets: String(localized: "You can change them any time in Settings. Once you weigh in regularly, I'll calibrate them to your real results.")
         case .health: String(localized: "Your iPhone already counts your steps. Lift reads them from Health — nothing leaves your device.")
         default: nil
         }
@@ -120,21 +137,47 @@ struct OnboardingView: View {
         case .activity:
             VStack(spacing: 10) {
                 ForEach(ActivityLevel.allCases, id: \.self) { level in
-                    Button { activity = level } label: {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(level.title).font(.headline)
-                            Text(level.detail).font(.caption).foregroundStyle(.secondary)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.vertical, 4)
+                    ChoiceButton(title: level.title, detail: level.detail, selected: activity == level) { activity = level }
+                }
+            }
+        case .goal:
+            VStack(spacing: 10) {
+                ForEach(NutritionGoal.allCases, id: \.self) { option in
+                    ChoiceButton(title: option.title, detail: option.detail, symbol: option.symbol,
+                                 selected: goal == option) {
+                        goal = option
+                        if !option.paceOptions.contains(pace) { pace = option.paceOptions.first ?? 0.5 }
                     }
-                    .buttonStyle(.glass)
-                    .tint(activity == level ? Theme.aqua : nil)
-                    .overlay {
-                        if activity == level {
-                            RoundedRectangle(cornerRadius: 22).stroke(Theme.aqua, lineWidth: 1.5)
-                        }
+                }
+            }
+        case .pace:
+            VStack(spacing: 10) {
+                ForEach(goal.paceOptions, id: \.self) { option in
+                    ChoiceButton(title: "\(PaceText.option(option))", selected: pace == option) { pace = option }
+                }
+                HStack {
+                    Text("Target weight (optional)")
+                    Spacer()
+                    TextField("—", value: $targetWeight, format: .number.locale(L10n.locale))
+                        .keyboardType(.decimalPad)
+                        .multilineTextAlignment(.trailing)
+                        .frame(maxWidth: 80)
+                    Text("kg").foregroundStyle(.secondary)
+                }
+                .padding(16)
+                .glassEffect(.regular, in: .rect(cornerRadius: 22))
+            }
+        case .meals:
+            VStack(spacing: 10) {
+                ChoiceButton(title: "Two meals: morning and maghrib", selected: mealsPerDay == 2) { mealsPerDay = 2 }
+                ChoiceButton(title: "Three meals: breakfast, lunch and dinner", selected: mealsPerDay == 3) { mealsPerDay = 3 }
+                if mealsPerDay == 2 {
+                    VStack(spacing: 6) {
+                        HourPicker(title: "Morning meal", hour: $morningHour, range: 5...13)
+                        HourPicker(title: "Maghrib meal", hour: $eveningHour, range: 15...22)
                     }
+                    .padding(16)
+                    .glassEffect(.regular, in: .rect(cornerRadius: 22))
                 }
             }
         case .targets:
@@ -151,16 +194,40 @@ struct OnboardingView: View {
     }
 
     private var targetsPreview: some View {
+        let kg = weight ?? 70
         let body = BodyProfile(sex: sex, ageYears: UserProfile.age(birthYear: birthYear, on: .now),
-                               heightCm: Double(heightCm), weightKg: weight ?? 70, activity: activity,
-                               goal: .recomposition)
-        let t = EnergyEngine.targets(for: body)
-        return GlassCard {
-            row("Calories", String(localized: "\(t.macros.kcal.whole) kcal"), t.kcalReasons.last.map(ReasonText.target))
-            row("Protein", String(localized: "\(t.macros.protein.whole) g"), t.proteinReasons.first.map(ReasonText.target))
-            row("Fat", String(localized: "\(t.macros.fat.whole) g"), t.fatReasons.first.map(ReasonText.target))
-            row("Carbs", String(localized: "\(t.macros.carbs.whole) g"), t.carbsReasons.first.map(ReasonText.target))
+                               heightCm: Double(heightCm), weightKg: kg, activity: activity, goal: goal)
+        let t = EnergyEngine.targets(for: body, settings: TargetSettings(weeklyRateKg: pace))
+        let eta = GoalPlan.targetDate(currentKg: kg, targetKg: targetWeight, weeklyChangeKg: t.weeklyChangeKg, from: .now)
+        return VStack(spacing: 12) {
+            GlassCard {
+                row("Calories", String(localized: "\(t.macros.kcal.whole) kcal"), goalReason(t))
+                row("Protein", String(localized: "\(t.macros.protein.whole) g"), t.proteinReasons.first.map(ReasonText.target))
+                row("Fat", String(localized: "\(t.macros.fat.whole) g"), t.fatReasons.first.map(ReasonText.target))
+                row("Carbs", String(localized: "\(t.macros.carbs.whole) g"), t.carbsReasons.first.map(ReasonText.target))
+            }
+            if goal != .maintain {
+                GlassCard {
+                    Text("Weekly plan: \(t.weeklyChangeKg.signed(2)) kg — \(abs(t.plannedDailyDeficit * 7).whole) kcal a week")
+                        .font(.callout)
+                    if let eta {
+                        Text("Target weight around \(eta.formatted(.dateTime.day().month(.wide).year().locale(L10n.locale)))")
+                            .font(.callout).foregroundStyle(Theme.frost)
+                    }
+                }
+            }
         }
+    }
+
+    /// The most telling calorie reason: pace, cap or floor.
+    private func goalReason(_ t: NutritionTargets) -> String? {
+        let pick = t.kcalReasons.last { reason in
+            switch reason {
+            case .bmr, .tdee: false
+            default: true
+            }
+        }
+        return pick.map(ReasonText.target)
     }
 
     private func row(_ title: LocalizedStringResource, _ value: String, _ reason: String?) -> some View {
@@ -176,11 +243,12 @@ struct OnboardingView: View {
 
     private func next() {
         speakingSince = .now
-        if let following = Step(rawValue: step.rawValue + 1) {
-            step = following
-        } else {
+        guard var following = Step(rawValue: step.rawValue + 1) else {
             finish()
+            return
         }
+        if following == .pace, !goal.usesPace { following = .meals }
+        step = following
     }
 
     private func finish() {
@@ -190,11 +258,72 @@ struct OnboardingView: View {
         profile.birthYear = birthYear
         profile.heightCm = Double(heightCm)
         profile.activity = activity
-        profile.goal = .recomposition
+        profile.goal = goal
+        profile.weeklyRateKg = pace
+        profile.targetWeightKg = targetWeight
+        profile.goalStartDate = .now
+        profile.mealsPerDay = mealsPerDay
+        profile.morningMealHour = morningHour
+        profile.eveningMealHour = eveningHour
+        profile.reminderHour = max(12, eveningHour - 1)
         if let weight, weight > 0, model.repository.latestWeight() == nil {
             model.repository.logWeight(kg: weight)
         }
         profile.onboardingDone = true
         model.didChange()
+    }
+}
+
+/// A selectable glass option with an optional detail line.
+struct ChoiceButton: View {
+    var title: LocalizedStringResource
+    var detail: LocalizedStringResource?
+    var symbol: String?
+    var selected: Bool
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                if let symbol {
+                    Image(systemName: symbol).font(.title3).foregroundStyle(Theme.frost).frame(width: 28)
+                }
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.headline)
+                    if let detail { Text(detail).font(.caption).foregroundStyle(.secondary) }
+                }
+                Spacer(minLength: 0)
+                if selected { Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.mint) }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, 4)
+        }
+        .buttonStyle(.glass)
+        .overlay {
+            if selected { RoundedRectangle(cornerRadius: 22).stroke(Theme.aqua, lineWidth: 1.5) }
+        }
+    }
+}
+
+/// "Morning meal  10:00" with a menu of hours.
+struct HourPicker: View {
+    var title: LocalizedStringResource
+    @Binding var hour: Int
+    var range: ClosedRange<Int>
+
+    var body: some View {
+        Picker(selection: $hour) {
+            ForEach(Array(range), id: \.self) { h in
+                Text(Self.label(h)).tag(h)
+            }
+        } label: {
+            Text(title)
+        }
+        .pickerStyle(.menu)
+    }
+
+    static func label(_ hour: Int) -> String {
+        let date = Calendar.current.date(bySettingHour: hour, minute: 0, second: 0, of: .now) ?? .now
+        return date.formatted(.dateTime.hour().minute().locale(L10n.locale))
     }
 }

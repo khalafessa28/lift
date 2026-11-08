@@ -28,10 +28,13 @@ struct DietView: View {
 
                     if let targets {
                         summary(eaten: eaten, targets: targets)
+                        completeness(entries: entries)
                         coach(eaten: eaten, target: targets.macros, isToday: isToday)
                     }
 
-                    ForEach(MealSlot.allCases, id: \.self) { slot in
+                    let pattern = model.profile.mealPattern
+                    let slots = MealSlot.allCases.filter { slot in pattern.visibleSlots.contains(slot) || entries.contains { $0.slot == slot } }
+                    ForEach(slots, id: \.self) { slot in
                         slotCard(slot, entries: entries.filter { $0.slot == slot })
                     }
 
@@ -114,6 +117,35 @@ struct DietView: View {
         }
     }
 
+    /// "Is this day's log complete?" — only complete days count in the deficit (SPEC §15.2).
+    private func completeness(entries: [FoodLogEntry]) -> some View {
+        let repo = model.repository
+        let pattern = model.profile.mealPattern
+        let complete = repo.isComplete(entries: entries, on: day, pattern: pattern)
+        let manual = repo.completionOverride(on: day) != nil
+        return GlassCard(padding: 14) {
+            Toggle(isOn: Binding(get: { complete }, set: { value in
+                repo.setCompletion(value, on: day)
+                model.didChange()
+            })) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Day log complete").font(.subheadline.weight(.semibold))
+                    Text(manual ? String(localized: "Set by you") :
+                            (pattern.isTwoMeals ? String(localized: "Automatic: both meals logged")
+                                                : String(localized: "Automatic: all meals logged")))
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            if manual {
+                Button("Use automatic") {
+                    repo.setCompletion(nil, on: day)
+                    model.didChange()
+                }
+                .font(.caption)
+            }
+        }
+    }
+
     @ViewBuilder
     private func coach(eaten: Macros, target: Macros, isToday: Bool) -> some View {
         let status = GapAnalyzer.status(eaten: eaten, target: target)
@@ -145,14 +177,14 @@ struct DietView: View {
     private func slotCard(_ slot: MealSlot, entries: [FoodLogEntry]) -> some View {
         GlassCard(padding: 16) {
             HStack {
-                Label { Text(slot.title) } icon: { Image(systemName: slot.symbol) }
+                Label { Text(slot.title(in: model.profile.mealPattern)) } icon: { Image(systemName: slot.symbol) }
                     .font(.headline)
                 Spacer()
                 Text("\(entries.map(\.kcal).reduce(0, +).whole) kcal")
                     .font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
                 if !entries.isEmpty {
                     Menu {
-                        Button { mealName = String(localized: slot.title); mealToSave = slot } label: {
+                        Button { mealName = String(localized: slot.title(in: model.profile.mealPattern)); mealToSave = slot } label: {
                             Label("Save as a meal", systemImage: "square.and.arrow.down")
                         }
                     } label: {
@@ -202,7 +234,7 @@ struct DietView: View {
     private func saveMeal(entries: [FoodLogEntry]) {
         guard let slot = mealToSave else { return }
         let name = mealName.trimmingCharacters(in: .whitespaces)
-        model.repository.saveMeal(name: name.isEmpty ? String(localized: slot.title) : name, slot: slot,
+        model.repository.saveMeal(name: name.isEmpty ? String(localized: slot.title(in: model.profile.mealPattern)) : name, slot: slot,
                                   from: entries.filter { $0.slot == slot })
         model.didChange()
         mealToSave = nil
@@ -221,7 +253,9 @@ struct EntryEditView: View {
             Form {
                 Section {
                     Picker("Meal", selection: $entry.slot) {
-                        ForEach(MealSlot.allCases, id: \.self) { Text($0.title).tag($0) }
+                        ForEach(MealSlot.allCases.filter { model.profile.mealPattern.visibleSlots.contains($0) || $0 == entry.slot }, id: \.self) {
+                            Text($0.title(in: model.profile.mealPattern)).tag($0)
+                        }
                     }
                     Stepper(value: $servings, in: 0.25...20, step: 0.25) {
                         LabeledContent("Amount", value: "× \(servings.decimals(2))")

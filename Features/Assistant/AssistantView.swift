@@ -105,6 +105,8 @@ struct AssistantView: View {
                     if let status = snapshot.status, let targets = snapshot.targets {
                         TodayRingsCard(eaten: status.eaten, target: targets.macros) { open(.diet) }
                             .padding(.horizontal, 16)
+                        WeekBudgetCard(snapshot: snapshot) { open(.results) }
+                            .padding(.horizontal, 16)
                     }
                     StepsWidget(steps: snapshot.stepsToday, goal: snapshot.stepGoal,
                                 healthOn: model.profile.healthEnabled) { open(.steps) }

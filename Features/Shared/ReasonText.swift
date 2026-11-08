@@ -13,6 +13,16 @@ extension MealSlot {
         }
     }
 
+    /// In the two-meal pattern breakfast and dinner are the morning and maghrib meals.
+    func title(in pattern: MealPattern) -> LocalizedStringResource {
+        guard pattern.isTwoMeals else { return title }
+        switch self {
+        case .breakfast: return "Morning meal"
+        case .dinner: return "Maghrib meal"
+        default: return title
+        }
+    }
+
     var symbol: String {
         switch self {
         case .breakfast: "sunrise"
@@ -48,10 +58,36 @@ extension ActivityLevel {
 extension NutritionGoal {
     var title: LocalizedStringResource {
         switch self {
+        case .fatLoss: "Lose weight"
+        case .maintain: "Maintain weight"
+        case .muscleGain: "Gain weight (muscle)"
         case .recomposition: "Recomposition"
-        case .fatLoss: "Lose fat"
-        case .muscleGain: "Build muscle"
         }
+    }
+
+    var detail: LocalizedStringResource {
+        switch self {
+        case .fatLoss: "A steady calorie deficit at the pace you choose"
+        case .maintain: "Eat what you burn and keep your weight"
+        case .muscleGain: "A small surplus to build muscle with training"
+        case .recomposition: "A mild deficit with high protein: lose fat, build muscle"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .fatLoss: "arrow.down.right"
+        case .maintain: "equal"
+        case .muscleGain: "arrow.up.right"
+        case .recomposition: "arrow.triangle.2.circlepath"
+        }
+    }
+}
+
+enum PaceText {
+    /// "0.5 kg a week — 550 kcal a day"
+    static func option(_ kg: Double) -> String {
+        String(localized: "\(kg.decimals(2)) kg a week — \((kg * EnergyEngine.kcalPerKg / 7).whole) kcal a day")
     }
 }
 
@@ -97,6 +133,18 @@ enum ReasonText {
             String(localized: "With your activity (\(String(localized: activity.title))): \(kcal.whole) kcal")
         case .goalAdjustment(let goal, let p):
             String(localized: "\(percent(p)) for \(String(localized: goal.title))")
+        case .maintain:
+            String(localized: "Maintenance: eat what you burn")
+        case .lossPace(let kg, let kcal):
+            String(localized: "Deficit of \(kcal.whole) kcal a day to lose about \(kg.decimals(2)) kg a week")
+        case .gainPace(let kg, let kcal):
+            String(localized: "Surplus of \(kcal.whole) kcal a day to gain about \(kg.decimals(2)) kg a week")
+        case .rateCapped(let kg):
+            String(localized: "Pace limited to \(kg.decimals(2)) kg a week for safety")
+        case .deficitCapped(let p):
+            String(localized: "Deficit limited to \(p.text)% of your daily burn")
+        case .calibrated(let p):
+            String(localized: "Calibrated from your weigh-ins: your logs come to about \(p.text)% of the formula")
         case .bmrFloor(let kcal):
             String(localized: "Raised to your resting burn (\(kcal.whole) kcal) — never lower")
         case .proteinPerKg(let g), .fatPerKg(let g):
