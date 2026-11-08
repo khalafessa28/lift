@@ -352,7 +352,9 @@ average."
 
 ### 11.3 Meal suggestions (rule-based, offline)
 Candidates: bundled foods (typical serving, also ×1.5 and ×2), my foods, saved meals (×1 only).
-Excluded: anything not allowed for the slot. Score (higher is better):
+Excluded: anything not allowed for the slot. The budget for this meal is
+`remaining ÷ meals still to come today` (at least 1); "remaining" below means that budget.
+Score (higher is better; equal scores keep the smaller serving):
 - **protein fill** — `min(p, remainingP) / remainingP`, weight 0.5 (skipped if ≤ 5 g left);
 - **protein density** — `4p / kcal`, weight 0.3;
 - **familiarity** — how often it was logged in the last 30 days (0–1), weight 0.1;
