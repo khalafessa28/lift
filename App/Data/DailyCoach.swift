@@ -152,7 +152,8 @@ struct DailyCoach {
         snapshot.week = EnergyBalance.week(days: balanceDays, plannedDailyDeficit: targets.plannedDailyDeficit,
                                            today: now, calendar: calendar)
         snapshot.cumulative = EnergyBalance.cumulative(days: balanceDays, since: goalStart, calibration: k)
-        snapshot.targetDate = GoalPlan.targetDate(currentKg: weight, targetKg: profile.targetWeightKg,
+        let goalWeight = WeightUnit.isPlausible(kg: profile.targetWeightKg) ? profile.targetWeightKg : nil
+        snapshot.targetDate = GoalPlan.targetDate(currentKg: weight, targetKg: goalWeight,
                                                   weeklyChangeKg: targets.weeklyChangeKg, from: now, calendar: calendar)
 
         // Last 7 days and expected results (complete days, calibrated burn).

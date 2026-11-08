@@ -313,8 +313,8 @@ if the exact target isn't possible. Show as a simple visual bar.
 - **BMR** — Mifflin-St Jeor: `10·kg + 6.25·cm − 5·age + 5` (male) / `− 161` (female).
 - **TDEE** = BMR × activity factor: sedentary 1.2, light 1.375, moderate 1.55, active 1.725,
   very active 1.9.
-- **Calories** by goal: recomposition TDEE × 0.90, fat loss × 0.80, muscle gain × 1.10.
-  Never below BMR (if it would be, use BMR and say so).
+- **Calories** by goal — see §15 (pace-based loss/gain, maintenance = TDEE,
+  recomposition = TDEE × 0.90). Never below BMR (if it would be, use BMR and say so).
 - **Protein** = proteinPerKg × weight (default 2.0, allowed 1.6–2.2).
 - **Fat** = fatPerKg × weight (default 0.8, never below 0.6).
 - **Carbs** = what's left: `(kcal − 4·protein − 9·fat) / 4`, never below 0. If nothing is left,
@@ -380,11 +380,23 @@ Under 100 kcal surplus there is no activity advice. The advice text is explicit 
 compensates the extra **calories** (most of which came from fat), it never suggests skipping
 meals, and it never goes below BMR.
 
-## 12. Steps & motivation
+## 12. Meal pattern
+
+- The owner eats **two meals a day: one in the morning and one at maghrib** (default). Three meals
+  (breakfast, lunch, dinner) is a setting. Meal times are editable (defaults 10:00 and 18:00).
+- Two-meal mode uses the breakfast and dinner slots, titled "Morning meal" and "Maghrib meal".
+  The morning meal stays "to come" until min(maghrib − 1 h, morning + 5 h); the maghrib meal until midnight.
+- Suggestions split the remaining budget across the meals still to come (§11.3). When one meal is
+  left and more than 70 g of protein remains, the assistant suggests a small protein "bridge"
+  (protein milk, Greek yogurt) instead of an unrealistic single meal.
+- Logging is by **household units, not weight** (piece, sandwich, cup, spoon, small / medium /
+  large plate). Accuracy comes from calibration (§15.3), not from weighing food.
+
+## 12b. Steps & motivation
 - Steps today and per day from HealthKit (`stepCount`); default goal 8,000 (editable).
 - Streaks (consecutive days, today counts once achieved and never breaks a streak while in
   progress): protein goal reached (≥ 90 %), step goal reached, day logged (≥ 50 % of target kcal).
-- Evening reminder (local, opt-in, default 20:00): scheduled for today only when protein
+- Evening reminder (local, opt-in, default one hour before the maghrib meal): scheduled for today only when protein
   remaining > 20 g at the last refresh, with two suggestion names; removed once the gap closes.
 
 ## 13. Expected results
@@ -395,6 +407,40 @@ meals, and it never goes below BMR.
   strength are the better signals.
 - **Phase 2**: adaptive TDEE (intake − 7,700 × observed weekly change / 7), strength trend
   from the progression engine, waist trend.
+
+## 15. Goal, cumulative deficit & calibration
+
+### 15.1 Goal and pace (asked during onboarding, editable in Settings)
+| Goal | Daily calories |
+|---|---|
+| Lose weight | TDEE − pace × 7,700 / 7 (pace 0.25 / 0.5 / 0.75 / 1 kg a week) |
+| Maintain | TDEE |
+| Gain (muscle) | TDEE + pace × 7,700 / 7 (pace 0.25 / 0.5 kg a week) |
+| Recomposition | TDEE × 0.90 |
+
+Safety: loss pace ≤ 1 % of body weight a week; deficit ≤ 25 % of TDEE; gain ≤ 0.5 kg a week;
+never below BMR. Each cap adds a "why this number?" reason. Optional target weight → expected date
+(weeks = (target − current) ÷ weekly change). Changing the goal or pace restarts the cumulative count.
+
+### 15.2 Weekly budget and cumulative deficit
+- A day counts only when its log is **complete**: the pattern's main meals are logged (2 in the
+  two-meal pattern), or it holds an imported whole-day total, or the owner marked it complete.
+  The owner can also mark a day incomplete. After maghrib + 2 h an incomplete day triggers
+  "Is today's log complete?".
+- Burn per day: with steps from Health, BMR × 1.2 + steps × 0.0004 × kg; otherwise TDEE. Scaled
+  by the calibration factor so it is in the units the owner logs in.
+- **Week** (calendar week, locale's first weekday): planned = (TDEE × factor − target) × 7;
+  actual = Σ(burn − intake) over complete days; remaining days = days not yet counted (today
+  included until complete); "about N kcal a day keeps you on plan" = (planned − actual) ÷ remaining.
+- **Cumulative** since the goal start: Σ(burn − intake); expected kg = −Σ ÷ (7,700 × factor).
+
+### 15.3 Calibration from weigh-ins
+Portions are estimated, so logged calories are systematically off. Over the last 28 days, with
+≥ 10 complete days and ≥ 4 weigh-ins spanning ≥ 14 days:
+adaptive TDEE = average logged intake − weekly weight change × 7,700 / 7;
+factor = adaptive ÷ formula TDEE, clamped to 0.6–1.25. When calibration is on, the calorie target,
+BMR floor and burn are multiplied by the factor (protein and fat stay in grams; carbs absorb the
+change). The UI shows the factor ("logs ≈ 82 % of the formula") or what data is still needed.
 
 ## 14. Assistant home & look
 

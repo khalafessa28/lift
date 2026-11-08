@@ -87,7 +87,13 @@ struct CalibrationLine: View {
             .font(.caption).foregroundStyle(.secondary)
         case .needsData(let weighIns, let days):
             Label {
-                Text("Calibrating: \(weighIns.text) more weigh-ins and \(days.text) more complete days")
+                if weighIns > 0, days > 0 {
+                    Text("Calibrating: \(weighIns.text) more weigh-ins and \(days.text) more complete days")
+                } else if weighIns > 0 {
+                    Text("Calibrating: \(weighIns.text) more weigh-ins over two weeks")
+                } else {
+                    Text("Calibrating: \(days.text) more complete days")
+                }
             } icon: {
                 Image(systemName: "hourglass")
             }

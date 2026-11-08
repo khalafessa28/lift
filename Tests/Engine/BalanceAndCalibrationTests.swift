@@ -117,6 +117,13 @@ struct GoalAndPatternTests {
         #expect(MealClock.currentSlot(loggedSlots: [.breakfast, .lunch], now: day(0, hour: 19), pattern: p, calendar: utc) == .snack)
     }
 
+    @Test func implausibleWeightsAreRejected() {
+        #expect(WeightUnit.isPlausible(kg: 86))
+        #expect(!WeightUnit.isPlausible(kg: 8686))     // a doubled entry
+        #expect(!WeightUnit.isPlausible(kg: 8.6))
+        #expect(!WeightUnit.isPlausible(kg: nil))
+    }
+
     @Test func completenessFollowsThePattern() {
         let two = MealPattern.twoMeals
         #expect(DayCompleteness.isComplete(loggedSlots: [.breakfast, .dinner, .snack], pattern: two, hasDayTotal: false, override: nil))

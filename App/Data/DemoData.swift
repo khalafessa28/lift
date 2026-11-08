@@ -12,7 +12,10 @@ enum DemoData {
         profile.birthYear = 1994
         profile.heightCm = 178
         profile.activity = .light
-        profile.goal = .recomposition
+        profile.goal = .fatLoss
+        profile.weeklyRateKg = 0.5
+        profile.targetWeightKg = 80
+        profile.goalStartDate = cal.date(byAdding: .day, value: -8, to: now)
         profile.onboardingDone = true
 
         for back in stride(from: 21, through: 0, by: -3) {

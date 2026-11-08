@@ -18,11 +18,12 @@ The full product spec is in `SPEC.md` — read it before any task and treat it a
   streaks, projection) and later `Engine/Training` (progression, 1RM, plates, PRs).
   **Foundation only — no SwiftUI/SwiftData imports.** Engine returns reason enums; the UI localizes them.
 - `Library/` — bundled read-only catalogues (foods now, exercises in phase 1B) loading & search
-- `Features/<Name>/` — one folder per screen (Onboarding, Today, Nutrition, Stats, Settings; Workout later)
+- `Features/<Name>/` — one folder per area (Assistant, Onboarding, Nutrition, Progress, Settings; Workout later)
 - `Features/Shared/` — shared views, formatters, reason → text
 - `Health/` — HealthKit wrapper (steps, body mass)
 - `Resources/` — `Localizable.xcstrings` (ar + en), `Foods/foods.json`
-- `Scripts/` — dev-time generators (e.g. `Scripts/foods/build_foods.py` → `foods.json`)
+- `Scripts/` — dev-time tools: `foods/build_foods.py` (foods.csv → foods.json), `strings/build_catalog.py`
+  (compiler-extracted keys + `strings/ar.json` → Localizable.xcstrings; run after a build), `gen_pbxproj.py`
 - `Tests/` — Swift Testing; Engine coverage first
 
 The Xcode project uses folder-synchronized groups: new files inside these folders are picked up
@@ -31,8 +32,10 @@ without editing `project.pbxproj`.
 ## Conventions
 - Swift 6, strict concurrency, zero warnings.
 - Store weights in kg and food in grams; convert at the UI edge.
-- Every user-facing string goes through the String Catalog with Arabic and English.
-  Check RTL layout for every new screen.
+- Every user-facing string goes through the String Catalog with Arabic and English: add the Arabic to
+  `Scripts/strings/ar.json`, build, run `build_catalog.py` (it fails on missing keys). Arabic copy is
+  gender-neutral (no gendered imperatives). Check RTL layout for every new screen.
+- Calendar-sensitive maths (ages, birth years) uses the Gregorian calendar explicitly; display follows the region.
 - Prefer small views and `@Observable` view models; keep views free of business logic.
 
 ## Workflow

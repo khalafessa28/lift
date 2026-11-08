@@ -945,9 +945,19 @@
      "grams": 158.0
     },
     {
-     "nameEn": "plate portion",
-     "nameAr": "حصة صحن",
-     "grams": 250.0
+     "nameEn": "small plate",
+     "nameAr": "صحن صغير",
+     "grams": 200.0
+    },
+    {
+     "nameEn": "medium plate",
+     "nameAr": "صحن وسط",
+     "grams": 350.0
+    },
+    {
+     "nameEn": "large plate",
+     "nameAr": "صحن كبير",
+     "grams": 500.0
     }
    ],
    "slots": [
@@ -1078,9 +1088,14 @@
      "grams": 140.0
     },
     {
-     "nameEn": "plate",
-     "nameAr": "صحن",
-     "grams": 250.0
+     "nameEn": "medium plate",
+     "nameAr": "صحن وسط",
+     "grams": 300.0
+    },
+    {
+     "nameEn": "large plate",
+     "nameAr": "صحن كبير",
+     "grams": 450.0
     }
    ],
    "slots": [
@@ -2473,14 +2488,19 @@
    },
    "servings": [
     {
-     "nameEn": "1 plate",
-     "nameAr": "صحن",
+     "nameEn": "medium plate",
+     "nameAr": "صحن وسط",
      "grams": 400.0
     },
     {
-     "nameEn": "half plate",
-     "nameAr": "نصف صحن",
-     "grams": 200.0
+     "nameEn": "small plate",
+     "nameAr": "صحن صغير",
+     "grams": 250.0
+    },
+    {
+     "nameEn": "large plate",
+     "nameAr": "صحن كبير",
+     "grams": 550.0
     }
    ],
    "slots": [
@@ -2504,14 +2524,19 @@
    },
    "servings": [
     {
-     "nameEn": "1 plate",
-     "nameAr": "صحن",
+     "nameEn": "medium plate",
+     "nameAr": "صحن وسط",
      "grams": 400.0
     },
     {
-     "nameEn": "half plate",
-     "nameAr": "نصف صحن",
-     "grams": 200.0
+     "nameEn": "small plate",
+     "nameAr": "صحن صغير",
+     "grams": 250.0
+    },
+    {
+     "nameEn": "large plate",
+     "nameAr": "صحن كبير",
+     "grams": 550.0
     }
    ],
    "slots": [
@@ -2535,14 +2560,19 @@
    },
    "servings": [
     {
-     "nameEn": "1 plate",
-     "nameAr": "صحن",
-     "grams": 450.0
+     "nameEn": "medium plate",
+     "nameAr": "صحن وسط",
+     "grams": 400.0
     },
     {
-     "nameEn": "half plate",
-     "nameAr": "نصف صحن",
-     "grams": 225.0
+     "nameEn": "small plate",
+     "nameAr": "صحن صغير",
+     "grams": 250.0
+    },
+    {
+     "nameEn": "large plate",
+     "nameAr": "صحن كبير",
+     "grams": 550.0
     }
    ],
    "slots": [
@@ -2566,9 +2596,19 @@
    },
    "servings": [
     {
-     "nameEn": "1 plate",
-     "nameAr": "صحن",
+     "nameEn": "medium plate",
+     "nameAr": "صحن وسط",
      "grams": 400.0
+    },
+    {
+     "nameEn": "small plate",
+     "nameAr": "صحن صغير",
+     "grams": 250.0
+    },
+    {
+     "nameEn": "large plate",
+     "nameAr": "صحن كبير",
+     "grams": 550.0
     }
    ],
    "slots": [
@@ -2592,9 +2632,19 @@
    },
    "servings": [
     {
-     "nameEn": "1 plate",
-     "nameAr": "صحن",
-     "grams": 350.0
+     "nameEn": "medium plate",
+     "nameAr": "صحن وسط",
+     "grams": 400.0
+    },
+    {
+     "nameEn": "small plate",
+     "nameAr": "صحن صغير",
+     "grams": 250.0
+    },
+    {
+     "nameEn": "large plate",
+     "nameAr": "صحن كبير",
+     "grams": 550.0
     }
    ],
    "slots": [
@@ -3356,6 +3406,373 @@
     "kcal": 42.0,
     "protein": 0.0,
     "carbs": 10.6,
+    "fat": 0.0
+   },
+   "servings": [
+    {
+     "nameEn": "1 can",
+     "nameAr": "علبة",
+     "grams": 355.0
+    }
+   ],
+   "slots": null,
+   "suggest": false,
+   "approximate": false,
+   "source": "USDA FoodData Central"
+  },
+  {
+   "id": "rice-chicken-plate",
+   "category": "dishes",
+   "nameEn": "Rice with chicken (home plate)",
+   "nameAr": "رز ودجاج (صحن بيتي)",
+   "per100g": {
+    "kcal": 160.0,
+    "protein": 14.0,
+    "carbs": 17.0,
+    "fat": 3.6
+   },
+   "servings": [
+    {
+     "nameEn": "medium plate",
+     "nameAr": "صحن وسط",
+     "grams": 400.0
+    },
+    {
+     "nameEn": "small plate",
+     "nameAr": "صحن صغير",
+     "grams": 250.0
+    },
+    {
+     "nameEn": "large plate",
+     "nameAr": "صحن كبير",
+     "grams": 550.0
+    }
+   ],
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "suggest": true,
+   "approximate": true,
+   "source": "Estimate from ingredients"
+  },
+  {
+   "id": "rice-meat-plate",
+   "category": "dishes",
+   "nameEn": "Rice with meat (home plate)",
+   "nameAr": "رز ولحم (صحن بيتي)",
+   "per100g": {
+    "kcal": 176.0,
+    "protein": 11.8,
+    "carbs": 16.9,
+    "fat": 6.8
+   },
+   "servings": [
+    {
+     "nameEn": "medium plate",
+     "nameAr": "صحن وسط",
+     "grams": 400.0
+    },
+    {
+     "nameEn": "small plate",
+     "nameAr": "صحن صغير",
+     "grams": 250.0
+    },
+    {
+     "nameEn": "large plate",
+     "nameAr": "صحن كبير",
+     "grams": 550.0
+    }
+   ],
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "suggest": true,
+   "approximate": true,
+   "source": "Estimate from ingredients"
+  },
+  {
+   "id": "fried-egg",
+   "category": "protein",
+   "nameEn": "Egg, fried",
+   "nameAr": "بيض مقلي",
+   "per100g": {
+    "kcal": 196.0,
+    "protein": 13.6,
+    "carbs": 0.8,
+    "fat": 15.0
+   },
+   "servings": [
+    {
+     "nameEn": "1 egg",
+     "nameAr": "بيضة",
+     "grams": 46.0
+    },
+    {
+     "nameEn": "2 eggs",
+     "nameAr": "بيضتان",
+     "grams": 92.0
+    }
+   ],
+   "slots": [
+    "breakfast",
+    "snack"
+   ],
+   "suggest": false,
+   "approximate": false,
+   "source": "USDA FoodData Central"
+  },
+  {
+   "id": "shakshuka",
+   "category": "dishes",
+   "nameEn": "Shakshuka",
+   "nameAr": "شكشوكة",
+   "per100g": {
+    "kcal": 110.0,
+    "protein": 6.0,
+    "carbs": 5.0,
+    "fat": 7.5
+   },
+   "servings": [
+    {
+     "nameEn": "1 plate",
+     "nameAr": "صحن",
+     "grams": 250.0
+    },
+    {
+     "nameEn": "half plate",
+     "nameAr": "نصف صحن",
+     "grams": 125.0
+    }
+   ],
+   "slots": [
+    "breakfast"
+   ],
+   "suggest": true,
+   "approximate": true,
+   "source": "Estimate from ingredients"
+  },
+  {
+   "id": "liver-fried",
+   "category": "protein",
+   "nameEn": "Liver, pan-fried",
+   "nameAr": "كبدة مطبوخة",
+   "per100g": {
+    "kcal": 175.0,
+    "protein": 26.5,
+    "carbs": 5.1,
+    "fat": 4.7
+   },
+   "servings": [
+    {
+     "nameEn": "portion",
+     "nameAr": "حصة",
+     "grams": 120.0
+    },
+    {
+     "nameEn": "plate",
+     "nameAr": "صحن",
+     "grams": 200.0
+    }
+   ],
+   "slots": [
+    "breakfast",
+    "lunch",
+    "dinner"
+   ],
+   "suggest": true,
+   "approximate": false,
+   "source": "USDA FoodData Central"
+  },
+  {
+   "id": "protein-milk",
+   "category": "supplements",
+   "nameEn": "Protein milk (30 g protein bottle)",
+   "nameAr": "حليب بروتين (عبوة 30غ بروتين)",
+   "per100g": {
+    "kcal": 70.0,
+    "protein": 9.1,
+    "carbs": 8.2,
+    "fat": 0.0
+   },
+   "servings": [
+    {
+     "nameEn": "1 bottle",
+     "nameAr": "عبوة",
+     "grams": 330.0
+    }
+   ],
+   "slots": [
+    "breakfast",
+    "snack"
+   ],
+   "suggest": true,
+   "approximate": true,
+   "source": "Estimate from ingredients"
+  },
+  {
+   "id": "egg-sandwich",
+   "category": "fastfood",
+   "nameEn": "Egg sandwich",
+   "nameAr": "سندويشة بيض",
+   "per100g": {
+    "kcal": 217.0,
+    "protein": 10.0,
+    "carbs": 24.0,
+    "fat": 9.0
+   },
+   "servings": [
+    {
+     "nameEn": "1 sandwich",
+     "nameAr": "سندويشة",
+     "grams": 140.0
+    }
+   ],
+   "slots": [
+    "breakfast"
+   ],
+   "suggest": false,
+   "approximate": true,
+   "source": "Estimate from ingredients"
+  },
+  {
+   "id": "cheese-sandwich",
+   "category": "fastfood",
+   "nameEn": "Cheese sandwich",
+   "nameAr": "سندويشة جبن",
+   "per100g": {
+    "kcal": 259.0,
+    "protein": 11.0,
+    "carbs": 28.0,
+    "fat": 11.5
+   },
+   "servings": [
+    {
+     "nameEn": "1 sandwich",
+     "nameAr": "سندويشة",
+     "grams": 130.0
+    }
+   ],
+   "slots": [
+    "breakfast"
+   ],
+   "suggest": false,
+   "approximate": true,
+   "source": "Estimate from ingredients"
+  },
+  {
+   "id": "halloumi-sandwich",
+   "category": "fastfood",
+   "nameEn": "Halloumi sandwich",
+   "nameAr": "سندويشة حلوم",
+   "per100g": {
+    "kcal": 269.0,
+    "protein": 12.0,
+    "carbs": 26.0,
+    "fat": 13.0
+   },
+   "servings": [
+    {
+     "nameEn": "1 sandwich",
+     "nameAr": "سندويشة",
+     "grams": 150.0
+    }
+   ],
+   "slots": [
+    "breakfast"
+   ],
+   "suggest": false,
+   "approximate": true,
+   "source": "Estimate from ingredients"
+  },
+  {
+   "id": "peanut-butter-sandwich",
+   "category": "fastfood",
+   "nameEn": "Peanut butter sandwich (brown bread)",
+   "nameAr": "سندويشة زبدة فول سوداني (خبز بر)",
+   "per100g": {
+    "kcal": 335.0,
+    "protein": 12.0,
+    "carbs": 38.0,
+    "fat": 15.0
+   },
+   "servings": [
+    {
+     "nameEn": "1 sandwich",
+     "nameAr": "سندويشة",
+     "grams": 100.0
+    }
+   ],
+   "slots": [
+    "breakfast",
+    "snack"
+   ],
+   "suggest": false,
+   "approximate": true,
+   "source": "Estimate from ingredients"
+  },
+  {
+   "id": "instant-noodles",
+   "category": "grains",
+   "nameEn": "Instant noodles (prepared)",
+   "nameAr": "نودلز سريعة التحضير",
+   "per100g": {
+    "kcal": 139.0,
+    "protein": 3.2,
+    "carbs": 19.8,
+    "fat": 5.2
+   },
+   "servings": [
+    {
+     "nameEn": "1 pack",
+     "nameAr": "علبة",
+     "grams": 250.0
+    }
+   ],
+   "slots": [
+    "lunch",
+    "dinner",
+    "snack"
+   ],
+   "suggest": false,
+   "approximate": false,
+   "source": "USDA FoodData Central"
+  },
+  {
+   "id": "cake-roll",
+   "category": "sweets",
+   "nameEn": "Cake or cinnamon roll",
+   "nameAr": "كيك أو سينابون",
+   "per100g": {
+    "kcal": 381.0,
+    "protein": 6.0,
+    "carbs": 50.0,
+    "fat": 17.5
+   },
+   "servings": [
+    {
+     "nameEn": "1 piece",
+     "nameAr": "قطعة",
+     "grams": 120.0
+    }
+   ],
+   "slots": [
+    "snack"
+   ],
+   "suggest": false,
+   "approximate": true,
+   "source": "Estimate from ingredients"
+  },
+  {
+   "id": "diet-cola",
+   "category": "beverages",
+   "nameEn": "Diet cola",
+   "nameAr": "مشروب غازي دايت",
+   "per100g": {
+    "kcal": 1.0,
+    "protein": 0.0,
+    "carbs": 0.0,
     "fat": 0.0
    },
    "servings": [

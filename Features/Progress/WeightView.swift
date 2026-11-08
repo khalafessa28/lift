@@ -34,13 +34,13 @@ struct WeightView: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
-                        guard let weight, weight > 0 else { return }
+                        guard let weight, WeightUnit.isPlausible(kg: unit.toKg(weight)) else { return }
                         Task {
                             await model.logWeight(kg: unit.toKg(weight), waistCm: waist)
                             dismiss()
                         }
                     }
-                    .disabled((weight ?? 0) <= 0)
+                    .disabled(!WeightUnit.isPlausible(kg: weight.map(unit.toKg)))
                 }
             }
         }

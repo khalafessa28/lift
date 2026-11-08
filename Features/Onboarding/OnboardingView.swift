@@ -23,6 +23,12 @@ struct OnboardingView: View {
     @State private var morningHour = 10
     @State private var eveningHour = 18
     @State private var speakingSince = Date.now
+    @FocusState private var focusedField: Field?
+
+    enum Field: Hashable { case name, weight, target }
+
+    private var weightIsValid: Bool { WeightUnit.isPlausible(kg: weight) }
+    private var validTargetWeight: Double? { WeightUnit.isPlausible(kg: targetWeight) ? targetWeight : nil }
 
     var body: some View {
         ZStack {
@@ -31,6 +37,18 @@ struct OnboardingView: View {
                 AssistantOrb(mood: step == .targets ? .happy : .calm, speakingSince: speakingSince)
                     .frame(width: 170, height: 170)
                     .padding(.top, 12)
+                    .frame(maxWidth: .infinity)
+                    .overlay(alignment: .topLeading) {
+                        if step != .welcome {
+                            Button(action: back) {
+                                Image(systemName: "chevron.backward").font(.body.weight(.semibold)).frame(width: 40, height: 40)
+                            }
+                            .buttonStyle(.glass)
+                            .buttonBorderShape(.circle)
+                            .padding(.leading, 16)
+                            .accessibilityLabel(Text("Back"))
+                        }
+                    }
 
                 VStack(spacing: 8) {
                     Text(title).font(.title2.weight(.semibold)).multilineTextAlignment(.center)
@@ -57,7 +75,7 @@ struct OnboardingView: View {
                         .padding(.vertical, 8)
                 }
                 .buttonStyle(GradientButtonStyle())
-                .disabled(step == .weight && (weight ?? 0) <= 0)
+                .disabled(step == .weight && !weightIsValid)
                 .padding(.horizontal, 24)
                 .padding(.bottom, 16)
             }
@@ -104,6 +122,7 @@ struct OnboardingView: View {
             DisclaimerText()
         case .name:
             TextField("Your name", text: $name)
+                .focused($focusedField, equals: .name)
                 .font(.title2)
                 .multilineTextAlignment(.center)
                 .textContentType(.givenName)
@@ -127,6 +146,7 @@ struct OnboardingView: View {
         case .weight:
             HStack {
                 TextField("0", value: $weight, format: .number.locale(L10n.locale))
+                    .focused($focusedField, equals: .weight)
                     .keyboardType(.decimalPad)
                     .font(.system(size: 44, weight: .semibold).monospacedDigit())
                     .multilineTextAlignment(.center)
@@ -134,6 +154,10 @@ struct OnboardingView: View {
             }
             .padding(18)
             .glassEffect(.regular, in: .rect(cornerRadius: 26))
+            if weight != nil, !weightIsValid {
+                Text("Enter a weight between 30 and 300 kg.").font(.footnote).foregroundStyle(Theme.amber)
+                    .padding(.top, 8)
+            }
         case .activity:
             VStack(spacing: 10) {
                 ForEach(ActivityLevel.allCases, id: \.self) { level in
@@ -159,6 +183,7 @@ struct OnboardingView: View {
                     Text("Target weight (optional)")
                     Spacer()
                     TextField("—", value: $targetWeight, format: .number.locale(L10n.locale))
+                        .focused($focusedField, equals: .target)
                         .keyboardType(.decimalPad)
                         .multilineTextAlignment(.trailing)
                         .frame(maxWidth: 80)
@@ -198,7 +223,7 @@ struct OnboardingView: View {
         let body = BodyProfile(sex: sex, ageYears: UserProfile.age(birthYear: birthYear, on: .now),
                                heightCm: Double(heightCm), weightKg: kg, activity: activity, goal: goal)
         let t = EnergyEngine.targets(for: body, settings: TargetSettings(weeklyRateKg: pace))
-        let eta = GoalPlan.targetDate(currentKg: kg, targetKg: targetWeight, weeklyChangeKg: t.weeklyChangeKg, from: .now)
+        let eta = GoalPlan.targetDate(currentKg: kg, targetKg: validTargetWeight, weeklyChangeKg: t.weeklyChangeKg, from: .now)
         return VStack(spacing: 12) {
             GlassCard {
                 row("Calories", String(localized: "\(t.macros.kcal.whole) kcal"), goalReason(t))
@@ -242,6 +267,9 @@ struct OnboardingView: View {
     }
 
     private func next() {
+        // Guard here too: a quick second tap can arrive before the button re-renders as disabled.
+        if step == .weight, !weightIsValid { return }
+        focusedField = nil
         speakingSince = .now
         guard var following = Step(rawValue: step.rawValue + 1) else {
             finish()
@@ -249,6 +277,14 @@ struct OnboardingView: View {
         }
         if following == .pace, !goal.usesPace { following = .meals }
         step = following
+    }
+
+    private func back() {
+        focusedField = nil
+        speakingSince = .now
+        guard var previous = Step(rawValue: step.rawValue - 1) else { return }
+        if previous == .pace, !goal.usesPace { previous = .goal }
+        step = previous
     }
 
     private func finish() {
@@ -260,13 +296,13 @@ struct OnboardingView: View {
         profile.activity = activity
         profile.goal = goal
         profile.weeklyRateKg = pace
-        profile.targetWeightKg = targetWeight
+        profile.targetWeightKg = validTargetWeight
         profile.goalStartDate = .now
         profile.mealsPerDay = mealsPerDay
         profile.morningMealHour = morningHour
         profile.eveningMealHour = eveningHour
         profile.reminderHour = max(12, eveningHour - 1)
-        if let weight, weight > 0, model.repository.latestWeight() == nil {
+        if let weight, weightIsValid, model.repository.latestWeight() == nil {
             model.repository.logWeight(kg: weight)
         }
         profile.onboardingDone = true
@@ -312,14 +348,19 @@ struct HourPicker: View {
     var range: ClosedRange<Int>
 
     var body: some View {
-        Picker(selection: $hour) {
-            ForEach(Array(range), id: \.self) { h in
-                Text(Self.label(h)).tag(h)
-            }
-        } label: {
+        HStack {
             Text(title)
+            Spacer()
+            Picker(selection: $hour) {
+                ForEach(Array(range), id: \.self) { h in
+                    Text(Self.label(h)).tag(h)
+                }
+            } label: {
+                Text(title)
+            }
+            .pickerStyle(.menu)
+            .labelsHidden()
         }
-        .pickerStyle(.menu)
     }
 
     static func label(_ hour: Int) -> String {
