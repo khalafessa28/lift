@@ -34,6 +34,14 @@ struct RepositoryAndCoachTests {
         repo.logWeight(kg: 85, date: at(day: 8, hour: 7))
     }
 
+    @Test func ageIsGregorianEvenWithHijriCalendar() {
+        let date = calendar.date(from: DateComponents(year: 2026, month: 11, day: 9))!
+        #expect(UserProfile.age(birthYear: 1995, on: date) == 31)
+        var hijri = Calendar(identifier: .islamicUmmAlQura)
+        hijri.timeZone = TimeZone(identifier: "UTC")!
+        #expect(hijri.component(.year, from: date) != 2026)   // the trap this guards against
+    }
+
     @Test func profileIsASingleton() {
         let a = repo.profile()
         let b = repo.profile()
@@ -94,7 +102,7 @@ struct RepositoryAndCoachTests {
         #expect(s.targets?.macros.protein == 170)          // 2.0 g/kg × 85 (age 30 in 2026)
         #expect(s.slot == .lunch)
         #expect(s.mealsLeft == [.lunch, .dinner])
-        #expect(s.suggestions.count == 3)
+        #expect(s.suggestions.count == 4)
         // Lean, protein-dense suggestions first.
         #expect(s.suggestions.allSatisfy { 4 * $0.macros.protein / $0.macros.kcal >= 0.3 })
         #expect(s.suggestions.allSatisfy { $0.reasons.contains { if case .fillsProtein = $0 { true } else { false } } })

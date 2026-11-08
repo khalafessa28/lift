@@ -73,6 +73,7 @@ struct StepsView: View {
                         .stroke(AngularGradient(colors: Theme.ring, center: .center),
                                 style: StrokeStyle(lineWidth: 14, lineCap: .round))
                         .rotationEffect(.degrees(-90))
+                        .environment(\.layoutDirection, .leftToRight)  // rings start at 12 o'clock in RTL too
                     Image(systemName: "figure.walk").font(.title).foregroundStyle(Theme.sky)
                 }
                 .frame(width: 110, height: 110)

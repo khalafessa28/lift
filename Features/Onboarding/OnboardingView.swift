@@ -151,7 +151,7 @@ struct OnboardingView: View {
     }
 
     private var targetsPreview: some View {
-        let body = BodyProfile(sex: sex, ageYears: max(0, Calendar.current.component(.year, from: .now) - birthYear),
+        let body = BodyProfile(sex: sex, ageYears: UserProfile.age(birthYear: birthYear, on: .now),
                                heightCm: Double(heightCm), weightKg: weight ?? 70, activity: activity,
                                goal: .recomposition)
         let t = EnergyEngine.targets(for: body)

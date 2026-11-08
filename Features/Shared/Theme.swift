@@ -67,13 +67,9 @@ enum L10n {
         isArabic && !ar.isEmpty ? ar : (en.isEmpty ? ar : en)
     }
 
-    static var calendar: Calendar {
-        var c = Calendar.current
-        c.locale = Locale(identifier: languageCode)
-        return c
-    }
-
-    static var locale: Locale { Locale(identifier: languageCode) }
+    /// The phone's own region settings (digits, calendar), so text matches charts and system UI.
+    static var calendar: Calendar { Calendar.current }
+    static var locale: Locale { Locale.current }
 }
 
 extension Double {
@@ -84,12 +80,13 @@ extension Double {
         formatted(.number.precision(.fractionLength(0...digits)).locale(L10n.locale))
     }
 
-    /// Signed with a real minus sign, e.g. "−0.3".
+    /// Signed with a real minus sign, e.g. "−0.3", kept left-to-right inside Arabic text.
     func signed(_ digits: Int = 1) -> String {
-        let text = abs(self).decimals(digits)
-        if self > 0.0001 { return "+" + text }
-        if self < -0.0001 { return "−" + text }
-        return text
+        let scale = pow(10, Double(digits))
+        let rounded = (self * scale).rounded() / scale
+        let text = abs(rounded).decimals(digits)
+        let sign = rounded > 0 ? "+" : rounded < 0 ? "−" : ""
+        return "\u{2066}" + sign + text + "\u{2069}"
     }
 }
 

@@ -128,6 +128,13 @@ struct AssistantView: View {
             AssistantInputBar(text: $input, voice: voice, onSubmit: handle) {
                 Task { await voice.toggle { handle($0) } }
             }
+            .padding(.top, 10)
+            .background {
+                LinearGradient(stops: [.init(color: Theme.night.opacity(0), location: 0),
+                                       .init(color: Theme.night.opacity(0.94), location: 0.3)],
+                               startPoint: .top, endPoint: .bottom)
+                    .ignoresSafeArea(edges: .bottom)
+            }
         }
         .onChange(of: message) { speakingSince = .now }
         .sheet(item: $sheet) { panel in
@@ -323,6 +330,7 @@ struct MiniRing: View {
                     .trim(from: 0, to: ratio)
                     .stroke(over ? Theme.amber : color, style: StrokeStyle(lineWidth: 7, lineCap: .round))
                     .rotationEffect(.degrees(-90))
+                    .environment(\.layoutDirection, .leftToRight)  // rings start at 12 o'clock in RTL too
                     .shadow(color: color.opacity(0.6), radius: 5)
                 Text(value.whole).font(.footnote.weight(.semibold).monospacedDigit()).minimumScaleFactor(0.7)
             }

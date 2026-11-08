@@ -30,9 +30,9 @@ enum ProteinReminder {
         }
         content.sound = .default
 
-        let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: fire)
-        let request = UNNotificationRequest(identifier: identifier, content: content,
-                                            trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false))
+        // A plain interval avoids any calendar mismatch (Hijri vs Gregorian components).
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(1, fire.timeIntervalSince(now)), repeats: false)
+        let request = UNNotificationRequest(identifier: identifier, content: content, trigger: trigger)
         try? await center.add(request)
     }
 }

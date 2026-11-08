@@ -51,7 +51,7 @@ struct CoachSnapshot: Equatable, Sendable {
 struct DailyCoach {
     let repository: NutritionRepository
     let library: FoodLibrary
-    var suggestionLimit = 3
+    var suggestionLimit = 4
 
     private var calendar: Calendar { repository.calendar }
 

@@ -395,3 +395,27 @@ meals, and it never goes below BMR.
   strength are the better signals.
 - **Phase 2**: adaptive TDEE (intake − 7,700 × observed weekly change / 7), strength trend
   from the progression engine, waist trend.
+
+## 14. Assistant home & look
+
+Visual reference: the owner's `Design /` folder (prompt + reference image). Dark-first:
+midnight background with a purple/magenta glow, glass cards and pills, purple→magenta gradient
+buttons. A second palette ("calm mint") is selectable in Settings.
+
+- **Home = the assistant**: a fluid glowing orb with a companion face (eyes look around, blink,
+  happy / thinking / concerned moods, ripples when it speaks, swells with the voice level),
+  "Hi, [name]! How can I help your nutrition goals today?", the coach's headline (§11),
+  quick-option pills (View progress, Log a meal, Daily reports, Step counter, My weight),
+  a "Today" card with four rings (kcal, protein, carbs, fat), a step-counter widget with a
+  progress bar, a 2-column grid of protein suggestions, and the compensation card.
+- **Bottom tab bar**: Assistant, Reports (daily report), Progress, Steps. Settings from the gear.
+- **Input bar**: type a request, or tap the mic to talk (live waveform). Voice uses Apple Speech
+  with `requiresOnDeviceRecognition` — if on-device recognition isn't available for the
+  language, the app says so and typing still works. Nothing leaves the device.
+- **Understanding requests** (rule-based, Arabic + English, offline): log a meal, daily report,
+  progress, steps, weight, "weight 84.5" (logs it), protein left, calories left, "what should I
+  eat?" (top suggestion), settings; anything else gets a short help reply. Keywords are matched
+  after the §10.2 normalization; Arabic-Indic digits are accepted.
+- Arabic copy is gender-neutral (nominal or passive forms, no gendered imperatives).
+- Numbers, digits and calendar follow the phone's region settings; birth years and ages are
+  always Gregorian.

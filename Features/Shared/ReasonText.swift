@@ -86,7 +86,7 @@ extension CardioKind {
 
 enum ReasonText {
     static func percent(_ value: Int) -> String {
-        (value > 0 ? "+" : value < 0 ? "−" : "") + abs(value).text + "%"
+        "\u{2066}" + (value > 0 ? "+" : value < 0 ? "−" : "") + abs(value).text + "%\u{2069}"
     }
 
     static func target(_ reason: TargetReason) -> String {

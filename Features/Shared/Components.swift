@@ -59,6 +59,7 @@ struct CalorieRing: View {
                 .stroke(AngularGradient(colors: Theme.ring, center: .center),
                         style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
                 .rotationEffect(.degrees(-90))
+                .environment(\.layoutDirection, .leftToRight)  // rings start at 12 o'clock in RTL too
                 .shadow(color: Theme.aqua.opacity(0.5), radius: 8)
             VStack(spacing: 2) {
                 Text(eaten.whole).font(.title.weight(.semibold).monospacedDigit())

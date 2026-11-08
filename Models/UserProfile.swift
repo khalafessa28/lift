@@ -55,12 +55,18 @@ final class UserProfile {
         TargetOverrides(kcal: kcalOverride, protein: proteinOverride, carbs: carbsOverride, fat: fatOverride)
     }
 
-    func ageYears(on date: Date, calendar: Calendar = .current) -> Int {
-        max(0, calendar.component(.year, from: date) - birthYear)
+    /// Birth years are Gregorian, so age is always counted in the Gregorian calendar —
+    /// never `Calendar.current`, which is Hijri on many Arabic-region iPhones.
+    static func age(birthYear: Int, on date: Date) -> Int {
+        max(0, Calendar(identifier: .gregorian).component(.year, from: date) - birthYear)
+    }
+
+    func ageYears(on date: Date) -> Int {
+        Self.age(birthYear: birthYear, on: date)
     }
 
     func bodyProfile(weightKg: Double, on date: Date, calendar: Calendar = .current) -> BodyProfile {
-        BodyProfile(sex: sex, ageYears: ageYears(on: date, calendar: calendar), heightCm: heightCm,
+        BodyProfile(sex: sex, ageYears: ageYears(on: date), heightCm: heightCm,
                     weightKg: weightKg, activity: activity, goal: goal)
     }
 }

@@ -58,6 +58,7 @@ struct LogMealView: View {
                                 FoodRow(title: meal.name, subtitle: String(localized: "\(meal.items?.count ?? 0) items"),
                                         macros: meal.totals)
                             }
+                            .buttonStyle(.plain)
                         }
                     }
                 }
@@ -70,6 +71,7 @@ struct LogMealView: View {
                                 FoodRow(title: L10n.name(en: food.nameEn, ar: food.nameAr), subtitle: food.servingName,
                                         macros: food.macros)
                             }
+                            .buttonStyle(.plain)
                         }
                     }
                 }
@@ -82,6 +84,7 @@ struct LogMealView: View {
                                     macros: food.macros(grams: food.defaultServing.grams),
                                     approximate: food.approximate)
                         }
+                        .buttonStyle(.plain)
                     }
                 }
             }
