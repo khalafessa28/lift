@@ -39,4 +39,6 @@ without editing `project.pbxproj`.
 - Work one phase at a time (see SPEC §4: 1A nutrition → 1B workout → 2 → 3). Within a phase,
   propose a short plan, then implement in small commits.
 - Write Engine tests **before** wiring the engine into UI.
+- Before each commit run `sh Scripts/check-privacy.sh` (no networking APIs, Engine imports Foundation only).
+  It is a script, not a test: the simulator cannot read the project folder.
 - After each feature: build, run tests, and launch in the iPhone simulator (iPad from phase 3) to verify.
