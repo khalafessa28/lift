@@ -1,0 +1,47 @@
+#if DEBUG
+import Foundation
+
+/// Sample data for simulator checks and design screenshots (launch with `-demo`).
+/// Debug builds only; the database is in memory, so nothing is saved.
+@MainActor
+enum DemoData {
+    static func seed(_ repo: NutritionRepository, library: FoodLibrary, now: Date = .now) {
+        let cal = repo.calendar
+        let profile = repo.profile()
+        profile.sex = .male
+        profile.birthYear = 1994
+        profile.heightCm = 178
+        profile.activity = .light
+        profile.goal = .recomposition
+        profile.onboardingDone = true
+
+        for back in stride(from: 21, through: 0, by: -3) {
+            if let d = cal.date(byAdding: .day, value: -back, to: now) {
+                repo.logWeight(kg: 86.4 - Double(21 - back) * 0.04, date: d)
+            }
+        }
+        repo.logWaist(cm: 94, date: now)
+
+        // A week like the owner's log: protein short, fat high at the weekend.
+        for back in 1...7 {
+            guard let d = cal.date(byAdding: .day, value: -back, to: now),
+                  let noon = cal.date(bySettingHour: 13, minute: 0, second: 0, of: d) else { continue }
+            let weekend = [6, 7].contains(cal.component(.weekday, from: d))
+            let entry = repo.quickAdd(title: "Day total", protein: weekend ? 95 : 118, carbs: 260,
+                                      fat: weekend ? 105 : 72, slot: .lunch, date: noon, source: .import)
+            entry.titleAr = "إجمالي اليوم"
+        }
+
+        // Today: a heavy-ish breakfast.
+        if let morning = cal.date(bySettingHour: 8, minute: 30, second: 0, of: now) {
+            if let bread = library.food(id: "arabic-bread"), let labneh = library.food(id: "labneh"),
+               let egg = library.food(id: "egg-boiled") {
+                repo.logLibraryFood(bread, serving: bread.defaultServing, quantity: 1, slot: .breakfast, date: morning)
+                repo.logLibraryFood(labneh, serving: labneh.servings[1], quantity: 1, slot: .breakfast, date: morning)
+                repo.logLibraryFood(egg, serving: egg.servings[1], quantity: 1, slot: .breakfast, date: morning)
+            }
+        }
+        try? repo.context.save()
+    }
+}
+#endif

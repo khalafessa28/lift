@@ -1,0 +1,86 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lift"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lift"
+          }
+        }
+      }
+    },
+    "NSHealthShareUsageDescription": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يقرأ Lift عدد الخطوات والوزن لعرض نشاطك اليومي وتقدّمك. لا يغادر شيء جهازك."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lift reads your step count and body weight to show your daily activity and progress. Nothing leaves your device."
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحفظ Lift الوزن المسجَّل ليظهر في تطبيق صحتي."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lift saves the body weight you log so it appears in the Health app."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستمع Lift فقط أثناء تشغيل زر الميكروفون، لفهم طلبات مثل تسجيل وجبة. يتحول الكلام إلى نص على هذا الآيفون."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lift listens only while the mic button is on, to understand requests like log a meal. Speech is turned into text on this iPhone."
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتم التعرف على الكلام على هذا الآيفون فقط، ليفهم المساعد ما يُقال."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech is recognized on this iPhone only, so the assistant can understand what you say."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

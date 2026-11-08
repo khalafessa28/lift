@@ -1,12 +1,26 @@
 import SwiftUI
 
-/// Placeholder until the screen design is agreed (see SPEC §4, phase 1A).
+/// Onboarding on first run, then the tabbed assistant. Dark-first design (Design folder).
 struct RootView: View {
-    var body: some View {
-        ContentUnavailableView("Lift", systemImage: "fork.knife", description: Text("Screens are coming soon."))
-    }
-}
+    @Environment(AppModel.self) private var model
+    @Environment(\.scenePhase) private var scenePhase
+    @AppStorage("palette") private var palette: String = AppPalette.violet.rawValue
 
-#Preview {
-    RootView()
+    var body: some View {
+        let _ = (Theme.palette = AppPalette(rawValue: palette) ?? .violet)
+        Group {
+            if model.profile.onboardingDone {
+                MainTabView()
+            } else {
+                OnboardingView()
+            }
+        }
+        .id(palette)
+        .tint(Theme.mint)
+        .preferredColorScheme(.dark)
+        .task { await model.refresh() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await model.refresh() } }
+        }
+    }
 }

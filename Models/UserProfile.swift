@@ -4,6 +4,8 @@ import SwiftData
 /// The owner's profile and preferences — one row (SPEC §3, nutrition & body).
 @Model
 final class UserProfile {
+    /// What the assistant calls the owner ("Hi, [Name]!").
+    var name: String = ""
     var sexRaw: String = BiologicalSex.male.rawValue
     var birthYear: Int = 1995
     var heightCm: Double = 175

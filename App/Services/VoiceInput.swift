@@ -1,0 +1,164 @@
+import AVFoundation
+import Foundation
+import Speech
+
+/// Push-to-talk voice input for the assistant. Recognition is forced **on-device**
+/// (`requiresOnDeviceRecognition`), so no audio or text leaves the iPhone (SPEC §8, §14).
+@MainActor
+@Observable
+final class VoiceInput {
+    enum Phase: Equatable {
+        case idle, listening, finishing
+    }
+
+    private(set) var phase: Phase = .idle
+    private(set) var transcript = ""
+    /// Live input level 0…1 for the waveform and the orb.
+    private(set) var level: Double = 0
+    private(set) var problem: String?
+
+    private let engine = AVAudioEngine()
+    private var request: SFSpeechAudioBufferRecognitionRequest?
+    private var task: SFSpeechRecognitionTask?
+    private var onFinished: ((String) -> Void)?
+
+    var isActive: Bool { phase != .idle }
+
+    func toggle(onFinished: @escaping (String) -> Void) async {
+        if phase == .idle {
+            await start(onFinished: onFinished)
+        } else {
+            finish()
+        }
+    }
+
+    func start(onFinished: @escaping (String) -> Void) async {
+        problem = nil
+        transcript = ""
+        self.onFinished = onFinished
+
+        guard await Self.requestPermissions() else {
+            problem = String(localized: "Allow the microphone and speech recognition in Settings to talk to the assistant.")
+            return
+        }
+        let locale = Locale(identifier: L10n.isArabic ? "ar-SA" : "en-US")
+        guard let recognizer = SFSpeechRecognizer(locale: locale), recognizer.isAvailable,
+              recognizer.supportsOnDeviceRecognition else {
+            problem = String(localized: "Offline voice input isn't available for this language on this iPhone yet. Type instead.")
+            return
+        }
+
+        do {
+            let session = AVAudioSession.sharedInstance()
+            try session.setCategory(.record, mode: .measurement, options: .duckOthers)
+            try session.setActive(true, options: .notifyOthersOnDeactivation)
+
+            let request = SFSpeechAudioBufferRecognitionRequest()
+            request.requiresOnDeviceRecognition = true
+            request.shouldReportPartialResults = true
+            self.request = request
+
+            let input = engine.inputNode
+            input.removeTap(onBus: 0)
+            input.installTap(onBus: 0, bufferSize: 1024, format: input.outputFormat(forBus: 0),
+                             block: Self.makeTap(request: request, owner: self))
+            engine.prepare()
+            try engine.start()
+            phase = .listening
+            task = recognizer.recognitionTask(with: request, resultHandler: Self.makeResultHandler(owner: self))
+        } catch {
+            teardown()
+            problem = String(localized: "The microphone couldn't start. Try again.")
+        }
+    }
+
+    /// Stop listening and hand the text over once the recognizer settles.
+    func finish() {
+        guard phase == .listening else { return }
+        phase = .finishing
+        engine.stop()
+        engine.inputNode.removeTap(onBus: 0)
+        request?.endAudio()
+        Task {
+            try? await Task.sleep(for: .seconds(1.5))
+            if phase == .finishing { deliver() }
+        }
+    }
+
+    func cancel() {
+        onFinished = nil
+        teardown()
+    }
+
+    private func receive(text: String?, isFinal: Bool, failed: Bool) {
+        if let text, !text.isEmpty { transcript = text }
+        if isFinal || failed {
+            if phase == .listening {
+                engine.stop()
+                engine.inputNode.removeTap(onBus: 0)
+            }
+            deliver()
+        }
+    }
+
+    private func deliver() {
+        let text = transcript.trimmingCharacters(in: .whitespacesAndNewlines)
+        let callback = onFinished
+        onFinished = nil
+        teardown()
+        if !text.isEmpty { callback?(text) }
+    }
+
+    private func teardown() {
+        if engine.isRunning { engine.stop() }
+        engine.inputNode.removeTap(onBus: 0)
+        task?.cancel()
+        task = nil
+        request = nil
+        level = 0
+        phase = .idle
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    }
+
+    fileprivate func setLevel(_ value: Double) {
+        level = level * 0.6 + value * 0.4
+    }
+
+    // MARK: Off-main callbacks (built outside the main actor so they don't inherit its isolation).
+
+    nonisolated private static func makeTap(request: SFSpeechAudioBufferRecognitionRequest,
+                                            owner: VoiceInput) -> AVAudioNodeTapBlock {
+        nonisolated(unsafe) let request = request
+        return { buffer, _ in
+            request.append(buffer)
+            let value = rms(buffer)
+            Task { @MainActor in owner.setLevel(value) }
+        }
+    }
+
+    nonisolated private static func makeResultHandler(owner: VoiceInput)
+        -> @Sendable (SFSpeechRecognitionResult?, (any Error)?) -> Void {
+        return { result, error in
+            let text = result?.bestTranscription.formattedString
+            let isFinal = result?.isFinal ?? false
+            let failed = error != nil
+            Task { @MainActor in owner.receive(text: text, isFinal: isFinal, failed: failed) }
+        }
+    }
+
+    nonisolated private static func rms(_ buffer: AVAudioPCMBuffer) -> Double {
+        guard let data = buffer.floatChannelData?[0], buffer.frameLength > 0 else { return 0 }
+        var sum: Float = 0
+        for i in 0..<Int(buffer.frameLength) { sum += data[i] * data[i] }
+        let rms = sqrt(sum / Float(buffer.frameLength))
+        return min(1, Double(rms) * 12)
+    }
+
+    private static func requestPermissions() async -> Bool {
+        let speech = await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in
+            SFSpeechRecognizer.requestAuthorization { c.resume(returning: $0 == .authorized) }
+        }
+        guard speech else { return false }
+        return await AVAudioApplication.requestRecordPermission()
+    }
+}
