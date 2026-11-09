@@ -37,6 +37,29 @@ final class AppModel {
     var coach: DailyCoach { DailyCoach(repository: repository, library: library) }
     var profile: UserProfile { repository.profile() }
 
+    // MARK: AI meal capture (SPEC §18)
+
+    /// Bumped when the API key changes, so views re-read `aiReady`.
+    private(set) var aiKeyRevision = 0
+
+    /// The AI is on and has a key.
+    var aiReady: Bool {
+        _ = aiKeyRevision
+        return profile.aiEnabled && APIKeyStore.hasKey
+    }
+
+    var mealAI: MealAI? {
+        guard aiReady, let key = APIKeyStore.read() else { return nil }
+        return MealAI(client: AnthropicClient(apiKey: key), model: profile.aiModel, webSearch: profile.aiWebSearch)
+    }
+
+    func setAPIKey(_ key: String) {
+        APIKeyStore.save(key)
+        if APIKeyStore.hasKey, !profile.aiEnabled { profile.aiEnabled = true }
+        aiKeyRevision += 1
+        save()
+    }
+
     // MARK: Refresh
 
     /// Pulls steps and weigh-ins from Health (if enabled), then recomputes today.

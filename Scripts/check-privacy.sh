@@ -1,10 +1,10 @@
 #!/bin/sh
-# SPEC §8 lint: no networking APIs in the app, and Engine imports Foundation only.
+# SPEC §8 lint: networking APIs only in Network/ (SPEC §18), and Engine imports Foundation only.
 # Run from the repo root before committing:  sh Scripts/check-privacy.sh
 set -u
 status=0
-if grep -rnE "URLSession|URLRequest|NWConnection|CFNetwork|WKWebView" App Models Engine Library Features Health; then
-  echo "✗ networking API found in app sources (SPEC §8)"; status=1
+if grep -rnE "URLSession|URLRequest|NWConnection|CFNetwork|WKWebView" App Models Engine Library Features Health Resources; then
+  echo "✗ networking API outside Network/ (SPEC §8, §18)"; status=1
 fi
 if grep -rn "^import " Engine | grep -v "import Foundation$"; then
   echo "✗ Engine must import Foundation only (CLAUDE.md)"; status=1

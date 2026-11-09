@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// A new food from a nutrition label (values per serving).
+/// A new food (values per serving). The owner gives the name and the amount; the assistant works out the
+/// values, or they're copied from a label (SPEC §18.1).
 struct CustomFoodView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -12,22 +13,50 @@ struct CustomFoodView: View {
     @State private var protein: Double?
     @State private var carbs: Double?
     @State private var fat: Double?
+    @State private var working = false
+    @State private var note: String?
+    @State private var showValues = false
 
     var body: some View {
         NavigationStack {
             Form {
                 Section {
                     TextField("Food name", text: $name)
-                    TextField("Serving, e.g. 1 bar", text: $servingName)
+                    TextField("Serving, e.g. 1 piece", text: $servingName)
                     NumberField(title: "Serving size (g)", value: $grams)
                 }
+
+                if model.aiReady {
+                    Section {
+                        Button {
+                            Task { await calculate() }
+                        } label: {
+                            HStack {
+                                Label("Work out the values", systemImage: "sparkles")
+                                if working { Spacer(); ProgressView() }
+                            }
+                        }
+                        .disabled(working || name.trimmingCharacters(in: .whitespaces).isEmpty)
+                        if let note { Text(note).font(.footnote).foregroundStyle(.secondary) }
+                    } footer: {
+                        Text("The assistant works them out from the name and the serving size. They stay editable.")
+                    }
+                }
+
                 Section {
-                    NumberField(title: "Calories", value: $kcal)
-                    NumberField(title: "Protein (g)", value: $protein)
-                    NumberField(title: "Carbs (g)", value: $carbs)
-                    NumberField(title: "Fat (g)", value: $fat)
-                } header: {
-                    Text("Per serving")
+                    DisclosureGroup(isExpanded: Binding(get: { showValues || !model.aiReady || kcal != nil },
+                                                        set: { showValues = $0 })) {
+                        NumberField(title: "Calories", value: $kcal)
+                        NumberField(title: "Protein (g)", value: $protein)
+                        NumberField(title: "Carbs (g)", value: $carbs)
+                        NumberField(title: "Fat (g)", value: $fat)
+                    } label: {
+                        Text("Values per serving")
+                    }
+                } footer: {
+                    if !model.aiReady {
+                        Text("Copy them from the label. With the AI assistant on (Settings), it can work them out from the name instead.")
+                    }
                 }
             }
             .scrollContentBackground(.hidden)
@@ -40,6 +69,35 @@ struct CustomFoodView: View {
                         .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             }
+        }
+    }
+
+    private func calculate() async {
+        guard let ai = model.mealAI else { return }
+        working = true
+        note = nil
+        defer { working = false }
+        let size = grams ?? 100
+        let unit = servingName.trimmingCharacters(in: .whitespaces)
+        let text = "\(name) — \(unit.isEmpty ? "" : unit + ", ")\(Int(size.rounded())) g"
+        do {
+            let result = try await ai.read(text: text, library: model.library,
+                                           languageCode: L10n.isArabic ? "Arabic" : "English")
+            guard let first = result.items.first else {
+                note = MealCaptureModel.message(for: .noResult)
+                return
+            }
+            let item = MealDraftBuilder.item(from: first, library: model.library, ownFoods: [])
+            let values = item.per100g * (size / 100)
+            kcal = values.kcal.rounded()
+            protein = (values.protein * 10).rounded() / 10
+            carbs = (values.carbs * 10).rounded() / 10
+            fat = (values.fat * 10).rounded() / 10
+            note = item.note.isEmpty ? nil : item.note
+        } catch let error as AIError {
+            note = MealCaptureModel.message(for: error)
+        } catch {
+            note = MealCaptureModel.message(for: .badResponse)
         }
     }
 

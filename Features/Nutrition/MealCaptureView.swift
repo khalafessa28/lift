@@ -1,0 +1,383 @@
+import PhotosUI
+import SwiftUI
+
+/// "Log a meal" as a conversation (SPEC §18.1): describe, say or photograph the meal, then confirm a draft.
+struct MealCaptureView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    var date: Date = .now
+    /// A sentence typed on the home screen ("I had kabsa"), read right away when it names a food.
+    var initialText: String?
+
+    @State private var capture: MealCaptureModel?
+    @State private var input = ""
+    @State private var voice = VoiceInput()
+    @State private var speakingSince = Date.now
+    @State private var showCameraMenu = false
+    @State private var showScanner = false
+    @State private var camera: CameraTarget?
+    @State private var showPhotoPicker = false
+    @State private var photoItem: PhotosPickerItem?
+    @State private var browse: BrowseRequest?
+    @State private var gramsFor: DraftItem.ID?
+    @State private var gramsText = ""
+    @State private var loggedNote: String?
+
+    enum CameraTarget: String, Identifiable {
+        case meal, label
+        var id: String { rawValue }
+    }
+
+    struct BrowseRequest: Identifiable {
+        let id = UUID()
+        var query: String
+    }
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                AssistantBackground()
+                if let capture { content(capture) }
+            }
+            .navigationTitle(Text("Log a meal"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } }
+                ToolbarItem(placement: .primaryAction) {
+                    Button { browse = BrowseRequest(query: "") } label: {
+                        Label("Food list", systemImage: "list.bullet")
+                    }
+                }
+            }
+            .safeAreaInset(edge: .bottom) {
+                AssistantInputBar(text: $input, voice: voice, placeholder: "Describe the meal…",
+                                  onSubmit: send, onCamera: { showCameraMenu = true }) {
+                    Task { await voice.toggle { send($0) } }
+                }
+                .padding(.top, 8)
+                .background {
+                    LinearGradient(stops: [.init(color: Theme.night.opacity(0), location: 0),
+                                           .init(color: Theme.night.opacity(0.94), location: 0.35)],
+                                   startPoint: .top, endPoint: .bottom)
+                        .ignoresSafeArea(edges: .bottom)
+                }
+            }
+            .overlay(alignment: .top) { loggedBanner }
+            .confirmationDialog("Camera", isPresented: $showCameraMenu, titleVisibility: .hidden) {
+                if BarcodeScannerView.isAvailable { Button("Scan a barcode") { showScanner = true } }
+                if CameraPicker.isAvailable {
+                    Button("Photo of the meal") { camera = .meal }
+                    Button("Photo of a nutrition label") { camera = .label }
+                }
+                Button("Choose a photo") { showPhotoPicker = true }
+            }
+            .sheet(isPresented: $showScanner) { scanner }
+            .fullScreenCover(item: $camera) { target in
+                CameraPicker { image in photo(image, mode: target == .label ? .label : .meal) }
+                    .ignoresSafeArea()
+            }
+            .photosPicker(isPresented: $showPhotoPicker, selection: $photoItem, matching: .images)
+            .onChange(of: photoItem) { _, item in
+                guard let item else { return }
+                photoItem = nil
+                Task {
+                    if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) {
+                        photo(image, mode: .meal)
+                    }
+                }
+            }
+            .sheet(item: $browse) { request in LogMealView(date: date, initialQuery: request.query) }
+            .alert("Amount in grams", isPresented: Binding(get: { gramsFor != nil }, set: { if !$0 { gramsFor = nil } })) {
+                TextField("g", text: $gramsText).keyboardType(.decimalPad)
+                Button("Cancel", role: .cancel) { gramsFor = nil }
+                Button("OK") { applyGrams() }
+            }
+        }
+        .task { start() }
+        .onDisappear { voice.cancel() }
+    }
+
+    // MARK: Content
+
+    @ViewBuilder
+    private func content(_ capture: MealCaptureModel) -> some View {
+        ScrollView {
+            VStack(spacing: 16) {
+                AssistantOrb(mood: mood(capture), speakingSince: speakingSince, level: voice.level)
+                    .frame(width: 130, height: 130)
+                    .padding(.top, 4)
+
+                header(capture)
+
+                if capture.phase == .working {
+                    HStack(spacing: 10) {
+                        ProgressView()
+                        Text("Working out the values…").font(.callout).foregroundStyle(.secondary)
+                    }
+                    .transition(.opacity)
+                }
+                if let problem = capture.problem {
+                    Text(problem).font(.callout).foregroundStyle(Theme.amber).multilineTextAlignment(.center)
+                        .padding(.horizontal, 24)
+                }
+                if let question = capture.question {
+                    HStack {
+                        Label { Text(question) } icon: { Image(systemName: "sparkles").foregroundStyle(Theme.frost) }
+                            .font(.callout)
+                            .padding(.horizontal, 14).padding(.vertical, 10)
+                            .glassEffect(.regular, in: .rect(cornerRadius: 18))
+                        Spacer(minLength: 30)
+                    }
+                    .padding(.horizontal, 16)
+                }
+                if !capture.items.isEmpty { draftCard(capture) }
+                ForEach(capture.notFound, id: \.self) { word in notFoundRow(word, capture: capture) }
+                if capture.items.isEmpty, capture.phase != .working, !model.aiReady { aiHint }
+            }
+            .padding(.bottom, 24)
+            .animation(.smooth, value: capture.phase)
+        }
+        .scrollDismissesKeyboard(.interactively)
+    }
+
+    private func header(_ capture: MealCaptureModel) -> some View {
+        VStack(spacing: 6) {
+            Text(capture.items.isEmpty ? "What did you eat?" : "Here's what I found")
+                .font(.title2.weight(.semibold))
+            Text(capture.items.isEmpty
+                 ? "Type it, say it, or use the camera — for example: a medium plate of chicken kabsa and a cup of laban."
+                 : "Adjust the amounts if needed, then log it. More can be added below.")
+                .font(.callout).foregroundStyle(.secondary)
+        }
+        .multilineTextAlignment(.center)
+        .padding(.horizontal, 24)
+    }
+
+    private func draftCard(_ capture: MealCaptureModel) -> some View {
+        @Bindable var capture = capture
+        let total = capture.totals
+        return GlassCard {
+            ForEach($capture.items) { $item in
+                DraftItemRow(item: $item, onRemove: { capture.remove(item) }, onGrams: {
+                    gramsText = item.grams.whole
+                    gramsFor = item.id
+                })
+                Divider().overlay(.white.opacity(0.08))
+            }
+            HStack {
+                Text("Total").font(.subheadline.weight(.semibold))
+                Spacer()
+                Text("\(total.kcal.whole) kcal · \(total.protein.whole) g protein")
+                    .font(.subheadline.monospacedDigit()).foregroundStyle(Theme.mint)
+            }
+            Picker("Meal", selection: $capture.slot) {
+                ForEach(MealSlot.allCases, id: \.self) { Text($0.title).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            Button(action: log) {
+                Label("Log meal", systemImage: "checkmark").frame(maxWidth: .infinity)
+            }
+            .buttonStyle(GradientButtonStyle())
+            .disabled(capture.phase == .working)
+        }
+        .padding(.horizontal, 16)
+    }
+
+    private func notFoundRow(_ word: String, capture: MealCaptureModel) -> some View {
+        GlassCard(padding: 14) {
+            HStack {
+                Label { Text("Not in the list: \(word)") } icon: { Image(systemName: "questionmark.circle") }
+                    .font(.callout)
+                Spacer()
+                Button("Search") {
+                    capture.clearNotFound(word)
+                    browse = BrowseRequest(query: word)
+                }
+                .buttonStyle(.glass)
+            }
+        }
+        .padding(.horizontal, 16)
+    }
+
+    private var aiHint: some View {
+        GlassCard {
+            Label("The assistant can do more", systemImage: "sparkles").font(.headline).foregroundStyle(Theme.frost)
+            Text("Foods that aren't in the list, labels and meal photos need the AI assistant. Add an API key in Settings to turn it on — foods from the list work without it.")
+                .font(.footnote).foregroundStyle(.secondary)
+        }
+        .padding(.horizontal, 16)
+    }
+
+    @ViewBuilder
+    private var loggedBanner: some View {
+        if let loggedNote {
+            Text(loggedNote)
+                .font(.callout.weight(.medium))
+                .padding(.horizontal, 18).padding(.vertical, 12)
+                .glassEffect(.regular.tint(Theme.mint.opacity(0.35)), in: .capsule)
+                .padding(.top, 8)
+                .transition(.move(edge: .top).combined(with: .opacity))
+        }
+    }
+
+    private var scanner: some View {
+        BarcodeScannerView { code in
+            showScanner = false
+            Task { await capture?.scanned(barcode: code, app: model) }
+        }
+        .ignoresSafeArea()
+        .overlay(alignment: .bottom) {
+            Text("Point the camera at the barcode").font(.callout.weight(.medium))
+                .padding(.horizontal, 16).padding(.vertical, 10)
+                .glassEffect(.regular, in: .capsule)
+                .padding(.bottom, 40)
+        }
+    }
+
+    private func mood(_ capture: MealCaptureModel) -> OrbMood {
+        if voice.isActive || capture.phase == .working { return .thinking }
+        if capture.problem != nil { return .concerned }
+        return capture.items.isEmpty ? .calm : .happy
+    }
+
+    // MARK: Actions
+
+    private func start() {
+        guard capture == nil else { return }
+        let slot = Calendar.current.isDateInToday(date) ? model.snapshot.slot : MealTime.defaultSlot(at: date)
+        let new = MealCaptureModel(date: date, slot: slot)
+        capture = new
+        if let text = initialText {
+            let matcher = MealMatcher(library: model.library)
+            if !matcher.match(text).items.isEmpty { send(text) }
+        }
+    }
+
+    private func send(_ text: String) {
+        guard let capture else { return }
+        speakingSince = .now
+        Task { await capture.submit(text, app: model) }
+    }
+
+    private func photo(_ image: UIImage, mode: MealAIMode) {
+        guard let capture, let jpeg = MealPhoto.jpeg(image) else { return }
+        let note = input
+        input = ""
+        speakingSince = .now
+        Task { await capture.submitPhoto(jpeg, mode: mode, note: note, app: model) }
+    }
+
+    private func applyGrams() {
+        defer { gramsFor = nil }
+        let text = IntentParser.westernDigits(gramsText).replacingOccurrences(of: ",", with: ".")
+        guard let grams = Double(text), grams > 0, let capture,
+              let index = capture.items.firstIndex(where: { $0.id == gramsFor }) else { return }
+        capture.items[index].serving = MealMatcher.gramServing(grams)
+        capture.items[index].quantity = 1
+        capture.items[index].amountAssumed = false
+    }
+
+    private func log() {
+        guard let capture else { return }
+        let count = capture.log(app: model)
+        withAnimation(.smooth) { loggedNote = String(localized: "Logged: \(count.text) items") }
+        Task {
+            try? await Task.sleep(for: .seconds(1.2))
+            dismiss()
+        }
+    }
+}
+
+/// One draft item: name, source, amount controls and its calories and protein.
+struct DraftItemRow: View {
+    @Binding var item: DraftItem
+    var onRemove: () -> Void
+    var onGrams: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(L10n.name(en: item.nameEn, ar: item.nameAr)).font(.headline)
+                Spacer(minLength: 4)
+                SourceBadge(source: item.source)
+                Button(action: onRemove) {
+                    Image(systemName: "xmark").font(.caption.weight(.bold)).frame(width: 24, height: 24)
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
+                .accessibilityLabel(Text("Remove"))
+            }
+            HStack(spacing: 10) {
+                QuantityStepper(value: $item.quantity)
+                Menu {
+                    ForEach(item.servings, id: \.self) { serving in
+                        Button(Self.title(serving)) {
+                            item.serving = serving
+                            item.amountAssumed = false
+                        }
+                    }
+                    Divider()
+                    Button("Amount in grams…", action: onGrams)
+                } label: {
+                    HStack(spacing: 4) {
+                        Text(Self.title(item.serving)).lineLimit(2).multilineTextAlignment(.leading)
+                        Image(systemName: "chevron.up.chevron.down").font(.caption2)
+                    }
+                    .font(.subheadline)
+                    .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 4)
+                VStack(alignment: .trailing, spacing: 2) {
+                    Text("\(item.macros.kcal.whole) kcal").font(.subheadline.monospacedDigit())
+                    Text("\(item.macros.protein.whole) g protein").font(.caption.monospacedDigit()).foregroundStyle(Theme.mint)
+                }
+            }
+            HStack(spacing: 6) {
+                Text("\(item.grams.whole) g")
+                if item.source != .library, !item.note.isEmpty { Text("· \(item.note)").lineLimit(1) }
+            }
+            .font(.caption).foregroundStyle(.secondary)
+            if item.amountAssumed {
+                Text("Usual portion — adjust if needed.").font(.caption).foregroundStyle(Theme.amber)
+            }
+        }
+    }
+
+    static func title(_ serving: LibraryServing) -> String {
+        L10n.name(en: serving.nameEn, ar: serving.nameAr)
+    }
+}
+
+/// − 1.5 + in half steps.
+struct QuantityStepper: View {
+    @Binding var value: Double
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Button { value = max(0.5, value - 0.5) } label: { Image(systemName: "minus").frame(width: 26, height: 26) }
+                .accessibilityLabel(Text("Less"))
+            Text(value.decimals(2)).font(.subheadline.weight(.semibold).monospacedDigit()).frame(minWidth: 28)
+            Button { value += 0.5 } label: { Image(systemName: "plus").frame(width: 26, height: 26) }
+                .accessibilityLabel(Text("More"))
+        }
+        .buttonStyle(.glass)
+        .buttonBorderShape(.circle)
+        .controlSize(.small)
+    }
+}
+
+/// Where the values come from.
+struct SourceBadge: View {
+    var source: DraftSource
+
+    var body: some View {
+        switch source {
+        case .library: Pill(text: String(localized: "From the list"), symbol: "checkmark.seal", tint: Theme.mint)
+        case .myFood: Pill(text: String(localized: "My food"), symbol: "person.crop.circle", tint: Theme.aqua)
+        case .estimate: Pill(text: String(localized: "Estimate"), symbol: "sparkles", tint: Theme.amber)
+        case .web: Pill(text: String(localized: "From the web"), symbol: "globe", tint: Theme.sky)
+        case .label: Pill(text: String(localized: "From the label"), symbol: "doc.text.viewfinder", tint: Theme.mint)
+        case .barcode: Pill(text: String(localized: "Barcode"), symbol: "barcode", tint: Theme.mint)
+        }
+    }
+}

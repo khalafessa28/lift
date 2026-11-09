@@ -15,7 +15,7 @@ PROXY, DEP = i(40), i(41)
 CFL_P, CFL_A, CFL_T = i(50), i(51), i(52)
 C_PD, C_PR, C_AD, C_AR, C_TD, C_TR = i(60), i(61), i(62), i(63), i(64), i(65)
 
-app_folders = ["App", "Models", "Engine", "Library", "Features", "Health", "Resources"]
+app_folders = ["App", "Models", "Engine", "Library", "Features", "Health", "Network", "Resources"]
 test_folders = ["Tests"]
 sync = {name: i(100 + n) for n, name in enumerate(app_folders + test_folders)}
 
@@ -57,6 +57,7 @@ app_common = """				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Lift;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Lift uses the camera to scan barcodes and nutrition labels, and to photograph a meal you want to log.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Lift reads your step count and body weight to show your daily activity and progress. Nothing leaves your device.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Lift saves the body weight you log so it appears in the Health app.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Lift listens only while the mic button is on, to understand requests like log a meal. Speech is turned into text on this iPhone.";

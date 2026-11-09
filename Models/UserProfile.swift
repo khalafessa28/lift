@@ -35,10 +35,19 @@ final class UserProfile {
     var healthEnabled: Bool = false
     var reminderEnabled: Bool = false
     var reminderHour: Int = 20
+    /// AI meal capture (SPEC §18): off until the owner adds an API key (kept in the Keychain, not here).
+    var aiEnabled: Bool = false
+    var aiModelRaw: String = "claude-opus-5-5"
+    var aiWebSearch: Bool = true
     var onboardingDone: Bool = false
     var createdAt: Date = Date.now
 
     init() {}
+
+    var aiModel: AIModel {
+        get { AIModel(rawValue: aiModelRaw) ?? .opus }
+        set { aiModelRaw = newValue.rawValue }
+    }
 
     var sex: BiologicalSex {
         get { BiologicalSex(rawValue: sexRaw) ?? .male }

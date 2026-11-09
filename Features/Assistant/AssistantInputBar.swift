@@ -1,16 +1,27 @@
 import SwiftUI
 
-/// Dual-mode input: type a request, or tap the mic and talk (live waves while listening).
+/// Dual-mode input: type a request, or tap the mic and talk (live waves while listening);
+/// with `onCamera`, a camera button too (SPEC §18.1).
 struct AssistantInputBar: View {
     @Binding var text: String
     var voice: VoiceInput
+    var placeholder: LocalizedStringKey = "Type a message…"
     var onSubmit: (String) -> Void
+    var onCamera: (() -> Void)?
     var onMic: () -> Void
 
     @FocusState private var focused: Bool
 
     var body: some View {
         HStack(spacing: 10) {
+            if let onCamera, !voice.isActive {
+                Button(action: onCamera) {
+                    Image(systemName: "camera").font(.title3.weight(.medium)).frame(width: 44, height: 44)
+                }
+                .buttonStyle(.glass)
+                .buttonBorderShape(.circle)
+                .accessibilityLabel(Text("Camera"))
+            }
             Group {
                 if voice.isActive {
                     HStack(spacing: 10) {
@@ -23,7 +34,7 @@ struct AssistantInputBar: View {
                         Spacer(minLength: 0)
                     }
                 } else {
-                    TextField("Type a message…", text: $text)
+                    TextField(placeholder, text: $text)
                         .focused($focused)
                         .submitLabel(.send)
                         .onSubmit(send)

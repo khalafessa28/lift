@@ -80,7 +80,7 @@ struct DietView: View {
                 EntryEditView(entry: entry).presentationDetents([.medium])
             }
             .sheet(isPresented: $showLog) {
-                LogMealView(date: logDate(calendar: calendar))
+                MealCaptureView(date: logDate(calendar: calendar))
             }
             .sheet(isPresented: $showReasons) {
                 if let targets { TargetReasonsView(targets: targets).presentationDetents([.medium, .large]) }

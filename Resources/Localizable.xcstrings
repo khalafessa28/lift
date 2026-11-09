@@ -441,6 +441,26 @@
         }
       }
     },
+    "AI assistant": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المساعد الذكي"
+          }
+        }
+      }
+    },
+    "API key": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مفتاح API"
+          }
+        }
+      }
+    },
     "About %@ kcal a day for the rest of the week keeps you on plan.": {
       "localizations": {
         "ar": {
@@ -491,6 +511,16 @@
         }
       }
     },
+    "Add an API key in Settings to use the assistant.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يلزم مفتاح API في الإعدادات لاستخدام المساعد."
+          }
+        }
+      }
+    },
     "Add to favorites": {
       "localizations": {
         "ar": {
@@ -517,6 +547,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "إضافة إلى سجلي"
+          }
+        }
+      }
+    },
+    "Adjust the amounts if needed, then log it. More can be added below.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكن تعديل الكميات عند الحاجة ثم التسجيل، وإضافة المزيد من الأسفل."
           }
         }
       }
@@ -557,6 +597,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "الكمية"
+          }
+        }
+      }
+    },
+    "Amount in grams": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكمية بالغرام"
+          }
+        }
+      }
+    },
+    "Amount in grams…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكمية بالغرام…"
+          }
+        }
+      }
+    },
+    "Anthropic API key": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مفتاح Anthropic API"
           }
         }
       }
@@ -637,6 +707,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "توازن هذا الأسبوع"
+          }
+        }
+      }
+    },
+    "Barcode": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "باركود"
           }
         }
       }
@@ -831,6 +911,16 @@
         }
       }
     },
+    "Camera": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكاميرا"
+          }
+        }
+      }
+    },
     "Cancel": {
       "localizations": {
         "ar": {
@@ -867,6 +957,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "الكارب أعلى من الهدف"
+          }
+        }
+      }
+    },
+    "Choose a photo": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختيار صورة"
+          }
+        }
+      }
+    },
+    "Claude Haiku 5.5 — lower cost": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Haiku 5.5 — تكلفة أقل"
+          }
+        }
+      }
+    },
+    "Claude Opus 5.5 — most accurate": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Opus 5.5 — الأدق"
           }
         }
       }
@@ -951,6 +1071,16 @@
         }
       }
     },
+    "Connected. It read: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الاتصال. قرأ المساعد: %@"
+          }
+        }
+      }
+    },
     "Contains %@ — check the label.": {
       "localizations": {
         "ar": {
@@ -971,6 +1101,16 @@
         }
       }
     },
+    "Copy them from the label. With the AI assistant on (Settings), it can work them out from the name instead.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُنسخ القيم من الملصق. وعند تشغيل المساعد الذكي (الإعدادات) يمكنه حسابها من الاسم."
+          }
+        }
+      }
+    },
     "Copy yesterday": {
       "localizations": {
         "ar": {
@@ -987,6 +1127,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "تمارين البطن والجذع"
+          }
+        }
+      }
+    },
+    "Create a key at console.anthropic.com. It stays in this iPhone's Keychain and isn't synced or included in backups.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُنشأ المفتاح من console.anthropic.com، ويُحفظ في سلسلة مفاتيح هذا الآيفون فقط، دون مزامنة أو نسخ احتياطي."
           }
         }
       }
@@ -1131,6 +1281,16 @@
         }
       }
     },
+    "Describe the meal…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وصف الوجبة…"
+          }
+        }
+      }
+    },
     "Desk work, little walking": {
       "localizations": {
         "ar": {
@@ -1221,6 +1381,16 @@
         }
       }
     },
+    "Estimate": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تقدير"
+          }
+        }
+      }
+    },
     "Evening protein reminder": {
       "localizations": {
         "ar": {
@@ -1237,16 +1407,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "كل كيلو يعادل نحو ٧٧٠٠ سعرة، فالسرعة تحدد العجز اليومي. الأبطأ يحافظ على العضل أكثر."
-          }
-        }
-      }
-    },
-    "Everything stays on this iPhone. A backup is one JSON file you keep yourself.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "كل البيانات تبقى على هذا الآيفون. النسخة الاحتياطية ملف JSON واحد يُحفظ لديك."
           }
         }
       }
@@ -1411,6 +1571,16 @@
         }
       }
     },
+    "Food list": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قائمة الأطعمة"
+          }
+        }
+      }
+    },
     "Food name": {
       "localizations": {
         "ar": {
@@ -1441,6 +1611,16 @@
         }
       }
     },
+    "Foods that aren't in the list, labels and meal photos need the AI assistant. Add an API key in Settings to turn it on — foods from the list work without it.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأطعمة غير الموجودة في القائمة والملصقات وصور الوجبات تحتاج المساعد الذكي، ويُفعَّل بإضافة مفتاح API في الإعدادات. أطعمة القائمة تعمل بدونه."
+          }
+        }
+      }
+    },
     "Foods with these are never suggested and show a warning when logged. Tags are a guide only — always check the label.": {
       "localizations": {
         "ar": {
@@ -1457,6 +1637,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "من تطبيقات أخرى (صحتي)"
+          }
+        }
+      }
+    },
+    "From the label": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من الملصق"
+          }
+        }
+      }
+    },
+    "From the list": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من القائمة"
+          }
+        }
+      }
+    },
+    "From the web": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من الإنترنت"
           }
         }
       }
@@ -1621,6 +1831,16 @@
         }
       }
     },
+    "Here's what I found": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا ما وجدته"
+          }
+        }
+      }
+    },
     "Here's your progress.": {
       "localizations": {
         "ar": {
@@ -1737,6 +1957,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "أستطيع تسجيل الوجبات، وعرض التقرير اليومي والتقدم والخطوات والوزن، أو حساب البروتين المتبقي."
+          }
+        }
+      }
+    },
+    "I couldn't find any food in that.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم أجد طعاماً في ذلك."
+          }
+        }
+      }
+    },
+    "I couldn't find that. Try other words, or search the list.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم أجد ذلك. يمكن تجربة كلمات أخرى أو البحث في القائمة."
           }
         }
       }
@@ -1877,6 +2117,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "عند ترك الحقل فارغاً تُستخدم القيمة المحسوبة."
+          }
+        }
+      }
+    },
+    "Less": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أقل"
           }
         }
       }
@@ -2041,6 +2291,16 @@
         }
       }
     },
+    "Logged: %@ items": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم تسجيل الأصناف: %@"
+          }
+        }
+      }
+    },
     "Lose weight": {
       "localizations": {
         "ar": {
@@ -2131,6 +2391,16 @@
         }
       }
     },
+    "Model": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النموذج"
+          }
+        }
+      }
+    },
     "Moderately active": {
       "localizations": {
         "ar": {
@@ -2167,6 +2437,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "جلوس معظم الوقت"
+          }
+        }
+      }
+    },
+    "My food": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من أطعمتي"
           }
         }
       }
@@ -2261,6 +2541,26 @@
         }
       }
     },
+    "No internet connection — the barcode can't be looked up now.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد اتصال بالإنترنت، ولا يمكن البحث عن الباركود الآن."
+          }
+        }
+      }
+    },
+    "No internet connection. Foods from the list still work offline.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد اتصال بالإنترنت. أطعمة القائمة تعمل دون اتصال."
+          }
+        }
+      }
+    },
     "No weigh-ins yet.": {
       "localizations": {
         "ar": {
@@ -2277,6 +2577,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "بدون احتساب النادي، فهو يُضاف لاحقاً."
+          }
+        }
+      }
+    },
+    "Not in the list: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير موجود في القائمة: %@"
           }
         }
       }
@@ -2321,6 +2631,16 @@
         }
       }
     },
+    "Off": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوقف"
+          }
+        }
+      }
+    },
     "Off plan": {
       "localizations": {
         "ar": {
@@ -2337,6 +2657,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "الإدخال الصوتي دون إنترنت غير متاح لهذه اللغة على هذا الآيفون بعد. يمكن الكتابة بدلاً منه."
+          }
+        }
+      }
+    },
+    "On": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعمل"
           }
         }
       }
@@ -2421,6 +2751,16 @@
         }
       }
     },
+    "Paste the API key": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لصق مفتاح API"
+          }
+        }
+      }
+    },
     "Peanuts": {
       "localizations": {
         "ar": {
@@ -2431,22 +2771,32 @@
         }
       }
     },
-    "Per serving": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لكل حصة"
-          }
-        }
-      }
-    },
     "Period": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "المدة"
+          }
+        }
+      }
+    },
+    "Photo of a nutrition label": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صورة ملصق القيم الغذائية"
+          }
+        }
+      }
+    },
+    "Photo of the meal": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صورة الوجبة"
           }
         }
       }
@@ -2467,6 +2817,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "الخطة: %1$@ %2$@ أسبوعياً"
+          }
+        }
+      }
+    },
+    "Point the camera at the barcode": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توجيه الكاميرا نحو الباركود"
           }
         }
       }
@@ -2641,6 +3001,26 @@
         }
       }
     },
+    "Reading photos needs the assistant: add an API key in Settings.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قراءة الصور تحتاج المساعد الذكي، ويلزم لذلك مفتاح API في الإعدادات."
+          }
+        }
+      }
+    },
+    "Reads meals in your own words, foods that aren't in the list, nutrition labels and meal photos, and works out their values.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفهم وصف الوجبات بالكلمات المعتادة، والأطعمة غير الموجودة في القائمة، وملصقات القيم الغذائية وصور الوجبات، ويحسب قيمها."
+          }
+        }
+      }
+    },
     "Recent": {
       "localizations": {
         "ar": {
@@ -2677,6 +3057,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "إزالة من المفضلة"
+          }
+        }
+      }
+    },
+    "Remove key": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف المفتاح"
           }
         }
       }
@@ -2761,6 +3151,16 @@
         }
       }
     },
+    "Save key": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ المفتاح"
+          }
+        }
+      }
+    },
     "Save to my foods": {
       "localizations": {
         "ar": {
@@ -2791,12 +3191,42 @@
         }
       }
     },
+    "Scan a barcode": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح باركود"
+          }
+        }
+      }
+    },
+    "Search": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بحث"
+          }
+        }
+      }
+    },
     "Search foods": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "بحث في الأطعمة"
+          }
+        }
+      }
+    },
+    "Search the web for branded foods": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البحث في الإنترنت عن المنتجات والمطاعم"
           }
         }
       }
@@ -2841,12 +3271,12 @@
         }
       }
     },
-    "Serving, e.g. 1 bar": {
+    "Serving, e.g. 1 piece": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الحصة، مثل: بار واحد"
+            "value": "الحصة، مثل: قطعة"
           }
         }
       }
@@ -3201,12 +3631,72 @@
         }
       }
     },
+    "Test the connection": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختبار الاتصال"
+          }
+        }
+      }
+    },
     "That file couldn't be read. Check that it's a Lift JSON file.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "تعذرت قراءة الملف. يجب أن يكون ملف JSON من تطبيق Lift."
+          }
+        }
+      }
+    },
+    "The API key was rejected. Check it in Settings.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رُفض مفتاح API، ويلزم التحقق منه في الإعدادات."
+          }
+        }
+      }
+    },
+    "The assistant can do more": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المساعد يستطيع أكثر"
+          }
+        }
+      }
+    },
+    "The assistant couldn't read that. Try describing it differently.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يتمكن المساعد من فهم ذلك. يمكن وصفه بطريقة أخرى."
+          }
+        }
+      }
+    },
+    "The assistant is busy. Try again in a moment.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المساعد مشغول. يمكن المحاولة بعد قليل."
+          }
+        }
+      }
+    },
+    "The assistant works them out from the name and the serving size. They stay editable.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحسبها المساعد من الاسم وحجم الحصة، وتبقى قابلة للتعديل."
           }
         }
       }
@@ -3277,6 +3767,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "هذه الوجبة"
+          }
+        }
+      }
+    },
+    "This product isn't in the barcode database. A photo of its label works too.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا المنتج غير موجود في قاعدة بيانات الباركود. صورة الملصق تفي بالغرض أيضاً."
           }
         }
       }
@@ -3371,6 +3871,16 @@
         }
       }
     },
+    "Total": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المجموع"
+          }
+        }
+      }
+    },
     "Tree nuts": {
       "localizations": {
         "ar": {
@@ -3391,6 +3901,16 @@
         }
       }
     },
+    "Type it, say it, or use the camera — for example: a medium plate of chicken kabsa and a cup of laban.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كتابةً أو صوتاً أو بالكاميرا — مثلاً: صحن كبسة دجاج وسط وكوب لبن."
+          }
+        }
+      }
+    },
     "Use automatic": {
       "localizations": {
         "ar": {
@@ -3401,12 +3921,42 @@
         }
       }
     },
+    "Use the AI assistant": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدام المساعد الذكي"
+          }
+        }
+      }
+    },
+    "Usual portion — adjust if needed.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حصة معتادة — يمكن تعديلها."
+          }
+        }
+      }
+    },
     "Values are an estimate for a typical home recipe.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "القيم تقديرية لوصفة منزلية معتادة."
+          }
+        }
+      }
+    },
+    "Values per serving": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القيم لكل حصة"
           }
         }
       }
@@ -3551,6 +4101,16 @@
         }
       }
     },
+    "What did you eat?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ماذا أكلت؟"
+          }
+        }
+      }
+    },
     "What do you weigh today?": {
       "localizations": {
         "ar": {
@@ -3587,6 +4147,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "ما سنة الميلاد؟"
+          }
+        }
+      }
+    },
+    "What you type, say or photograph to log a meal is sent to Anthropic to read it. Your diary, weight and Health data stay on this iPhone.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما يُكتب أو يُقال أو يُصوَّر لتسجيل وجبة يُرسَل إلى Anthropic لقراءته. أما السجل والوزن وبيانات الصحة فتبقى على هذا الآيفون."
           }
         }
       }
@@ -3641,6 +4211,26 @@
         }
       }
     },
+    "Work out the values": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حساب القيم"
+          }
+        }
+      }
+    },
+    "Working out the values…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ حساب القيم…"
+          }
+        }
+      }
+    },
     "Workout": {
       "localizations": {
         "ar": {
@@ -3687,6 +4277,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "بياناتك"
+          }
+        }
+      }
+    },
+    "Your diary and health data stay on this iPhone. A backup is one JSON file you keep yourself.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السجل وبيانات الصحة تبقى على هذا الآيفون. النسخة الاحتياطية ملف JSON واحد يُحفَظ يدوياً."
           }
         }
       }
@@ -3827,6 +4427,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "·"
+          }
+        }
+      }
+    },
+    "· %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· %@"
           }
         }
       }

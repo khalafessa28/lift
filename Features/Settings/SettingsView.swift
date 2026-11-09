@@ -57,6 +57,13 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    NavigationLink { AISettingsView() } label: {
+                        LabeledContent {
+                            Text(model.aiReady ? "On" : "Off")
+                        } label: {
+                            Label("AI assistant", systemImage: "sparkles")
+                        }
+                    }
                     NavigationLink { FoodPreferencesView() } label: {
                         Label("Food preferences", systemImage: "heart.text.square")
                     }
@@ -126,7 +133,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Your data")
                 } footer: {
-                    Text("Everything stays on this iPhone. A backup is one JSON file you keep yourself.")
+                    Text("Your diary and health data stay on this iPhone. A backup is one JSON file you keep yourself.")
                 }
 
                 Section {

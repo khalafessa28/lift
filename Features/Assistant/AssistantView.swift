@@ -71,6 +71,13 @@ struct AssistantView: View {
     @State private var input = ""
     @State private var voice = VoiceInput()
     @State private var exchange: Exchange?
+    @State private var capture: CaptureRequest?
+
+    /// Opens the meal assistant (SPEC §18.1), optionally with what was already said.
+    struct CaptureRequest: Identifiable {
+        let id = UUID()
+        var text: String?
+    }
 
     struct Exchange: Equatable {
         var asked: String
@@ -145,6 +152,9 @@ struct AssistantView: View {
                 .presentationDragIndicator(.visible)
         }
         .sheet(isPresented: $showSettings) { SettingsView() }
+        .sheet(item: $capture) { request in
+            MealCaptureView(initialText: request.text).presentationDragIndicator(.visible)
+        }
         .onDisappear { voice.cancel() }
     }
 
@@ -232,7 +242,7 @@ struct AssistantView: View {
             HStack {
                 Text("Suggested to hit your protein goal").font(.headline)
                 Spacer()
-                Button("See all") { open(.logMeal) }.font(.subheadline).foregroundStyle(Theme.mint)
+                Button("See all") { sheet = .logMeal }.font(.subheadline).foregroundStyle(Theme.mint)
             }
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                 ForEach(snapshot.suggestions.prefix(4)) { item in
@@ -263,9 +273,15 @@ struct AssistantView: View {
 
     // MARK: Actions
 
-    private func open(_ panel: AssistantPanel) {
+    private func open(_ panel: AssistantPanel, text: String? = nil) {
         speakingSince = .now
-        if let tab = panel.tab { openTab(tab) } else { sheet = panel }
+        if panel == .logMeal {
+            capture = CaptureRequest(text: text)
+        } else if let tab = panel.tab {
+            openTab(tab)
+        } else {
+            sheet = panel
+        }
     }
 
     private func log(_ item: SuggestionItem) {
@@ -287,7 +303,7 @@ struct AssistantView: View {
         case .open(let panel):
             Task {
                 try? await Task.sleep(for: .milliseconds(700))
-                open(panel)
+                open(panel, text: text)
             }
         case .settings: showSettings = true
         case .logWeight(let kg): Task { await model.logWeight(kg: kg) }

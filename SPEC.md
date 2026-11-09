@@ -17,9 +17,10 @@
    (Epley, linear progression, double progression, Greyskull LP) are public domain knowledge.
 2. **No server. No accounts. No analytics. No third-party SDKs.** Apple frameworks only.
    If a third-party Swift package ever seems necessary, stop and ask first.
-3. **Privacy by construction.** The app makes **zero network requests of its own**.
-   The only data that leaves the device is the user's private iCloud (CloudKit) sync,
-   handled by the OS.
+3. **Privacy by construction.** Health data, weights and the diary never leave the device except
+   the user's private iCloud (CloudKit) sync, handled by the OS. Since 2026-11-09 (owner's decision)
+   the app goes online for one thing only: AI meal capture and nutrition lookups (§18), from the
+   `Network/` folder, switched on in Settings.
 4. **Pure logic, fully tested.** All training logic (progression, 1RM, plate math, PRs)
    lives in plain Swift types with no UI or persistence imports, covered by unit tests.
 
@@ -283,7 +284,7 @@ if the exact target isn't possible. Show as a simple visual bar.
 
 ## 8. Privacy & security checklist
 
-- [ ] No `URLSession` usage anywhere in the app target (add a unit test or lint check).
+- [ ] Networking APIs only in `Network/` (lint: `Scripts/check-privacy.sh`); only §18 calls.
 - [ ] No third-party packages.
 - [ ] `PrivacyInfo.xcprivacy` present and accurate (no tracking, no collected data).
 - [ ] HealthKit usage strings explain exactly what is read/written; HealthKit is opt-in.
@@ -300,8 +301,8 @@ if the exact target isn't possible. Show as a simple visual bar.
 - All logic tests pass; progression engine has a test for every row of the policy table,
   every deload path, the plan-changed path, and bodyweight progression.
 - App launches and runs a full workout in Arabic (RTL) and English on iPhone and iPad simulators.
-- No network calls observed (run once with the network link conditioner set to 100% loss — app
-  must be fully functional).
+- With the network link conditioner at 100% loss the app stays fully functional; only AI capture
+  (§18) reports that it is offline.
 - Phase 1A: every nutrition engine rule in §10–§13 has a test (targets incl. floors and overrides,
   gap flags, suggestion ranking, every compensation path and cap, streaks, projection range).
 
@@ -479,7 +480,7 @@ change). The UI shows the factor ("logs ≈ 82 % of the formula") or what data i
   excluded) so nothing is counted twice.
 - When the read set grows, existing users are asked again once (`healthPermissionsVersion`).
 
-## 17. Step 2 — assistant intelligence (planned)
+## 17. Step 2 — assistant intelligence (planned; meal understanding moved to §18)
 - **On-device first**: Apple's FoundationModels framework (no network, Apple-only). Arabic is not yet
   supported by Apple Intelligence, so Arabic input/output goes through Apple's on-device Translation
   framework (ar ↔ en) around the model until Apple adds Arabic; a cloud model is a later, opt-in
@@ -509,7 +510,7 @@ buttons. A second palette ("calm mint") is selectable in Settings.
 - **Bottom tab bar**: Assistant, Reports (daily report), Progress, Steps. Settings from the gear.
 - **Input bar**: type a request, or tap the mic to talk (live waveform). Voice uses Apple Speech
   with `requiresOnDeviceRecognition` — if on-device recognition isn't available for the
-  language, the app says so and typing still works. Nothing leaves the device.
+  language, the app says so and typing still works. Speech recognition stays on the device.
 - **Understanding requests** (rule-based, Arabic + English, offline): log a meal, daily report,
   progress, steps, weight, "weight 84.5" (logs it), protein left, calories left, "what should I
   eat?" (top suggestion), settings; anything else gets a short help reply. Keywords are matched
@@ -517,3 +518,48 @@ buttons. A second palette ("calm mint") is selectable in Settings.
 - Arabic copy is gender-neutral (nominal or passive forms, no gendered imperatives).
 - Numbers, digits and calendar follow the phone's region settings; birth years and ages are
   always Gregorian.
+
+## 18. AI meal capture (online — owner's decision, 2026-11-09)
+
+The owner rarely knows a meal's protein or carbs, only what it was and roughly how much. So logging
+asks for **what and how much**, never for macros; values come from the library, a label, a barcode
+lookup or the AI, in that order of trust.
+
+### 18.1 Flow
+- "Log a meal" opens the assistant in **meal mode**: "What did you eat?" with text, voice and camera.
+- **Local first** (offline, instant): the parser (§18.2) matches the library and the owner's foods.
+  If every item matches and has an amount, the draft appears without going online.
+- Otherwise — an unmatched item, a free sentence, a photo — the AI (§18.3) reads it.
+- **Draft card**: each item with its amount (grams or household size, editable), kcal, protein and a
+  source badge (library, my food, AI estimate, label, barcode); the category (default by time,
+  editable); one "Log" action. Items the library doesn't have are saved to my foods (per 100 g) when
+  logged, so next time they match locally.
+- Manual macros stay available only as an advanced option of "New food".
+
+### 18.2 Local parser (Engine, offline)
+- Splits on "و", "and", commas, "+" and new lines.
+- Amounts: digits (Arabic-Indic too), number words (1–10, half, quarter), Arabic dual forms
+  ("حبتين", "بيضتين", "كوبين"…).
+- Units: g, kg, ml, cup, spoon, piece, slice, plate, bowl, can, loaf, sandwich; sizes small / medium / large.
+- Matching uses the §10.2 normalization over the library and my foods; the portion is the matching
+  serving × the amount, or grams when given.
+
+### 18.3 AI service
+- Claude via the Anthropic Messages API (raw HTTP, `anthropic-version: 2026-10-21`). Model
+  `claude-opus-5-5` by default; Claude Haiku 5.5 is selectable in Settings at a lower cost.
+- The API key is entered by the owner in Settings and kept in the Keychain; never in the project.
+- The request carries the library (id, names, per-100 g values) as cached context. Claude must use a
+  library id when a food fits (the app then uses the bundled values), otherwise estimate per-100 g
+  values; web search is allowed for branded and restaurant items. The answer comes back through a
+  strict `record_meal` tool: items (names ar/en, library id or estimate, grams, portion text, per-100 g
+  kcal/protein/carbs/fat, source note), an optional category, and at most one clarifying question
+  when an amount can't be inferred.
+- Photos are downscaled to at most 1280 px and re-encoded as JPEG (metadata dropped) before sending.
+- Offline, a wrong key or a quota error never blocks logging: the local draft and manual entry work.
+
+### 18.4 Camera
+- **Barcode** (VisionKit) → Open Food Facts (no key) → per-100 g values → the owner gives the amount;
+  the product is saved to my foods with its barcode, so it is found offline next time.
+- **Label photo** → the AI reads the per-100 g (or per-serving) values.
+- **Meal photo** → the AI lists the items with estimated portions; the owner confirms before logging.
+

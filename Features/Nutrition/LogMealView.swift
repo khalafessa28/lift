@@ -29,6 +29,8 @@ struct LogMealView: View {
     @State private var showNewFood = false
     @State private var loggedNote: String?
     var date: Date = .now
+    /// Opens with this search, e.g. a word the meal assistant didn't find.
+    var initialQuery = ""
 
     var body: some View {
         let _ = model.revision
@@ -160,6 +162,7 @@ struct LogMealView: View {
         }
         .onAppear {
             slot = Calendar.current.isDateInToday(date) ? model.snapshot.slot : MealTime.defaultSlot(at: date)
+            if query.isEmpty { query = initialQuery }
         }
     }
 
