@@ -120,6 +120,29 @@ extension CardioKind {
     }
 }
 
+extension Allergen {
+    var title: LocalizedStringResource {
+        switch self {
+        case .milk: "Dairy"
+        case .egg: "Eggs"
+        case .gluten: "Gluten (wheat)"
+        case .peanut: "Peanuts"
+        case .treeNuts: "Tree nuts"
+        case .sesame: "Sesame"
+        case .fish: "Fish"
+        case .shellfish: "Shellfish"
+        case .soy: "Soy"
+        }
+    }
+}
+
+enum AllergenText {
+    static func list(_ allergens: Set<Allergen>) -> String {
+        Allergen.allCases.filter(allergens.contains).map { String(localized: $0.title) }
+            .formatted(.list(type: .and).locale(L10n.locale))
+    }
+}
+
 enum ReasonText {
     static func percent(_ value: Int) -> String {
         "\u{2066}" + (value > 0 ? "+" : value < 0 ? "−" : "") + abs(value).text + "%\u{2069}"

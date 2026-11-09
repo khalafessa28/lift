@@ -25,6 +25,12 @@ final class UserProfile {
     var eveningMealHour: Int = 18
     /// Calibrate calories from weigh-ins (SPEC §15.3).
     var calibrationEnabled: Bool = true
+    /// Food preferences (SPEC §16), stored as comma-separated text.
+    var allergensRaw: String = ""
+    var dislikedRaw: String = ""
+    var favoritesRaw: String = ""
+    /// Bumped when the app needs more Health permissions than were granted before.
+    var healthPermissionsVersion: Int = 0
     var kcalOverride: Double?
     var proteinOverride: Double?
     var carbsOverride: Double?
@@ -60,6 +66,19 @@ final class UserProfile {
 
     var targetSettings: TargetSettings {
         TargetSettings(proteinPerKg: proteinPerKg, fatPerKg: fatPerKg, weeklyRateKg: weeklyRateKg)
+    }
+
+    var preferences: FoodPreferences {
+        get {
+            FoodPreferences(allergens: FoodPreferences.decodeAllergens(allergensRaw),
+                            disliked: FoodPreferences.decodeSet(dislikedRaw),
+                            favorites: FoodPreferences.decodeSet(favoritesRaw))
+        }
+        set {
+            allergensRaw = FoodPreferences.encodeAllergens(newValue.allergens)
+            dislikedRaw = FoodPreferences.encodeSet(newValue.disliked)
+            favoritesRaw = FoodPreferences.encodeSet(newValue.favorites)
+        }
     }
 
     var mealPattern: MealPattern {

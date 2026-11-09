@@ -168,6 +168,39 @@ struct RepositoryAndCoachTests {
         #expect(coach.snapshot(now: at(day: 8, hour: 12)).dayComplete)
     }
 
+    @Test func allergensAndDislikesNeverReachSuggestions() throws {
+        setUpOwner()
+        let p = repo.profile()
+        var prefs = p.preferences
+        prefs.allergens = [.milk, .fish]
+        prefs.disliked = ["lib:chicken-breast-grilled"]
+        p.preferences = prefs
+        let s = DailyCoach(repository: repo, library: library).snapshot(now: at(day: 8, hour: 12))
+        #expect(!s.suggestions.isEmpty)
+        for item in s.suggestions {
+            #expect(item.ref != "lib:chicken-breast-grilled")
+            if let food = library.food(ref: item.ref) {
+                #expect(food.allergenSet.isDisjoint(with: [.milk, .fish]))
+            }
+        }
+    }
+
+    @Test func recentMealsCanBeLoggedAgain() throws {
+        let bread = try #require(library.food(id: "arabic-bread"))
+        let egg = try #require(library.food(id: "egg-boiled"))
+        repo.logLibraryFood(bread, serving: bread.defaultServing, quantity: 1, slot: .breakfast, date: at(day: 7, hour: 9))
+        repo.logLibraryFood(egg, serving: egg.servings[1], quantity: 1, slot: .breakfast, date: at(day: 7, hour: 9))
+        repo.quickAdd(title: "Day", protein: 1, carbs: 1, fat: 1, slot: .lunch, date: at(day: 6, hour: 12), source: .import)
+        let recent = repo.recentMeals(now: at(day: 8, hour: 10))
+        #expect(recent.count == 1)                              // imports are not "meals"
+        #expect(recent[0].entries.count == 2)
+        repo.relog(recent[0].entries, slot: .breakfast, date: at(day: 8, hour: 10))
+        #expect(abs(repo.totals(on: at(day: 8, hour: 0)).kcal - repo.totals(on: at(day: 7, hour: 0)).kcal) < 0.001)
+        let usage = repo.usage(now: at(day: 8, hour: 23))
+        #expect(usage.counts["lib:arabic-bread"] == 2)
+        #expect(usage.counts["lib:egg-boiled"] == 2)
+    }
+
     @Test func exportImportRoundTripAndDeduplicates() throws {
         setUpOwner()
         repo.quickAdd(title: "Lunch", protein: 40, carbs: 60, fat: 20, slot: .lunch, date: at(day: 8, hour: 13))

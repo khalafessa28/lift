@@ -23,6 +23,10 @@ struct LibraryFood: Codable, Hashable, Sendable, Identifiable {
     var suggest: Bool
     var approximate: Bool
     var source: String
+    /// Best-effort allergen tags (SPEC §16).
+    var allergens: [Allergen]?
+
+    var allergenSet: Set<Allergen> { Set(allergens ?? []) }
 
     var ref: String { FoodRef.library(id) }
 

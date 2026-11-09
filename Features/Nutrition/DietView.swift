@@ -29,6 +29,15 @@ struct DietView: View {
                     if let targets {
                         summary(eaten: eaten, targets: targets)
                         completeness(entries: entries)
+                        if isToday, let other = model.otherAppsToday, other.kcal > 0 {
+                            GlassCard {
+                                Label("From other apps (Health)", systemImage: "heart.text.square").font(.headline)
+                                Text("\(other.kcal.whole) kcal · \(other.protein.whole) g protein logged in other apps today.")
+                                    .font(.callout).foregroundStyle(.secondary)
+                                Button("Add to my log") { model.importOtherAppsToday() }
+                                    .buttonStyle(.glass)
+                            }
+                        }
                         coach(eaten: eaten, target: targets.macros, isToday: isToday)
                     }
 

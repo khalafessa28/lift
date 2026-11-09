@@ -29,6 +29,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -55,6 +56,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -86,6 +88,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -117,6 +120,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -143,6 +147,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -169,6 +174,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -195,6 +201,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -226,6 +233,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -253,6 +261,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "fish"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -280,6 +291,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "fish"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -306,6 +320,9 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [
+    "fish"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -332,6 +349,9 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [
+    "fish"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -358,6 +378,9 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [
+    "shellfish"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -389,6 +412,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "egg"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -420,6 +446,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "egg"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -445,6 +474,9 @@
     "breakfast"
    ],
    "suggest": true,
+   "allergens": [
+    "egg"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -471,6 +503,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "milk"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -497,6 +532,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "milk"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -530,6 +568,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "milk"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -558,6 +599,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "milk"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -584,6 +628,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "milk"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -610,6 +657,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "milk"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -636,6 +686,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "milk"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -667,6 +720,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "milk"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -693,6 +749,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "milk"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -719,6 +778,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "milk"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -745,6 +807,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "milk"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -771,6 +836,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "milk"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -797,6 +865,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "milk"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -822,6 +893,9 @@
     "breakfast"
    ],
    "suggest": false,
+   "allergens": [
+    "milk"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -848,6 +922,9 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [
+    "milk"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -874,6 +951,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "milk"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -899,6 +979,10 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "milk",
+    "soy"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -924,6 +1008,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "milk"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -965,6 +1052,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -991,6 +1079,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1017,6 +1106,9 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [
+    "gluten"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1042,6 +1134,9 @@
     "breakfast"
    ],
    "suggest": true,
+   "allergens": [
+    "gluten"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1067,6 +1162,9 @@
     "breakfast"
    ],
    "suggest": true,
+   "allergens": [
+    "gluten"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1103,6 +1201,9 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [
+    "gluten"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1129,6 +1230,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1155,6 +1257,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1182,6 +1285,7 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1208,6 +1312,7 @@
     "dinner"
    ],
    "suggest": false,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1240,6 +1345,9 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [
+    "gluten"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1267,6 +1375,9 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [
+    "gluten"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1297,6 +1408,9 @@
     "breakfast"
    ],
    "suggest": true,
+   "allergens": [
+    "gluten"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1327,6 +1441,9 @@
     "breakfast"
    ],
    "suggest": true,
+   "allergens": [
+    "gluten"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1353,6 +1470,11 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten",
+    "milk",
+    "egg"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1378,6 +1500,10 @@
     "breakfast"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten",
+    "sesame"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -1403,6 +1529,10 @@
     "breakfast"
    ],
    "suggest": true,
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -1428,6 +1558,9 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -1461,6 +1594,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "sesame"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1486,6 +1622,7 @@
     "breakfast"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -1517,6 +1654,7 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1543,6 +1681,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1569,6 +1708,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -1595,6 +1735,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1621,6 +1762,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -1649,6 +1791,7 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1676,6 +1819,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1702,6 +1846,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -1728,6 +1873,9 @@
     "dinner"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -1754,6 +1902,9 @@
     "dinner"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -1780,6 +1931,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1806,6 +1958,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1833,6 +1986,7 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1859,6 +2013,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -1885,6 +2040,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -1912,6 +2068,10 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [
+    "sesame",
+    "milk"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -1943,6 +2103,7 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1969,6 +2130,7 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -1994,6 +2156,7 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -2019,6 +2182,7 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -2044,6 +2208,7 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -2069,6 +2234,7 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -2094,6 +2260,7 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -2120,6 +2287,7 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -2145,6 +2313,7 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -2170,6 +2339,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "treeNuts"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -2195,6 +2367,9 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [
+    "treeNuts"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -2220,6 +2395,9 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [
+    "treeNuts"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -2245,6 +2423,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "treeNuts"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -2271,6 +2452,9 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [
+    "peanut"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -2298,6 +2482,9 @@
     "dinner"
    ],
    "suggest": false,
+   "allergens": [
+    "sesame"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -2324,6 +2511,9 @@
     "dinner"
    ],
    "suggest": false,
+   "allergens": [
+    "sesame"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -2352,6 +2542,7 @@
    ],
    "slots": null,
    "suggest": false,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -2375,6 +2566,9 @@
    ],
    "slots": null,
    "suggest": false,
+   "allergens": [
+    "milk"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -2398,6 +2592,9 @@
    ],
    "slots": null,
    "suggest": false,
+   "allergens": [
+    "milk"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -2426,6 +2623,7 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -2449,6 +2647,9 @@
    ],
    "slots": null,
    "suggest": false,
+   "allergens": [
+    "egg"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -2472,6 +2673,7 @@
    ],
    "slots": null,
    "suggest": false,
+   "allergens": [],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -2508,6 +2710,9 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [
+    "milk"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -2544,6 +2749,9 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [
+    "milk"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -2580,6 +2788,9 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [
+    "milk"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -2616,6 +2827,9 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [
+    "milk"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -2652,6 +2866,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -2678,6 +2893,10 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -2704,6 +2923,10 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -2730,6 +2953,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -2757,6 +2981,7 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -2784,6 +3009,9 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -2810,6 +3038,10 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [
+    "gluten",
+    "sesame"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -2836,6 +3068,10 @@
     "dinner"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten",
+    "sesame"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -2863,6 +3099,10 @@
     "dinner"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten",
+    "sesame"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -2889,6 +3129,11 @@
     "dinner"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten",
+    "milk",
+    "sesame"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -2915,6 +3160,11 @@
     "dinner"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten",
+    "milk",
+    "sesame"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -2941,6 +3191,10 @@
     "dinner"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten",
+    "egg"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -2968,6 +3222,9 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -2994,6 +3251,10 @@
     "dinner"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -3019,6 +3280,10 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -3044,6 +3309,9 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -3069,6 +3337,10 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -3094,6 +3366,9 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [
+    "milk"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -3119,6 +3394,9 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [
+    "milk"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -3144,6 +3422,7 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -3169,6 +3448,10 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -3194,6 +3477,9 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [
+    "milk"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -3219,6 +3505,7 @@
     "breakfast"
    ],
    "suggest": false,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -3242,6 +3529,7 @@
    ],
    "slots": null,
    "suggest": false,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -3272,6 +3560,7 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -3295,6 +3584,7 @@
    ],
    "slots": null,
    "suggest": false,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -3320,6 +3610,9 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [
+    "milk"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -3343,6 +3636,7 @@
    ],
    "slots": null,
    "suggest": false,
+   "allergens": [],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -3369,6 +3663,9 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [
+    "milk"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -3394,6 +3691,7 @@
     "breakfast"
    ],
    "suggest": false,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -3417,6 +3715,7 @@
    ],
    "slots": null,
    "suggest": false,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -3453,6 +3752,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -3489,6 +3789,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -3520,6 +3821,9 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [
+    "egg"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -3550,6 +3854,9 @@
     "breakfast"
    ],
    "suggest": true,
+   "allergens": [
+    "egg"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -3582,6 +3889,7 @@
     "dinner"
    ],
    "suggest": true,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -3608,6 +3916,9 @@
     "snack"
    ],
    "suggest": true,
+   "allergens": [
+    "milk"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -3633,6 +3944,10 @@
     "breakfast"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten",
+    "egg"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -3658,6 +3973,10 @@
     "breakfast"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -3683,6 +4002,10 @@
     "breakfast"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -3709,6 +4032,10 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten",
+    "peanut"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -3736,6 +4063,10 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten",
+    "soy"
+   ],
    "approximate": false,
    "source": "USDA FoodData Central"
   },
@@ -3761,6 +4092,11 @@
     "snack"
    ],
    "suggest": false,
+   "allergens": [
+    "gluten",
+    "milk",
+    "egg"
+   ],
    "approximate": true,
    "source": "Estimate from ingredients"
   },
@@ -3784,6 +4120,7 @@
    ],
    "slots": null,
    "suggest": false,
+   "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central"
   }

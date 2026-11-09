@@ -44,11 +44,17 @@ struct CumulativeBalance: Equatable, Sendable {
 enum EnergyBalance {
     static let kcalPerStepPerKg = CompensationAdvisor.kcalPerStepPerKg
 
-    /// Daily burn. With steps from Health: BMR × 1.2 + walking; otherwise the activity-based TDEE.
+    /// Daily burn, best source first (SPEC §15.2):
+    /// 1. active energy from Health (Apple Watch, workouts from apps like GymNation): BMR × 1.1 + active;
+    /// 2. steps: BMR × 1.2 + walking;
+    /// 3. the activity-based TDEE.
     /// Multiplied by the calibration factor so it is in the same units as logged intake.
-    static func burn(bmr: Double, tdee: Double, weightKg: Double, steps: Int?, calibration: Double = 1) -> Double {
+    static func burn(bmr: Double, tdee: Double, weightKg: Double, steps: Int?, activeEnergy: Double? = nil,
+                     calibration: Double = 1) -> Double {
         let base: Double
-        if let steps, steps > 0 {
+        if let activeEnergy, activeEnergy > 0 {
+            base = bmr * 1.1 + activeEnergy
+        } else if let steps, steps > 0 {
             base = bmr * 1.2 + Double(steps) * kcalPerStepPerKg * weightKg
         } else {
             base = tdee

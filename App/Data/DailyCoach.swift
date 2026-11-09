@@ -94,7 +94,8 @@ struct DailyCoach {
     }
 
     /// `dailySteps` keys are start-of-day dates.
-    func snapshot(now: Date = .now, stepsToday: Int? = nil, dailySteps: [Date: Int] = [:]) -> CoachSnapshot {
+    func snapshot(now: Date = .now, stepsToday: Int? = nil, dailySteps: [Date: Int] = [:],
+                  dailyActive: [Date: Double] = [:]) -> CoachSnapshot {
         let profile = repository.profile()
         let pattern = profile.mealPattern
         let todayEntries = repository.entries(on: now)
@@ -147,7 +148,8 @@ struct DailyCoach {
             let steps = calendar.isDate(record.date, inSameDayAs: now) ? stepsToday : dailySteps[record.date]
             return BalanceDay(date: record.date, intake: record.eaten.kcal,
                               burn: EnergyBalance.burn(bmr: targets.bmr, tdee: targets.tdee, weightKg: weight,
-                                                       steps: steps, calibration: k))
+                                                       steps: steps, activeEnergy: dailyActive[record.date],
+                                                       calibration: k))
         }
         snapshot.week = EnergyBalance.week(days: balanceDays, plannedDailyDeficit: targets.plannedDailyDeficit,
                                            today: now, calendar: calendar)
@@ -175,26 +177,27 @@ struct DailyCoach {
 
     func suggestions(remaining: Macros, slot: MealSlot, mealsLeft: Int, now: Date = .now) -> [SuggestionItem] {
         let familiarity = repository.familiarity(now: now)
+        let prefs = repository.profile().preferences
         var lookup: [String: SuggestionItem] = [:]
         var candidates: [FoodCandidate] = []
 
-        for food in library.foods where food.suggest {
+        for food in library.foods where food.suggest && prefs.allowsSuggesting(ref: food.ref, allergens: food.allergenSet) {
             let serving = food.defaultServing
             let base = food.macros(grams: serving.grams)
-            candidates.append(FoodCandidate(id: food.ref, macros: base, scalable: true,
-                                            slots: food.slots.map(Set.init), familiarity: familiarity[food.ref] ?? 0))
+            candidates.append(FoodCandidate(id: food.ref, macros: base, scalable: true, slots: food.slots.map(Set.init),
+                                            familiarity: prefs.familiarity(ref: food.ref, base: familiarity[food.ref] ?? 0)))
             lookup[food.ref] = SuggestionItem(ref: food.ref, kind: .library, titleEn: food.nameEn, titleAr: food.nameAr,
                                               servingEn: serving.nameEn, servingAr: serving.nameAr, quantity: 1,
                                               macros: base, reasons: [])
         }
-        for food in repository.customFoods() {
+        for food in repository.customFoods() where !prefs.disliked.contains(food.ref) {
             candidates.append(FoodCandidate(id: food.ref, macros: food.macros, scalable: true,
-                                            familiarity: familiarity[food.ref] ?? 0))
+                                            familiarity: prefs.familiarity(ref: food.ref, base: familiarity[food.ref] ?? 0)))
             lookup[food.ref] = SuggestionItem(ref: food.ref, kind: .custom, titleEn: food.nameEn, titleAr: food.nameAr,
                                               servingEn: food.servingName, servingAr: food.servingName, quantity: 1,
                                               macros: food.macros, reasons: [])
         }
-        for meal in repository.meals() {
+        for meal in repository.meals() where !prefs.disliked.contains(meal.ref) {
             candidates.append(FoodCandidate(id: meal.ref, macros: meal.totals, scalable: false,
                                             slots: meal.slot.map { [$0] },
                                             familiarity: max(familiarity[meal.ref] ?? 0, 0.5)))

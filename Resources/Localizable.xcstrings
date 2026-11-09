@@ -151,6 +151,26 @@
         }
       }
     },
+    "%@ items": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عدد الأصناف: %@"
+          }
+        }
+      }
+    },
+    "%@ items in this meal": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أصناف هذه الوجبة: %@"
+          }
+        }
+      }
+    },
     "%@ kcal": {
       "localizations": {
         "ar": {
@@ -211,6 +231,26 @@
         }
       }
     },
+    "%@ kcal · %@ g protein": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ سعرة · %2$@ غ بروتين"
+          }
+        }
+      }
+    },
+    "%@ kcal · %@ g protein logged in other apps today.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ سعرة و%2$@ غ بروتين سُجّلت في تطبيقات أخرى اليوم."
+          }
+        }
+      }
+    },
     "%@ kg a week — %@ kcal a day": {
       "localizations": {
         "ar": {
@@ -247,6 +287,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "باقي %@"
+          }
+        }
+      }
+    },
+    "%@ · %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@"
           }
         }
       }
@@ -391,6 +441,16 @@
         }
       }
     },
+    "Active calories": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السعرات النشطة"
+          }
+        }
+      }
+    },
     "Activity": {
       "localizations": {
         "ar": {
@@ -421,12 +481,52 @@
         }
       }
     },
+    "Add to favorites": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة إلى المفضلة"
+          }
+        }
+      }
+    },
+    "Add to meal": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة إلى الوجبة"
+          }
+        }
+      }
+    },
+    "Add to my log": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة إلى سجلي"
+          }
+        }
+      }
+    },
     "All foods": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "كل الأطعمة"
+          }
+        }
+      }
+    },
+    "Allergies and foods to avoid": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحساسية والأطعمة المتجنَّبة"
           }
         }
       }
@@ -447,6 +547,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "الكمية"
+          }
+        }
+      }
+    },
+    "Any allergies or foods to avoid?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل توجد حساسية أو أطعمة يجب تجنبها؟"
           }
         }
       }
@@ -811,6 +921,16 @@
         }
       }
     },
+    "Contains %@ — check the label.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحتوي على %@، والأفضل مراجعة الملصق."
+          }
+        }
+      }
+    },
     "Continue": {
       "localizations": {
         "ar": {
@@ -831,12 +951,42 @@
         }
       }
     },
+    "Core training": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمارين البطن والجذع"
+          }
+        }
+      }
+    },
+    "Cross training": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمارين متنوعة"
+          }
+        }
+      }
+    },
     "Cumulative since %@: %@ kcal over %@ complete days ≈ %@ %@": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "التراكمي منذ %1$@: %2$@ سعرة خلال %3$@ أيام مكتملة ≈ %4$@ %5$@"
+          }
+        }
+      }
+    },
+    "Cycling": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دراجة"
           }
         }
       }
@@ -877,6 +1027,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "هدف الخطوات اليومي"
+          }
+        }
+      }
+    },
+    "Dairy": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحليب ومشتقاته"
           }
         }
       }
@@ -971,6 +1131,16 @@
         }
       }
     },
+    "Don't suggest this": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عدم اقتراح هذا"
+          }
+        }
+      }
+    },
     "Done": {
       "localizations": {
         "ar": {
@@ -987,6 +1157,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "أكل بقدر الحرق مع ثبات الوزن"
+          }
+        }
+      }
+    },
+    "Eggs": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البيض"
+          }
+        }
+      }
+    },
+    "Elliptical": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إليبتيكال"
           }
         }
       }
@@ -1131,12 +1321,32 @@
         }
       }
     },
+    "Favorites": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المفضلة"
+          }
+        }
+      }
+    },
     "Female": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "أنثى"
+          }
+        }
+      }
+    },
+    "Fish": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السمك"
           }
         }
       }
@@ -1151,12 +1361,32 @@
         }
       }
     },
+    "Flexibility": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مرونة"
+          }
+        }
+      }
+    },
     "Food name": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "اسم الطعام"
+          }
+        }
+      }
+    },
+    "Food preferences": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تفضيلات الطعام"
           }
         }
       }
@@ -1171,12 +1401,52 @@
         }
       }
     },
+    "Foods with these are never suggested and show a warning when logged. Tags are a guide only — always check the label.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأطعمة التي تحتوي عليها لن تُقترح أبداً، ويظهر تنبيه عند تسجيلها. التصنيفات للاسترشاد فقط، والملصق هو المرجع دائماً."
+          }
+        }
+      }
+    },
+    "From other apps (Health)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من تطبيقات أخرى (صحتي)"
+          }
+        }
+      }
+    },
+    "Functional training": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمارين وظيفية"
+          }
+        }
+      }
+    },
     "Gain weight (muscle)": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "زيادة الوزن (عضل)"
+          }
+        }
+      }
+    },
+    "Gluten (wheat)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الغلوتين (القمح)"
           }
         }
       }
@@ -1227,6 +1497,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "غرام"
+          }
+        }
+      }
+    },
+    "HIIT": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمارين متقطعة عالية الشدة"
           }
         }
       }
@@ -1341,6 +1621,16 @@
         }
       }
     },
+    "Hidden from suggestions": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مخفية من المقترحات"
+          }
+        }
+      }
+    },
     "High protein per calorie": {
       "localizations": {
         "ar": {
@@ -1427,6 +1717,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "سأساعدك على تحقيق احتياجك من البروتين، وضبط الدهون، ومعرفة إلى أين تتجه النتائج. بعض الأسئلة أولاً."
+          }
+        }
+      }
+    },
+    "I'll never suggest foods with these. You can change it later in Settings.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لن أقترح أطعمة تحتوي عليها. يمكن التعديل لاحقاً من الإعدادات."
           }
         }
       }
@@ -1601,6 +1901,26 @@
         }
       }
     },
+    "Log a past meal again": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تكرار وجبة سابقة"
+          }
+        }
+      }
+    },
+    "Log again": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيلها مرة أخرى"
+          }
+        }
+      }
+    },
     "Log at least 3 days to see patterns.": {
       "localizations": {
         "ar": {
@@ -1617,6 +1937,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "يظهر التغير المتوقع بعد تسجيل 3 أيام على الأقل."
+          }
+        }
+      }
+    },
+    "Log meal": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل الوجبة"
+          }
+        }
+      }
+    },
+    "Log now in %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل الآن في %@"
           }
         }
       }
@@ -1931,6 +2271,16 @@
         }
       }
     },
+    "Nothing hidden. Long-press a suggestion to stop seeing it.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا شيء مخفي. الضغط المطوّل على أي اقتراح يخفيه."
+          }
+        }
+      }
+    },
     "Nothing logged": {
       "localizations": {
         "ar": {
@@ -2037,6 +2387,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "السرعة محدودة بـ %@ كغ أسبوعياً للأمان"
+          }
+        }
+      }
+    },
+    "Peanuts": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفول السوداني"
           }
         }
       }
@@ -2231,6 +2591,16 @@
         }
       }
     },
+    "Quick picks": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختيارات سريعة"
+          }
+        }
+      }
+    },
     "Raised to your resting burn (%@ kcal) — never lower": {
       "localizations": {
         "ar": {
@@ -2257,6 +2627,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "إعادة تشكيل الجسم"
+          }
+        }
+      }
+    },
+    "Remove": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إزالة"
+          }
+        }
+      }
+    },
+    "Remove from favorites": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إزالة من المفضلة"
           }
         }
       }
@@ -2297,6 +2687,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "النتائج"
+          }
+        }
+      }
+    },
+    "Rowing": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجديف"
+          }
+        }
+      }
+    },
+    "Running": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جري"
           }
         }
       }
@@ -2411,6 +2821,16 @@
         }
       }
     },
+    "Sesame": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السمسم"
+          }
+        }
+      }
+    },
     "Set by you": {
       "localizations": {
         "ar": {
@@ -2441,12 +2861,42 @@
         }
       }
     },
+    "Shellfish": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القشريات (الروبيان)"
+          }
+        }
+      }
+    },
+    "Show again": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار مجدداً"
+          }
+        }
+      }
+    },
     "Since %@: %@ kcal ≈ %@ kg": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "منذ %1$@: %2$@ سعرة ≈ %3$@ كغ"
+          }
+        }
+      }
+    },
+    "Sleep": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النوم"
           }
         }
       }
@@ -2467,6 +2917,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "مشي متوسط، أو تمرين خفيف 1–3 أيام أسبوعياً"
+          }
+        }
+      }
+    },
+    "Soy": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصويا"
           }
         }
       }
@@ -2551,6 +3011,16 @@
         }
       }
     },
+    "Strength training": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمارين القوة"
+          }
+        }
+      }
+    },
     "Suggested": {
       "localizations": {
         "ar": {
@@ -2611,12 +3081,32 @@
         }
       }
     },
+    "Swimming": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سباحة"
+          }
+        }
+      }
+    },
     "Talk to the assistant": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "التحدث مع المساعد"
+          }
+        }
+      }
+    },
+    "Tap the heart on a food to keep it at the top of logging.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القلب على أي طعام يثبّته في أعلى قائمة التسجيل."
           }
         }
       }
@@ -2771,6 +3261,16 @@
         }
       }
     },
+    "This meal": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه الوجبة"
+          }
+        }
+      }
+    },
     "This week's plan is reached.": {
       "localizations": {
         "ar": {
@@ -2857,6 +3357,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "هدف اليوم يشمل خطوات إضافية لموازنة السعرات الزائدة."
+          }
+        }
+      }
+    },
+    "Today's workouts": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمارين اليوم"
+          }
+        }
+      }
+    },
+    "Tree nuts": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المكسرات"
           }
         }
       }
@@ -2967,6 +3487,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ خطوة إضافية (هدف اليوم: %2$@) تحرق نحو %3$@ سعرة."
+          }
+        }
+      }
+    },
+    "Walking": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشي"
           }
         }
       }
@@ -3117,6 +3647,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "مع مستوى النشاط (%1$@): %2$@ سعرة"
+          }
+        }
+      }
+    },
+    "Workout": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمرين"
+          }
+        }
+      }
+    },
+    "Workouts saved to Health by your watch or gym app (like GymNation) appear here and count toward today's burn.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التمارين التي تحفظها الساعة أو تطبيق النادي (مثل GymNation) في صحتي تظهر هنا وتُحتسب في حرق اليوم."
           }
         }
       }
@@ -3307,6 +3857,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "· تقريبي"
+          }
+        }
+      }
+    },
+    "× %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "× %@"
           }
         }
       }

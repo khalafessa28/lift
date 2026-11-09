@@ -52,7 +52,7 @@ struct MainTabView: View {
             Tab("Progress", systemImage: "chart.line.uptrend.xyaxis", value: AppTab.progress) {
                 ResultsView(showsDone: false)
             }
-            Tab("Steps", systemImage: "figure.walk", value: AppTab.steps) {
+            Tab("Activity", systemImage: "figure.walk", value: AppTab.steps) {
                 StepsView(showsDone: false)
             }
         }
@@ -237,6 +237,11 @@ struct AssistantView: View {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                 ForEach(snapshot.suggestions.prefix(4)) { item in
                     SuggestionTile(item: item) { log(item) }
+                        .contextMenu {
+                            Button { model.setDisliked(item.ref, true) } label: {
+                                Label("Don't suggest this", systemImage: "hand.thumbsdown")
+                            }
+                        }
                 }
             }
         }

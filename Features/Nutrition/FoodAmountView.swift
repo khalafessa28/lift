@@ -1,116 +1,127 @@
 import SwiftUI
 
-/// Choose how much, see the macros, add to the meal.
+/// Choose how much — quick amounts and serving chips — then add it to the meal tray or log it now.
 struct FoodAmountView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     var choice: FoodChoice
     var slot: MealSlot
     var date: Date = .now
-    var onLogged: (String) -> Void = { _ in }
+    /// Adds the item to the tray; `logNow` asks the caller to log the whole tray immediately.
+    var onAdd: (TrayItem, _ logNow: Bool) -> Void
 
     @State private var servingIndex = 0
     @State private var quantity = 1.0
 
+    static let quickAmounts: [Double] = [0.5, 1, 1.5, 2, 3]
+
     var body: some View {
         NavigationStack {
-            Form {
-                Section {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    if !conflicts.isEmpty {
+                        Label {
+                            Text("Contains \(AllergenText.list(conflicts)) — check the label.")
+                        } icon: {
+                            Image(systemName: "exclamationmark.triangle.fill")
+                        }
+                        .font(.callout)
+                        .foregroundStyle(Theme.amber)
+                        .padding(12)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Theme.amber.opacity(0.12), in: .rect(cornerRadius: 16))
+                    }
+
                     switch choice {
                     case .library(let food):
-                        Picker("Serving", selection: $servingIndex) {
+                        Text("Serving").font(.headline)
+                        FlowLayout(spacing: 8) {
                             ForEach(food.servings.indices, id: \.self) { i in
-                                Text(servingLabel(food.servings[i])).tag(i)
+                                chip(servingLabel(food.servings[i]), selected: servingIndex == i) { servingIndex = i }
                             }
                         }
-                        quantityStepper
+                        amountPicker
                         if food.approximate {
                             Text("Values are an estimate for a typical home recipe.")
                                 .font(.footnote).foregroundStyle(.secondary)
                         }
                     case .custom(let food):
-                        LabeledContent("Serving", value: food.servingName)
-                        quantityStepper
+                        Text(food.servingName).font(.headline)
+                        amountPicker
                     case .meal(let meal):
                         ForEach(meal.sortedItems) { item in
-                            LabeledContent(L10n.name(en: item.title, ar: item.titleAr),
-                                           value: String(localized: "\(item.kcal.whole) kcal"))
+                            FoodRow(title: L10n.name(en: item.title, ar: item.titleAr),
+                                    subtitle: item.servingLabel, macros: item.macros)
                         }
                     }
-                }
 
-                Section {
-                    MacroSummary(macros: macros)
-                        .listRowBackground(Color.clear)
-                }
+                    GlassCard { MacroSummary(macros: item.macros) }
 
-                Section {
-                    Button {
-                        log()
-                    } label: {
-                        Text("Add to \(String(localized: slot.title(in: model.profile.mealPattern)).lowercased(with: L10n.locale))")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 6)
+                    VStack(spacing: 10) {
+                        Button { onAdd(item, false); dismiss() } label: {
+                            Label("Add to meal", systemImage: "plus").frame(maxWidth: .infinity).padding(.vertical, 4)
+                        }
+                        .buttonStyle(GradientButtonStyle())
+                        Button { onAdd(item, true); dismiss() } label: {
+                            Text("Log now in \(String(localized: slot.title(in: model.profile.mealPattern)))")
+                                .frame(maxWidth: .infinity).padding(.vertical, 6)
+                        }
+                        .buttonStyle(.glass)
                     }
-                    .buttonStyle(GradientButtonStyle())
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
                 }
+                .padding(20)
             }
-            .scrollContentBackground(.hidden)
-            .navigationTitle(Text(title))
+            .navigationTitle(Text(item.title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .primaryAction) {
+                    let favorite = model.profile.preferences.favorites.contains(choice.id)
+                    Button { model.toggleFavorite(choice.id) } label: {
+                        Image(systemName: favorite ? "heart.fill" : "heart")
+                    }
+                    .tint(Theme.magenta)
+                    .accessibilityLabel(Text(favorite ? "Remove from favorites" : "Add to favorites"))
+                }
             }
         }
     }
 
-    private var quantityStepper: some View {
-        Stepper(value: $quantity, in: 0.5...10, step: 0.5) {
-            LabeledContent("Amount", value: "× \(quantity.decimals(1))")
+    private var item: TrayItem {
+        TrayItem(choice: choice, servingIndex: servingIndex, quantity: quantity)
+    }
+
+    private var conflicts: Set<Allergen> {
+        guard case .library(let food) = choice else { return [] }
+        return model.profile.preferences.conflicts(food.allergenSet)
+    }
+
+    private var amountPicker: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Amount").font(.headline)
+            FlowLayout(spacing: 8) {
+                ForEach(Self.quickAmounts, id: \.self) { q in
+                    chip("× \(q.decimals(1))", selected: abs(quantity - q) < 0.01) { quantity = q }
+                }
+            }
+            Stepper(value: $quantity, in: 0.25...10, step: 0.25) {
+                Text("× \(quantity.decimals(2))").font(.callout.monospacedDigit()).foregroundStyle(.secondary)
+            }
         }
     }
 
-    private var title: String {
-        switch choice {
-        case .library(let f): L10n.name(en: f.nameEn, ar: f.nameAr)
-        case .custom(let f): L10n.name(en: f.nameEn, ar: f.nameAr)
-        case .meal(let m): m.name
+    private func chip(_ text: String, selected: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(text).font(.subheadline.weight(selected ? .semibold : .regular))
+                .padding(.horizontal, 4)
         }
+        .buttonStyle(.glass)
+        .tint(selected ? Theme.aqua : nil)
+        .overlay { if selected { Capsule().stroke(Theme.aqua, lineWidth: 1.5) } }
     }
 
     private func servingLabel(_ s: LibraryServing) -> String {
         String(localized: "\(L10n.name(en: s.nameEn, ar: s.nameAr)) (\(s.grams.decimals(1)) g)")
-    }
-
-    private var macros: Macros {
-        switch choice {
-        case .library(let f):
-            let serving = f.servings[min(servingIndex, f.servings.count - 1)]
-            return f.macros(grams: serving.grams * quantity)
-        case .custom(let f):
-            return f.macros * quantity
-        case .meal(let m):
-            return m.totals
-        }
-    }
-
-    private func log() {
-        let repo = model.repository
-        switch choice {
-        case .library(let f):
-            repo.logLibraryFood(f, serving: f.servings[min(servingIndex, f.servings.count - 1)],
-                                quantity: quantity, slot: slot, date: date)
-        case .custom(let f):
-            repo.logCustomFood(f, quantity: quantity, slot: slot, date: date)
-        case .meal(let m):
-            repo.logMeal(m, slot: slot, date: date)
-        }
-        model.didChange()
-        onLogged(title)
-        dismiss()
     }
 }
 

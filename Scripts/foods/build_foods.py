@@ -7,7 +7,8 @@ Usage (from the repo root):
 Values are per 100 g. Non-approximate rows follow USDA FoodData Central (public domain);
 approximate rows are composite dishes estimated from their ingredients.
 Columns: id, category, slots (b,l,d,s or empty = any), suggest (1/0), approx (1/0),
-kcal, protein, carbs, fat, name_en, name_ar, servings ("en|ar|grams;...").
+kcal, protein, carbs, fat, name_en, name_ar, allergens ("milk|gluten"; best effort),
+servings ("en|ar|grams;...").
 """
 import csv
 import json
@@ -18,6 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = ROOT / "Scripts" / "foods" / "foods.csv"
 OUT = ROOT / "Resources" / "Foods" / "foods.json"
 SLOTS = {"b": "breakfast", "l": "lunch", "d": "dinner", "s": "snack"}
+ALLERGENS = {"milk", "egg", "gluten", "peanut", "treeNuts", "sesame", "fish", "shellfish", "soy"}
 CATEGORIES = {"protein", "dairy", "supplements", "grains", "bread", "legumes", "vegetables",
               "fruit", "nuts", "fats", "dishes", "fastfood", "sweets", "beverages"}
 
@@ -47,6 +49,9 @@ def main():
             if not servings:
                 fail(row, "no servings")
             slots = [SLOTS[s.strip()] for s in row["slots"].split(",") if s.strip()]
+            allergens = [a for a in (row.get("allergens") or "").split("|") if a]
+            if not set(allergens) <= ALLERGENS:
+                fail(row, f"unknown allergen in {allergens}")
             foods.append({
                 "id": fid,
                 "category": row["category"],
@@ -56,6 +61,7 @@ def main():
                 "servings": servings,
                 "slots": slots or None,
                 "suggest": row["suggest"] == "1",
+                "allergens": allergens,
                 "approximate": row["approx"] == "1",
                 "source": "Estimate from ingredients" if row["approx"] == "1" else "USDA FoodData Central",
             })

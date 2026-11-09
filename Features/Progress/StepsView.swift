@@ -1,4 +1,5 @@
 import Charts
+import HealthKit
 import SwiftUI
 
 /// "My steps": today vs goal, extra steps from the coach, the last 7 days.
@@ -32,6 +33,8 @@ struct StepsView: View {
                         }
                     } else {
                         today(steps: snapshot.stepsToday ?? 0, goal: snapshot.stepGoal, plan: snapshot.compensation)
+                        energyAndSleep
+                        workouts
                         week(goal: snapshot.stepGoal)
                     }
 
@@ -47,7 +50,7 @@ struct StepsView: View {
                 .padding(16)
             }
             .background(AssistantBackground())
-            .navigationTitle(Text("My steps"))
+            .navigationTitle(Text("Activity"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if showsDone {
@@ -94,6 +97,52 @@ struct StepsView: View {
         }
     }
 
+    /// Active energy today and last night's sleep (SPEC §16).
+    private var energyAndSleep: some View {
+        let today = model.calendar.startOfDay(for: .now)
+        let active = model.activeEnergyByDay[today] ?? 0
+        return HStack(spacing: 12) {
+            GlassCard(padding: 14) {
+                Label("Active calories", systemImage: "flame").font(.caption).foregroundStyle(.secondary)
+                Text("\(active.whole) kcal").font(.title3.weight(.semibold).monospacedDigit())
+            }
+            GlassCard(padding: 14) {
+                Label("Sleep", systemImage: "bed.double").font(.caption).foregroundStyle(.secondary)
+                if let sleep = model.sleepLastNight, sleep > 0 {
+                    Text(Duration.seconds(sleep).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated).locale(L10n.locale)))
+                        .font(.title3.weight(.semibold).monospacedDigit())
+                } else {
+                    Text("—").font(.title3.weight(.semibold))
+                }
+            }
+        }
+    }
+
+    /// Workouts any app (Apple Watch, GymNation, …) saved to Health today.
+    @ViewBuilder
+    private var workouts: some View {
+        GlassCard {
+            Label("Today's workouts", systemImage: "dumbbell").font(.headline)
+            if model.workoutsToday.isEmpty {
+                Text("Workouts saved to Health by your watch or gym app (like GymNation) appear here and count toward today's burn.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+            ForEach(model.workoutsToday) { w in
+                HStack {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(WorkoutText.name(w.activity)).font(.subheadline.weight(.semibold))
+                        Text("\(w.source) · \(Duration.seconds(w.duration).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated).locale(L10n.locale)))")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    if let kcal = w.kcal {
+                        Text("\(kcal.whole) kcal").font(.subheadline.monospacedDigit()).foregroundStyle(Theme.frost)
+                    }
+                }
+            }
+        }
+    }
+
     private func week(goal: Int) -> some View {
         let calendar = model.calendar
         let days: [(Date, Int)] = (0..<7).reversed().compactMap { offset in
@@ -116,6 +165,26 @@ struct StepsView: View {
                 AxisValueLabel(format: .dateTime.weekday(.narrow).locale(L10n.locale))
             } }
             .frame(height: 150)
+        }
+    }
+}
+
+enum WorkoutText {
+    static func name(_ raw: UInt) -> String {
+        switch HKWorkoutActivityType(rawValue: raw) {
+        case .traditionalStrengthTraining: String(localized: "Strength training")
+        case .functionalStrengthTraining: String(localized: "Functional training")
+        case .highIntensityIntervalTraining: String(localized: "HIIT")
+        case .walking: String(localized: "Walking")
+        case .running: String(localized: "Running")
+        case .cycling: String(localized: "Cycling")
+        case .elliptical: String(localized: "Elliptical")
+        case .rowing: String(localized: "Rowing")
+        case .swimming: String(localized: "Swimming")
+        case .crossTraining: String(localized: "Cross training")
+        case .coreTraining: String(localized: "Core training")
+        case .flexibility, .yoga: String(localized: "Flexibility")
+        default: String(localized: "Workout")
         }
     }
 }

@@ -174,6 +174,45 @@ struct NutritionRepository {
         return meal
     }
 
+    /// How often and how recently each food ref was logged in the last `days` days (imports excluded).
+    func usage(days: Int = 30, now: Date = .now) -> (counts: [String: Int], lastUsed: [String: Date]) {
+        let start = calendar.date(byAdding: .day, value: -days, to: now) ?? now
+        var counts: [String: Int] = [:]
+        var last: [String: Date] = [:]
+        for entry in entries(from: start, to: now) where entry.source != .import {
+            guard let ref = entry.foodId else { continue }
+            counts[ref, default: 0] += 1
+            last[ref] = max(last[ref] ?? .distantPast, entry.date)
+        }
+        return (counts, last)
+    }
+
+    /// Past meals (a day's slot with its items), newest first — for "log it again" (SPEC §16).
+    func recentMeals(days: Int = 14, limit: Int = 6, now: Date = .now) -> [(key: RecentMealKey, entries: [FoodLogEntry])] {
+        let today = calendar.startOfDay(for: now)
+        let start = calendar.date(byAdding: .day, value: -days, to: today) ?? today
+        let grouped = Dictionary(grouping: entries(from: start, to: today).filter { $0.source != .import }) {
+            RecentMealKey(day: calendar.startOfDay(for: $0.date), slot: $0.slot)
+        }
+        return grouped
+            .sorted { $0.key.day != $1.key.day ? $0.key.day > $1.key.day : $0.key.slot < $1.key.slot }
+            .prefix(limit)
+            .map { ($0.key, $0.value.sorted { $0.date < $1.date }) }
+    }
+
+    /// Logs copies of `entries` (snapshots) into `slot` at `date`.
+    @discardableResult
+    func relog(_ entries: [FoodLogEntry], slot: MealSlot, date: Date = .now) -> [FoodLogEntry] {
+        entries.map { old in
+            let entry = FoodLogEntry(date: date, slot: slot, foodId: old.foodId, title: old.title, titleAr: old.titleAr,
+                                     servings: old.servings, servingLabel: old.servingLabel,
+                                     servingLabelAr: old.servingLabelAr, source: old.source == .meal ? .meal : .food,
+                                     macros: old.macros)
+            context.insert(entry)
+            return entry
+        }
+    }
+
     /// How often each food/meal ref was logged in the last `days` days, scaled 0…1 by the most frequent.
     func familiarity(days: Int = 30, now: Date = .now) -> [String: Double] {
         let start = calendar.date(byAdding: .day, value: -days, to: now) ?? now

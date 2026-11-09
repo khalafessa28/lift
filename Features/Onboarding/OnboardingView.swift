@@ -6,7 +6,7 @@ struct OnboardingView: View {
     @Environment(AppModel.self) private var model
 
     enum Step: Int, CaseIterable {
-        case welcome, name, sex, age, height, weight, activity, goal, pace, meals, targets, health
+        case welcome, name, sex, age, height, weight, activity, goal, pace, meals, allergies, targets, health
     }
 
     @State private var step: Step = .welcome
@@ -22,6 +22,7 @@ struct OnboardingView: View {
     @State private var mealsPerDay = 2
     @State private var morningHour = 10
     @State private var eveningHour = 18
+    @State private var allergens: Set<Allergen> = []
     @State private var speakingSince = Date.now
     @FocusState private var focusedField: Field?
 
@@ -95,6 +96,7 @@ struct OnboardingView: View {
         case .goal: String(localized: "What's your goal?")
         case .pace: goal == .fatLoss ? String(localized: "How fast do you want to lose?") : String(localized: "How fast do you want to gain?")
         case .meals: String(localized: "How many meals in a normal day?")
+        case .allergies: String(localized: "Any allergies or foods to avoid?")
         case .targets: String(localized: "Your daily targets")
         case .health: String(localized: "Steps from Apple Health")
         }
@@ -109,6 +111,7 @@ struct OnboardingView: View {
         case .goal: String(localized: "Calories follow the goal: a deficit to lose, a surplus to gain, maintenance to hold.")
         case .pace: String(localized: "Every kilo is about 7,700 kcal, so the pace sets the daily deficit. Slower keeps more muscle.")
         case .meals: String(localized: "Suggestions and the day's budget are split across your meals.")
+        case .allergies: String(localized: "I'll never suggest foods with these. You can change it later in Settings.")
         case .targets: String(localized: "You can change them any time in Settings. Once you weigh in regularly, I'll calibrate them to your real results.")
         case .health: String(localized: "Your iPhone already counts your steps. Lift reads them from Health — nothing leaves your device.")
         default: nil
@@ -205,6 +208,8 @@ struct OnboardingView: View {
                     .glassEffect(.regular, in: .rect(cornerRadius: 22))
                 }
             }
+        case .allergies:
+            AllergenChips(selection: $allergens)
         case .targets:
             targetsPreview
         case .health:
@@ -302,6 +307,9 @@ struct OnboardingView: View {
         profile.morningMealHour = morningHour
         profile.eveningMealHour = eveningHour
         profile.reminderHour = max(12, eveningHour - 1)
+        var prefs = profile.preferences
+        prefs.allergens = allergens
+        profile.preferences = prefs
         if let weight, weightIsValid, model.repository.latestWeight() == nil {
             model.repository.logWeight(kg: weight)
         }

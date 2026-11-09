@@ -56,6 +56,12 @@ struct SettingsView: View {
                     Text("The cumulative deficit restarts when the goal or pace changes. Calibration compares what you log with your weight trend, so approximate portions still add up.")
                 }
 
+                Section {
+                    NavigationLink { FoodPreferencesView() } label: {
+                        Label("Food preferences", systemImage: "heart.text.square")
+                    }
+                }
+
                 Section("Meals") {
                     Picker("Meals a day", selection: $profile.mealsPerDay) {
                         Text("Two: morning and maghrib").tag(2)

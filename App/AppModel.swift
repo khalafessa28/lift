@@ -15,6 +15,12 @@ final class AppModel {
     private(set) var snapshot: CoachSnapshot
     private(set) var stepsToday: Int?
     private(set) var dailySteps: [Date: Int] = [:]
+    /// From Health (SPEC §16): active energy per day, today's workouts, last night's sleep,
+    /// and what other apps logged as food today.
+    private(set) var activeEnergyByDay: [Date: Double] = [:]
+    private(set) var workoutsToday: [HealthWorkout] = []
+    private(set) var sleepLastNight: TimeInterval?
+    private(set) var otherAppsToday: Macros?
     /// Bumped on every change so views that fetch on their own can reload.
     private(set) var revision = 0
     var lastError: String?
@@ -36,8 +42,17 @@ final class AppModel {
     /// Pulls steps and weigh-ins from Health (if enabled), then recomputes today.
     func refresh(now: Date = .now) async {
         if profile.healthEnabled, health.isAvailable {
+            if profile.healthPermissionsVersion < HealthService.permissionsVersion {
+                try? await health.requestAuthorization()
+                profile.healthPermissionsVersion = HealthService.permissionsVersion
+                save()
+            }
             stepsToday = try? await health.steps(on: now, calendar: calendar)
             dailySteps = (try? await health.dailySteps(days: 60, endingOn: now, calendar: calendar)) ?? [:]
+            activeEnergyByDay = (try? await health.dailyActiveEnergy(days: 60, endingOn: now, calendar: calendar)) ?? [:]
+            workoutsToday = (try? await health.workouts(on: now, calendar: calendar)) ?? []
+            sleepLastNight = try? await health.sleepLastNight(now: now)
+            otherAppsToday = try? await health.dietaryFromOtherApps(on: now, calendar: calendar)
             if let since = calendar.date(byAdding: .day, value: -90, to: now),
                let samples = try? await health.bodyMass(since: since),
                HealthSync.importWeights(samples, into: repository) > 0 {
@@ -49,7 +64,7 @@ final class AppModel {
     }
 
     func recompute(now: Date = .now) {
-        snapshot = coach.snapshot(now: now, stepsToday: stepsToday, dailySteps: dailySteps)
+        snapshot = coach.snapshot(now: now, stepsToday: stepsToday, dailySteps: dailySteps, dailyActive: activeEnergyByDay)
         revision += 1
     }
 
@@ -92,6 +107,7 @@ final class AppModel {
         do {
             try await health.requestAuthorization()
             profile.healthEnabled = true
+            profile.healthPermissionsVersion = HealthService.permissionsVersion
             save()
         } catch {
             lastError = error.localizedDescription
@@ -107,6 +123,38 @@ final class AppModel {
         }
         save()
         await refreshReminder()
+    }
+
+    /// Logs what other apps saved to Health today as one quick entry, so nothing is counted twice.
+    func importOtherAppsToday() {
+        guard let m = otherAppsToday, m.kcal > 0 else { return }
+        repository.quickAdd(title: String(localized: "From other apps (Health)"), protein: m.protein, carbs: m.carbs,
+                            fat: m.fat, kcal: m.kcal, slot: snapshot.slot)
+        otherAppsToday = nil
+        didChange()
+    }
+
+    // MARK: Preferences (SPEC §16)
+
+    func toggleFavorite(_ ref: String) {
+        var prefs = profile.preferences
+        if prefs.favorites.contains(ref) { prefs.favorites.remove(ref) } else { prefs.favorites.insert(ref) }
+        profile.preferences = prefs
+        didChange()
+    }
+
+    func setDisliked(_ ref: String, _ disliked: Bool) {
+        var prefs = profile.preferences
+        if disliked { prefs.disliked.insert(ref); prefs.favorites.remove(ref) } else { prefs.disliked.remove(ref) }
+        profile.preferences = prefs
+        didChange()
+    }
+
+    func setAllergen(_ allergen: Allergen, _ avoid: Bool) {
+        var prefs = profile.preferences
+        if avoid { prefs.allergens.insert(allergen) } else { prefs.allergens.remove(allergen) }
+        profile.preferences = prefs
+        didChange()
     }
 
     func delete(_ entry: FoodLogEntry) {
