@@ -442,6 +442,48 @@ factor = adaptive ÷ formula TDEE, clamped to 0.6–1.25. When calibration is on
 BMR floor and burn are multiplied by the factor (protein and fat stay in grams; carbs absorb the
 change). The UI shows the factor ("logs ≈ 82 % of the formula") or what data is still needed.
 
+## 16. Faster logging, preferences & Health sources (step 1, phase 1)
+
+### 16.1 Logging
+- **Quick picks**: favourites first, then the foods logged most in the last 30 days (ties: most
+  recent), up to 8. Imported day totals never count.
+- **Log a past meal again**: the last 6 meals (a day's slot with its items, last 14 days, today
+  excluded) — one tap copies the snapshots into the chosen slot.
+- **Meal tray**: foods are added to a tray (serving chips, quick amounts ×0.5 / 1 / 1.5 / 2 / 3, fine
+  stepper) and logged together; "Log now" logs the tray with the current item. Swipe a row to add it
+  straight to the tray or to favourite it.
+
+### 16.2 Preferences
+- Allergens: milk, egg, gluten, peanut, tree nuts, sesame, fish, shellfish, soy. Bundled foods carry
+  best-effort tags (`allergens` column in `foods.csv`); the UI always says to check the label.
+- Foods with an avoided allergen and **hidden** foods are never suggested; logging them shows a warning.
+  **Favourites** count as fully familiar in suggestion scoring and pin to quick picks.
+- Asked during onboarding (allergies), edited in Settings → Food preferences; long-press a suggestion
+  to hide it.
+
+### 16.3 Health sources (read only, opt-in)
+- Active energy per day — first choice for daily burn: BMR × 1.1 + active (§15.2).
+- Workouts from any app (Apple Watch, GymNation …) shown on the Activity tab.
+- Last night's sleep (the source with the most sleep, never summed across sources).
+- Food other apps saved to Health today, with a one-tap "add to my log" (this app's own samples
+  excluded) so nothing is counted twice.
+- When the read set grows, existing users are asked again once (`healthPermissionsVersion`).
+
+## 17. Step 2 — assistant intelligence (planned)
+- **On-device first**: Apple's FoundationModels framework (no network, Apple-only). Arabic is not yet
+  supported by Apple Intelligence, so Arabic input/output goes through Apple's on-device Translation
+  framework (ar ↔ en) around the model until Apple adds Arabic; a cloud model is a later, opt-in
+  decision that would change the no-network rule.
+- **Meal understanding**: free text ("two eggs and half a plate of kabsa") → structured items mapped
+  to library foods and portions via tool calling into the existing library/engine (the model never
+  invents nutrition numbers; values come from `foods.json`).
+- **Knowledge library**: bundled, curated articles and a glossary written for this app, each citing
+  trusted sources (WHO, Saudi MOH / SFDA guidance, NIH ODS, USDA Dietary Guidelines, ISSN position
+  stands). Used both as in-app guidance content and as retrieved context for answers. Answers must
+  cite the article they used and carry the not-medical-advice note.
+- **Goal-based suggestions and meal assessment** (deferred from step 1): "protein-rich breakfast from
+  my usual foods", lighter alternatives, a per-meal score and how it fits the day.
+
 ## 14. Assistant home & look
 
 Visual reference: the owner's `Design /` folder (prompt + reference image). Dark-first:

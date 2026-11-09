@@ -44,6 +44,18 @@ enum DemoData {
                 repo.logLibraryFood(egg, serving: egg.servings[1], quantity: 1, slot: .breakfast, date: morning)
             }
         }
+
+        // Yesterday's maghrib meal (for "log a past meal again") and a favourite.
+        if let yesterday = cal.date(byAdding: .day, value: -1, to: now),
+           let maghrib = cal.date(bySettingHour: 18, minute: 30, second: 0, of: yesterday),
+           let plate = library.food(id: "rice-chicken-plate"), let laban = library.food(id: "laban-drink") {
+            repo.logLibraryFood(plate, serving: plate.defaultServing, quantity: 1, slot: .dinner, date: maghrib)
+            repo.logLibraryFood(laban, serving: laban.defaultServing, quantity: 1, slot: .dinner, date: maghrib)
+        }
+        var prefs = profile.preferences
+        prefs.favorites = ["lib:protein-milk"]
+        prefs.allergens = [.shellfish]
+        profile.preferences = prefs
         try? repo.context.save()
     }
 }

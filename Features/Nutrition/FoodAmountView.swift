@@ -56,20 +56,25 @@ struct FoodAmountView: View {
                     }
 
                     GlassCard { MacroSummary(macros: item.macros) }
-
-                    VStack(spacing: 10) {
-                        Button { onAdd(item, false); dismiss() } label: {
-                            Label("Add to meal", systemImage: "plus").frame(maxWidth: .infinity).padding(.vertical, 4)
-                        }
-                        .buttonStyle(GradientButtonStyle())
-                        Button { onAdd(item, true); dismiss() } label: {
-                            Text("Log now in \(String(localized: slot.title(in: model.profile.mealPattern)))")
-                                .frame(maxWidth: .infinity).padding(.vertical, 6)
-                        }
-                        .buttonStyle(.glass)
-                    }
                 }
                 .padding(20)
+            }
+            .safeAreaInset(edge: .bottom) {
+                // Always visible, even in the half-height sheet.
+                HStack(spacing: 10) {
+                    Button { onAdd(item, true); dismiss() } label: {
+                        Text("Log now in \(String(localized: slot.title(in: model.profile.mealPattern)))")
+                            .font(.subheadline).frame(maxWidth: .infinity).padding(.vertical, 6)
+                    }
+                    .buttonStyle(.glass)
+                    Button { onAdd(item, false); dismiss() } label: {
+                        Label("Add to meal", systemImage: "plus").frame(maxWidth: .infinity).padding(.vertical, 2)
+                    }
+                    .buttonStyle(GradientButtonStyle())
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+                .background(.bar)
             }
             .navigationTitle(Text(item.title))
             .navigationBarTitleDisplayMode(.inline)
