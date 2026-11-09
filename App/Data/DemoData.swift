@@ -25,8 +25,8 @@ enum DemoData {
         }
         repo.logWaist(cm: 94, date: now)
 
-        // A week like the owner's log: protein short, fat high at the weekend.
-        for back in 1...7 {
+        // Four weeks like the owner's log: protein short, fat high at the weekend, a few days unlogged.
+        for back in 1...26 where back % 9 != 4 {
             guard let d = cal.date(byAdding: .day, value: -back, to: now),
                   let noon = cal.date(bySettingHour: 13, minute: 0, second: 0, of: d) else { continue }
             let weekend = [6, 7].contains(cal.component(.weekday, from: d))
@@ -45,7 +45,7 @@ enum DemoData {
             }
         }
 
-        // Yesterday's maghrib meal (for "log a past meal again") and a favourite.
+        // Yesterday's dinner (for "log a past meal again") and a favourite.
         if let yesterday = cal.date(byAdding: .day, value: -1, to: now),
            let maghrib = cal.date(bySettingHour: 18, minute: 30, second: 0, of: yesterday),
            let plate = library.food(id: "rice-chicken-plate"), let laban = library.food(id: "laban-drink") {

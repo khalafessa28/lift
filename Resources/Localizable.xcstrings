@@ -181,6 +181,16 @@
         }
       }
     },
+    "%@ kcal a day · days counted: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ سعرة يومياً · الأيام المحتسبة: %2$@"
+          }
+        }
+      }
+    },
     "%@ kcal left today.": {
       "localizations": {
         "ar": {
@@ -257,6 +267,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ كغ أسبوعياً، أي %2$@ سعرة يومياً"
+          }
+        }
+      }
+    },
+    "%@ of %@ kcal a day · days counted: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ من %2$@ سعرة يومياً · الأيام المحتسبة: %3$@"
           }
         }
       }
@@ -471,16 +491,6 @@
         }
       }
     },
-    "Add to %@": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إضافة إلى %@"
-          }
-        }
-      }
-    },
     "Add to favorites": {
       "localizations": {
         "ar": {
@@ -601,22 +611,12 @@
         }
       }
     },
-    "Automatic: all meals logged": {
+    "Automatic: at least half the target logged": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تلقائي: سُجّلت كل الوجبات"
-          }
-        }
-      }
-    },
-    "Automatic: both meals logged": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تلقائي: سُجّلت الوجبتان"
+            "value": "تلقائي: تسجيل نصف الهدف على الأقل"
           }
         }
       }
@@ -637,6 +637,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "توازن هذا الأسبوع"
+          }
+        }
+      }
+    },
+    "Beyond plan": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أسرع من الخطة"
           }
         }
       }
@@ -861,6 +871,16 @@
         }
       }
     },
+    "Close to plan": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قريب من الخطة"
+          }
+        }
+      }
+    },
     "Close to zero means your weight holds.": {
       "localizations": {
         "ar": {
@@ -887,6 +907,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "الألوان"
+          }
+        }
+      }
+    },
+    "Commitment": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الالتزام"
           }
         }
       }
@@ -1237,6 +1267,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "تصدير نسخة احتياطية"
+          }
+        }
+      }
+    },
+    "Faster than planned — keep protein high to protect muscle.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أسرع من المخطط — الحفاظ على بروتين مرتفع يحمي العضل."
           }
         }
       }
@@ -1681,16 +1721,6 @@
         }
       }
     },
-    "How many meals in a normal day?": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "كم وجبة في اليوم العادي؟"
-          }
-        }
-      }
-    },
     "How tall are you?": {
       "localizations": {
         "ar": {
@@ -1781,6 +1811,16 @@
         }
       }
     },
+    "Judged on the average of complete days, so one heavy day doesn't break the week.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحكم على متوسط الأيام المكتملة، فيوم ثقيل واحد لا يُفسد الأسبوع."
+          }
+        }
+      }
+    },
     "Keep the remaining meals lean — about %@ kcal left, with little fat.": {
       "localizations": {
         "ar": {
@@ -1807,6 +1847,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "يبقيك تحت هدف الدهون"
+          }
+        }
+      }
+    },
+    "Last %@ days": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر %@ يوماً"
           }
         }
       }
@@ -1921,6 +1971,16 @@
         }
       }
     },
+    "Log anything still missing so the weekly balance stays accurate.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل ما تبقّى يُبقي رصيد الأسبوع دقيقاً."
+          }
+        }
+      }
+    },
     "Log at least 3 days to see patterns.": {
       "localizations": {
         "ar": {
@@ -1957,26 +2017,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "تسجيل الآن في %@"
-          }
-        }
-      }
-    },
-    "Log the maghrib meal so the cumulative deficit stays accurate.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تسجيل وجبة المغرب يحافظ على دقة العجز التراكمي."
-          }
-        }
-      }
-    },
-    "Log the rest of today's meals so the cumulative deficit stays accurate.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تسجيل بقية وجبات اليوم يحافظ على دقة العجز التراكمي."
           }
         }
       }
@@ -2041,16 +2081,6 @@
         }
       }
     },
-    "Maghrib meal": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "وجبة المغرب"
-          }
-        }
-      }
-    },
     "Maintain weight": {
       "localizations": {
         "ar": {
@@ -2101,26 +2131,6 @@
         }
       }
     },
-    "Meals": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الوجبات"
-          }
-        }
-      }
-    },
-    "Meals a day": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عدد الوجبات يومياً"
-          }
-        }
-      }
-    },
     "Moderately active": {
       "localizations": {
         "ar": {
@@ -2141,12 +2151,12 @@
         }
       }
     },
-    "Morning meal": {
+    "More surplus than planned — the extra tends to go to fat.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "وجبة الصباح"
+            "value": "فائض أكبر من المخطط — الزيادة تذهب غالباً إلى الدهون."
           }
         }
       }
@@ -2187,16 +2197,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "نتائجي"
-          }
-        }
-      }
-    },
-    "My steps": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "خطواتي"
           }
         }
       }
@@ -2247,6 +2247,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "اليوم التالي"
+          }
+        }
+      }
+    },
+    "No complete days yet": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا أيام مكتملة بعد"
           }
         }
       }
@@ -2311,12 +2321,32 @@
         }
       }
     },
+    "Off plan": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بعيد عن الخطة"
+          }
+        }
+      }
+    },
     "Offline voice input isn't available for this language on this iPhone yet. Type instead.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "الإدخال الصوتي دون إنترنت غير متاح لهذه اللغة على هذا الآيفون بعد. يمكن الكتابة بدلاً منه."
+          }
+        }
+      }
+    },
+    "On plan": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "على الخطة"
           }
         }
       }
@@ -3051,16 +3081,6 @@
         }
       }
     },
-    "Suggestions and the day's budget are split across your meals.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تُقسّم المقترحات وميزانية اليوم على وجباتك."
-          }
-        }
-      }
-    },
     "Surplus of %@ kcal a day to gain about %@ kg a week": {
       "localizations": {
         "ar": {
@@ -3211,16 +3231,6 @@
         }
       }
     },
-    "The maghrib meal can close most of it — suggestions are below.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "وجبة المغرب تستطيع تغطية معظمها، والاقتراحات بالأسفل."
-          }
-        }
-      }
-    },
     "The microphone couldn't start. Try again.": {
       "localizations": {
         "ar": {
@@ -3271,32 +3281,22 @@
         }
       }
     },
+    "This week": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا الأسبوع"
+          }
+        }
+      }
+    },
     "This week's plan is reached.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "تحققت خطة هذا الأسبوع."
-          }
-        }
-      }
-    },
-    "Three meals: breakfast, lunch and dinner": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ثلاث وجبات: فطور وغداء وعشاء"
-          }
-        }
-      }
-    },
-    "Three: breakfast, lunch, dinner": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ثلاث: فطور، غداء، عشاء"
           }
         }
       }
@@ -3321,22 +3321,12 @@
         }
       }
     },
-    "Today counts once all meals are logged.": {
+    "Today counts once at least half your target is logged, or once you confirm it.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يُحتسب اليوم بعد تسجيل كل الوجبات."
-          }
-        }
-      }
-    },
-    "Today counts once both meals are logged.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يُحتسب اليوم بعد تسجيل الوجبتين."
+            "value": "يُحتسب اليوم عند تسجيل نصف الهدف على الأقل، أو عند تأكيده."
           }
         }
       }
@@ -3371,32 +3361,22 @@
         }
       }
     },
+    "Too few days": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أيام غير كافية"
+          }
+        }
+      }
+    },
     "Tree nuts": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "المكسرات"
-          }
-        }
-      }
-    },
-    "Two meals: morning and maghrib": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "وجبتان: الصباح والمغرب"
-          }
-        }
-      }
-    },
-    "Two: morning and maghrib": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "وجبتان: الصباح والمغرب"
           }
         }
       }
@@ -3497,6 +3477,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "مشي"
+          }
+        }
+      }
+    },
+    "Week of %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أسبوع %@"
           }
         }
       }
@@ -3711,16 +3701,6 @@
         }
       }
     },
-    "Your morning meal is a good start — suggestions are below.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "وجبة الصباح بداية جيدة، والاقتراحات بالأسفل."
-          }
-        }
-      }
-    },
     "Your name": {
       "localizations": {
         "ar": {
@@ -3877,6 +3857,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "—"
+          }
+        }
+      }
+    },
+    "≈ %@ kg from the logged balance": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ %@ كغ حسب الرصيد المسجّل"
           }
         }
       }

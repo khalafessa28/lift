@@ -128,19 +128,21 @@ struct NutritionRepository {
         }
     }
 
-    func isComplete(entries: [FoodLogEntry], on day: Date, pattern: MealPattern) -> Bool {
-        DayCompleteness.isComplete(loggedSlots: Set(entries.map(\.slot)), pattern: pattern,
+    /// Counts once half the calorie target is logged, or the day holds an imported total, or the
+    /// owner confirmed it (SPEC §15.2).
+    func isComplete(entries: [FoodLogEntry], on day: Date, targetKcal: Double) -> Bool {
+        DayCompleteness.isComplete(intakeKcal: entries.map(\.kcal).reduce(0, +), targetKcal: targetKcal,
                                    hasDayTotal: entries.contains { $0.source == .import },
                                    override: completionOverride(on: day)?.complete)
     }
 
     /// Complete logged days in the `days` days ending on `endDay`, oldest first.
-    func completeDayRecords(days: Int, endingOn endDay: Date, pattern: MealPattern) -> [DayRecord] {
+    func completeDayRecords(days: Int, endingOn endDay: Date, targetKcal: Double) -> [DayRecord] {
         let end = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: endDay)) ?? endDay
         let start = calendar.date(byAdding: .day, value: -days, to: end) ?? end
         let grouped = Dictionary(grouping: entries(from: start, to: end)) { calendar.startOfDay(for: $0.date) }
         return grouped
-            .filter { isComplete(entries: $0.value, on: $0.key, pattern: pattern) }
+            .filter { isComplete(entries: $0.value, on: $0.key, targetKcal: targetKcal) }
             .map { DayRecord(date: $0.key, eaten: $0.value.map(\.macros).sum()) }
             .sorted { $0.date < $1.date }
     }

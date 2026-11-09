@@ -1,12 +1,12 @@
 import SwiftUI
 
-/// First run: the assistant asks one thing at a time — including the goal, its pace and the meal
-/// pattern — then shows the daily targets with their reasons (SPEC §4, §12, §15).
+/// First run: the assistant asks one thing at a time — including the goal and its pace — then shows
+/// the daily targets with their reasons (SPEC §4, §15). Meals are logged freely, so nothing is asked about them.
 struct OnboardingView: View {
     @Environment(AppModel.self) private var model
 
     enum Step: Int, CaseIterable {
-        case welcome, name, sex, age, height, weight, activity, goal, pace, meals, allergies, targets, health
+        case welcome, name, sex, age, height, weight, activity, goal, pace, allergies, targets, health
     }
 
     @State private var step: Step = .welcome
@@ -19,9 +19,6 @@ struct OnboardingView: View {
     @State private var goal: NutritionGoal = .fatLoss
     @State private var pace = 0.5
     @State private var targetWeight: Double?
-    @State private var mealsPerDay = 2
-    @State private var morningHour = 10
-    @State private var eveningHour = 18
     @State private var allergens: Set<Allergen> = []
     @State private var speakingSince = Date.now
     @FocusState private var focusedField: Field?
@@ -95,7 +92,6 @@ struct OnboardingView: View {
         case .activity: String(localized: "How active is a normal day?")
         case .goal: String(localized: "What's your goal?")
         case .pace: goal == .fatLoss ? String(localized: "How fast do you want to lose?") : String(localized: "How fast do you want to gain?")
-        case .meals: String(localized: "How many meals in a normal day?")
         case .allergies: String(localized: "Any allergies or foods to avoid?")
         case .targets: String(localized: "Your daily targets")
         case .health: String(localized: "Steps from Apple Health")
@@ -110,7 +106,6 @@ struct OnboardingView: View {
         case .activity: String(localized: "Not counting the gym — that comes later.")
         case .goal: String(localized: "Calories follow the goal: a deficit to lose, a surplus to gain, maintenance to hold.")
         case .pace: String(localized: "Every kilo is about 7,700 kcal, so the pace sets the daily deficit. Slower keeps more muscle.")
-        case .meals: String(localized: "Suggestions and the day's budget are split across your meals.")
         case .allergies: String(localized: "I'll never suggest foods with these. You can change it later in Settings.")
         case .targets: String(localized: "You can change them any time in Settings. Once you weigh in regularly, I'll calibrate them to your real results.")
         case .health: String(localized: "Your iPhone already counts your steps. Lift reads them from Health — nothing leaves your device.")
@@ -195,19 +190,6 @@ struct OnboardingView: View {
                 .padding(16)
                 .glassEffect(.regular, in: .rect(cornerRadius: 22))
             }
-        case .meals:
-            VStack(spacing: 10) {
-                ChoiceButton(title: "Two meals: morning and maghrib", selected: mealsPerDay == 2) { mealsPerDay = 2 }
-                ChoiceButton(title: "Three meals: breakfast, lunch and dinner", selected: mealsPerDay == 3) { mealsPerDay = 3 }
-                if mealsPerDay == 2 {
-                    VStack(spacing: 6) {
-                        HourPicker(title: "Morning meal", hour: $morningHour, range: 5...13)
-                        HourPicker(title: "Maghrib meal", hour: $eveningHour, range: 15...22)
-                    }
-                    .padding(16)
-                    .glassEffect(.regular, in: .rect(cornerRadius: 22))
-                }
-            }
         case .allergies:
             AllergenChips(selection: $allergens)
         case .targets:
@@ -280,7 +262,7 @@ struct OnboardingView: View {
             finish()
             return
         }
-        if following == .pace, !goal.usesPace { following = .meals }
+        if following == .pace, !goal.usesPace { following = .allergies }
         step = following
     }
 
@@ -303,10 +285,6 @@ struct OnboardingView: View {
         profile.weeklyRateKg = pace
         profile.targetWeightKg = validTargetWeight
         profile.goalStartDate = .now
-        profile.mealsPerDay = mealsPerDay
-        profile.morningMealHour = morningHour
-        profile.eveningMealHour = eveningHour
-        profile.reminderHour = max(12, eveningHour - 1)
         var prefs = profile.preferences
         prefs.allergens = allergens
         profile.preferences = prefs
@@ -346,33 +324,5 @@ struct ChoiceButton: View {
         .overlay {
             if selected { RoundedRectangle(cornerRadius: 22).stroke(Theme.aqua, lineWidth: 1.5) }
         }
-    }
-}
-
-/// "Morning meal  10:00" with a menu of hours.
-struct HourPicker: View {
-    var title: LocalizedStringResource
-    @Binding var hour: Int
-    var range: ClosedRange<Int>
-
-    var body: some View {
-        HStack {
-            Text(title)
-            Spacer()
-            Picker(selection: $hour) {
-                ForEach(Array(range), id: \.self) { h in
-                    Text(Self.label(h)).tag(h)
-                }
-            } label: {
-                Text(title)
-            }
-            .pickerStyle(.menu)
-            .labelsHidden()
-        }
-    }
-
-    static func label(_ hour: Int) -> String {
-        let date = Calendar.current.date(bySettingHour: hour, minute: 0, second: 0, of: .now) ?? .now
-        return date.formatted(.dateTime.hour().minute().locale(L10n.locale))
     }
 }

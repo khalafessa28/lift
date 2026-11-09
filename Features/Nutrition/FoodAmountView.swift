@@ -63,7 +63,7 @@ struct FoodAmountView: View {
                 // Always visible, even in the half-height sheet.
                 HStack(spacing: 10) {
                     Button { onAdd(item, true); dismiss() } label: {
-                        Text("Log now in \(String(localized: slot.title(in: model.profile.mealPattern)))")
+                        Text("Log now in \(String(localized: slot.title))")
                             .font(.subheadline).frame(maxWidth: .infinity).padding(.vertical, 6)
                     }
                     .buttonStyle(.glass)

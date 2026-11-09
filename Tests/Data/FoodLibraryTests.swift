@@ -53,8 +53,8 @@ struct FoodLibraryTests {
     }
 }
 
-@Suite("MealClock")
-struct MealClockTests {
+@Suite("MealTime — SPEC §12")
+struct MealTimeTests {
     let utc: Calendar = {
         var c = Calendar(identifier: .gregorian)
         c.timeZone = TimeZone(identifier: "UTC")!
@@ -65,19 +65,20 @@ struct MealClockTests {
         utc.date(from: DateComponents(year: 2026, month: 11, day: 8, hour: hour))!
     }
 
-    @Test func morningHasAllMealsLeft() {
-        #expect(MealClock.mealsLeft(loggedSlots: [], now: at(8), calendar: utc) == [.breakfast, .lunch, .dinner])
-        #expect(MealClock.currentSlot(loggedSlots: [], now: at(8), calendar: utc) == .breakfast)
+    @Test(arguments: [(3, MealSlot.snack), (4, .breakfast), (10, .breakfast), (11, .lunch), (15, .lunch),
+                      (16, .dinner), (21, .dinner), (22, .snack), (23, .snack)])
+    func defaultSlotFollowsTheClock(hour: Int, slot: MealSlot) {
+        #expect(MealTime.defaultSlot(at: at(hour), calendar: utc) == slot)
     }
 
-    @Test func loggedAndPassedMealsDropOut() {
-        #expect(MealClock.mealsLeft(loggedSlots: [.breakfast], now: at(9), calendar: utc) == [.lunch, .dinner])
-        #expect(MealClock.mealsLeft(loggedSlots: [], now: at(13), calendar: utc) == [.lunch, .dinner])
-        #expect(MealClock.currentSlot(loggedSlots: [.lunch], now: at(13), calendar: utc) == .dinner)
+    @Test func occasionsLeftShrinkThroughTheDay() {
+        #expect(MealTime.occasionsLeft(now: at(9), calendar: utc) == 2)
+        #expect(MealTime.occasionsLeft(now: at(14), calendar: utc) == 1)
+        #expect(MealTime.occasionsLeft(now: at(22), calendar: utc) == 0)
     }
 
-    @Test func lateEveningIsSnackTime() {
-        #expect(MealClock.mealsLeft(loggedSlots: [], now: at(23), calendar: utc).isEmpty)
-        #expect(MealClock.currentSlot(loggedSlots: [], now: at(23), calendar: utc) == .snack)
+    @Test func perSittingProtein() {
+        #expect(MealTime.perSittingProtein(weightKg: 86) == 47)
+        #expect(MealTime.perSittingProtein(weightKg: 45) == 30)
     }
 }

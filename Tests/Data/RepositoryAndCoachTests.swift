@@ -100,9 +100,9 @@ struct RepositoryAndCoachTests {
         let s = coach.snapshot(now: at(day: 8, hour: 12), stepsToday: 3000)
 
         #expect(s.targets?.macros.protein == 170)          // 2.0 g/kg × 85 (age 30 in 2026)
-        // Default pattern: two meals (morning + maghrib) — the maghrib meal is next.
-        #expect(s.slot == .dinner)
-        #expect(s.mealsLeft == [.dinner])
+        // At noon the default category is lunch, with one main meal left after it.
+        #expect(s.slot == .lunch)
+        #expect(s.mealsLeft == 1)
         #expect(s.suggestions.count == 4)
         // Lean, protein-dense suggestions first.
         #expect(s.suggestions.allSatisfy { 4 * $0.macros.protein / $0.macros.kcal >= 0.3 })
@@ -149,7 +149,7 @@ struct RepositoryAndCoachTests {
         p.goal = .fatLoss
         p.weeklyRateKg = 0.5
         p.goalStartDate = at(day: 1, hour: 0)
-        // Nov 2–7: two meals each (complete), 1,000 kcal under a 2,836 TDEE. Nov 8 morning: one meal (incomplete).
+        // Nov 2–7: 1,836 kcal a day (complete), 1,000 under a 2,836 TDEE. Nov 8: 900 kcal, under half the target.
         for d in 2...7 {
             repo.quickAdd(title: "Morning", protein: 60, carbs: 120, fat: 40, kcal: 1000, slot: .breakfast, date: at(day: d, hour: 10))
             repo.quickAdd(title: "Maghrib", protein: 60, carbs: 120, fat: 40, kcal: 836, slot: .dinner, date: at(day: d, hour: 18))

@@ -35,11 +35,13 @@ struct MealSuggestion: Equatable, Sendable {
 enum MealSuggester {
     static let multipliers: [Double] = [1, 1.5, 2]
 
+    /// `perSittingProtein` caps the protein one suggestion is expected to fill (SPEC §11.3, §12).
     static func suggest(remaining: Macros, candidates: [FoodCandidate], slot: MealSlot? = nil,
-                        mealsLeft: Int = 1, limit: Int = 3) -> [MealSuggestion] {
+                        mealsLeft: Int = 1, perSittingProtein: Double? = nil, limit: Int = 3) -> [MealSuggestion] {
         let meals = Double(max(1, mealsLeft))
-        let budget = Macros(kcal: max(0, remaining.kcal), protein: max(0, remaining.protein),
+        var budget = Macros(kcal: max(0, remaining.kcal), protein: max(0, remaining.protein),
                             carbs: max(0, remaining.carbs), fat: max(0, remaining.fat)) / meals
+        if let cap = perSittingProtein { budget.protein = min(budget.protein, cap) }
 
         let best = candidates.compactMap { c -> MealSuggestion? in
             if let slot, let slots = c.slots, !slots.contains(slot) { return nil }

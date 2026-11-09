@@ -21,8 +21,7 @@ struct WeekBudgetCard: View {
                             .font(.footnote).foregroundStyle(Theme.frost)
                     }
                     if !snapshot.dayComplete {
-                        Text(snapshot.pattern.isTwoMeals ? "Today counts once both meals are logged."
-                                                         : "Today counts once all meals are logged.")
+                        Text("Today counts once at least half your target is logged, or once you confirm it.")
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     CalibrationLine(status: snapshot.calibration)
@@ -130,5 +129,98 @@ struct GoalProgressCard: View {
                 CalibrationLine(status: snapshot.calibration)
             }
         }
+    }
+}
+
+/// Weekly and monthly commitment (SPEC §15.2): the last four weeks and the last 30 days, each judged on
+/// the average of complete days — one heavy day doesn't break a week.
+struct AdherenceCard: View {
+    var snapshot: CoachSnapshot
+
+    var body: some View {
+        if let targets = snapshot.targets, !snapshot.recentWeeks.isEmpty {
+            let planned = targets.plannedDailyDeficit
+            GlassCard {
+                Label { Text("Commitment") } icon: { Image(systemName: "calendar.badge.checkmark") }
+                    .font(.headline)
+                ForEach(Array(snapshot.recentWeeks.enumerated().reversed()), id: \.element.weekStart) { index, week in
+                    let isCurrent = index == snapshot.recentWeeks.count - 1
+                    row(title: isCurrent ? String(localized: "This week")
+                                         : String(localized: "Week of \(week.weekStart.formatted(.dateTime.day().month().locale(L10n.locale)))"),
+                        average: week.averageDaily, days: week.countedDays, planned: planned,
+                        verdict: Adherence.verdict(averageDaily: week.averageDaily, plannedDailyDeficit: planned,
+                                                   countedDays: week.countedDays))
+                }
+                if let month = snapshot.month {
+                    Divider().overlay(.white.opacity(0.1))
+                    row(title: String(localized: "Last \(30.text) days"), average: month.averageDaily, days: month.countedDays,
+                        planned: planned,
+                        verdict: Adherence.verdict(averageDaily: month.averageDaily, plannedDailyDeficit: planned,
+                                                   countedDays: month.countedDays, minimumDays: Adherence.minimumMonthDays))
+                    if month.countedDays > 0, snapshot.goal != .maintain {
+                        Text("≈ \(month.expectedKgChange.signed(2)) kg from the logged balance")
+                            .font(.footnote).foregroundStyle(Theme.frost)
+                    }
+                }
+                if beyondPlanAnywhere(planned: planned) {
+                    Text(snapshot.goal == .muscleGain
+                         ? "More surplus than planned — the extra tends to go to fat."
+                         : "Faster than planned — keep protein high to protect muscle.")
+                        .font(.footnote).foregroundStyle(Theme.amber)
+                }
+                Text("Judged on the average of complete days, so one heavy day doesn't break the week.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    /// Deficits read positive for loss, surpluses positive for gain.
+    private var sign: Double { snapshot.goal == .muscleGain ? -1 : 1 }
+
+    private func beyondPlanAnywhere(planned: Double) -> Bool {
+        let week = snapshot.recentWeeks.last
+        return Adherence.verdict(averageDaily: week?.averageDaily, plannedDailyDeficit: planned,
+                                 countedDays: week?.countedDays ?? 0) == .beyondPlan
+            || Adherence.verdict(averageDaily: snapshot.month?.averageDaily, plannedDailyDeficit: planned,
+                                 countedDays: snapshot.month?.countedDays ?? 0,
+                                 minimumDays: Adherence.minimumMonthDays) == .beyondPlan
+    }
+
+    @ViewBuilder
+    private func row(title: String, average: Double?, days: Int, planned: Double, verdict: AdherenceVerdict) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text(title).font(.subheadline.weight(.semibold))
+                Spacer()
+                Pill(text: AdherenceText.title(verdict), symbol: AdherenceText.symbol(verdict),
+                     tint: AdherenceText.tint(verdict))
+            }
+            if let average {
+                if snapshot.goal == .maintain {
+                    Text("\(average.signed(0)) kcal a day · days counted: \(days.text)")
+                        .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                } else {
+                    let done = average * sign
+                    let goal = abs(planned)
+                    GeometryReader { geo in
+                        ZStack(alignment: .leading) {
+                            Capsule().fill(.white.opacity(0.08))
+                            Capsule().fill(AdherenceText.tint(verdict).opacity(0.85))
+                                .frame(width: max(6, geo.size.width / 1.5 * min(1.5, max(0, goal > 0 ? done / goal : 0))))
+                            // The plan line, at two thirds of the bar (the bar runs to 150%).
+                            Rectangle().fill(.white.opacity(0.7))
+                                .frame(width: 2)
+                                .padding(.leading, geo.size.width / 1.5 - 1)
+                        }
+                    }
+                    .frame(height: 8)
+                    Text("\(done < 0 ? done.signed(0) : done.whole) of \(goal.whole) kcal a day · days counted: \(days.text)")
+                        .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                }
+            } else {
+                Text("No complete days yet").font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 }

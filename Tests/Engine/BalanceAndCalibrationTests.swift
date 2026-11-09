@@ -95,8 +95,8 @@ struct EnergyBalanceTests {
     }
 }
 
-@Suite("GoalPlan, meal pattern, completeness")
-struct GoalAndPatternTests {
+@Suite("GoalPlan, completeness, weekly history")
+struct GoalAndCompletenessTests {
     @Test func weeksAndDateToTarget() {
         #expect(GoalPlan.weeksToTarget(currentKg: 90, targetKg: 85, weeklyChangeKg: -0.5) == 10)
         #expect(GoalPlan.weeksToTarget(currentKg: 90, targetKg: 95, weeklyChangeKg: -0.5) == nil)   // wrong way
@@ -106,17 +106,6 @@ struct GoalAndPatternTests {
                 == day(70))
     }
 
-    @Test func twoMealPatternMorningAndMaghrib() {
-        let p = MealPattern.twoMeals                 // morning 10:00, maghrib 18:00
-        #expect(p.mainSlots == [.breakfast, .dinner])
-        #expect(MealClock.mealsLeft(loggedSlots: [], now: day(0, hour: 8), pattern: p, calendar: utc) == [.breakfast, .dinner])
-        #expect(MealClock.mealsLeft(loggedSlots: [.breakfast], now: day(0, hour: 11), pattern: p, calendar: utc) == [.dinner])
-        // Morning meal skipped and its window passed: only maghrib left.
-        #expect(MealClock.mealsLeft(loggedSlots: [], now: day(0, hour: 16), pattern: p, calendar: utc) == [.dinner])
-        // Two meals already logged (in any main slots): nothing left, snack time.
-        #expect(MealClock.currentSlot(loggedSlots: [.breakfast, .lunch], now: day(0, hour: 19), pattern: p, calendar: utc) == .snack)
-    }
-
     @Test func implausibleWeightsAreRejected() {
         #expect(WeightUnit.isPlausible(kg: 86))
         #expect(!WeightUnit.isPlausible(kg: 8686))     // a doubled entry
@@ -124,13 +113,55 @@ struct GoalAndPatternTests {
         #expect(!WeightUnit.isPlausible(kg: nil))
     }
 
-    @Test func completenessFollowsThePattern() {
-        let two = MealPattern.twoMeals
-        #expect(DayCompleteness.isComplete(loggedSlots: [.breakfast, .dinner, .snack], pattern: two, hasDayTotal: false, override: nil))
-        #expect(!DayCompleteness.isComplete(loggedSlots: [.breakfast, .snack], pattern: two, hasDayTotal: false, override: nil))
-        #expect(DayCompleteness.isComplete(loggedSlots: [], pattern: two, hasDayTotal: true, override: nil))
-        #expect(!DayCompleteness.isComplete(loggedSlots: [.breakfast, .dinner], pattern: two, hasDayTotal: false, override: false))
-        #expect(DayCompleteness.isComplete(loggedSlots: [.breakfast], pattern: two, hasDayTotal: false, override: true))
-        #expect(!DayCompleteness.isComplete(loggedSlots: [.breakfast, .dinner], pattern: .threeMeals, hasDayTotal: false, override: nil))
+    @Test func aDayCountsOnceHalfTheTargetIsLogged() {
+        #expect(DayCompleteness.isComplete(intakeKcal: 1000, targetKcal: 2000, hasDayTotal: false, override: nil))
+        #expect(!DayCompleteness.isComplete(intakeKcal: 999, targetKcal: 2000, hasDayTotal: false, override: nil))
+        #expect(!DayCompleteness.isComplete(intakeKcal: 120, targetKcal: 2000, hasDayTotal: false, override: nil))  // a tea
+        #expect(DayCompleteness.isComplete(intakeKcal: 0, targetKcal: 2000, hasDayTotal: true, override: nil))
+        #expect(DayCompleteness.isComplete(intakeKcal: 600, targetKcal: 2000, hasDayTotal: false, override: true))
+        #expect(!DayCompleteness.isComplete(intakeKcal: 1900, targetKcal: 2000, hasDayTotal: false, override: false))
+    }
+
+    @Test func weeklyHistoryAndAdherence() {
+        // This week (from Sat Nov 7): 2 days at 550 deficit. Last week (Oct 31–Nov 6): 3 days at 275.
+        let days = [BalanceDay(date: day(-2), intake: 1950, burn: 2500), BalanceDay(date: day(-1), intake: 1950, burn: 2500),
+                    BalanceDay(date: day(-3), intake: 2225, burn: 2500), BalanceDay(date: day(-4), intake: 2225, burn: 2500),
+                    BalanceDay(date: day(-5), intake: 2225, burn: 2500)]
+        let weeks = EnergyBalance.weeks(days: days, plannedDailyDeficit: 550, count: 3, today: day(0), calendar: utc)
+        #expect(weeks.count == 3)
+        #expect(weeks.map(\.countedDays) == [0, 3, 2])
+        #expect(EnergyBalance.adherence(weeks[2], plannedDailyDeficit: 550) == 1)
+        #expect(EnergyBalance.adherence(weeks[1], plannedDailyDeficit: 550) == 0.5)
+        #expect(EnergyBalance.adherence(weeks[0], plannedDailyDeficit: 550) == nil)
+        #expect(EnergyBalance.adherence(weeks[2], plannedDailyDeficit: 0) == nil)   // maintenance
+    }
+
+    @Test func verdictJudgesTheAverageNotSingleDays() {
+        // Fat loss, 550 planned a day.
+        #expect(Adherence.verdict(averageDaily: 520, plannedDailyDeficit: 550, countedDays: 5) == .onPlan)
+        #expect(Adherence.verdict(averageDaily: 330, plannedDailyDeficit: 550, countedDays: 5) == .close)   // 60%
+        #expect(Adherence.verdict(averageDaily: 100, plannedDailyDeficit: 550, countedDays: 5) == .offPlan)
+        #expect(Adherence.verdict(averageDaily: -200, plannedDailyDeficit: 550, countedDays: 5) == .offPlan) // a surplus
+        #expect(Adherence.verdict(averageDaily: 900, plannedDailyDeficit: 550, countedDays: 5) == .beyondPlan)
+        #expect(Adherence.verdict(averageDaily: 520, plannedDailyDeficit: 550, countedDays: 2) == .notEnoughDays)
+        // Gain: a planned surplus is a negative deficit.
+        #expect(Adherence.verdict(averageDaily: -280, plannedDailyDeficit: -300, countedDays: 4) == .onPlan)
+        #expect(Adherence.verdict(averageDaily: 100, plannedDailyDeficit: -300, countedDays: 4) == .offPlan)
+        // Maintenance: close to zero is on plan.
+        #expect(Adherence.verdict(averageDaily: -120, plannedDailyDeficit: 0, countedDays: 4) == .onPlan)
+        #expect(Adherence.verdict(averageDaily: 250, plannedDailyDeficit: 0, countedDays: 4) == .close)
+        #expect(Adherence.verdict(averageDaily: 500, plannedDailyDeficit: 0, countedDays: 4) == .offPlan)
+    }
+
+    @Test func monthAverageComesFromCountedDays() {
+        // 30 days, 20 of them logged completely at 500 a day.
+        let days = (0..<20).map { BalanceDay(date: day(-$0 - 1), intake: 2000, burn: 2500) }
+        let month = EnergyBalance.cumulative(days: days, since: day(-29, hour: 0))
+        #expect(month.countedDays == 20)
+        #expect(month.averageDaily == 500)
+        #expect(Adherence.verdict(averageDaily: month.averageDaily, plannedDailyDeficit: 550,
+                                  countedDays: month.countedDays, minimumDays: Adherence.minimumMonthDays) == .onPlan)
+        let empty = EnergyBalance.cumulative(days: [], since: day(-29, hour: 0))
+        #expect(empty.averageDaily == nil)
     }
 }

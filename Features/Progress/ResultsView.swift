@@ -33,6 +33,7 @@ struct ResultsView: View {
 
                     GoalProgressCard(snapshot: snapshot, targetWeightKg: model.profile.targetWeightKg, unit: unit)
                     WeekBudgetCard(snapshot: snapshot)
+                    AdherenceCard(snapshot: snapshot)
                     expected(snapshot: snapshot, unit: unit)
 
                     if let target {

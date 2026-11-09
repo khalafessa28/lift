@@ -19,10 +19,6 @@ final class UserProfile {
     var targetWeightKg: Double?
     /// When the current goal / pace started — the cumulative balance counts from here.
     var goalStartDate: Date?
-    /// Meal pattern (SPEC §12): two meals (morning + maghrib) by default.
-    var mealsPerDay: Int = 2
-    var morningMealHour: Int = 10
-    var eveningMealHour: Int = 18
     /// Calibrate calories from weigh-ins (SPEC §15.3).
     var calibrationEnabled: Bool = true
     /// Food preferences (SPEC §16), stored as comma-separated text.
@@ -38,7 +34,7 @@ final class UserProfile {
     var weightUnitRaw: String = WeightUnit.kg.rawValue
     var healthEnabled: Bool = false
     var reminderEnabled: Bool = false
-    var reminderHour: Int = 17
+    var reminderHour: Int = 20
     var onboardingDone: Bool = false
     var createdAt: Date = Date.now
 
@@ -81,9 +77,6 @@ final class UserProfile {
         }
     }
 
-    var mealPattern: MealPattern {
-        MealPattern(mealsPerDay: mealsPerDay, morningHour: morningMealHour, eveningHour: eveningMealHour)
-    }
 
     var targetOverrides: TargetOverrides {
         TargetOverrides(kcal: kcalOverride, protein: proteinOverride, carbs: carbsOverride, fat: fatOverride)

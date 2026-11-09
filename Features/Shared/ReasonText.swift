@@ -13,16 +13,6 @@ extension MealSlot {
         }
     }
 
-    /// In the two-meal pattern breakfast and dinner are the morning and maghrib meals.
-    func title(in pattern: MealPattern) -> LocalizedStringResource {
-        guard pattern.isTwoMeals else { return title }
-        switch self {
-        case .breakfast: return "Morning meal"
-        case .dinner: return "Maghrib meal"
-        default: return title
-        }
-    }
-
     var symbol: String {
         switch self {
         case .breakfast: "sunrise"
@@ -248,6 +238,37 @@ enum ReasonText {
         case .fatOver: String(localized: "Fat above target")
         case .carbsOver: String(localized: "Carbs above target")
         case .calorieOver: String(localized: "Calories above target")
+        }
+    }
+}
+
+enum AdherenceText {
+    static func title(_ v: AdherenceVerdict) -> String {
+        switch v {
+        case .onPlan: String(localized: "On plan")
+        case .close: String(localized: "Close to plan")
+        case .offPlan: String(localized: "Off plan")
+        case .beyondPlan: String(localized: "Beyond plan")
+        case .notEnoughDays: String(localized: "Too few days")
+        }
+    }
+
+    static func symbol(_ v: AdherenceVerdict) -> String {
+        switch v {
+        case .onPlan: "checkmark.circle.fill"
+        case .close: "circle.lefthalf.filled"
+        case .offPlan: "exclamationmark.circle"
+        case .beyondPlan: "hare"
+        case .notEnoughDays: "hourglass"
+        }
+    }
+
+    @MainActor static func tint(_ v: AdherenceVerdict) -> Color {
+        switch v {
+        case .onPlan: Theme.mint
+        case .close: Theme.sky
+        case .offPlan, .beyondPlan: Theme.amber
+        case .notEnoughDays: .secondary
         }
     }
 }

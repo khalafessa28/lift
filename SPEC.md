@@ -380,15 +380,19 @@ Under 100 kcal surplus there is no activity advice. The advice text is explicit 
 compensates the extra **calories** (most of which came from fat), it never suggests skipping
 meals, and it never goes below BMR.
 
-## 12. Meal pattern
+## 12. Meals: free logging in categories
 
-- The owner eats **two meals a day: one in the morning and one at maghrib** (default). Three meals
-  (breakfast, lunch, dinner) is a setting. Meal times are editable (defaults 10:00 and 18:00).
-- Two-meal mode uses the breakfast and dinner slots, titled "Morning meal" and "Maghrib meal".
-  The morning meal stays "to come" until min(maghrib − 1 h, morning + 5 h); the maghrib meal until midnight.
-- Suggestions split the remaining budget across the meals still to come (§11.3). When one meal is
-  left and more than 70 g of protein remains, the assistant suggests a small protein "bridge"
-  (protein milk, Greek yogurt) instead of an unrealistic single meal.
+- There is **no fixed number of meals**. The owner eats 2–4 times a day plus tea, soft drinks and
+  snacks, and logs whatever was eaten whenever it was eaten. Nothing is asked about meals in onboarding.
+- Every entry goes into one of four categories, which only make the diary easier to read:
+  breakfast, lunch, dinner, snack. The default follows the clock (04–11 breakfast, 11–16 lunch,
+  16–22 dinner, otherwise snack) and can be changed while logging or later on the entry.
+- The day's totals are the sum of everything logged; targets are daily, and commitment is judged
+  over the week and the month (§15.2), never per meal.
+- Suggestions assume up to two more sittings before noon, one until 21:00 and none after. The
+  protein budget of one suggestion is capped at max(30 g, 0.55 g/kg). When one sitting is left and
+  more than 70 g of protein remains, the assistant suggests a small protein "bridge" (protein milk,
+  Greek yogurt) instead of an unrealistic single meal.
 - Logging is by **household units, not weight** (piece, sandwich, cup, spoon, small / medium /
   large plate). Accuracy comes from calibration (§15.3), not from weighing food.
 
@@ -396,7 +400,7 @@ meals, and it never goes below BMR.
 - Steps today and per day from HealthKit (`stepCount`); default goal 8,000 (editable).
 - Streaks (consecutive days, today counts once achieved and never breaks a streak while in
   progress): protein goal reached (≥ 90 %), step goal reached, day logged (≥ 50 % of target kcal).
-- Evening reminder (local, opt-in, default one hour before the maghrib meal): scheduled for today only when protein
+- Evening reminder (local, opt-in, default 20:00): scheduled for today only when protein
   remaining > 20 g at the last refresh, with two suggestion names; removed once the gap closes.
 
 ## 13. Expected results
@@ -423,16 +427,22 @@ never below BMR. Each cap adds a "why this number?" reason. Optional target weig
 (weeks = (target − current) ÷ weekly change). Changing the goal or pace restarts the cumulative count.
 
 ### 15.2 Weekly budget and cumulative deficit
-- A day counts only when its log is **complete**: the pattern's main meals are logged (2 in the
-  two-meal pattern), or it holds an imported whole-day total, or the owner marked it complete.
-  The owner can also mark a day incomplete. After maghrib + 2 h an incomplete day triggers
+- A day counts only when its log is **complete**: at least half of the day's calorie target is
+  logged, or it holds an imported whole-day total, or the owner marked it complete. The owner can
+  also mark a day incomplete. From 21:00 an incomplete day with something logged triggers
   "Is today's log complete?".
-- Burn per day: with steps from Health, BMR × 1.2 + steps × 0.0004 × kg; otherwise TDEE. Scaled
-  by the calibration factor so it is in the units the owner logs in.
+- Burn per day, best source first: active energy from Health, BMR × 1.1 + active; steps,
+  BMR × 1.2 + steps × 0.0004 × kg; otherwise TDEE. Scaled by the calibration factor so it is in
+  the units the owner logs in.
 - **Week** (calendar week, locale's first weekday): planned = (TDEE × factor − target) × 7;
   actual = Σ(burn − intake) over complete days; remaining days = days not yet counted (today
   included until complete); "about N kcal a day keeps you on plan" = (planned − actual) ÷ remaining.
 - **Cumulative** since the goal start: Σ(burn − intake); expected kg = −Σ ÷ (7,700 × factor).
+- **Commitment** (progress screen): the last four calendar weeks and the last 30 days, each judged on
+  the average daily (burn − intake) over its complete days ÷ the planned daily deficit:
+  ≥ 150% beyond plan, ≥ 80% on plan, ≥ 50% close, below that off plan. A week needs 3 complete
+  days and the month 10, otherwise "too few days". For maintenance, within ±150 kcal a day is on
+  plan and ±300 close. One heavy day never decides a week.
 
 ### 15.3 Calibration from weigh-ins
 Portions are estimated, so logged calories are systematically off. Over the last 28 days, with

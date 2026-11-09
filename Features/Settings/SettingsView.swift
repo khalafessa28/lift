@@ -62,17 +62,6 @@ struct SettingsView: View {
                     }
                 }
 
-                Section("Meals") {
-                    Picker("Meals a day", selection: $profile.mealsPerDay) {
-                        Text("Two: morning and maghrib").tag(2)
-                        Text("Three: breakfast, lunch, dinner").tag(3)
-                    }
-                    if profile.mealsPerDay == 2 {
-                        HourPicker(title: "Morning meal", hour: $profile.morningMealHour, range: 5...13)
-                        HourPicker(title: "Maghrib meal", hour: $profile.eveningMealHour, range: 15...22)
-                    }
-                }
-
                 Section {
                     VStack(alignment: .leading) {
                         LabeledContent("Protein per kg", value: String(localized: "\(profile.proteinPerKg.decimals(1)) g"))

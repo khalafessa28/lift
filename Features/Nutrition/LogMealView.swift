@@ -32,14 +32,13 @@ struct LogMealView: View {
 
     var body: some View {
         let _ = model.revision
-        let pattern = model.profile.mealPattern
         let prefs = model.profile.preferences
 
         NavigationStack {
             List {
                 Section {
                     Picker("Meal", selection: $slot) {
-                        ForEach(pattern.visibleSlots, id: \.self) { Text($0.title(in: pattern)).tag($0) }
+                        ForEach(MealSlot.allCases, id: \.self) { Text($0.title).tag($0) }
                     }
                     .pickerStyle(.segmented)
                     .listRowBackground(Color.clear)
@@ -60,7 +59,7 @@ struct LogMealView: View {
                     if !recent.isEmpty {
                         Section("Log a past meal again") {
                             ForEach(recent, id: \.key) { meal in
-                                RecentMealRow(key: meal.key, entries: meal.entries, pattern: pattern) {
+                                RecentMealRow(key: meal.key, entries: meal.entries) {
                                     model.repository.relog(meal.entries, slot: slot, date: date)
                                     model.didChange()
                                     confirm(String(localized: "\(meal.entries.count.text) items"))
@@ -159,7 +158,9 @@ struct LogMealView: View {
                 CustomFoodView()
             }
         }
-        .onAppear { slot = model.snapshot.slot }
+        .onAppear {
+            slot = Calendar.current.isDateInToday(date) ? model.snapshot.slot : MealTime.defaultSlot(at: date)
+        }
     }
 
     // MARK: Rows
@@ -215,7 +216,7 @@ struct LogMealView: View {
     private var suggestions: [SuggestionItem] {
         guard let status = model.snapshot.status else { return [] }
         return model.coach.suggestions(remaining: status.remaining, slot: slot,
-                                       mealsLeft: max(1, model.snapshot.mealsLeft.count))
+                                       mealsLeft: max(1, model.snapshot.mealsLeft), weightKg: model.snapshot.weightKg)
     }
 
     private func matches(_ en: String, _ ar: String) -> Bool {
@@ -247,14 +248,13 @@ struct LogMealView: View {
 struct RecentMealRow: View {
     var key: RecentMealKey
     var entries: [FoodLogEntry]
-    var pattern: MealPattern
     var onLog: () -> Void
 
     var body: some View {
         let total = entries.map(\.macros).sum()
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
-                Text("\(key.day.formatted(.dateTime.weekday(.wide).locale(L10n.locale))) · \(String(localized: key.slot.title(in: pattern)))")
+                Text("\(key.day.formatted(.dateTime.weekday(.wide).locale(L10n.locale))) · \(String(localized: key.slot.title))")
                     .font(.subheadline.weight(.semibold))
                 Text(entries.map { L10n.name(en: $0.title, ar: $0.titleAr) }.formatted(.list(type: .and).locale(L10n.locale)))
                     .font(.caption).foregroundStyle(.secondary).lineLimit(2)
