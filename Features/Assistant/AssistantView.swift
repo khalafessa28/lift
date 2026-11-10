@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Quick options on the assistant home (Design folder: View progress, Log a meal, Daily reports, Step counter).
 enum AssistantPanel: String, Identifiable, CaseIterable {
-    case results, logMeal, diet, steps, weight
+    case results, logMeal, diet, steps, weight, suggestions
 
     var id: String { rawValue }
 
@@ -13,6 +13,7 @@ enum AssistantPanel: String, Identifiable, CaseIterable {
         case .diet: "Daily reports"
         case .steps: "Step counter"
         case .weight: "My weight"
+        case .suggestions: "Meal suggestions"
         }
     }
 
@@ -23,12 +24,13 @@ enum AssistantPanel: String, Identifiable, CaseIterable {
         case .diet: "doc.text"
         case .steps: "figure.walk"
         case .weight: "scalemass"
+        case .suggestions: "lightbulb"
         }
     }
 
-    /// The quick options on the home, in the owner's order (SPEC §14). "My weight" lives in Progress
-    /// and in the chat ("weight 84.5").
-    static let home: [AssistantPanel] = [.diet, .logMeal, .steps, .results]
+    /// The four quick options on the home (SPEC §14). No daily report — the Today card already shows the
+    /// day — and no weight, which isn't a daily thing: it lives in Progress (and "weight 84.5" in the chat).
+    static let home: [AssistantPanel] = [.logMeal, .suggestions, .steps, .results]
 
     /// Options that live in a tab open there; the rest open as a sheet.
     var tab: AppTab? {
@@ -36,7 +38,7 @@ enum AssistantPanel: String, Identifiable, CaseIterable {
         case .results: .progress
         case .diet: .diet
         case .steps: .steps
-        case .logMeal, .weight: nil
+        case .logMeal, .weight, .suggestions: nil
         }
     }
 }
@@ -63,7 +65,7 @@ struct MainTabView: View {
     }
 }
 
-/// Home, kept clean (SPEC §14): the orb and the coach's headline, four quick options, a "Today" summary
+/// Home, kept clean (SPEC §14): the orb and a greeting, four quick options, a "Today" summary
 /// (nutrition and steps), and a bar to type, talk or use the camera. Questions open the chat; meal
 /// suggestions have their own screen.
 struct AssistantView: View {
@@ -73,7 +75,6 @@ struct AssistantView: View {
     @State private var sheet: AssistantPanel?
     @State private var showSettings = false
     @State private var showChat = false
-    @State private var showSuggestions = false
     @State private var speakingSince = Date.now
     @State private var input = ""
     @State private var voice = VoiceInput()
@@ -101,7 +102,7 @@ struct AssistantView: View {
                         .padding(.vertical, -24)
                         .onTapGesture { speakingSince = .now }
 
-                    greeting(message: message, snapshot: snapshot)
+                    greeting
 
                     if let problem = voice.problem {
                         Text(problem).font(.footnote).foregroundStyle(Theme.amber).multilineTextAlignment(.center)
@@ -143,7 +144,6 @@ struct AssistantView: View {
         }
         .sheet(isPresented: $showSettings) { SettingsView() }
         .sheet(isPresented: $showChat) { AssistantChatView(openTab: openTab) }
-        .sheet(isPresented: $showSuggestions) { MealSuggestionsView() }
         .sheet(item: $capture) { request in
             MealCaptureView(initialText: request.text, opensCamera: request.camera)
                 .presentationDragIndicator(.visible)
@@ -177,31 +177,16 @@ struct AssistantView: View {
         .padding(.top, 8)
     }
 
-    private func greeting(message: AssistantMessage, snapshot: CoachSnapshot) -> some View {
+    /// Just the greeting: the coach's headline isn't repeated here, so no single macro (protein) looks
+    /// more important than the others — the Today card shows them all alike (owner's request, 2026-11-10).
+    private var greeting: some View {
         let name = model.profile.name.trimmingCharacters(in: .whitespaces)
-        let hasAdvice = !snapshot.suggestions.isEmpty || !(snapshot.compensation?.actions.isEmpty ?? true)
         return VStack(spacing: 8) {
             Text(name.isEmpty ? String(localized: "Hi there!") : String(localized: "Hi, \(name)!"))
                 .font(.title.weight(.semibold))
             Text("How can I help your nutrition goals today?")
                 .font(.title3)
                 .foregroundStyle(.white.opacity(0.85))
-            VStack(spacing: 2) {
-                Text(message.headline).font(.callout.weight(.semibold)).foregroundStyle(Theme.frost)
-                if let detail = message.detail {
-                    Text(detail).font(.footnote).foregroundStyle(.secondary)
-                }
-            }
-            .padding(.top, 4)
-            .id(message)
-            .transition(.blurReplace)
-            if hasAdvice {
-                Button { showSuggestions = true } label: {
-                    Label("Meal suggestions", systemImage: "lightbulb").font(.footnote.weight(.semibold))
-                }
-                .buttonStyle(.glass)
-                .padding(.top, 2)
-            }
         }
         .multilineTextAlignment(.center)
         .padding(.horizontal, 24)
@@ -247,7 +232,7 @@ struct AssistantView: View {
         case .steps: open(.steps)
         case .weight: open(.weight)
         case .settings: showSettings = true
-        case .suggestMeal: showSuggestions = true
+        case .suggestMeal: open(.suggestions)
         case .proteinLeft, .caloriesLeft, .logWeight, .unknown:
             model.ask(text)
             showChat = true
@@ -407,6 +392,7 @@ struct PanelView: View {
         case .results: ResultsView()
         case .steps: StepsView()
         case .weight: WeightView()
+        case .suggestions: MealSuggestionsView()
         }
     }
 }

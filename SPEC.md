@@ -503,10 +503,13 @@ buttons. A second palette ("calm mint") is selectable in Settings.
 
 - **Home = the assistant**: a fluid glowing orb with a companion face (eyes look around, blink,
   happy / thinking / concerned moods, ripples when it speaks, swells with the voice level),
-  "Hi, [name]! How can I help your nutrition goals today?", the coach's headline (§11) with a
-  "Meal suggestions" button when there is advice, four quick-option pills (Daily reports, Log a meal,
-  Step counter, View progress), and one "Today" card: four rings (kcal, protein, carbs, fat) and the
-  steps with a progress bar. Nothing else, so the home stays clean (owner's request, 2026-11-10).
+  "Hi, [name]! How can I help your nutrition goals today?", four quick-option pills (Log a meal,
+  Meal suggestions, Step counter, View progress), and one "Today" card: four rings (kcal, protein,
+  carbs, fat) and the steps with a progress bar. Nothing else, so the home stays clean (owner's
+  request, 2026-11-10). No coach headline on the home: singling out protein would suggest it matters
+  more than the rest; the orb's mood still follows the coach, and the headline shows on the Meal
+  suggestions screen. No daily-report pill — the Today card already shows the day and opens the
+  report — and no weight pill: weight isn't daily, it lives in Progress.
 - **Meal suggestions** have their own screen: the coach's headline, the compensation card and a
   2-column grid of protein suggestions (log with +, "Don't suggest this" from the context menu).
 - **Chat** has its own screen (header button): the conversation lasts for the session only and is
