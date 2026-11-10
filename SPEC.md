@@ -339,17 +339,18 @@ if the exact target isn't possible. Show as a simple visual bar.
 ## 11. Gaps, suggestions & compensation
 
 ### 11.1 Day status
-For a day: eaten totals, remaining = target − eaten, and flags:
-- `proteinShort` — protein < 90 % of target (end-of-day judgement; during the day the UI shows
+For a day: eaten totals, remaining = target − eaten, and flags, the same for calories, protein, carbs
+and fat (owner's decision, 2026-11-10):
+- `short(value)` — below 90 % of its target (end-of-day judgement; during the day the UI shows
   "remaining").
-- `fatOver` — fat > 110 % of target. `carbsOver` — carbs > 110 % of target.
-- `calorieOver` — kcal > target + 100.
+- `over(value)` — above 110 % of its target.
 
 ### 11.2 Period insights (7 / 30 days, logged days only)
-Average intake vs target, days short on protein, days over on fat / calories, and weekdays where
-fat runs ≥ 20 % above the period average and above target (e.g. weekends). Ranked by importance;
-"on track" when nothing stands out. Example: "Protein short on 22 of 30 days — 45 g a day on
-average."
+Average intake vs target; for each of calories, protein, carbs and fat alike (owner's decision,
+2026-11-10): days below 90 % or above 110 % of its target ("often" = at least 30 % of logged days and
+at least twice), and weekdays where it runs ≥ 20 % above the period average and above target (e.g.
+weekends). Ranked by how often, not by which value; "on track" when nothing stands out. Example:
+"Protein below target on 22 of 30 days — 45 g short on average."
 
 ### 11.3 Meal suggestions (rule-based, offline)
 Calories, protein, carbs and fat count alike (owner's decision, 2026-11-10): a food ranks high when it

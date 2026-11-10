@@ -211,14 +211,12 @@ enum ReasonText {
 
     static func insight(_ insight: PeriodInsight) -> String {
         switch insight {
-        case .proteinShortOften(let days, let of, let gap):
-            String(localized: "Protein short on \(days.text) of \(of.text) days — \(gap.whole) g on average.")
-        case .fatOverOften(let days, let of, let excess):
-            String(localized: "Fat over target on \(days.text) of \(of.text) days — \(excess.whole) g on average.")
-        case .calorieOverOften(let days, let of, let excess):
-            String(localized: "Calories over target on \(days.text) of \(of.text) days — \(excess.whole) kcal on average.")
-        case .fatHigherOn(let weekdays):
-            String(localized: "Fat runs higher on \(weekdayList(weekdays)).")
+        case .shortOften(let n, let days, let of, let gap):
+            String(localized: "\(name(n)) below target on \(days.text) of \(of.text) days — \(amount(gap, n)) short on average.")
+        case .overOften(let n, let days, let of, let excess):
+            String(localized: "\(name(n)) above target on \(days.text) of \(of.text) days — \(amount(excess, n)) over on average.")
+        case .higherOn(let n, let weekdays):
+            String(localized: "\(name(n)) runs higher on \(weekdayList(weekdays)).")
         case .onTrack(let days):
             String(localized: "On track across \(days.text) logged days.")
         case .notEnoughData:
@@ -234,11 +232,24 @@ enum ReasonText {
 
     static func flag(_ flag: DayFlag) -> String {
         switch flag {
-        case .proteinShort: String(localized: "Protein below target")
-        case .fatOver: String(localized: "Fat above target")
-        case .carbsOver: String(localized: "Carbs above target")
-        case .calorieOver: String(localized: "Calories above target")
+        case .short(let n): String(localized: "\(name(n)) below target")
+        case .over(let n): String(localized: "\(name(n)) above target")
         }
+    }
+
+    /// "Calories", "Protein", "Carbs", "Fat".
+    static func name(_ n: Nutrient) -> String {
+        switch n {
+        case .calories: String(localized: "Calories")
+        case .protein: String(localized: "Protein")
+        case .carbs: String(localized: "Carbs")
+        case .fat: String(localized: "Fat")
+        }
+    }
+
+    /// "45 g", or "300 kcal" for calories.
+    static func amount(_ value: Double, _ n: Nutrient) -> String {
+        n == .calories ? String(localized: "\(value.whole) kcal") : String(localized: "\(value.whole) g")
     }
 }
 

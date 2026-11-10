@@ -1,7 +1,8 @@
 import Charts
 import SwiftUI
 
-/// "My results": expected change, protein/fat per day vs target, weight trend, patterns and streaks.
+/// "My results": expected change, each value per day vs target (calories, protein, carbs, fat alike),
+/// weight trend, patterns and streaks.
 struct ResultsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -9,6 +10,7 @@ struct ResultsView: View {
     var showsDone = true
     @State private var days = 7
     @State private var showWeight = false
+    @State private var chartValue: Nutrient = .calories
 
     var body: some View {
         let _ = model.revision
@@ -44,12 +46,7 @@ struct ResultsView: View {
                                 Text(ReasonText.insight(summary.insights[i])).font(.callout)
                             }
                         }
-                        if !records.isEmpty {
-                            chart(title: "Protein per day", records: records, value: \.protein,
-                                  target: target.protein, color: Theme.protein)
-                            chart(title: "Fat per day", records: records, value: \.fat,
-                                  target: target.fat, color: Theme.fat)
-                        }
+                        if !records.isEmpty { dailyChart(records: records, target: target) }
                     }
 
                     weightCard(weights: weights, unit: unit)
@@ -90,27 +87,46 @@ struct ResultsView: View {
         }
     }
 
-    private func chart(title: LocalizedStringResource, records: [DayRecord], value: KeyPath<Macros, Double>,
-                       target: Double, color: Color) -> some View {
-        GlassCard {
-            Text(title).font(.headline)
+    /// One chart, with a picker for the value: every value gets the same view and the same ±10 % band.
+    private func dailyChart(records: [DayRecord], target: Macros) -> some View {
+        let n = chartValue
+        let goal = n.value(target)
+        return GlassCard {
+            Text("Per day").font(.headline)
+            Picker("Value", selection: $chartValue) {
+                ForEach(Nutrient.allCases, id: \.self) { Text(ReasonText.name($0)).tag($0) }
+            }
+            .pickerStyle(.segmented)
             Chart {
                 ForEach(records, id: \.date) { r in
-                    BarMark(x: .value("Day", r.date, unit: .day), y: .value("Grams", r.eaten[keyPath: value]))
-                        .foregroundStyle(r.eaten[keyPath: value] > target * 1.1 ? Theme.amber : color)
+                    let value = n.value(r.eaten)
+                    let inBand = goal > 0 && abs(value / goal - 1) <= DayAchievement.balancedBand + 1e-9
+                    BarMark(x: .value("Day", r.date, unit: .day), y: .value("Amount", value))
+                        .foregroundStyle(inBand ? Self.color(n) : Theme.amber)
                         .cornerRadius(6)
                 }
-                RuleMark(y: .value("Target", target))
+                RuleMark(y: .value("Target", goal))
                     .foregroundStyle(.white.opacity(0.6))
                     .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
                     .annotation(position: .top, alignment: .leading) {
-                        Text("Target \(target.whole) g").font(.caption2).foregroundStyle(.secondary)
+                        Text("Target \(ReasonText.amount(goal, n))").font(.caption2).foregroundStyle(.secondary)
                     }
             }
             .chartXAxis { AxisMarks(values: .stride(by: .day, count: days > 7 ? 7 : 1)) { _ in
                 AxisValueLabel(format: .dateTime.weekday(.narrow).locale(L10n.locale))
             } }
             .frame(height: 160)
+            .animation(.smooth, value: n)
+            Text("Amber: more than 10 % off the target.").font(.caption).foregroundStyle(.secondary)
+        }
+    }
+
+    private static func color(_ n: Nutrient) -> Color {
+        switch n {
+        case .calories: Theme.calories
+        case .protein: Theme.protein
+        case .carbs: Theme.carbs
+        case .fat: Theme.fat
         }
     }
 

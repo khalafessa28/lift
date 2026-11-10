@@ -39,10 +39,10 @@ struct AssistantMessage: Hashable {
                 detail: detail, mood: .concerned)
         }
 
-        if status.flags.contains(.fatOver), s.mealsLeft > 0 {
-            return AssistantMessage(headline: String(localized: "Fat is above target"),
-                                    detail: String(localized: "Keep the rest of today's meals lean — calories are still fine."),
-                                    mood: .concerned)
+        // Any value over its target, alike.
+        if let over = DayFlag.allCases.first(where: { if case .over = $0 { status.flags.contains($0) } else { false } }),
+           s.mealsLeft > 0 {
+            return AssistantMessage(headline: ReasonText.flag(over), detail: nil, mood: .concerned)
         }
 
         // Some of the day still open: all four values alike, none singled out.

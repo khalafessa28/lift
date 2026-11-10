@@ -1,16 +1,30 @@
 import Foundation
 
-struct GapTolerance: Equatable, Sendable {
-    /// Protein below this share of the target counts as short.
-    var proteinShortRatio: Double = 0.9
-    /// Fat or carbs above this share of the target count as over.
-    var overRatio: Double = 1.1
-    /// Calories above target by more than this count as over.
-    var calorieSlackKcal: Double = 100
+/// The four values a day is judged on, always in this order.
+enum Nutrient: String, CaseIterable, Sendable, Hashable {
+    case calories, protein, carbs, fat
+
+    func value(_ m: Macros) -> Double {
+        switch self {
+        case .calories: m.kcal
+        case .protein: m.protein
+        case .carbs: m.carbs
+        case .fat: m.fat
+        }
+    }
 }
 
-enum DayFlag: String, CaseIterable, Sendable {
-    case proteinShort, fatOver, carbsOver, calorieOver
+struct GapTolerance: Equatable, Sendable {
+    /// The same band for every value: short below `1 − band` of its target, over above `1 + band`.
+    var band: Double = 0.1
+}
+
+enum DayFlag: Hashable, Sendable {
+    case short(Nutrient)
+    case over(Nutrient)
+
+    /// Calories, protein, carbs, fat — short before over for each.
+    static let allCases: [DayFlag] = Nutrient.allCases.flatMap { [DayFlag.short($0), .over($0)] }
 }
 
 struct DayStatus: Equatable, Sendable {
@@ -21,21 +35,16 @@ struct DayStatus: Equatable, Sendable {
     var remaining: Macros { target - eaten }
 }
 
-/// One day's intake vs target — SPEC §11.1.
+/// One day's intake vs target — SPEC §11.1. No value counts more than another.
 enum GapAnalyzer {
     static func status(eaten: Macros, target: Macros, tolerance: GapTolerance = GapTolerance()) -> DayStatus {
         var flags = Set<DayFlag>()
-        if target.protein > 0, eaten.protein < target.protein * tolerance.proteinShortRatio {
-            flags.insert(.proteinShort)
-        }
-        if target.fat > 0, eaten.fat > target.fat * tolerance.overRatio {
-            flags.insert(.fatOver)
-        }
-        if target.carbs > 0, eaten.carbs > target.carbs * tolerance.overRatio {
-            flags.insert(.carbsOver)
-        }
-        if eaten.kcal > target.kcal + tolerance.calorieSlackKcal {
-            flags.insert(.calorieOver)
+        for n in Nutrient.allCases {
+            let goal = n.value(target)
+            guard goal > 0 else { continue }
+            let ratio = n.value(eaten) / goal
+            if ratio < 1 - tolerance.band - 1e-9 { flags.insert(.short(n)) }
+            if ratio > 1 + tolerance.band + 1e-9 { flags.insert(.over(n)) }
         }
         return DayStatus(eaten: eaten, target: target, flags: flags)
     }
@@ -48,11 +57,12 @@ struct DayRecord: Equatable, Sendable {
 }
 
 enum PeriodInsight: Equatable, Sendable {
-    case proteinShortOften(days: Int, of: Int, averageGapGrams: Double)
-    case fatOverOften(days: Int, of: Int, averageExcessGrams: Double)
-    case calorieOverOften(days: Int, of: Int, averageExcessKcal: Double)
-    /// Calendar weekday numbers (1 = Sunday … 7 = Saturday).
-    case fatHigherOn(weekdays: [Int])
+    /// Below target often; `average` is the mean shortfall on those days (g, or kcal for calories).
+    case shortOften(Nutrient, days: Int, of: Int, average: Double)
+    /// Above target often; `average` is the mean excess on those days.
+    case overOften(Nutrient, days: Int, of: Int, average: Double)
+    /// Calendar weekday numbers (1 = Sunday … 7 = Saturday) where the value runs high.
+    case higherOn(Nutrient, weekdays: [Int])
     case onTrack(days: Int)
     case notEnoughData
 }
@@ -61,20 +71,20 @@ struct PeriodSummary: Equatable, Sendable {
     var loggedDays: Int
     var average: Macros
     var averageGap: Macros
-    var proteinShortDays: Int
-    var fatOverDays: Int
-    var calorieOverDays: Int
-    var highFatWeekdays: [Int]
+    var shortDays: [Nutrient: Int]
+    var overDays: [Nutrient: Int]
+    var higherWeekdays: [Nutrient: [Int]]
     var insights: [PeriodInsight]
 }
 
-/// Patterns over 7 / 30 days — SPEC §11.2.
+/// Patterns over 7 / 30 days — SPEC §11.2. Calories, protein, carbs and fat are judged alike and
+/// insights are ranked by how often they happen, not by which value they're about.
 enum PeriodAnalyzer {
     static let minimumDays = 3
     /// An event is "often" when it happens on at least this share of logged days (and at least twice).
     static let oftenRatio = 0.3
-    /// A weekday stands out when its average fat is this much above the period average.
-    static let weekdayFatRatio = 1.2
+    /// A weekday stands out when its average is this much above the period average (and above target).
+    static let weekdayRatio = 1.2
 
     static func summarize(days: [DayRecord], target: Macros,
                           tolerance: GapTolerance = GapTolerance(),
@@ -83,15 +93,22 @@ enum PeriodAnalyzer {
         let average = n > 0 ? days.map(\.eaten).sum() / Double(n) : .zero
         let statuses = days.map { GapAnalyzer.status(eaten: $0.eaten, target: target, tolerance: tolerance) }
 
-        let shortDays = statuses.filter { $0.flags.contains(.proteinShort) }
-        let fatDays = statuses.filter { $0.flags.contains(.fatOver) }
-        let kcalDays = statuses.filter { $0.flags.contains(.calorieOver) }
-        let weekdays = highFatWeekdays(days: days, overallAverageFat: average.fat, targetFat: target.fat, calendar: calendar)
+        var shortDays: [Nutrient: [DayStatus]] = [:]
+        var overDays: [Nutrient: [DayStatus]] = [:]
+        var weekdays: [Nutrient: [Int]] = [:]
+        for nutrient in Nutrient.allCases {
+            shortDays[nutrient] = statuses.filter { $0.flags.contains(.short(nutrient)) }
+            overDays[nutrient] = statuses.filter { $0.flags.contains(.over(nutrient)) }
+            let high = higherWeekdays(nutrient, days: days, average: nutrient.value(average),
+                                      target: nutrient.value(target), calendar: calendar)
+            if !high.isEmpty { weekdays[nutrient] = high }
+        }
 
         var summary = PeriodSummary(
             loggedDays: n, average: average, averageGap: average - target,
-            proteinShortDays: shortDays.count, fatOverDays: fatDays.count, calorieOverDays: kcalDays.count,
-            highFatWeekdays: weekdays, insights: [])
+            shortDays: shortDays.mapValues(\.count).filter { $0.value > 0 },
+            overDays: overDays.mapValues(\.count).filter { $0.value > 0 },
+            higherWeekdays: weekdays, insights: [])
 
         guard n >= minimumDays else {
             summary.insights = [.notEnoughData]
@@ -105,34 +122,35 @@ enum PeriodAnalyzer {
             values.isEmpty ? 0 : (values.reduce(0, +) / Double(values.count) * 10).rounded() / 10
         }
 
-        var insights: [PeriodInsight] = []
-        if often(shortDays.count) {
-            insights.append(.proteinShortOften(days: shortDays.count, of: n,
-                                               averageGapGrams: mean(shortDays.map { target.protein - $0.eaten.protein })))
+        // (days, order, insight): most frequent first; ties keep calories, protein, carbs, fat — short first.
+        var ranked: [(Int, Int, PeriodInsight)] = []
+        for (index, nutrient) in Nutrient.allCases.enumerated() {
+            let goal = nutrient.value(target)
+            if let short = shortDays[nutrient], often(short.count) {
+                ranked.append((short.count, 2 * index, .shortOften(
+                    nutrient, days: short.count, of: n, average: mean(short.map { goal - nutrient.value($0.eaten) }))))
+            }
+            if let over = overDays[nutrient], often(over.count) {
+                ranked.append((over.count, 2 * index + 1, .overOften(
+                    nutrient, days: over.count, of: n, average: mean(over.map { nutrient.value($0.eaten) - goal }))))
+            }
         }
-        if often(fatDays.count) {
-            insights.append(.fatOverOften(days: fatDays.count, of: n,
-                                          averageExcessGrams: mean(fatDays.map { $0.eaten.fat - target.fat })))
-        }
-        if often(kcalDays.count) {
-            insights.append(.calorieOverOften(days: kcalDays.count, of: n,
-                                              averageExcessKcal: mean(kcalDays.map { $0.eaten.kcal - target.kcal })))
-        }
-        if !weekdays.isEmpty {
-            insights.append(.fatHigherOn(weekdays: weekdays))
+        var insights = ranked.sorted { $0.0 != $1.0 ? $0.0 > $1.0 : $0.1 < $1.1 }.map(\.2)
+        for nutrient in Nutrient.allCases {
+            if let high = weekdays[nutrient] { insights.append(.higherOn(nutrient, weekdays: high)) }
         }
         summary.insights = insights.isEmpty ? [.onTrack(days: n)] : insights
         return summary
     }
 
-    private static func highFatWeekdays(days: [DayRecord], overallAverageFat: Double, targetFat: Double,
-                                        calendar: Calendar) -> [Int] {
-        guard overallAverageFat > 0 else { return [] }
+    private static func higherWeekdays(_ nutrient: Nutrient, days: [DayRecord], average: Double, target: Double,
+                                       calendar: Calendar) -> [Int] {
+        guard average > 0 else { return [] }
         let byWeekday = Dictionary(grouping: days) { calendar.component(.weekday, from: $0.date) }
         return byWeekday.compactMap { weekday, records in
             guard records.count >= 2 else { return nil }
-            let fat = records.map(\.eaten.fat).reduce(0, +) / Double(records.count)
-            return fat >= overallAverageFat * weekdayFatRatio && fat > targetFat ? weekday : nil
+            let value = records.map { nutrient.value($0.eaten) }.reduce(0, +) / Double(records.count)
+            return value >= average * weekdayRatio && value > target ? weekday : nil
         }
         .sorted()
     }

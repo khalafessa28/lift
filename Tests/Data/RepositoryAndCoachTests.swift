@@ -118,7 +118,7 @@ struct RepositoryAndCoachTests {
         let plan = try! #require(s.compensation)
         #expect(plan.surplusKcal > 100)
         #expect(plan.actions.contains { if case .extraSteps = $0 { true } else { false } })
-        #expect(s.status?.flags.contains(.fatOver) == true)
+        #expect(s.status?.flags.contains(.over(.fat)) == true)
     }
 
     @Test func coachLogsASuggestion() throws {
@@ -140,7 +140,7 @@ struct RepositoryAndCoachTests {
         let s = coach.snapshot(now: at(day: 8, hour: 8))
         #expect(s.streaks.logged == 7)
         #expect(s.streaks.balanced == 0)          // protein was well short, so no day was balanced
-        #expect(s.lastWeek?.insights.first == .proteinShortOften(days: 7, of: 7, averageGapGrams: 60))
+        #expect(s.lastWeek?.insights.contains(.shortOften(.protein, days: 7, of: 7, average: 60)) == true)
         #expect(s.expectedWeeklyChangeKg != nil)
     }
 

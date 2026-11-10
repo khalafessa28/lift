@@ -51,6 +51,46 @@
         }
       }
     },
+    "%@ above target": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ أعلى من الهدف"
+          }
+        }
+      }
+    },
+    "%@ above target on %@ of %@ days — %@ over on average.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ أعلى من الهدف في %2$@ من %3$@ أيام، بزيادة %4$@ في المتوسط."
+          }
+        }
+      }
+    },
+    "%@ below target": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ أقل من الهدف"
+          }
+        }
+      }
+    },
+    "%@ below target on %@ of %@ days — %@ short on average.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ أقل من الهدف في %2$@ من %3$@ أيام، بنقص %4$@ في المتوسط."
+          }
+        }
+      }
+    },
     "%@ cm": {
       "localizations": {
         "ar": {
@@ -307,6 +347,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ من %2$@ خطوة"
+          }
+        }
+      }
+    },
+    "%@ runs higher on %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ أعلى عادةً يوم %2$@."
           }
         }
       }
@@ -621,6 +671,16 @@
         }
       }
     },
+    "Amber: more than 10 % off the target.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اللون البرتقالي يعني الابتعاد عن الهدف بأكثر من ١٠٪."
+          }
+        }
+      }
+    },
     "Amount": {
       "localizations": {
         "ar": {
@@ -901,16 +961,6 @@
         }
       }
     },
-    "Calories above target": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "السعرات أعلى من الهدف"
-          }
-        }
-      }
-    },
     "Calories are still within target, so no extra activity is needed if the rest of the day stays lean.": {
       "localizations": {
         "ar": {
@@ -937,16 +987,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "السعرات تتبع الهدف: عجز للتنزيل، وفائض للزيادة، واحتياج ثابت للمحافظة."
-          }
-        }
-      }
-    },
-    "Calories over target on %@ of %@ days — %@ kcal on average.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "السعرات فوق الهدف في %1$@ من %2$@ أيام، بزيادة %3$@ سعرة في المتوسط."
           }
         }
       }
@@ -987,16 +1027,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "الكارب (غ)"
-          }
-        }
-      }
-    },
-    "Carbs above target": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الكارب أعلى من الهدف"
           }
         }
       }
@@ -1531,62 +1561,12 @@
         }
       }
     },
-    "Fat above target": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الدهون أعلى من الهدف"
-          }
-        }
-      }
-    },
-    "Fat is above target": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الدهون أعلى من الهدف"
-          }
-        }
-      }
-    },
-    "Fat over target on %@ of %@ days — %@ g on average.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الدهون فوق الهدف في %1$@ من %2$@ أيام، بزيادة %3$@ غ في المتوسط."
-          }
-        }
-      }
-    },
-    "Fat per day": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الدهون يومياً"
-          }
-        }
-      }
-    },
     "Fat per kg": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "الدهون لكل كغ"
-          }
-        }
-      }
-    },
-    "Fat runs higher on %@.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الدهون أعلى عادةً يوم %@."
           }
         }
       }
@@ -1847,16 +1827,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "صباح الخير"
-          }
-        }
-      }
-    },
-    "Grams": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "غرام"
           }
         }
       }
@@ -2167,16 +2137,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "يُفضَّل أن تكون الوجبات الباقية خفيفة الدهون، والمتبقي نحو %@ سعرة."
-          }
-        }
-      }
-    },
-    "Keep the rest of today's meals lean — calories are still fine.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يُفضَّل أن تكون بقية وجبات اليوم خفيفة الدهون، والسعرات ما زالت جيدة."
           }
         }
       }
@@ -2891,6 +2851,16 @@
         }
       }
     },
+    "Per day": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يومياً"
+          }
+        }
+      }
+    },
     "Period": {
       "localizations": {
         "ar": {
@@ -3001,42 +2971,12 @@
         }
       }
     },
-    "Protein below target": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "البروتين أقل من الهدف"
-          }
-        }
-      }
-    },
-    "Protein per day": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "البروتين يومياً"
-          }
-        }
-      }
-    },
     "Protein per kg": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "البروتين لكل كغ"
-          }
-        }
-      }
-    },
-    "Protein short on %@ of %@ days — %@ g on average.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "البروتين ناقص في %1$@ من %2$@ أيام، بنقص %3$@ غ في المتوسط."
           }
         }
       }
@@ -3701,12 +3641,12 @@
         }
       }
     },
-    "Target %@ g": {
+    "Target %@": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الهدف %@ غ"
+            "value": "الهدف %@"
           }
         }
       }
@@ -4107,6 +4047,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "حصة معتادة — يمكن تعديلها."
+          }
+        }
+      }
+    },
+    "Value": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القيمة"
           }
         }
       }
