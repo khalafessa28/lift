@@ -30,6 +30,19 @@ struct IntentParserTests {
         #expect(IntentParser.parse(text) == expected)
     }
 
+    /// The chat's example prompts (both languages) must reach the intent they promise.
+    @Test(arguments: [
+        ("How much protein is left?", AssistantIntent.proteinLeft),
+        ("كم باقي من البروتين؟", .proteinLeft),
+        ("How many calories are left?", .caloriesLeft),
+        ("كم باقي من السعرات؟", .caloriesLeft),
+        ("What should I eat?", .suggestMeal),
+        ("ماذا آكل الآن؟", .suggestMeal),
+    ])
+    func chatExamples(text: String, expected: AssistantIntent) {
+        #expect(IntentParser.parse(text) == expected)
+    }
+
     @Test func weightWithNumberIsLogged() {
         #expect(IntentParser.parse("وزني اليوم 84.5") == .logWeight(kg: 84.5))
         #expect(IntentParser.parse("وزني ٨٤٫٥") == .logWeight(kg: 84.5))

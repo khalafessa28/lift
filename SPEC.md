@@ -503,17 +503,24 @@ buttons. A second palette ("calm mint") is selectable in Settings.
 
 - **Home = the assistant**: a fluid glowing orb with a companion face (eyes look around, blink,
   happy / thinking / concerned moods, ripples when it speaks, swells with the voice level),
-  "Hi, [name]! How can I help your nutrition goals today?", the coach's headline (§11),
-  quick-option pills (View progress, Log a meal, Daily reports, Step counter, My weight),
-  a "Today" card with four rings (kcal, protein, carbs, fat), a step-counter widget with a
-  progress bar, a 2-column grid of protein suggestions, and the compensation card.
+  "Hi, [name]! How can I help your nutrition goals today?", the coach's headline (§11) with a
+  "Meal suggestions" button when there is advice, four quick-option pills (Daily reports, Log a meal,
+  Step counter, View progress), and one "Today" card: four rings (kcal, protein, carbs, fat) and the
+  steps with a progress bar. Nothing else, so the home stays clean (owner's request, 2026-11-10).
+- **Meal suggestions** have their own screen: the coach's headline, the compensation card and a
+  2-column grid of protein suggestions (log with +, "Don't suggest this" from the context menu).
+- **Chat** has its own screen (header button): the conversation lasts for the session only and is
+  never saved; a reply that points to a screen shows it as a button. Example prompts when empty.
 - **Bottom tab bar**: Assistant, Reports (daily report), Progress, Steps. Settings from the gear.
-- **Input bar**: type a request, or tap the mic to talk (live waveform). Voice uses Apple Speech
+- **Input bar**: type a request, tap the mic to talk (live waveform), or the camera to add a meal
+  (barcode, meal photo, label). From the home, quick actions and food descriptions ("2 eggs and a
+  cup of laban") open their screen directly; questions open the chat with the answer. Voice uses Apple Speech
   with `requiresOnDeviceRecognition` — if on-device recognition isn't available for the
   language, the app says so and typing still works. Speech recognition stays on the device.
 - **Understanding requests** (rule-based, Arabic + English, offline): log a meal, daily report,
   progress, steps, weight, "weight 84.5" (logs it), protein left, calories left, "what should I
-  eat?" (top suggestion), settings; anything else gets a short help reply. Keywords are matched
+  eat?" (the suggestions screen), settings; a sentence naming foods from the library counts as
+  logging a meal; anything else gets a short help reply. Keywords are matched
   after the §10.2 normalization; Arabic-Indic digits are accepted.
 - Arabic copy is gender-neutral (nominal or passive forms, no gendered imperatives).
 - Numbers, digits and calendar follow the phone's region settings; birth years and ages are

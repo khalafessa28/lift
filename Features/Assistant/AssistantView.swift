@@ -26,6 +26,10 @@ enum AssistantPanel: String, Identifiable, CaseIterable {
         }
     }
 
+    /// The quick options on the home, in the owner's order (SPEC §14). "My weight" lives in Progress
+    /// and in the chat ("weight 84.5").
+    static let home: [AssistantPanel] = [.diet, .logMeal, .steps, .results]
+
     /// Options that live in a tab open there; the rest open as a sheet.
     var tab: AppTab? {
         switch self {
@@ -59,29 +63,27 @@ struct MainTabView: View {
     }
 }
 
-/// Home: greeting, the fluid orb, quick options, today's widgets and suggestions,
-/// plus a text/voice bar to ask for anything.
+/// Home, kept clean (SPEC §14): the orb and the coach's headline, four quick options, a "Today" summary
+/// (nutrition and steps), and a bar to type, talk or use the camera. Questions open the chat; meal
+/// suggestions have their own screen.
 struct AssistantView: View {
     @Environment(AppModel.self) private var model
     var openTab: (AppTab) -> Void = { _ in }
 
     @State private var sheet: AssistantPanel?
     @State private var showSettings = false
+    @State private var showChat = false
+    @State private var showSuggestions = false
     @State private var speakingSince = Date.now
     @State private var input = ""
     @State private var voice = VoiceInput()
-    @State private var exchange: Exchange?
     @State private var capture: CaptureRequest?
 
-    /// Opens the meal assistant (SPEC §18.1), optionally with what was already said.
+    /// Opens the meal assistant (SPEC §18.1), optionally with what was already said or with the camera.
     struct CaptureRequest: Identifiable {
         let id = UUID()
         var text: String?
-    }
-
-    struct Exchange: Equatable {
-        var asked: String
-        var reply: String
+        var camera = false
     }
 
     var body: some View {
@@ -99,9 +101,8 @@ struct AssistantView: View {
                         .padding(.vertical, -24)
                         .onTapGesture { speakingSince = .now }
 
-                    greeting(message: message)
+                    greeting(message: message, snapshot: snapshot)
 
-                    if let exchange { conversation(exchange) }
                     if let problem = voice.problem {
                         Text(problem).font(.footnote).foregroundStyle(Theme.amber).multilineTextAlignment(.center)
                             .padding(.horizontal, 24)
@@ -109,32 +110,21 @@ struct AssistantView: View {
 
                     quickOptions
 
-                    if let status = snapshot.status, let targets = snapshot.targets {
-                        TodayRingsCard(eaten: status.eaten, target: targets.macros) { open(.diet) }
-                            .padding(.horizontal, 16)
-                        WeekBudgetCard(snapshot: snapshot) { open(.results) }
-                            .padding(.horizontal, 16)
-                    }
-                    StepsWidget(steps: snapshot.stepsToday, goal: snapshot.stepGoal,
-                                healthOn: model.profile.healthEnabled) { open(.steps) }
+                    TodaySummaryCard(eaten: snapshot.status?.eaten, target: snapshot.targets?.macros,
+                                     steps: snapshot.stepsToday, stepGoal: snapshot.stepGoal,
+                                     healthOn: model.profile.healthEnabled,
+                                     onNutrition: { open(.diet) }, onSteps: { open(.steps) })
                         .padding(.horizontal, 16)
-
-                    if !snapshot.suggestions.isEmpty {
-                        suggestions(snapshot)
-                    }
-                    if let plan = snapshot.compensation, !plan.actions.isEmpty {
-                        compensation(plan)
-                    }
                 }
                 .padding(.bottom, 24)
                 .animation(.smooth(duration: 0.45), value: message)
-                .animation(.smooth(duration: 0.45), value: exchange)
             }
             .scrollIndicators(.hidden)
             .scrollDismissesKeyboard(.interactively)
         }
         .safeAreaInset(edge: .bottom) {
-            AssistantInputBar(text: $input, voice: voice, onSubmit: handle) {
+            AssistantInputBar(text: $input, voice: voice, onSubmit: handle,
+                              onCamera: { capture = CaptureRequest(camera: true) }) {
                 Task { await voice.toggle { handle($0) } }
             }
             .padding(.top, 10)
@@ -152,8 +142,11 @@ struct AssistantView: View {
                 .presentationDragIndicator(.visible)
         }
         .sheet(isPresented: $showSettings) { SettingsView() }
+        .sheet(isPresented: $showChat) { AssistantChatView(openTab: openTab) }
+        .sheet(isPresented: $showSuggestions) { MealSuggestionsView() }
         .sheet(item: $capture) { request in
-            MealCaptureView(initialText: request.text).presentationDragIndicator(.visible)
+            MealCaptureView(initialText: request.text, opensCamera: request.camera)
+                .presentationDragIndicator(.visible)
         }
         .onDisappear { voice.cancel() }
     }
@@ -161,11 +154,18 @@ struct AssistantView: View {
     // MARK: Sections
 
     private var header: some View {
-        HStack {
+        HStack(spacing: 10) {
             Text(model.snapshot.date.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(L10n.locale)))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             Spacer()
+            Button { showChat = true } label: {
+                Image(systemName: "bubble.left.and.text.bubble.right").font(.body.weight(.medium))
+                    .frame(width: 40, height: 40)
+            }
+            .buttonStyle(.glass)
+            .buttonBorderShape(.circle)
+            .accessibilityLabel(Text("Chat"))
             Button { showSettings = true } label: {
                 Image(systemName: "gearshape").font(.body.weight(.medium)).frame(width: 40, height: 40)
             }
@@ -177,8 +177,9 @@ struct AssistantView: View {
         .padding(.top, 8)
     }
 
-    private func greeting(message: AssistantMessage) -> some View {
+    private func greeting(message: AssistantMessage, snapshot: CoachSnapshot) -> some View {
         let name = model.profile.name.trimmingCharacters(in: .whitespaces)
+        let hasAdvice = !snapshot.suggestions.isEmpty || !(snapshot.compensation?.actions.isEmpty ?? true)
         return VStack(spacing: 8) {
             Text(name.isEmpty ? String(localized: "Hi there!") : String(localized: "Hi, \(name)!"))
                 .font(.title.weight(.semibold))
@@ -194,36 +195,22 @@ struct AssistantView: View {
             .padding(.top, 4)
             .id(message)
             .transition(.blurReplace)
+            if hasAdvice {
+                Button { showSuggestions = true } label: {
+                    Label("Meal suggestions", systemImage: "lightbulb").font(.footnote.weight(.semibold))
+                }
+                .buttonStyle(.glass)
+                .padding(.top, 2)
+            }
         }
         .multilineTextAlignment(.center)
         .padding(.horizontal, 24)
     }
 
-    private func conversation(_ exchange: Exchange) -> some View {
-        VStack(spacing: 8) {
-            HStack {
-                Spacer(minLength: 60)
-                Text(exchange.asked)
-                    .font(.callout)
-                    .padding(.horizontal, 14).padding(.vertical, 9)
-                    .background(Theme.buttonGradient.opacity(0.85), in: .rect(cornerRadius: 18))
-            }
-            HStack {
-                Label { Text(exchange.reply) } icon: { Image(systemName: "sparkles").foregroundStyle(Theme.frost) }
-                    .font(.callout)
-                    .padding(.horizontal, 14).padding(.vertical, 9)
-                    .glassEffect(.regular, in: .rect(cornerRadius: 18))
-                Spacer(minLength: 40)
-            }
-        }
-        .padding(.horizontal, 16)
-        .transition(.blurReplace)
-    }
-
     private var quickOptions: some View {
         GlassEffectContainer(spacing: 10) {
             FlowLayout(spacing: 10) {
-                ForEach(AssistantPanel.allCases) { option in
+                ForEach(AssistantPanel.home) { option in
                     Button { open(option) } label: {
                         Label { Text(option.title) } icon: { Image(systemName: option.symbol) }
                             .font(.subheadline.weight(.medium))
@@ -235,40 +222,6 @@ struct AssistantView: View {
             }
             .padding(.horizontal, 16)
         }
-    }
-
-    private func suggestions(_ snapshot: CoachSnapshot) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text("Suggested to hit your protein goal").font(.headline)
-                Spacer()
-                Button("See all") { sheet = .logMeal }.font(.subheadline).foregroundStyle(Theme.mint)
-            }
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-                ForEach(snapshot.suggestions.prefix(4)) { item in
-                    SuggestionTile(item: item) { log(item) }
-                        .contextMenu {
-                            Button { model.setDisliked(item.ref, true) } label: {
-                                Label("Don't suggest this", systemImage: "hand.thumbsdown")
-                            }
-                        }
-                }
-            }
-        }
-        .padding(.horizontal, 16)
-    }
-
-    private func compensation(_ plan: CompensationPlan) -> some View {
-        GlassCard {
-            Label("Coach", systemImage: "sparkles").font(.headline).foregroundStyle(Theme.frost)
-            ForEach(plan.actions.indices, id: \.self) { i in
-                Text(ReasonText.action(plan.actions[i])).font(.callout).fixedSize(horizontal: false, vertical: true)
-            }
-            ForEach(plan.notes.indices, id: \.self) { i in
-                Text(ReasonText.note(plan.notes[i])).font(.footnote).foregroundStyle(.secondary)
-            }
-        }
-        .padding(.horizontal, 16)
     }
 
     // MARK: Actions
@@ -284,56 +237,88 @@ struct AssistantView: View {
         }
     }
 
-    private func log(_ item: SuggestionItem) {
-        withAnimation(.smooth) {
-            model.log(item)
-            exchange = Exchange(asked: String(localized: "Log \(L10n.name(en: item.titleEn, ar: item.titleAr))"),
-                                reply: String(localized: "Logged: \(L10n.name(en: item.titleEn, ar: item.titleAr))"))
-        }
-        speakingSince = .now
-    }
-
+    /// Quick actions and food descriptions go straight to their screen; questions open the chat.
     private func handle(_ text: String) {
-        let reply = AssistantReply.make(for: IntentParser.parse(text), snapshot: model.snapshot,
-                                        unit: model.profile.weightUnit)
-        withAnimation(.smooth) { exchange = Exchange(asked: text, reply: reply.text) }
         speakingSince = .now
-        switch reply.action {
-        case .none: break
-        case .open(let panel):
-            Task {
-                try? await Task.sleep(for: .milliseconds(700))
-                open(panel, text: text)
-            }
+        switch model.intent(for: text) {
+        case .logMeal: open(.logMeal, text: text)
+        case .diet: open(.diet)
+        case .results: open(.results)
+        case .steps: open(.steps)
+        case .weight: open(.weight)
         case .settings: showSettings = true
-        case .logWeight(let kg): Task { await model.logWeight(kg: kg) }
+        case .suggestMeal: showSuggestions = true
+        case .proteinLeft, .caloriesLeft, .logWeight, .unknown:
+            model.ask(text)
+            showChat = true
         }
     }
 }
 
-/// Four rings: calories, protein, carbs, fat.
-struct TodayRingsCard: View {
-    var eaten: Macros
-    var target: Macros
-    var onTap: () -> Void
+/// "Today" on the home: the four rings (kcal, protein, carbs, fat) and the steps, nothing else.
+struct TodaySummaryCard: View {
+    var eaten: Macros?
+    var target: Macros?
+    var steps: Int?
+    var stepGoal: Int
+    var healthOn: Bool
+    var onNutrition: () -> Void
+    var onSteps: () -> Void
 
     var body: some View {
-        Button(action: onTap) {
-            GlassCard {
-                HStack {
-                    Text("Today").font(.headline)
-                    Spacer()
-                    Image(systemName: "chevron.forward").font(.footnote).foregroundStyle(.secondary)
+        GlassCard {
+            Button(action: onNutrition) {
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack {
+                        Text("Today").font(.headline)
+                        Spacer()
+                        Image(systemName: "chevron.forward").font(.footnote).foregroundStyle(.secondary)
+                    }
+                    if let eaten, let target {
+                        HStack(spacing: 8) {
+                            MiniRing(title: "kcal", value: eaten.kcal, target: target.kcal, color: Theme.calories)
+                            MiniRing(title: "Protein", value: eaten.protein, target: target.protein, color: Theme.protein)
+                            MiniRing(title: "Carbs", value: eaten.carbs, target: target.carbs, color: Theme.carbs)
+                            MiniRing(title: "Fat", value: eaten.fat, target: target.fat, color: Theme.fat)
+                        }
+                    } else {
+                        Text("A weigh-in lets me work out your daily needs.")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                    }
                 }
-                HStack(spacing: 8) {
-                    MiniRing(title: "kcal", value: eaten.kcal, target: target.kcal, color: Theme.calories)
-                    MiniRing(title: "Protein", value: eaten.protein, target: target.protein, color: Theme.protein)
-                    MiniRing(title: "Carbs", value: eaten.carbs, target: target.carbs, color: Theme.carbs)
-                    MiniRing(title: "Fat", value: eaten.fat, target: target.fat, color: Theme.fat)
-                }
+                .contentShape(.rect)
             }
+            .buttonStyle(.plain)
+
+            Divider().overlay(.white.opacity(0.08))
+
+            Button(action: onSteps) {
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 10) {
+                        Image(systemName: "figure.walk").foregroundStyle(Theme.sky)
+                        if healthOn {
+                            Text("\((steps ?? 0).text) of \(stepGoal.text) steps").font(.subheadline.monospacedDigit())
+                        } else {
+                            Text("Connect Apple Health to count steps").font(.subheadline).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.forward").font(.footnote).foregroundStyle(.secondary)
+                    }
+                    if healthOn {
+                        GeometryReader { geo in
+                            let ratio = stepGoal > 0 ? min(1, Double(steps ?? 0) / Double(stepGoal)) : 0
+                            ZStack(alignment: .leading) {
+                                Capsule().fill(.white.opacity(0.08))
+                                Capsule().fill(Theme.buttonGradient).frame(width: max(8, geo.size.width * ratio))
+                            }
+                        }
+                        .frame(height: 8)
+                    }
+                }
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
         }
-        .buttonStyle(.plain)
     }
 }
 
@@ -363,50 +348,6 @@ struct MiniRing: View {
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
-    }
-}
-
-/// Steps today with a live progress bar.
-struct StepsWidget: View {
-    var steps: Int?
-    var goal: Int
-    var healthOn: Bool
-    var onTap: () -> Void
-
-    var body: some View {
-        Button(action: onTap) {
-            GlassCard {
-                HStack(spacing: 12) {
-                    Image(systemName: "figure.walk")
-                        .font(.title3)
-                        .foregroundStyle(Theme.sky)
-                        .frame(width: 42, height: 42)
-                        .background(Theme.sky.opacity(0.15), in: Circle())
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Step counter").font(.headline)
-                        if healthOn {
-                            Text("\((steps ?? 0).text) of \(goal.text) steps").font(.subheadline.monospacedDigit())
-                                .foregroundStyle(.secondary)
-                        } else {
-                            Text("Connect Apple Health to count steps").font(.subheadline).foregroundStyle(.secondary)
-                        }
-                    }
-                    Spacer()
-                    Image(systemName: "chevron.forward").font(.footnote).foregroundStyle(.secondary)
-                }
-                if healthOn {
-                    GeometryReader { geo in
-                        let ratio = goal > 0 ? min(1, Double(steps ?? 0) / Double(goal)) : 0
-                        ZStack(alignment: .leading) {
-                            Capsule().fill(.white.opacity(0.08))
-                            Capsule().fill(Theme.buttonGradient).frame(width: max(10, geo.size.width * ratio))
-                        }
-                    }
-                    .frame(height: 10)
-                }
-            }
-        }
-        .buttonStyle(.plain)
     }
 }
 

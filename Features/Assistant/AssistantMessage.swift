@@ -1,6 +1,7 @@
 import Foundation
 
-/// What the assistant says on the home screen, from the coach snapshot (SPEC §11).
+/// What the assistant says on the home screen, from the coach snapshot (SPEC §11). Suggestions live on
+/// their own screen, so the copy doesn't point "below".
 struct AssistantMessage: Hashable {
     var headline: String
     var detail: String?
@@ -55,9 +56,9 @@ struct AssistantMessage: Hashable {
                 detail = String(localized: "One meal can't cover it all — add a protein snack like protein milk or Greek yogurt.")
             } else {
                 detail = switch s.slot {
-                case .breakfast: String(localized: "Breakfast is a good start — suggestions are below.")
-                case .lunch: String(localized: "Lunch is a good chance — suggestions are below.")
-                case .dinner: String(localized: "Dinner can close most of it — suggestions are below.")
+                case .breakfast: String(localized: "Breakfast is a good start.")
+                case .lunch: String(localized: "Lunch is a good chance to close it.")
+                case .dinner: String(localized: "Dinner can close most of it.")
                 case .snack: String(localized: "A protein snack can still help.")
                 }
             }

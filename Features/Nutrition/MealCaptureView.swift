@@ -8,6 +8,8 @@ struct MealCaptureView: View {
     var date: Date = .now
     /// A sentence typed on the home screen ("I had kabsa"), read right away when it names a food.
     var initialText: String?
+    /// Opened from the home's camera button: offer the camera choices right away.
+    var opensCamera = false
 
     @State private var capture: MealCaptureModel?
     @State private var input = ""
@@ -93,7 +95,13 @@ struct MealCaptureView: View {
                 Button("OK") { applyGrams() }
             }
         }
-        .task { start() }
+        .task {
+            start()
+            if opensCamera {
+                try? await Task.sleep(for: .milliseconds(450))
+                showCameraMenu = true
+            }
+        }
         .onDisappear { voice.cancel() }
     }
 

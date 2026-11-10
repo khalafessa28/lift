@@ -152,6 +152,37 @@ final class AppModel {
 
     // MARK: Actions
 
+    // MARK: Chat (SPEC §14) — kept for this session only, never saved
+
+    private(set) var chat: [ChatLine] = []
+
+    /// What a typed or spoken request asks for. A plain food description ("2 eggs and laban") counts as
+    /// logging a meal, so the home bar works as a quick add.
+    func intent(for text: String) -> AssistantIntent {
+        let intent = IntentParser.parse(text)
+        guard intent == .unknown else { return intent }
+        let matcher = MealMatcher(library: library, extra: repository.customFoods().map(MealDraftBuilder.matchable))
+        return matcher.match(text).items.isEmpty ? .unknown : .logMeal
+    }
+
+    /// Answers a chat message: the reply, and the screen it points to as a button under it.
+    func ask(_ text: String) {
+        let reply = AssistantReply.make(for: intent(for: text), snapshot: snapshot, unit: profile.weightUnit)
+        var line = ChatLine(fromOwner: false, text: reply.text)
+        switch reply.action {
+        case .none: break
+        case .logWeight(let kg): Task { await logWeight(kg: kg) }
+        case .open(.logMeal):
+            line.action = reply.action
+            line.mealText = text
+        default: line.action = reply.action
+        }
+        chat.append(ChatLine(fromOwner: true, text: text))
+        chat.append(line)
+    }
+
+    func clearChat() { chat = [] }
+
     func log(_ suggestion: SuggestionItem, slot: MealSlot? = nil) {
         coach.log(suggestion, slot: slot ?? snapshot.slot)
         didChange()

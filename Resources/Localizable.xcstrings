@@ -801,12 +801,12 @@
         }
       }
     },
-    "Breakfast is a good start — suggestions are below.": {
+    "Breakfast is a good start.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الفطور بداية جيدة، والاقتراحات بالأسفل."
+            "value": "الفطور بداية جيدة."
           }
         }
       }
@@ -1021,6 +1021,16 @@
         }
       }
     },
+    "Chat": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المحادثة"
+          }
+        }
+      }
+    },
     "Choose a photo": {
       "localizations": {
         "ar": {
@@ -1037,6 +1047,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claude — Anthropic"
+          }
+        }
+      }
+    },
+    "Clear the chat": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح المحادثة"
           }
         }
       }
@@ -1381,12 +1401,12 @@
         }
       }
     },
-    "Dinner can close most of it — suggestions are below.": {
+    "Dinner can close most of it.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "العشاء يمكن أن يغطي معظمها، والاقتراحات بالأسفل."
+            "value": "العشاء يمكن أن يغطي معظمها."
           }
         }
       }
@@ -2041,6 +2061,26 @@
         }
       }
     },
+    "How many calories are left?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كم باقي من السعرات؟"
+          }
+        }
+      }
+    },
+    "How much protein is left?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كم باقي من البروتين؟"
+          }
+        }
+      }
+    },
     "How tall are you?": {
       "localizations": {
         "ar": {
@@ -2441,12 +2481,12 @@
         }
       }
     },
-    "Lunch is a good chance — suggestions are below.": {
+    "Lunch is a good chance to close it.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الغداء فرصة جيدة، والاقتراحات بالأسفل."
+            "value": "الغداء فرصة جيدة لتقليل الفارق."
           }
         }
       }
@@ -2497,6 +2537,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "اسم الوجبة"
+          }
+        }
+      }
+    },
+    "Meal suggestions": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اقتراحات الوجبات"
           }
         }
       }
@@ -4297,6 +4347,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "بماذا أناديك؟"
+          }
+        }
+      }
+    },
+    "What should I eat?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ماذا آكل الآن؟"
           }
         }
       }

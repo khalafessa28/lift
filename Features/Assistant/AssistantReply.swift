@@ -9,6 +9,7 @@ enum AssistantAction: Equatable {
     case none
     case open(AssistantPanel)
     case settings
+    case suggestions
     case logWeight(kg: Double)
 }
 
@@ -56,7 +57,7 @@ struct AssistantReply: Equatable {
             let name = L10n.name(en: top.titleEn, ar: top.titleAr)
             return AssistantReply(
                 text: String(localized: "Suggestion: \(name) — \(top.macros.protein.whole) g protein, \(top.macros.kcal.whole) kcal."),
-                action: .none)
+                action: .suggestions)
         case .unknown:
             return AssistantReply(
                 text: String(localized: "I can log meals, show your daily report, progress, steps or weight — or tell you how much protein is left."),
