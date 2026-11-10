@@ -145,8 +145,8 @@ final class AppModel {
     func refreshReminder(now: Date = .now) async {
         let p = profile
         let names = snapshot.suggestions.prefix(2).map { L10n.name(en: $0.titleEn, ar: $0.titleAr) }
-        await ProteinReminder.refresh(enabled: p.reminderEnabled, hour: p.reminderHour,
-                                      proteinRemaining: snapshot.status?.remaining.protein,
+        await EveningReminder.refresh(enabled: p.reminderEnabled, hour: p.reminderHour,
+                                      remaining: snapshot.status?.remaining, target: snapshot.targets?.macros,
                                       suggestionNames: names, now: now, calendar: calendar)
     }
 
@@ -210,7 +210,7 @@ final class AppModel {
     }
 
     func setReminder(enabled: Bool) async {
-        if enabled, !(await ProteinReminder.requestPermission()) {
+        if enabled, !(await EveningReminder.requestPermission()) {
             profile.reminderEnabled = false
         } else {
             profile.reminderEnabled = enabled

@@ -3,7 +3,7 @@ import SwiftData
 import Testing
 @testable import Lift
 
-@Suite("ReminderRule — SPEC §12")
+@Suite("ReminderRule — SPEC §12b")
 struct ReminderRuleTests {
     let utc: Calendar = {
         var c = Calendar(identifier: .gregorian)
@@ -15,21 +15,39 @@ struct ReminderRuleTests {
         utc.date(from: DateComponents(year: 2026, month: 11, day: 8, hour: hour))!
     }
 
-    @Test func firesTodayAtTheHourWhenGapRemains() {
-        #expect(ReminderRule.fireDate(enabled: true, hour: 20, proteinRemaining: 45, now: at(14), calendar: utc) == at(20))
+    let target = Macros(kcal: 2000, protein: 150, carbs: 220, fat: 60)
+
+    /// Calories, protein, carbs and fat count alike: any one still well open is enough.
+    @Test(arguments: [
+        Macros(kcal: 600, protein: 10, carbs: 5, fat: 5),     // calories
+        Macros(kcal: 100, protein: 40, carbs: 5, fat: 5),     // protein
+        Macros(kcal: 100, protein: 10, carbs: 60, fat: 5),    // carbs
+        Macros(kcal: 100, protein: 10, carbs: 5, fat: 15),    // fat
+    ])
+    func firesWhenAnyValueIsStillOpen(remaining: Macros) {
+        #expect(ReminderRule.fireDate(enabled: true, hour: 20, remaining: remaining, target: target,
+                                      now: at(14), calendar: utc) == at(20))
     }
 
     @Test(arguments: [
-        (false, 45.0, 14),   // disabled
-        (true, 20.0, 14),    // gap not above 20 g
-        (true, 45.0, 21),    // time already passed
+        (false, Macros(kcal: 600, protein: 40, carbs: 60, fat: 15), 14),   // disabled
+        (true, Macros(kcal: 150, protein: 20, carbs: 30, fat: 8), 14),     // nothing really open
+        (true, Macros(kcal: 600, protein: 40, carbs: 60, fat: 15), 21),    // time already passed
     ])
-    func doesNotFire(enabled: Bool, remaining: Double, hour: Int) {
-        #expect(ReminderRule.fireDate(enabled: enabled, hour: 20, proteinRemaining: remaining, now: at(hour), calendar: utc) == nil)
+    func doesNotFire(enabled: Bool, remaining: Macros, hour: Int) {
+        #expect(ReminderRule.fireDate(enabled: enabled, hour: 20, remaining: remaining, target: target,
+                                      now: at(hour), calendar: utc) == nil)
     }
 
     @Test func noTargetsNoReminder() {
-        #expect(ReminderRule.fireDate(enabled: true, hour: 20, proteinRemaining: nil, now: at(14), calendar: utc) == nil)
+        #expect(ReminderRule.fireDate(enabled: true, hour: 20, remaining: nil, target: nil, now: at(14), calendar: utc) == nil)
+    }
+
+    @Test func smallTargetsStillNeedAMeaningfulGap() {
+        // 20 % of a small fat target is 4 g; the 10 g minimum keeps a trace from counting.
+        let small = Macros(kcal: 1200, protein: 60, carbs: 100, fat: 20)
+        #expect(!ReminderRule.hasGap(remaining: Macros(kcal: 150, protein: 10, carbs: 12, fat: 6), target: small))
+        #expect(ReminderRule.hasGap(remaining: Macros(kcal: 150, protein: 10, carbs: 12, fat: 10), target: small))
     }
 }
 

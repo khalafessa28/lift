@@ -5,7 +5,7 @@ import SwiftUI
 struct AssistantInputBar: View {
     @Binding var text: String
     var voice: VoiceInput
-    var placeholder: LocalizedStringKey = "Type a message…"
+    var placeholder: LocalizedStringKey = "Log a meal or ask…"
     var onSubmit: (String) -> Void
     var onCamera: (() -> Void)?
     var onMic: () -> Void

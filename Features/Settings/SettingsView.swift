@@ -113,7 +113,7 @@ struct SettingsView: View {
                         set: { on in
                             if on { Task { await model.connectHealth() } } else { profile.healthEnabled = false; model.didChange() }
                         }))
-                    Toggle("Evening protein reminder", isOn: Binding(
+                    Toggle("Evening reminder", isOn: Binding(
                         get: { profile.reminderEnabled },
                         set: { on in Task { await model.setReminder(enabled: on) } }))
                     if profile.reminderEnabled {
@@ -126,7 +126,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Health and reminders")
                 } footer: {
-                    Text("The reminder only appears when protein is still short that evening.")
+                    Text("The reminder only appears when some of the day's calories, protein, carbs or fat is still left that evening.")
                 }
 
                 Section {

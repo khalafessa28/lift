@@ -11,9 +11,6 @@ struct AssistantMessage: Hashable {
         calendar.component(.hour, from: now) < 12 ? String(localized: "Good morning") : String(localized: "Good evening")
     }
 
-    /// Protein one sitting can reasonably cover.
-    static let oneMealProtein = 70.0
-
     static func make(from s: CoachSnapshot) -> AssistantMessage {
         guard let status = s.status, let targets = s.targets else {
             return AssistantMessage(headline: String(localized: "Let's start with your weight"),
@@ -48,27 +45,14 @@ struct AssistantMessage: Hashable {
                                     mood: .concerned)
         }
 
-        let proteinLeft = status.remaining.protein
-        if proteinLeft > ReminderRule.minimumProteinGap {
-            let detail: String
-            if s.mealsLeft <= 1, proteinLeft > Self.oneMealProtein {
-                // One sitting can't carry it all: suggest a small protein bridge.
-                detail = String(localized: "One meal can't cover it all — add a protein snack like protein milk or Greek yogurt.")
-            } else {
-                detail = switch s.slot {
-                case .breakfast: String(localized: "Breakfast is a good start.")
-                case .lunch: String(localized: "Lunch is a good chance to close it.")
-                case .dinner: String(localized: "Dinner can close most of it.")
-                case .snack: String(localized: "A protein snack can still help.")
-                }
-            }
-            return AssistantMessage(headline: String(localized: "\(proteinLeft.whole) g of protein to go"),
-                                    detail: detail, mood: .calm)
+        // Some of the day still open: all four values alike, none singled out.
+        let r = status.remaining
+        if ReminderRule.hasGap(remaining: r, target: targets.macros) {
+            return AssistantMessage(
+                headline: String(localized: "Left today: \(max(0, r.kcal).whole) kcal, protein \(max(0, r.protein).whole) g, carbs \(max(0, r.carbs).whole) g, fat \(max(0, r.fat).whole) g."),
+                detail: nil, mood: .calm)
         }
 
-        _ = targets
-        return AssistantMessage(headline: String(localized: "Today is on track"),
-                                detail: String(localized: "Protein and calories are right where they should be."),
-                                mood: .happy)
+        return AssistantMessage(headline: String(localized: "Today is on track"), detail: nil, mood: .happy)
     }
 }

@@ -68,7 +68,7 @@ struct AssistantChatView: View {
                 }
             }
             .safeAreaInset(edge: .bottom) {
-                AssistantInputBar(text: $input, voice: voice, onSubmit: send) {
+                AssistantInputBar(text: $input, voice: voice, placeholder: "Ask about your day…", onSubmit: send) {
                     Task { await voice.toggle { send($0) } }
                 }
                 .padding(.top, 8)

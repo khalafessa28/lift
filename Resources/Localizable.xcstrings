@@ -111,26 +111,6 @@
         }
       }
     },
-    "%@ g of protein left today. Try %@ or %@.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "باقي %1$@ غ بروتين اليوم. من الخيارات: %2$@ أو %3$@."
-          }
-        }
-      }
-    },
-    "%@ g of protein to go": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "باقي %@ غ بروتين"
-          }
-        }
-      }
-    },
     "%@ g over your carbs target": {
       "localizations": {
         "ar": {
@@ -451,16 +431,6 @@
         }
       }
     },
-    "A protein snack can still help.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "وجبة خفيفة غنية بالبروتين ما زالت مفيدة."
-          }
-        }
-      }
-    },
     "A small surplus to build muscle with training": {
       "localizations": {
         "ar": {
@@ -711,6 +681,16 @@
         }
       }
     },
+    "Ask about your day…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سؤال عن يومك…"
+          }
+        }
+      }
+    },
     "Assistant": {
       "localizations": {
         "ar": {
@@ -807,16 +787,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "الفطور"
-          }
-        }
-      }
-    },
-    "Breakfast is a good start.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الفطور بداية جيدة."
           }
         }
       }
@@ -1411,16 +1381,6 @@
         }
       }
     },
-    "Dinner can close most of it.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "العشاء يمكن أن يغطي معظمها."
-          }
-        }
-      }
-    },
     "Don't suggest this": {
       "localizations": {
         "ar": {
@@ -1491,12 +1451,12 @@
         }
       }
     },
-    "Evening protein reminder": {
+    "Evening reminder": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تذكير البروتين المسائي"
+            "value": "التذكير المسائي"
           }
         }
       }
@@ -2341,6 +2301,16 @@
         }
       }
     },
+    "Log a meal or ask…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ماذا أكلت؟ أو أي سؤال…"
+          }
+        }
+      }
+    },
     "Log a past meal again": {
       "localizations": {
         "ar": {
@@ -2477,16 +2447,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "الغداء"
-          }
-        }
-      }
-    },
-    "Lunch is a good chance to close it.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الغداء فرصة جيدة لتقليل الفارق."
           }
         }
       }
@@ -2851,16 +2811,6 @@
         }
       }
     },
-    "One meal can't cover it all — add a protein snack like protein milk or Greek yogurt.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "وجبة واحدة لا تكفي لكل المتبقي، وإضافة خفيفة مثل حليب البروتين أو الزبادي اليوناني تسد الفرق."
-          }
-        }
-      }
-    },
     "One of your usuals": {
       "localizations": {
         "ar": {
@@ -3041,16 +2991,6 @@
         }
       }
     },
-    "Protein and calories are right where they should be.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "البروتين والسعرات في المكان الصحيح تماماً."
-          }
-        }
-      }
-    },
     "Protein below target": {
       "localizations": {
         "ar": {
@@ -3087,16 +3027,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "البروتين ناقص في %1$@ من %2$@ أيام، بنقص %3$@ غ في المتوسط."
-          }
-        }
-      }
-    },
-    "Protein still to go": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "البروتين لم يكتمل بعد"
           }
         }
       }
@@ -3931,12 +3861,12 @@
         }
       }
     },
-    "The reminder only appears when protein is still short that evening.": {
+    "The reminder only appears when some of the day's calories, protein, carbs or fat is still left that evening.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يظهر التذكير فقط إذا بقي نقص في البروتين مساءً."
+            "value": "يظهر التذكير فقط إذا بقي مساءً جزء من سعرات اليوم أو البروتين أو الكارب أو الدهون."
           }
         }
       }
@@ -4051,6 +3981,16 @@
         }
       }
     },
+    "Today isn't complete yet": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليوم لم يكتمل بعد"
+          }
+        }
+      }
+    },
     "Today's goal includes extra steps to balance the calories over target.": {
       "localizations": {
         "ar": {
@@ -4101,12 +4041,12 @@
         }
       }
     },
-    "Type a message…": {
+    "Try %@ or %@.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "رسالة إلى المساعد…"
+            "value": "من الخيارات: %1$@ أو %2$@."
           }
         }
       }

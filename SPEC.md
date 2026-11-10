@@ -147,7 +147,7 @@ Each `WorkoutEntry` stamps the plan it was built from (`planned*` fields) so the
 5. **Progress screen** — daily protein / fat / calories vs target (7 / 30 days), weight with
    7-day average, waist, period insights (§11.2), expected results (§13).
 6. **HealthKit** — read steps; read/write body mass (opt-in).
-7. **Reminder** — one local evening notification, only when a protein gap remains (§12).
+7. **Reminder** — one local evening notification, only while some of the day is still open (§12b).
 8. **Export / import** nutrition + body data as JSON (also used to import past logs).
 9. Arabic + English, full RTL check. A visible note that targets are general estimates,
    not medical advice.
@@ -407,8 +407,10 @@ meals, and it never goes below BMR.
 - Steps today and per day from HealthKit (`stepCount`); default goal 8,000 (editable).
 - Streaks (consecutive days, today counts once achieved and never breaks a streak while in
   progress): protein goal reached (≥ 90 %), step goal reached, day logged (≥ 50 % of target kcal).
-- Evening reminder (local, opt-in, default 20:00): scheduled for today only when protein
-  remaining > 20 g at the last refresh, with two suggestion names; removed once the gap closes.
+- Evening reminder (local, opt-in, default 20:00): scheduled for today only while a value is still
+  open at the last refresh — any of calories, protein, carbs or fat with at least 20 % of its target
+  left (and at least 200 kcal / 15 g / 15 g / 10 g). It names what's left of all four alike, plus two
+  suggestion names; removed once the day is covered (owner's decision, 2026-11-10).
 
 ## 13. Expected results
 - **Phase 1A**: weekly weight change expected from the average logged intake vs TDEE, using
