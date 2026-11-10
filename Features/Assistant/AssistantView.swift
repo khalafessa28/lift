@@ -94,12 +94,12 @@ struct AssistantView: View {
         ZStack {
             AssistantBackground()
             ScrollView {
-                VStack(spacing: 20) {
+                VStack(spacing: 16) {
                     header
                     AssistantOrb(mood: voice.isActive ? .thinking : message.mood,
                                  speakingSince: speakingSince, level: voice.level)
-                        .frame(width: 230, height: 230)
-                        .padding(.vertical, -24)
+                        .frame(width: 190, height: 190)
+                        .padding(.vertical, -20)
                         .onTapGesture { speakingSince = .now }
 
                     greeting
@@ -192,20 +192,22 @@ struct AssistantView: View {
         .padding(.horizontal, 24)
     }
 
+    /// One row of icons — their meaning is plain, and the tab bar names the same places in words, so the
+    /// whole home fits on one screen (owner's request, 2026-11-10). VoiceOver reads each one's title.
     private var quickOptions: some View {
-        GlassEffectContainer(spacing: 10) {
-            FlowLayout(spacing: 10) {
+        GlassEffectContainer(spacing: 24) {
+            HStack(spacing: 24) {
                 ForEach(AssistantPanel.home) { option in
                     Button { open(option) } label: {
-                        Label { Text(option.title) } icon: { Image(systemName: option.symbol) }
-                            .font(.subheadline.weight(.medium))
-                            .padding(.horizontal, 4)
-                            .padding(.vertical, 2)
+                        Image(systemName: option.symbol)
+                            .font(.title3.weight(.medium))
+                            .frame(width: 46, height: 46)
                     }
                     .buttonStyle(.glass)
+                    .buttonBorderShape(.circle)
+                    .accessibilityLabel(Text(option.title))
                 }
             }
-            .padding(.horizontal, 16)
         }
     }
 

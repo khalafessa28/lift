@@ -352,17 +352,23 @@ fat runs ≥ 20 % above the period average and above target (e.g. weekends). Ran
 average."
 
 ### 11.3 Meal suggestions (rule-based, offline)
+Calories, protein, carbs and fat count alike (owner's decision, 2026-11-10): a food ranks high when it
+fills what is left of all four and goes over none — no single macro is favoured.
 Candidates: bundled foods (typical serving, also ×1.5 and ×2), my foods, saved meals (×1 only).
 Excluded: anything not allowed for the slot. The budget for this meal is
-`remaining ÷ meals still to come today` (at least 1); "remaining" below means that budget.
-Score (higher is better; equal scores keep the smaller serving):
-- **protein fill** — `min(p, remainingP) / remainingP`, weight 0.5 (skipped if ≤ 5 g left);
-- **protein density** — `4p / kcal`, weight 0.3;
-- **familiarity** — how often it was logged in the last 30 days (0–1), weight 0.1;
-- **calorie overshoot** penalty — `(kcal − remainingKcal) / kcal` when over, weight 0.6;
-- **fat overshoot** penalty — `(fat − remainingFat) / max(fat, 1)` when over, weight 0.4.
-Top 3 distinct foods, ties broken by id. Each carries reasons: fills N g protein, keeps you under
-your fat / calories, high protein per calorie, a usual choice, or a warning that it goes over.
+`remaining ÷ meals still to come today` (at least 1), then capped for one sitting: at most 40 % of
+the day's calories (at least 400 kcal), scaling all four values down together, and protein at most
+`max(30, 0.55 × kg)` g. "Budget" below means that.
+Score (higher is better; equal scores keep the smaller serving, then the id):
+- **fit** — the average, over the values still open (more than 50 kcal / 5 g left), of
+  `min(amount, budget) / budget`; weight 0.6;
+- **overshoot** penalty — for each value, `min(1, (amount − budget) / max(budget, scale))` when over,
+  with scale 300 kcal / 15 g so a trace of a value already met costs little; weight 0.6 for calories,
+  0.3 for each macro;
+- **familiarity** — how often it was logged in the last 30 days (0–1), weight 0.1.
+Top distinct foods (4 on the coach). Reasons: fits what's left today (fit ≥ 0.5 and almost no
+overshoot), fits your calories or goes over them, a usual choice, and a warning for any macro it
+takes over today's target ("12 g over your fat target").
 
 ### 11.4 Compensation advisor
 Inputs: eaten, targets, BMR, weight, steps today, step goal, meals still to come.
@@ -503,16 +509,17 @@ buttons. A second palette ("calm mint") is selectable in Settings.
 
 - **Home = the assistant**: a fluid glowing orb with a companion face (eyes look around, blink,
   happy / thinking / concerned moods, ripples when it speaks, swells with the voice level),
-  "Hi, [name]! How can I help your nutrition goals today?", four quick-option pills (Log a meal,
-  Meal suggestions, Step counter, View progress), and one "Today" card: four rings (kcal, protein,
+  "Hi, [name]! How can I help your nutrition goals today?", one row of four quick-option icons
+  (Log a meal, Meal suggestions, Step counter, View progress — icons only, their titles read by
+  VoiceOver; the whole home fits on one screen without scrolling), and one "Today" card: four rings (kcal, protein,
   carbs, fat) and the steps with a progress bar. Nothing else, so the home stays clean (owner's
   request, 2026-11-10). No coach headline on the home: singling out protein would suggest it matters
-  more than the rest; the orb's mood still follows the coach. No daily-report pill — the Today card already shows the day and opens the
-  report — and no weight pill: weight isn't daily, it lives in Progress.
+  more than the rest; the orb's mood still follows the coach. No daily-report icon — the Today card already shows the day and opens the
+  report — and no weight icon: weight isn't daily, it lives in Progress.
 - **Meal suggestions** have their own screen: "Left today" with all four values alike (kcal,
   protein, carbs, fat), the compensation card, and a 2-column grid "Suggested for the rest of today";
   each tile shows kcal and P · C · F with none highlighted (log with +, "Don't suggest this" from the
-  context menu). The ranking is still §11.3.
+  context menu), ranked by §11.3.
 - **Chat** has its own screen (header button): the conversation lasts for the session only and is
   never saved; a reply that points to a screen shows it as a button. Example prompts when empty.
 - **Bottom tab bar**: Assistant, Reports (daily report), Progress, Steps. Settings from the gear.
