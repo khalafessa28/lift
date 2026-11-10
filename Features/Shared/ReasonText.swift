@@ -175,12 +175,12 @@ enum ReasonText {
 
     static func suggestion(_ reason: SuggestionReason) -> String {
         switch reason {
-        case .fillsProtein(let g): String(localized: "+\(g.whole) g protein")
-        case .highProteinDensity: String(localized: "High protein per calorie")
-        case .staysUnderFat: String(localized: "Keeps you under your fat target")
+        case .fitsWhatsLeft: String(localized: "Fits what's left today")
         case .staysUnderCalories: String(localized: "Fits your calories")
         case .usualChoice: String(localized: "One of your usuals")
-        case .goesOverFat(let g): String(localized: "\(g.whole) g over your fat target")
+        case .goesOver(.protein, let g): String(localized: "\(g.whole) g over your protein target")
+        case .goesOver(.carbs, let g): String(localized: "\(g.whole) g over your carbs target")
+        case .goesOver(.fat, let g): String(localized: "\(g.whole) g over your fat target")
         case .goesOverCalories(let k): String(localized: "\(k.whole) kcal over your target")
         }
     }

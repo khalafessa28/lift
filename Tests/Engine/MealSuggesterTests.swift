@@ -8,13 +8,31 @@ struct MealSuggesterTests {
     let yogurt = FoodCandidate(id: "greek-yogurt", macros: Macros(kcal: 146, protein: 20, carbs: 8, fat: 4), scalable: true)
     let burger = FoodCandidate(id: "burger", macros: Macros(kcal: 650, protein: 30, carbs: 50, fat: 38), scalable: false)
     let dates = FoodCandidate(id: "dates", macros: Macros(kcal: 200, protein: 2, carbs: 54, fat: 0), scalable: true)
+    let ricePlate = FoodCandidate(id: "rice-chicken-plate",
+                                  macros: Macros(kcal: 550, protein: 32, carbs: 70, fat: 13), scalable: false)
 
-    @Test func prefersLeanProteinWhenProteinIsShort() {
-        let remaining = Macros(kcal: 900, protein: 60, carbs: 100, fat: 10)
-        let s = MealSuggester.suggest(remaining: remaining, candidates: [burger, dates, yogurt, chicken])
-        #expect(s.map(\.id).prefix(2) == ["chicken", "greek-yogurt"])
-        #expect(s.last?.id != "chicken")
-        #expect(!s.prefix(2).contains { $0.id == "burger" })
+    /// Every value counts alike: a plate that covers calories, protein, carbs and fat beats a food that
+    /// covers only one of them.
+    @Test func fillsEveryGapNotJustProtein() {
+        let remaining = Macros(kcal: 650, protein: 35, carbs: 80, fat: 18)
+        let s = MealSuggester.suggest(remaining: remaining, candidates: [chicken, dates, yogurt, ricePlate])
+        #expect(s.first?.id == "rice-chicken-plate")
+        #expect(s.first?.reasons.contains(.fitsWhatsLeft) == true)
+    }
+
+    @Test func followsWhicheverValueIsShort() {
+        let onlyProtein = Macros(kcal: 300, protein: 45, carbs: 4, fat: 6)
+        #expect(MealSuggester.suggest(remaining: onlyProtein, candidates: [dates, chicken, ricePlate]).first?.id == "chicken")
+        let onlyCarbs = Macros(kcal: 300, protein: 3, carbs: 70, fat: 2)
+        #expect(MealSuggester.suggest(remaining: onlyCarbs, candidates: [chicken, dates, ricePlate]).first?.id == "dates")
+    }
+
+    @Test func steersAwayFromAValueAlreadyMet() {
+        // Fat is used up: the burger, which carries 38 g of it, ranks last.
+        let remaining = Macros(kcal: 900, protein: 60, carbs: 100, fat: 0)
+        let s = MealSuggester.suggest(remaining: remaining, candidates: [burger, dates, yogurt, chicken], limit: 4)
+        #expect(s.last?.id == "burger")
+        #expect(s.first { $0.id == "burger" }?.reasons.contains(.goesOver(.fat, grams: 38)) == true)
     }
 
     @Test func returnsAtMostLimitDistinctFoods() {
@@ -25,17 +43,28 @@ struct MealSuggesterTests {
     }
 
     @Test func splitsBudgetAcrossMealsLeft() {
-        // 60 g protein over 3 meals → 20 g for this meal: one yogurt is a full fill, no need to scale.
+        // 60 g protein over 3 meals → 20 g for this meal: one yogurt is enough, no need to scale.
         let remaining = Macros(kcal: 1500, protein: 60, carbs: 150, fat: 40)
         let s = MealSuggester.suggest(remaining: remaining, candidates: [yogurt], mealsLeft: 3)
         #expect(s.first?.servings == 1)
     }
 
-    @Test func scalesServingToFillProteinWhenRoomAllows() {
+    @Test func scalesServingToFillWhatsLeft() {
         let remaining = Macros(kcal: 800, protein: 40, carbs: 100, fat: 20)
         let s = MealSuggester.suggest(remaining: remaining, candidates: [yogurt])
         #expect(s.first?.servings == 2)
         #expect(s.first?.macros.protein == 40)
+    }
+
+    @Test func oneSittingIsCappedInSize() {
+        // A whole day left with one meal to go: without a cap the biggest serving wins; the sitting cap
+        // keeps it to one normal plate, in the same proportions.
+        let kabsa = FoodCandidate(id: "kabsa", macros: Macros(kcal: 400, protein: 20, carbs: 50, fat: 13), scalable: true)
+        let remaining = Macros(kcal: 2400, protein: 150, carbs: 280, fat: 70)
+        #expect(MealSuggester.suggest(remaining: remaining, candidates: [kabsa]).first?.servings == 2)
+        #expect(MealSuggester.suggest(remaining: remaining, candidates: [kabsa], perSittingKcal: 450).first?.servings == 1)
+        #expect(MealTime.perSittingKcal(targetKcal: 2500) == 1000)
+        #expect(MealTime.perSittingKcal(targetKcal: 800) == 400)
     }
 
     @Test func nonScalableFoodsStayAtOneServing() {
@@ -62,14 +91,15 @@ struct MealSuggesterTests {
         #expect(MealSuggester.suggest(remaining: remaining, candidates: [a, b]).first?.id == "b-tuna")
     }
 
-    @Test func reasonsDescribeTheFit() {
-        let remaining = Macros(kcal: 900, protein: 60, carbs: 100, fat: 10)
-        let s = MealSuggester.suggest(remaining: remaining, candidates: [chicken, burger], limit: 2)
-        let chickenReasons = s.first { $0.id == "chicken" }!.reasons
-        #expect(chickenReasons.contains(.highProteinDensity))
-        #expect(chickenReasons.contains { if case .fillsProtein = $0 { true } else { false } })
+    @Test func reasonsNameNoSingleMacroUnlessItGoesOver() {
+        let remaining = Macros(kcal: 650, protein: 35, carbs: 80, fat: 10)
+        let s = MealSuggester.suggest(remaining: remaining, candidates: [ricePlate, burger], limit: 2)
+        let plate = s.first { $0.id == "rice-chicken-plate" }!.reasons
+        #expect(plate.contains(.staysUnderCalories(kcalLeft: 100)))
+        #expect(plate.contains(.goesOver(.fat, grams: 3)))
         let burgerReasons = s.first { $0.id == "burger" }!.reasons
-        #expect(burgerReasons.contains(.goesOverFat(grams: 28)))
+        #expect(burgerReasons.contains(.goesOver(.fat, grams: 28)))
+        #expect(!burgerReasons.contains(.fitsWhatsLeft))
     }
 
     @Test func skipsZeroCalorieCandidates() {

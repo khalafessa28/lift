@@ -28,6 +28,11 @@ enum MealTime {
     static func perSittingProtein(weightKg: Double) -> Double {
         max(30, (0.55 * weightKg).rounded())
     }
+
+    /// The most one suggestion should be: 40 % of the day's calories, at least 400 kcal (SPEC §11.3).
+    static func perSittingKcal(targetKcal: Double) -> Double {
+        max(400, (0.4 * targetKcal).rounded())
+    }
 }
 
 /// Whether a day's log counts in the energy balance — SPEC §15.2.

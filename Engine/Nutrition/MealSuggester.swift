@@ -13,13 +13,17 @@ struct FoodCandidate: Equatable, Sendable {
     var familiarity: Double = 0
 }
 
+enum MacroKind: Equatable, Sendable {
+    case protein, carbs, fat
+}
+
+/// Why a food is suggested. No macro is singled out unless the food would go over it (SPEC §11.3).
 enum SuggestionReason: Equatable, Sendable {
-    case fillsProtein(grams: Double)
-    case highProteinDensity
-    case staysUnderFat(gramsLeft: Double)
+    /// Covers a good share of every value still open, without going over any.
+    case fitsWhatsLeft
     case staysUnderCalories(kcalLeft: Double)
     case usualChoice
-    case goesOverFat(grams: Double)
+    case goesOver(MacroKind, grams: Double)
     case goesOverCalories(kcal: Double)
 }
 
@@ -31,16 +35,25 @@ struct MealSuggestion: Equatable, Sendable {
     var reasons: [SuggestionReason]
 }
 
-/// Rule-based, offline meal suggestions — SPEC §11.3.
+/// Rule-based, offline meal suggestions — SPEC §11.3. Calories, protein, carbs and fat count alike:
+/// a food ranks high when it fills what is left of all of them and goes over none.
 enum MealSuggester {
     static let multipliers: [Double] = [1, 1.5, 2]
 
-    /// `perSittingProtein` caps the protein one suggestion is expected to fill (SPEC §11.3, §12).
+    /// Below these a value counts as met: it no longer adds to the fit, and any more of it is overshoot.
+    static let floor = Macros(kcal: 50, protein: 5, carbs: 5, fat: 5)
+    /// Overshoot is measured against at least these amounts, so a trace of a met value costs little.
+    static let overshootScale = Macros(kcal: 300, protein: 15, carbs: 15, fat: 15)
+
+    /// `perSittingKcal` caps the size of one suggestion (the whole budget is scaled down, keeping its
+    /// proportions); `perSittingProtein` caps the protein one sitting is expected to fill (SPEC §11.3, §12).
     static func suggest(remaining: Macros, candidates: [FoodCandidate], slot: MealSlot? = nil,
-                        mealsLeft: Int = 1, perSittingProtein: Double? = nil, limit: Int = 3) -> [MealSuggestion] {
+                        mealsLeft: Int = 1, perSittingKcal: Double? = nil, perSittingProtein: Double? = nil,
+                        limit: Int = 3) -> [MealSuggestion] {
         let meals = Double(max(1, mealsLeft))
         var budget = Macros(kcal: max(0, remaining.kcal), protein: max(0, remaining.protein),
                             carbs: max(0, remaining.carbs), fat: max(0, remaining.fat)) / meals
+        if let cap = perSittingKcal, budget.kcal > cap, budget.kcal > 0 { budget = budget * (cap / budget.kcal) }
         if let cap = perSittingProtein { budget.protein = min(budget.protein, cap) }
 
         let best = candidates.compactMap { c -> MealSuggestion? in
@@ -49,10 +62,13 @@ enum MealSuggester {
             for k in c.scalable ? multipliers : [1] {
                 let m = c.macros * k
                 guard m.kcal > 0 else { continue }
-                let s = score(m, budget: budget, familiarity: c.familiarity)
+                let fit = fit(m, budget: budget)
+                let over = overshoot(m, budget: budget)
+                let s = 0.6 * fit - over + 0.1 * min(1, max(0, c.familiarity))
                 if winner == nil || s > winner!.score {
                     winner = MealSuggestion(id: c.id, servings: k, macros: m, score: s,
-                                            reasons: reasons(m, remaining: remaining, familiarity: c.familiarity))
+                                            reasons: reasons(m, remaining: remaining, fit: fit, overshoot: over,
+                                                             familiarity: c.familiarity))
                 }
             }
             return winner
@@ -64,35 +80,41 @@ enum MealSuggester {
             .map { $0 }
     }
 
-    private static func score(_ m: Macros, budget: Macros, familiarity: Double) -> Double {
-        var s = 0.0
-        if budget.protein > 5 {
-            s += 0.5 * min(m.protein, budget.protein) / budget.protein
-        }
-        s += 0.3 * min(1, 4 * m.protein / m.kcal)
-        s += 0.1 * min(1, max(0, familiarity))
-        if m.kcal > budget.kcal {
-            s -= 0.6 * (m.kcal - budget.kcal) / m.kcal
-        }
-        if m.fat > budget.fat {
-            s -= 0.4 * (m.fat - budget.fat) / max(m.fat, 1)
-        }
-        return s
+    private static func values(_ m: Macros) -> [Double] { [m.kcal, m.protein, m.carbs, m.fat] }
+
+    /// The average share of each value still open (above the floor) that the food covers, 0…1.
+    static func fit(_ m: Macros, budget: Macros) -> Double {
+        let shares = zip(zip(values(m), values(budget)), values(floor))
+            .filter { pair, floor in pair.1 > floor }
+            .map { pair, _ in min(pair.0, pair.1) / pair.1 }
+        return shares.isEmpty ? 0 : shares.reduce(0, +) / Double(shares.count)
     }
 
-    private static func reasons(_ m: Macros, remaining: Macros, familiarity: Double) -> [SuggestionReason] {
+    /// Penalty for going over: calories weigh 0.6, each macro 0.3; each part is capped at its weight.
+    static func overshoot(_ m: Macros, budget: Macros) -> Double {
+        let weights = [0.6, 0.3, 0.3, 0.3]
+        return zip(zip(values(m), values(budget)), zip(values(overshootScale), weights))
+            .map { pair, scaleAndWeight in
+                let (amount, room) = pair
+                let (scale, weight) = scaleAndWeight
+                return weight * min(1, max(0, amount - room) / max(room, scale))
+            }
+            .reduce(0, +)
+    }
+
+    private static func reasons(_ m: Macros, remaining: Macros, fit: Double, overshoot: Double,
+                                familiarity: Double) -> [SuggestionReason] {
         var r: [SuggestionReason] = []
-        if m.protein >= 10 { r.append(.fillsProtein(grams: m.protein.rounded())) }
-        if 4 * m.protein / m.kcal >= 0.4 { r.append(.highProteinDensity) }
-        if remaining.fat > 0, m.fat <= remaining.fat {
-            r.append(.staysUnderFat(gramsLeft: (remaining.fat - m.fat).rounded()))
-        } else if m.fat > max(0, remaining.fat), m.fat > 0 {
-            r.append(.goesOverFat(grams: (m.fat - max(0, remaining.fat)).rounded()))
-        }
+        if fit >= 0.5, overshoot < 0.05 { r.append(.fitsWhatsLeft) }
         if m.kcal <= remaining.kcal {
             r.append(.staysUnderCalories(kcalLeft: (remaining.kcal - m.kcal).rounded()))
         } else {
             r.append(.goesOverCalories(kcal: (m.kcal - max(0, remaining.kcal)).rounded()))
+        }
+        for (kind, amount, left) in [(MacroKind.protein, m.protein, remaining.protein),
+                                     (.carbs, m.carbs, remaining.carbs), (.fat, m.fat, remaining.fat)] {
+            let over = (amount - max(0, left)).rounded()
+            if over >= 1 { r.append(.goesOver(kind, grams: over)) }
         }
         if familiarity >= 0.5 { r.append(.usualChoice) }
         return r

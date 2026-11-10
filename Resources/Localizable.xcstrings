@@ -131,12 +131,32 @@
         }
       }
     },
+    "%@ g over your carbs target": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتجاوز هدف الكارب بـ %@ غ"
+          }
+        }
+      }
+    },
     "%@ g over your fat target": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "يتجاوز هدف الدهون بـ %@ غ"
+          }
+        }
+      }
+    },
+    "%@ g over your protein target": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتجاوز هدف البروتين بـ %@ غ"
           }
         }
       }
@@ -367,16 +387,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "عدد العناصر: %lld"
-          }
-        }
-      }
-    },
-    "+%@ g protein": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+%@ غ بروتين"
           }
         }
       }
@@ -1651,6 +1661,16 @@
         }
       }
     },
+    "Fits what's left today": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يناسب المتبقي اليوم"
+          }
+        }
+      }
+    },
     "Fits your calories": {
       "localizations": {
         "ar": {
@@ -2011,16 +2031,6 @@
         }
       }
     },
-    "High protein per calorie": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "بروتين عالٍ مقابل السعرات"
-          }
-        }
-      }
-    },
     "How active is a normal day?": {
       "localizations": {
         "ar": {
@@ -2197,16 +2207,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "يُفضَّل أن تكون بقية وجبات اليوم خفيفة الدهون، والسعرات ما زالت جيدة."
-          }
-        }
-      }
-    },
-    "Keeps you under your fat target": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يبقيك تحت هدف الدهون"
           }
         }
       }

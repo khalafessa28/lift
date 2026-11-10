@@ -92,7 +92,7 @@ struct RepositoryAndCoachTests {
         #expect(s.suggestions.isEmpty)
     }
 
-    @Test func coachFlagsProteinGapAndSuggestsLeanProtein() {
+    @Test func coachFlagsTheGapAndSuggestsWhatFits() {
         setUpOwner()
         // Breakfast high in fat, low in protein.
         repo.quickAdd(title: "Pastries", protein: 10, carbs: 60, fat: 45, slot: .breakfast, date: at(day: 8, hour: 9))
@@ -104,9 +104,10 @@ struct RepositoryAndCoachTests {
         #expect(s.slot == .lunch)
         #expect(s.mealsLeft == 1)
         #expect(s.suggestions.count == 4)
-        // Lean, protein-dense suggestions first.
-        #expect(s.suggestions.allSatisfy { 4 * $0.macros.protein / $0.macros.kcal >= 0.3 })
-        #expect(s.suggestions.allSatisfy { $0.reasons.contains { if case .fillsProtein = $0 { true } else { false } } })
+        // The pastries used most of the fat: what's suggested fills the rest without going over it.
+        let left = try! #require(s.status?.remaining)
+        #expect(s.suggestions.allSatisfy { $0.macros.fat <= max(0, left.fat) })
+        #expect(s.suggestions.allSatisfy { $0.macros.kcal <= left.kcal })
     }
 
     @Test func coachAdvisesCompensationForSurplus() {

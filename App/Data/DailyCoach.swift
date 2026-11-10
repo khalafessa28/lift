@@ -129,7 +129,7 @@ struct DailyCoach {
 
         snapshot.dayComplete = repository.isComplete(entries: todayEntries, on: now, targetKcal: target.kcal)
         snapshot.suggestions = suggestions(remaining: status.remaining, slot: slot, mealsLeft: max(1, mealsLeft),
-                                           weightKg: weight, now: now)
+                                           weightKg: weight, targetKcal: target.kcal, now: now)
         snapshot.compensation = CompensationAdvisor.plan(CompensationInput(
             eaten: eaten, target: target, bmr: targets.bmr * k, weightKg: weight,
             stepsToday: stepsToday, stepGoal: profile.stepGoal, mealsLeft: mealsLeft))
@@ -183,7 +183,7 @@ struct DailyCoach {
     }
 
     func suggestions(remaining: Macros, slot: MealSlot, mealsLeft: Int, weightKg: Double? = nil,
-                     now: Date = .now) -> [SuggestionItem] {
+                     targetKcal: Double? = nil, now: Date = .now) -> [SuggestionItem] {
         let familiarity = repository.familiarity(now: now)
         let prefs = repository.profile().preferences
         var lookup: [String: SuggestionItem] = [:]
@@ -215,6 +215,7 @@ struct DailyCoach {
 
         return MealSuggester.suggest(remaining: remaining, candidates: candidates, slot: slot,
                                      mealsLeft: mealsLeft,
+                                     perSittingKcal: targetKcal.map(MealTime.perSittingKcal(targetKcal:)),
                                      perSittingProtein: weightKg.map(MealTime.perSittingProtein(weightKg:)),
                                      limit: suggestionLimit)
             .compactMap { s in
