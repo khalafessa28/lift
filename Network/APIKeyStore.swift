@@ -1,19 +1,20 @@
 import Foundation
 import Security
 
-/// The owner's Anthropic API key, kept in the Keychain on this iPhone only (not synced, not in the project).
+/// The owner's API keys, one per provider, kept in the Keychain on this iPhone only
+/// (not synced, not in the project).
 enum APIKeyStore {
-    private static let service = "dev.personal.lift.anthropic"
     private static let account = "api-key"
 
-    private static var query: [String: Any] {
+    /// The Anthropic key keeps its original service name, so a key saved before Gemini was added still works.
+    private static func query(_ provider: AIProvider) -> [String: Any] {
         [kSecClass as String: kSecClassGenericPassword,
-         kSecAttrService as String: service,
+         kSecAttrService as String: "dev.personal.lift.\(provider.rawValue)",
          kSecAttrAccount as String: account]
     }
 
-    static func read() -> String? {
-        var q = query
+    static func read(_ provider: AIProvider) -> String? {
+        var q = query(provider)
         q[kSecReturnData as String] = true
         q[kSecMatchLimit as String] = kSecMatchLimitOne
         var item: CFTypeRef?
@@ -22,21 +23,21 @@ enum APIKeyStore {
     }
 
     @discardableResult
-    static func save(_ key: String) -> Bool {
+    static func save(_ key: String, for provider: AIProvider) -> Bool {
         let trimmed = key.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return delete() }
-        SecItemDelete(query as CFDictionary)
-        var q = query
+        guard !trimmed.isEmpty else { return delete(provider) }
+        SecItemDelete(query(provider) as CFDictionary)
+        var q = query(provider)
         q[kSecValueData as String] = Data(trimmed.utf8)
         q[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
         return SecItemAdd(q as CFDictionary, nil) == errSecSuccess
     }
 
     @discardableResult
-    static func delete() -> Bool {
-        let status = SecItemDelete(query as CFDictionary)
+    static func delete(_ provider: AIProvider) -> Bool {
+        let status = SecItemDelete(query(provider) as CFDictionary)
         return status == errSecSuccess || status == errSecItemNotFound
     }
 
-    static var hasKey: Bool { read()?.isEmpty == false }
+    static func hasKey(_ provider: AIProvider) -> Bool { read(provider)?.isEmpty == false }
 }

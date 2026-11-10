@@ -6,8 +6,9 @@ The full product spec is in `SPEC.md` — read it before any task and treat it a
 ## Hard rules
 - **Clean-room**: never open, fetch or copy code from the openGym project (AGPL). Build from `SPEC.md` only.
 - **Apple frameworks only.** No Swift packages, no SDKs, no analytics. Ask before adding any dependency.
-- **Network only in `Network/`** (owner's decision, 2026-11-09): the AI meal assistant (Anthropic Messages API,
-  raw `URLSession`, key in the Keychain) and nutrition lookups (Open Food Facts). Nothing else goes online:
+- **Network only in `Network/`** (owner's decision, 2026-11-09; Gemini added 2026-11-10): the AI meal assistant
+  (Anthropic Messages API or Google Gemini Interactions API, raw `URLSession`, one key per provider in the
+  Keychain) and nutrition lookups (Open Food Facts). Nothing else goes online:
   no analytics, no tracking; health data, weights and the diary never leave the device. Everything except
   AI capture must keep working offline. Sync is SwiftData + CloudKit private DB only.
 - SwiftData models must stay CloudKit-compatible: optional or defaulted properties, no `.unique`,
@@ -24,7 +25,7 @@ The full product spec is in `SPEC.md` — read it before any task and treat it a
 - `Features/<Name>/` — one folder per area (Assistant, Onboarding, Nutrition, Progress, Settings; Workout later)
 - `Features/Shared/` — shared views, formatters, reason → text
 - `Health/` — HealthKit wrapper (steps, body mass)
-- `Network/` — the only place with networking: Anthropic client, meal AI, Open Food Facts, Keychain
+- `Network/` — the only place with networking: Anthropic and Gemini clients, meal AI, Open Food Facts, Keychain
 - `Resources/` — `Localizable.xcstrings` (ar + en), `Foods/foods.json`
 - `Scripts/` — dev-time tools: `foods/build_foods.py` (foods.csv → foods.json), `strings/build_catalog.py`
   (compiler-extracted keys + `strings/ar.json` → Localizable.xcstrings; run after a build), `gen_pbxproj.py`

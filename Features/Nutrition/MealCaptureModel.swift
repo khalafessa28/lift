@@ -26,6 +26,10 @@ final class MealCaptureModel {
     private var described: [String] = []
     /// Items the last AI answer produced; a follow-up answer replaces them.
     private var lastAIItems: Set<UUID> = []
+    /// What the AI read last, so another model can read the same thing.
+    private var lastAIRequest: (text: String, photo: Data?, mode: MealAIMode)?
+    /// The model behind the AI items in the draft.
+    private(set) var readBy: AIModel?
 
     init(date: Date, slot: MealSlot) {
         self.date = date
@@ -112,18 +116,29 @@ final class MealCaptureModel {
 
     // MARK: AI
 
-    private func askAI(text: String, photo: Data?, mode: MealAIMode, app: AppModel, replacing: Bool) async {
-        guard let ai = app.mealAI else { return }
+    /// Models that could read the last AI request again, to compare with the one that did.
+    func otherModels(app: AppModel) -> [AIModel] {
+        guard lastAIRequest != nil, !lastAIItems.isEmpty, let readBy else { return [] }
+        return AIProvider.allCases.filter(app.hasAIKey).map(app.profile.aiModel(for:)).filter { $0 != readBy }
+    }
+
+    /// Reads the last request again with another model, replacing the AI items in the draft.
+    func readAgain(with model: AIModel, app: AppModel) async {
+        guard let last = lastAIRequest else { return }
+        problem = nil
+        await askAI(text: last.text, photo: last.photo, mode: last.mode, app: app, replacing: true, model: model)
+    }
+
+    private func askAI(text: String, photo: Data?, mode: MealAIMode, app: AppModel, replacing: Bool,
+                       model: AIModel? = nil) async {
+        guard let ai = model.flatMap(app.mealAI(for:)) ?? app.mealAI else { return }
+        lastAIRequest = (text, photo, mode)
         phase = .working
         let own = app.repository.customFoods()
         do {
             let result = try await ai.read(
                 text: text, photoJPEG: photo, mode: mode, library: app.library,
-                ownFoods: own.map { food in
-                    MealAI.OwnFood(ref: food.ref, name: L10n.name(en: food.nameEn, ar: food.nameAr),
-                                   servingName: food.servingName, servingGrams: food.servingGrams,
-                                   per100g: food.macros * (100 / max(1, food.servingGrams)))
-                },
+                ownFoods: app.aiOwnFoods(),
                 languageCode: L10n.isArabic ? "Arabic" : "English")
             let ownMatchable = own.map(MealDraftBuilder.matchable)
             let new = result.items.map { MealDraftBuilder.item(from: $0, library: app.library, ownFoods: ownMatchable) }
@@ -131,6 +146,7 @@ final class MealCaptureModel {
                 if replacing { items.removeAll { lastAIItems.contains($0.id) } }
                 items += new
                 lastAIItems = Set(new.map(\.id))
+                readBy = new.isEmpty ? nil : ai.model
                 question = result.question.flatMap { $0.isEmpty ? nil : $0 }
                 if let s = result.slot { slot = s }
                 notFound = []
@@ -157,6 +173,7 @@ final class MealCaptureModel {
         case .offline: String(localized: "No internet connection. Foods from the list still work offline.")
         case .unauthorized: String(localized: "The API key was rejected. Check it in Settings.")
         case .rateLimited, .overloaded, .server: String(localized: "The assistant is busy. Try again in a moment.")
+        case .rejected(let detail): String(localized: "The service refused the request: \(detail)")
         case .refusal, .noResult, .badResponse: String(localized: "The assistant couldn't read that. Try describing it differently.")
         }
     }
@@ -166,7 +183,7 @@ final class MealCaptureModel {
     func remove(_ item: DraftItem) {
         withAnimation(.smooth) {
             items.removeAll { $0.id == item.id }
-            if items.isEmpty { phase = .idle; question = nil }
+            if items.isEmpty { phase = .idle; question = nil; readBy = nil }
         }
     }
 
@@ -182,6 +199,9 @@ final class MealCaptureModel {
             question = nil
             notFound = []
             described = []
+            lastAIItems = []
+            lastAIRequest = nil
+            readBy = nil
             phase = .idle
         }
         return count

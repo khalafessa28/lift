@@ -7,7 +7,7 @@ struct MealAITests {
     let library = try! FoodLibrary.loadBundled()
 
     @Test func requestCarriesCatalogueToolsAndFallback() throws {
-        let body = MealAI.body(model: .opus, webSearch: true, text: "مطبق لحم", photoJPEG: Data([1, 2, 3]),
+        let body = ClaudeMealAI.body(model: .opus, webSearch: true, text: "مطبق لحم", photoJPEG: Data([1, 2, 3]),
                                mode: .meal, library: library, ownFoods: [], now: .now, languageCode: "ar")
         #expect(body["model"]?.string == "claude-opus-5-5")
         #expect(body["fallbacks"]?.string == "default")
@@ -26,13 +26,13 @@ struct MealAITests {
     }
 
     @Test func haikuUsesBasicSearchAndNoFallback() {
-        let body = MealAI.body(model: .haiku, webSearch: true, text: "x", photoJPEG: nil, mode: .label,
+        let body = ClaudeMealAI.body(model: .haiku, webSearch: true, text: "x", photoJPEG: nil, mode: .label,
                                library: library, ownFoods: [], now: .now, languageCode: "en")
         #expect(body["fallbacks"] == nil)
         #expect(body["tools"]?.array?.first?["type"]?.string == "web_search_20250305")
         #expect(body["messages"]?.array?.first?["content"]?.array?.last?["text"]?.string?
             .contains("nutrition facts label") == true)
-        let noSearch = MealAI.body(model: .opus, webSearch: false, text: "x", photoJPEG: nil, mode: .meal,
+        let noSearch = ClaudeMealAI.body(model: .opus, webSearch: false, text: "x", photoJPEG: nil, mode: .meal,
                                    library: library, ownFoods: [], now: .now, languageCode: "en")
         #expect(noSearch["tools"]?.array?.count == 1)
     }
@@ -54,7 +54,7 @@ struct MealAITests {
             "slot": "dinner", "question": null}}]}
         """
         let response = try JSONDecoder().decode(JSONValue.self, from: Data(json.utf8))
-        let result = try MealAI.result(from: response)
+        let result = try ClaudeMealAI.result(from: response)
         #expect(result.items.count == 2)
         #expect(result.items[0].foodId == nil)
         #expect(result.items[0].per100g.protein == 11)
@@ -65,7 +65,7 @@ struct MealAITests {
 
     @Test func noToolCallIsNoResult() throws {
         let response = try JSONDecoder().decode(JSONValue.self, from: Data(#"{"stop_reason":"end_turn","content":[{"type":"text","text":"hi"}]}"#.utf8))
-        #expect(throws: AIError.noResult) { try MealAI.result(from: response) }
+        #expect(throws: AIError.noResult) { try ClaudeMealAI.result(from: response) }
     }
 
     @Test func openFoodFactsProduct() throws {

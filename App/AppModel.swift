@@ -39,23 +39,63 @@ final class AppModel {
 
     // MARK: AI meal capture (SPEC §18)
 
-    /// Bumped when the API key changes, so views re-read `aiReady`.
+    /// Bumped when an API key changes, so views re-read `aiReady`.
     private(set) var aiKeyRevision = 0
 
-    /// The AI is on and has a key.
+    /// The AI is on and the provider used for logging has a key.
     var aiReady: Bool {
+        profile.aiEnabled && hasAIKey(profile.aiProvider)
+    }
+
+    func hasAIKey(_ provider: AIProvider) -> Bool {
         _ = aiKeyRevision
-        return profile.aiEnabled && APIKeyStore.hasKey
+        return APIKeyStore.hasKey(provider)
     }
 
-    var mealAI: MealAI? {
-        guard aiReady, let key = APIKeyStore.read() else { return nil }
-        return MealAI(client: AnthropicClient(apiKey: key), model: profile.aiModel, webSearch: profile.aiWebSearch)
+    /// Models whose provider has a key, for the comparison screen.
+    var aiModelsWithKeys: [AIModel] {
+        AIModel.allCases.filter { hasAIKey($0.provider) }
     }
 
-    func setAPIKey(_ key: String) {
-        APIKeyStore.save(key)
-        if APIKeyStore.hasKey, !profile.aiEnabled { profile.aiEnabled = true }
+    /// The reader used when logging.
+    var mealAI: (any MealAI)? {
+        aiReady ? mealAI(for: profile.aiModel) : nil
+    }
+
+    /// A reader for any model whose provider has a key.
+    func mealAI(for model: AIModel) -> (any MealAI)? {
+        guard let key = APIKeyStore.read(model.provider), !key.isEmpty else { return nil }
+        switch model.provider {
+        case .anthropic:
+            return ClaudeMealAI(client: AnthropicClient(apiKey: key), model: model, webSearch: profile.aiWebSearch)
+        case .gemini:
+            return GeminiMealAI(client: GeminiClient(apiKey: key), model: model, webSearch: profile.aiWebSearch)
+        }
+    }
+
+    /// The owner's foods, offered to the AI so it reuses their values.
+    func aiOwnFoods() -> [AIOwnFood] {
+        repository.customFoods().map { food in
+            AIOwnFood(ref: food.ref, name: L10n.name(en: food.nameEn, ar: food.nameAr),
+                      servingName: food.servingName, servingGrams: food.servingGrams,
+                      per100g: food.macros * (100 / max(1, food.servingGrams)))
+        }
+    }
+
+    /// Saves (or, when empty, removes) a provider's key. A new key turns the assistant on; when the
+    /// provider used for logging loses its key, the other one takes over if it has a key.
+    func setAPIKey(_ key: String, for provider: AIProvider) {
+        APIKeyStore.save(key, for: provider)
+        if APIKeyStore.hasKey(provider) {
+            if !profile.aiEnabled || !APIKeyStore.hasKey(profile.aiProvider) { profile.aiProvider = provider }
+            profile.aiEnabled = true
+        } else if profile.aiProvider == provider {
+            if let other = AIProvider.allCases.first(where: APIKeyStore.hasKey) {
+                profile.aiProvider = other
+            } else {
+                profile.aiEnabled = false
+            }
+        }
         aiKeyRevision += 1
         save()
     }

@@ -59,7 +59,11 @@ struct SettingsView: View {
                 Section {
                     NavigationLink { AISettingsView() } label: {
                         LabeledContent {
-                            Text(model.aiReady ? "On" : "Off")
+                            if model.aiReady {
+                                Text(verbatim: model.profile.aiModel.name)
+                            } else {
+                                Text("Off")
+                            }
                         } label: {
                             Label("AI assistant", systemImage: "sparkles")
                         }

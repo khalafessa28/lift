@@ -19,8 +19,8 @@
    If a third-party Swift package ever seems necessary, stop and ask first.
 3. **Privacy by construction.** Health data, weights and the diary never leave the device except
    the user's private iCloud (CloudKit) sync, handled by the OS. Since 2026-11-09 (owner's decision)
-   the app goes online for one thing only: AI meal capture and nutrition lookups (§18), from the
-   `Network/` folder, switched on in Settings.
+   the app goes online for one thing only: AI meal capture (Anthropic or Google, §18.3) and nutrition
+   lookups (§18), from the `Network/` folder, switched on in Settings.
 4. **Pure logic, fully tested.** All training logic (progression, 1RM, plate math, PRs)
    lives in plain Swift types with no UI or persistence imports, covered by unit tests.
 
@@ -545,15 +545,26 @@ lookup or the AI, in that order of trust.
   serving × the amount, or grams when given.
 
 ### 18.3 AI service
-- Claude via the Anthropic Messages API (raw HTTP, `anthropic-version: 2026-10-21`). Model
-  `claude-opus-5-5` by default; Claude Haiku 5.5 is selectable in Settings at a lower cost.
-- The API key is entered by the owner in Settings and kept in the Keychain; never in the project.
-- The request carries the library (id, names, per-100 g values) as cached context. Claude must use a
-  library id when a food fits (the app then uses the bundled values), otherwise estimate per-100 g
-  values; web search is allowed for branded and restaurant items. The answer comes back through a
-  strict `record_meal` tool: items (names ar/en, library id or estimate, grams, portion text, per-100 g
-  kcal/protein/carbs/fat, source note), an optional category, and at most one clarifying question
-  when an amount can't be inferred.
+- Two providers, so the owner can compare them (owner's decision, 2026-11-10); each has its own key and
+  model, and Settings picks the one that logs meals:
+  - **Claude** via the Anthropic Messages API (raw HTTP, `anthropic-version: 2026-10-21`):
+    `claude-opus-5-5` (default) or Claude Haiku 5.5 at a lower cost.
+  - **Gemini** via Google's Interactions API (raw HTTP, `POST /v1beta/interactions`,
+    `Api-Revision: 2026-05-20`): `gemini-4-argon` (default) or `gemini-3.8-flash` at a lower cost.
+    Requests set `store: false` so Google doesn't keep them.
+- Keys are entered by the owner in Settings and kept in the Keychain (one per provider, this device only);
+  never in the project.
+- Both get the same instructions, the library (id, names, per-100 g values) as context and the same answer
+  schema. The model must use a library id when a food fits (the app then uses the bundled values),
+  otherwise estimate per-100 g values; web search (Claude's web search tool, Gemini's Google Search) is
+  allowed for branded and restaurant items. Claude answers through a strict `record_meal` tool, Gemini
+  through a JSON response format with the same schema: items (names ar/en, library id or estimate, grams,
+  portion text, per-100 g kcal/protein/carbs/fat, source note), an optional category, and at most one
+  clarifying question when an amount can't be inferred.
+- **Comparison**: the draft card names the model that read the meal and can have the other one read the
+  same input again. Settings → AI assistant → Compare sends one meal (text and/or photo) to two models at
+  once and shows the values the app would log, the time taken and an estimated cost from list prices;
+  nothing is logged from there.
 - Photos are downscaled to at most 1280 px and re-encoded as JPEG (metadata dropped) before sending.
 - Offline, a wrong key or a quota error never blocks logging: the local draft and manual entry work.
 

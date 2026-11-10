@@ -37,16 +37,43 @@ final class UserProfile {
     var reminderHour: Int = 20
     /// AI meal capture (SPEC §18): off until the owner adds an API key (kept in the Keychain, not here).
     var aiEnabled: Bool = false
+    /// The Claude model (kept under its first name so existing settings survive).
     var aiModelRaw: String = "claude-opus-5-5"
+    var aiGeminiModelRaw: String = "gemini-4-argon"
+    /// Which provider logs meals; both keys can be kept to compare them.
+    var aiProviderRaw: String = "anthropic"
     var aiWebSearch: Bool = true
     var onboardingDone: Bool = false
     var createdAt: Date = Date.now
 
     init() {}
 
+    var aiProvider: AIProvider {
+        get { AIProvider(rawValue: aiProviderRaw) ?? .anthropic }
+        set { aiProviderRaw = newValue.rawValue }
+    }
+
+    var claudeModel: AIModel {
+        get { AIModel(rawValue: aiModelRaw).flatMap { $0.provider == .anthropic ? $0 : nil } ?? .opus }
+        set { if newValue.provider == .anthropic { aiModelRaw = newValue.rawValue } }
+    }
+
+    var geminiModel: AIModel {
+        get { AIModel(rawValue: aiGeminiModelRaw).flatMap { $0.provider == .gemini ? $0 : nil } ?? .geminiArgon }
+        set { if newValue.provider == .gemini { aiGeminiModelRaw = newValue.rawValue } }
+    }
+
+    func aiModel(for provider: AIProvider) -> AIModel {
+        provider == .anthropic ? claudeModel : geminiModel
+    }
+
+    /// The model that reads meals when logging.
     var aiModel: AIModel {
-        get { AIModel(rawValue: aiModelRaw) ?? .opus }
-        set { aiModelRaw = newValue.rawValue }
+        get { aiModel(for: aiProvider) }
+        set {
+            aiProvider = newValue.provider
+            if newValue.provider == .anthropic { claudeModel = newValue } else { geminiModel = newValue }
+        }
     }
 
     var sex: BiologicalSex {

@@ -61,6 +61,16 @@
         }
       }
     },
+    "%@ connected. It read: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الاتصال بـ %1$@. قرأ: %2$@"
+          }
+        }
+      }
+    },
     "%@ extra steps will balance most of it.": {
       "localizations": {
         "ar": {
@@ -261,6 +271,16 @@
         }
       }
     },
+    "%@ kcal · P %@ · C %@ · F %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ سعرة · بروتين %2$@ · كارب %3$@ · دهون %4$@"
+          }
+        }
+      }
+    },
     "%@ kg a week — %@ kcal a day": {
       "localizations": {
         "ar": {
@@ -317,6 +337,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ — lower cost": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ — تكلفة أقل"
+          }
+        }
+      }
+    },
+    "%@ — most accurate": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ — الأدق"
           }
         }
       }
@@ -511,6 +551,16 @@
         }
       }
     },
+    "Add a photo": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة صورة"
+          }
+        }
+      }
+    },
     "Add an API key in Settings to use the assistant.": {
       "localizations": {
         "ar": {
@@ -621,16 +671,6 @@
         }
       }
     },
-    "Anthropic API key": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مفتاح Anthropic API"
-          }
-        }
-      }
-    },
     "Any allergies or foods to avoid?": {
       "localizations": {
         "ar": {
@@ -737,6 +777,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "سنة الميلاد"
+          }
+        }
+      }
+    },
+    "Both read the same meal with the same instructions. Costs are estimates from list prices; free allowances aren't counted. Nothing is logged here.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يقرأ النموذجان الوجبة نفسها بالتعليمات نفسها. التكلفة تقديرية من الأسعار المعلنة دون احتساب الحصص المجانية، ولا يُسجَّل شيء من هذه الشاشة."
           }
         }
       }
@@ -961,6 +1011,16 @@
         }
       }
     },
+    "Change the photo": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغيير الصورة"
+          }
+        }
+      }
+    },
     "Choose a photo": {
       "localizations": {
         "ar": {
@@ -971,22 +1031,12 @@
         }
       }
     },
-    "Claude Haiku 5.5 — lower cost": {
+    "Claude — Anthropic": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Haiku 5.5 — تكلفة أقل"
-          }
-        }
-      }
-    },
-    "Claude Opus 5.5 — most accurate": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Claude Opus 5.5 — الأدق"
+            "value": "Claude — Anthropic"
           }
         }
       }
@@ -1041,6 +1091,26 @@
         }
       }
     },
+    "Compare": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مقارنة"
+          }
+        }
+      }
+    },
+    "Compare the models": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مقارنة النموذجين"
+          }
+        }
+      }
+    },
     "Connect": {
       "localizations": {
         "ar": {
@@ -1067,16 +1137,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "الربط مع صحتي لعدّ الخطوات"
-          }
-        }
-      }
-    },
-    "Connected. It read: %@": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تم الاتصال. قرأ المساعد: %@"
           }
         }
       }
@@ -1127,6 +1187,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "تمارين البطن والجذع"
+          }
+        }
+      }
+    },
+    "Create a key at aistudio.google.com. It stays in this iPhone's Keychain and isn't synced or included in backups.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُنشأ المفتاح من aistudio.google.com، ويُحفظ في سلسلة مفاتيح هذا الآيفون فقط، دون مزامنة أو نسخ احتياطي."
           }
         }
       }
@@ -1541,6 +1611,16 @@
         }
       }
     },
+    "First": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأول"
+          }
+        }
+      }
+    },
     "Fish": {
       "localizations": {
         "ar": {
@@ -1631,6 +1711,16 @@
         }
       }
     },
+    "For example: a medium plate of chicken kabsa and a cup of laban": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مثلاً: صحن كبسة دجاج وسط وكوب لبن"
+          }
+        }
+      }
+    },
     "From other apps (Health)": {
       "localizations": {
         "ar": {
@@ -1687,6 +1777,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "زيادة الوزن (عضل)"
+          }
+        }
+      }
+    },
+    "Gemini — Google": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini — Google"
           }
         }
       }
@@ -2301,6 +2401,16 @@
         }
       }
     },
+    "Logs meals": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يسجّل الوجبات"
+          }
+        }
+      }
+    },
     "Lose weight": {
       "localizations": {
         "ar": {
@@ -2661,16 +2771,6 @@
         }
       }
     },
-    "On": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يعمل"
-          }
-        }
-      }
-    },
     "On plan": {
       "localizations": {
         "ar": {
@@ -3001,6 +3101,26 @@
         }
       }
     },
+    "Read again with…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعادة القراءة بـ…"
+          }
+        }
+      }
+    },
+    "Read by %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قرأها %@"
+          }
+        }
+      }
+    },
     "Reading photos needs the assistant: add an API key in Settings.": {
       "localizations": {
         "ar": {
@@ -3067,6 +3187,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "حذف المفتاح"
+          }
+        }
+      }
+    },
+    "Remove the photo": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إزالة الصورة"
           }
         }
       }
@@ -3227,6 +3357,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "البحث في الإنترنت عن المنتجات والمطاعم"
+          }
+        }
+      }
+    },
+    "Second": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الثاني"
           }
         }
       }
@@ -3751,6 +3891,16 @@
         }
       }
     },
+    "The service refused the request: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رفضت الخدمة الطلب: %@"
+          }
+        }
+      }
+    },
     "Then about %@ kcal less a day, for the next %@ days.": {
       "localizations": {
         "ar": {
@@ -3921,12 +4071,32 @@
         }
       }
     },
+    "Use for logging": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدامه للتسجيل"
+          }
+        }
+      }
+    },
     "Use the AI assistant": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "استخدام المساعد الذكي"
+          }
+        }
+      }
+    },
+    "Used for logging": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المستخدم للتسجيل"
           }
         }
       }
@@ -4151,12 +4321,12 @@
         }
       }
     },
-    "What you type, say or photograph to log a meal is sent to Anthropic to read it. Your diary, weight and Health data stay on this iPhone.": {
+    "What you type, say or photograph to log a meal is sent to the service that reads it (Anthropic or Google). Your diary, weight and Health data stay on this iPhone.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "ما يُكتب أو يُقال أو يُصوَّر لتسجيل وجبة يُرسَل إلى Anthropic لقراءته. أما السجل والوزن وبيانات الصحة فتبقى على هذا الآيفون."
+            "value": "ما يُكتب أو يُقال أو يُصوَّر لتسجيل وجبة يُرسَل إلى الخدمة التي تقرؤه (Anthropic أو Google). أما السجل والوزن وبيانات الصحة فتبقى على هذا الآيفون."
           }
         }
       }

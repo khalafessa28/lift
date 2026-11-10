@@ -179,8 +179,29 @@ struct MealCaptureView: View {
             }
             .buttonStyle(GradientButtonStyle())
             .disabled(capture.phase == .working)
+            if let readBy = capture.readBy { readByRow(readBy, capture: capture) }
         }
         .padding(.horizontal, 16)
+    }
+
+    /// Which model read the meal, and a way to have another one read it (to compare them).
+    private func readByRow(_ readBy: AIModel, capture: MealCaptureModel) -> some View {
+        HStack(spacing: 8) {
+            Label { Text("Read by \(readBy.name)") } icon: { Image(systemName: "sparkles") }
+                .font(.footnote).foregroundStyle(.secondary)
+            Spacer(minLength: 8)
+            let others = capture.otherModels(app: model)
+            if !others.isEmpty {
+                Menu {
+                    ForEach(others) { other in
+                        Button(other.name) { Task { await capture.readAgain(with: other, app: model) } }
+                    }
+                } label: {
+                    Label("Read again with…", systemImage: "arrow.triangle.2.circlepath").font(.footnote)
+                }
+                .disabled(capture.phase == .working)
+            }
+        }
     }
 
     private func notFoundRow(_ word: String, capture: MealCaptureModel) -> some View {
