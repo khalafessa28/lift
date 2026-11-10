@@ -98,7 +98,7 @@ struct AssistantChatView: View {
 
     private var emptyState: some View {
         VStack(spacing: 14) {
-            AssistantOrb(mood: voice.isActive ? .thinking : .calm, speakingSince: speakingSince, level: voice.level)
+            AssistantOrb(mood: voice.isActive ? .thinking : .calm, speakingSince: speakingSince, voice: voice)
                 .frame(width: 110, height: 110)
             Text("How can I help your nutrition goals today?")
                 .font(.headline)

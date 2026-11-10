@@ -111,7 +111,7 @@ struct MealCaptureView: View {
     private func content(_ capture: MealCaptureModel) -> some View {
         ScrollView {
             VStack(spacing: 16) {
-                AssistantOrb(mood: mood(capture), speakingSince: speakingSince, level: voice.level)
+                AssistantOrb(mood: mood(capture), speakingSince: speakingSince, voice: voice)
                     .frame(width: 130, height: 130)
                     .padding(.top, 4)
 

@@ -177,8 +177,10 @@ final class VoiceInput {
         }
     }
 
+    /// Smoothed; a change too small to see isn't published, so views watching the level redraw less.
     fileprivate func setLevel(_ value: Double) {
-        level = level * 0.6 + value * 0.4
+        let next = level * 0.6 + value * 0.4
+        if abs(next - level) >= 0.01 { level = next }
     }
 
     // MARK: Off-main callbacks (built outside the main actor so they don't inherit its isolation).

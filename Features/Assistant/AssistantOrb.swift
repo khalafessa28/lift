@@ -6,12 +6,13 @@ enum OrbMood: Hashable, Sendable {
 
 /// The assistant: a dark sphere wrapped in overlapping, fluid glowing rings that pulse gently,
 /// with a companion face (eyes look around, blink and react to the day).
-/// `level` (0…1) is live voice input — the rings swell while you talk.
+/// With `voice`, the rings swell with the live input level while you talk. The orb reads the level itself,
+/// inside its own frame timeline, so the screen around it (glass buttons, menus) doesn't redraw at audio rate.
 struct AssistantOrb: View {
     var mood: OrbMood = .calm
     /// When the assistant last "spoke" — drives the ripple burst.
     var speakingSince: Date = .distantPast
-    var level: Double = 0
+    var voice: VoiceInput?
     var showsFace = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -20,7 +21,7 @@ struct AssistantOrb: View {
         TimelineView(.animation(minimumInterval: 1.0 / 60, paused: reduceMotion)) { timeline in
             let t = timeline.date.timeIntervalSinceReferenceDate
             let burst = max(0, 1 - timeline.date.timeIntervalSince(speakingSince) / 1.8)
-            let energy = reduceMotion ? 0 : min(1, burst + level)
+            let energy = reduceMotion ? 0 : min(1, burst + (voice?.level ?? 0))
             Canvas { context, size in
                 draw(in: &context, size: size, t: reduceMotion ? 0 : t, energy: energy, colors: colors)
             }

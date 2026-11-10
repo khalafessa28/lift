@@ -26,7 +26,7 @@ struct AssistantInputBar: View {
             Group {
                 if voice.isActive {
                     HStack(spacing: 10) {
-                        Waveform(level: voice.level)
+                        Waveform(voice: voice)
                             .frame(width: 54, height: 22)
                         Text(voice.transcript.isEmpty ? String(localized: "Listening in \(voice.language.nativeName)…")
                                                        : voice.transcript)
@@ -50,11 +50,7 @@ struct AssistantInputBar: View {
                 if text.trimmingCharacters(in: .whitespaces).isEmpty || voice.isActive { onMic() } else { send() }
             } label: {
                 ZStack {
-                    if voice.isActive {
-                        Circle().stroke(Theme.magenta.opacity(0.35), lineWidth: 2)
-                            .frame(width: 66, height: 66)
-                            .scaleEffect(1 + voice.level * 0.25)
-                    }
+                    if voice.isActive { MicRing(voice: voice) }
                     Circle().fill(Theme.buttonGradient).frame(width: 52, height: 52)
                     Image(systemName: buttonSymbol)
                         .font(.title3.weight(.semibold))
@@ -107,14 +103,27 @@ struct AssistantInputBar: View {
     }
 }
 
-/// Live audio bars.
+/// The ring around the mic that swells with your voice. Its own view, so only it redraws as the level moves.
+private struct MicRing: View {
+    var voice: VoiceInput
+
+    var body: some View {
+        Circle().stroke(Theme.magenta.opacity(0.35), lineWidth: 2)
+            .frame(width: 66, height: 66)
+            .scaleEffect(1 + voice.level * 0.25)
+    }
+}
+
+/// Live audio bars. They read the level inside their own frame timeline, so the glass field around them
+/// isn't asked to update several times a frame.
 struct Waveform: View {
-    var level: Double
+    var voice: VoiceInput
     var bars = 9
 
     var body: some View {
         TimelineView(.animation) { timeline in
             let t = timeline.date.timeIntervalSinceReferenceDate
+            let level = voice.level
             HStack(alignment: .center, spacing: 3) {
                 ForEach(0..<bars, id: \.self) { i in
                     let wave = 0.5 + 0.5 * sin(t * 9 + Double(i) * 0.9)

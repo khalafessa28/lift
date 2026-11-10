@@ -89,7 +89,7 @@ struct AssistantView: View {
                 VStack(spacing: 16) {
                     header
                     AssistantOrb(mood: voice.isActive ? .thinking : message.mood,
-                                 speakingSince: speakingSince, level: voice.level)
+                                 speakingSince: speakingSince, voice: voice)
                         .frame(width: 170, height: 170)
                         .padding(.vertical, -18)
                         .onTapGesture { speakingSince = .now }
