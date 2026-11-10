@@ -233,7 +233,7 @@ struct AssistantView: View {
         case .weight: open(.weight)
         case .settings: showSettings = true
         case .suggestMeal: open(.suggestions)
-        case .proteinLeft, .caloriesLeft, .logWeight, .unknown:
+        case .proteinLeft, .caloriesLeft, .remainingToday, .logWeight, .unknown:
             model.ask(text)
             showChat = true
         }
@@ -362,12 +362,11 @@ struct SuggestionTile: View {
                 .font(.subheadline.weight(.semibold))
                 .lineLimit(2, reservesSpace: true)
             Text(servingText).font(.caption).foregroundStyle(.secondary).lineLimit(1)
-            HStack(spacing: 6) {
-                Text("+\(item.macros.protein.whole) g protein").foregroundStyle(Theme.mint)
-                Text("·").foregroundStyle(.tertiary)
-                Text("\(item.macros.kcal.whole) kcal").foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("\(item.macros.kcal.whole) kcal").font(.caption.weight(.semibold))
+                Text("P \(item.macros.protein.whole) · C \(item.macros.carbs.whole) · F \(item.macros.fat.whole)")
+                    .font(.caption).foregroundStyle(.secondary).lineLimit(2)
             }
-            .font(.caption.weight(.medium))
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)

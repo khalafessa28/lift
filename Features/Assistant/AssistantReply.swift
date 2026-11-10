@@ -55,9 +55,16 @@ struct AssistantReply: Equatable {
                 return AssistantReply(text: String(localized: "Nothing to add right now — today is covered."), action: .none)
             }
             let name = L10n.name(en: top.titleEn, ar: top.titleAr)
+            let m = top.macros
             return AssistantReply(
-                text: String(localized: "Suggestion: \(name) — \(top.macros.protein.whole) g protein, \(top.macros.kcal.whole) kcal."),
+                text: String(localized: "Suggestion: \(name) — \(m.kcal.whole) kcal, protein \(m.protein.whole) g, carbs \(m.carbs.whole) g, fat \(m.fat.whole) g."),
                 action: .suggestions)
+        case .remainingToday:
+            guard let status = s.status else { return needsWeight }
+            let r = status.remaining
+            return AssistantReply(
+                text: String(localized: "Left today: \(max(0, r.kcal).whole) kcal, protein \(max(0, r.protein).whole) g, carbs \(max(0, r.carbs).whole) g, fat \(max(0, r.fat).whole) g."),
+                action: .open(.diet))
         case .unknown:
             return AssistantReply(
                 text: String(localized: "I can log meals, show your daily report, progress, steps or weight — or tell you how much protein is left."),

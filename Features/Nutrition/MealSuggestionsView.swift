@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The coach's meal suggestions and compensation advice, on their own screen so the home stays clean
-/// (SPEC §11, §14).
+/// Meal suggestions and compensation advice, on their own screen so the home stays clean (SPEC §11, §14).
+/// The header shows what's left of all four values alike — no single macro is singled out.
 struct MealSuggestionsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -10,21 +10,12 @@ struct MealSuggestionsView: View {
 
     var body: some View {
         let snapshot = model.snapshot
-        let message = AssistantMessage.make(from: snapshot)
         NavigationStack {
             ZStack {
                 AssistantBackground()
                 ScrollView {
                     VStack(spacing: 16) {
-                        VStack(spacing: 4) {
-                            Text(message.headline).font(.headline).foregroundStyle(Theme.frost)
-                            if let detail = message.detail {
-                                Text(detail).font(.footnote).foregroundStyle(.secondary)
-                            }
-                        }
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, 24)
-                        .padding(.top, 8)
+                        leftToday(snapshot).padding(.horizontal, 16).padding(.top, 8)
 
                         if let plan = snapshot.compensation, !plan.actions.isEmpty {
                             CompensationCard(plan: plan).padding(.horizontal, 16)
@@ -37,7 +28,7 @@ struct MealSuggestionsView: View {
                                 .padding(.horizontal, 24)
                         } else {
                             VStack(alignment: .leading, spacing: 12) {
-                                Text("Suggested to hit your protein goal").font(.headline)
+                                Text("Suggested for the rest of today").font(.headline)
                                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)],
                                           spacing: 12) {
                                     ForEach(snapshot.suggestions.prefix(6)) { item in
@@ -75,6 +66,33 @@ struct MealSuggestionsView: View {
             }
             .sheet(isPresented: $showAll) { LogMealView() }
         }
+    }
+
+    @ViewBuilder
+    private func leftToday(_ snapshot: CoachSnapshot) -> some View {
+        GlassCard {
+            Text("Left today").font(.headline)
+            if let status = snapshot.status {
+                let r = status.remaining
+                HStack(spacing: 8) {
+                    value(r.kcal, title: "kcal", color: Theme.calories)
+                    value(r.protein, title: "Protein", color: Theme.protein)
+                    value(r.carbs, title: "Carbs", color: Theme.carbs)
+                    value(r.fat, title: "Fat", color: Theme.fat)
+                }
+            } else {
+                Text("A weigh-in lets me work out your daily needs.").font(.subheadline).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func value(_ amount: Double, title: LocalizedStringResource, color: Color) -> some View {
+        VStack(spacing: 4) {
+            Text(max(0, amount).whole).font(.headline.monospacedDigit()).foregroundStyle(color)
+            Text(title).font(.caption).foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
     }
 
     private func log(_ item: SuggestionItem) {

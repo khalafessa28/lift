@@ -507,11 +507,12 @@ buttons. A second palette ("calm mint") is selectable in Settings.
   Meal suggestions, Step counter, View progress), and one "Today" card: four rings (kcal, protein,
   carbs, fat) and the steps with a progress bar. Nothing else, so the home stays clean (owner's
   request, 2026-11-10). No coach headline on the home: singling out protein would suggest it matters
-  more than the rest; the orb's mood still follows the coach, and the headline shows on the Meal
-  suggestions screen. No daily-report pill — the Today card already shows the day and opens the
+  more than the rest; the orb's mood still follows the coach. No daily-report pill — the Today card already shows the day and opens the
   report — and no weight pill: weight isn't daily, it lives in Progress.
-- **Meal suggestions** have their own screen: the coach's headline, the compensation card and a
-  2-column grid of protein suggestions (log with +, "Don't suggest this" from the context menu).
+- **Meal suggestions** have their own screen: "Left today" with all four values alike (kcal,
+  protein, carbs, fat), the compensation card, and a 2-column grid "Suggested for the rest of today";
+  each tile shows kcal and P · C · F with none highlighted (log with +, "Don't suggest this" from the
+  context menu). The ranking is still §11.3.
 - **Chat** has its own screen (header button): the conversation lasts for the session only and is
   never saved; a reply that points to a screen shows it as a button. Example prompts when empty.
 - **Bottom tab bar**: Assistant, Reports (daily report), Progress, Steps. Settings from the gear.
@@ -521,8 +522,9 @@ buttons. A second palette ("calm mint") is selectable in Settings.
   with `requiresOnDeviceRecognition` — if on-device recognition isn't available for the
   language, the app says so and typing still works. Speech recognition stays on the device.
 - **Understanding requests** (rule-based, Arabic + English, offline): log a meal, daily report,
-  progress, steps, weight, "weight 84.5" (logs it), protein left, calories left, "what should I
-  eat?" (the suggestions screen), settings; a sentence naming foods from the library counts as
+  progress, steps, weight, "weight 84.5" (logs it), protein left, calories left, "what's left
+  today?" (all four values, with a button to the daily report), "what should I eat?" (the
+  suggestions screen; in the chat, the top one with all four values), settings; a sentence naming foods from the library counts as
   logging a meal; anything else gets a short help reply. Keywords are matched
   after the §10.2 normalization; Arabic-Indic digits are accepted.
 - Arabic copy is gender-neutral (nominal or passive forms, no gendered imperatives).

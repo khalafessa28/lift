@@ -4,6 +4,8 @@ import Foundation
 enum AssistantIntent: Equatable, Sendable {
     case logMeal, diet, results, steps, weight, settings
     case proteinLeft, caloriesLeft, suggestMeal
+    /// "What's left today?" — all four values alike.
+    case remainingToday
     case logWeight(kg: Double)
     case unknown
 }
@@ -38,6 +40,7 @@ enum IntentParser {
         }
         if any(text, ["خطو", "step", "مشي", "walk"]) { return .steps }
         if any(text, ["وزن", "weight", "weigh", "ميزان"]) { return .weight }
+        if any(text, ["باقي", "متبقي", "بقي", "left", "remaining"]) { return .remainingToday }
         if any(text, ["نتائج", "نتيجه", "تقدم", "progress", "result", "توقع", "expected"]) { return .results }
         if any(text, ["نظام", "تقرير", "report", "diet", "ماكروز", "macros", "يومي", "today"]) { return .diet }
         if any(text, ["وجبه", "meal", "اكل", "food"]) { return .logMeal }

@@ -2061,26 +2061,6 @@
         }
       }
     },
-    "How many calories are left?": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "كم باقي من السعرات؟"
-          }
-        }
-      }
-    },
-    "How much protein is left?": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "كم باقي من البروتين؟"
-          }
-        }
-      }
-    },
     "How tall are you?": {
       "localizations": {
         "ar": {
@@ -2257,6 +2237,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "عند ترك الحقل فارغاً تُستخدم القيمة المحسوبة."
+          }
+        }
+      }
+    },
+    "Left today": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المتبقي اليوم"
+          }
+        }
+      }
+    },
+    "Left today: %@ kcal, protein %@ g, carbs %@ g, fat %@ g.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المتبقي اليوم: %1$@ سعرة، بروتين %2$@ غ، كارب %3$@ غ، دهون %4$@ غ."
           }
         }
       }
@@ -2877,6 +2877,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "أو %1$@ دقيقة %2$@، نحو %3$@ سعرة."
+          }
+        }
+      }
+    },
+    "P %@ · C %@ · F %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بروتين %1$@ · كارب %2$@ · دهون %3$@"
           }
         }
       }
@@ -3681,22 +3691,22 @@
         }
       }
     },
-    "Suggested to hit your protein goal": {
+    "Suggested for the rest of today": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "مقترحات لتحقيق هدف البروتين"
+            "value": "مقترحات لبقية اليوم"
           }
         }
       }
     },
-    "Suggestion: %@ — %@ g protein, %@ kcal.": {
+    "Suggestion: %@ — %@ kcal, protein %@ g, carbs %@ g, fat %@ g.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "اقتراح: %1$@، فيه %2$@ غ بروتين و%3$@ سعرة."
+            "value": "اقتراح: %1$@ — %2$@ سعرة، بروتين %3$@ غ، كارب %4$@ غ، دهون %5$@ غ."
           }
         }
       }
@@ -4391,6 +4401,16 @@
         }
       }
     },
+    "What's left today?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كم باقي اليوم؟"
+          }
+        }
+      }
+    },
     "What's your goal?": {
       "localizations": {
         "ar": {
@@ -4647,16 +4667,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "على الدراجة الثابتة"
-          }
-        }
-      }
-    },
-    "·": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "·"
           }
         }
       }

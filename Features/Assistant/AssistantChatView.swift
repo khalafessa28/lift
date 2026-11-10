@@ -25,9 +25,7 @@ struct AssistantChatView: View {
     @State private var showSuggestions = false
     @State private var speakingSince = Date.now
 
-    private let examples: [LocalizedStringResource] = [
-        "How much protein is left?", "How many calories are left?", "What should I eat?",
-    ]
+    private let examples: [LocalizedStringResource] = ["What's left today?", "What should I eat?"]
 
     var body: some View {
         NavigationStack {

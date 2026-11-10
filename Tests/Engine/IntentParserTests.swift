@@ -23,6 +23,8 @@ struct IntentParserTests {
         ("التقرير اليومي", .diet),
         ("متابعة نظامي", .diet),
         ("الإعدادات", .settings),
+        ("كم باقي على هدفي؟", .remainingToday),
+        ("كم خطوة باقي", .steps),
         ("مرحبا", .unknown),
         ("", .unknown),
     ])
@@ -32,10 +34,8 @@ struct IntentParserTests {
 
     /// The chat's example prompts (both languages) must reach the intent they promise.
     @Test(arguments: [
-        ("How much protein is left?", AssistantIntent.proteinLeft),
-        ("كم باقي من البروتين؟", .proteinLeft),
-        ("How many calories are left?", .caloriesLeft),
-        ("كم باقي من السعرات؟", .caloriesLeft),
+        ("What's left today?", AssistantIntent.remainingToday),
+        ("كم باقي اليوم؟", .remainingToday),
         ("What should I eat?", .suggestMeal),
         ("ماذا آكل الآن؟", .suggestMeal),
     ])
