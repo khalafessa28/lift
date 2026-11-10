@@ -15,7 +15,6 @@ struct ChatLine: Identifiable, Equatable {
 struct AssistantChatView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
-    var openTab: (AppTab) -> Void = { _ in }
 
     @State private var input = ""
     @State private var voice = VoiceInput()
@@ -23,6 +22,7 @@ struct AssistantChatView: View {
     @State private var showWeight = false
     @State private var showSettings = false
     @State private var showSuggestions = false
+    @State private var panel: AssistantPanel?
     @State private var speakingSince = Date.now
 
     private let examples: [LocalizedStringResource] = ["What's left today?", "What should I eat?"]
@@ -87,6 +87,9 @@ struct AssistantChatView: View {
             }
             .sheet(isPresented: $showSettings) { SettingsView() }
             .sheet(isPresented: $showSuggestions) { MealSuggestionsView() }
+            .sheet(item: $panel) { panel in
+                PanelView(panel: panel).presentationDragIndicator(.visible)
+            }
         }
         .onDisappear { voice.cancel() }
     }
@@ -152,10 +155,9 @@ struct AssistantChatView: View {
         switch action {
         case .open(.logMeal): capture = AssistantView.CaptureRequest(text: mealText)
         case .open(.weight): showWeight = true
-        case .open(let panel):
-            guard let tab = panel.tab else { return }
-            dismiss()
-            openTab(tab)
+        case .open(let other):
+            // A sheet over the chat: a swipe down comes back to the conversation.
+            panel = other
         case .settings: showSettings = true
         case .suggestions: showSuggestions = true
         case .none, .logWeight: break

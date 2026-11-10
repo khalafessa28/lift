@@ -31,16 +31,6 @@ enum AssistantPanel: String, Identifiable, CaseIterable {
     /// The four quick options on the home (SPEC §14). No daily report — the Today card already shows the
     /// day — and no weight, which isn't a daily thing: it lives in Progress (and "weight 84.5" in the chat).
     static let home: [AssistantPanel] = [.logMeal, .suggestions, .steps, .results]
-
-    /// Options that live in a tab open there; the rest open as a sheet.
-    var tab: AppTab? {
-        switch self {
-        case .results: .progress
-        case .diet: .diet
-        case .steps: .steps
-        case .logMeal, .weight, .suggestions: nil
-        }
-    }
 }
 
 /// The bottom tab bar (Liquid Glass) around the assistant and the three detail screens.
@@ -50,7 +40,7 @@ struct MainTabView: View {
     var body: some View {
         TabView(selection: $tab) {
             Tab("Assistant", systemImage: "sparkles", value: AppTab.assistant) {
-                AssistantView { tab = $0 }
+                AssistantView()
             }
             Tab("Reports", systemImage: "doc.text", value: AppTab.diet) {
                 DietView(showsDone: false)
@@ -70,7 +60,6 @@ struct MainTabView: View {
 /// suggestions have their own screen.
 struct AssistantView: View {
     @Environment(AppModel.self) private var model
-    var openTab: (AppTab) -> Void = { _ in }
 
     @State private var sheet: AssistantPanel?
     @State private var showSettings = false
@@ -143,7 +132,7 @@ struct AssistantView: View {
                 .presentationDragIndicator(.visible)
         }
         .sheet(isPresented: $showSettings) { SettingsView() }
-        .sheet(isPresented: $showChat) { AssistantChatView(openTab: openTab) }
+        .sheet(isPresented: $showChat) { AssistantChatView() }
         .sheet(item: $capture) { request in
             MealCaptureView(initialText: request.text, opensCamera: request.camera)
                 .presentationDragIndicator(.visible)
@@ -213,12 +202,12 @@ struct AssistantView: View {
 
     // MARK: Actions
 
+    /// Everything opened from the home is a sheet, so a swipe down always comes back here (owner's request,
+    /// 2026-11-10). The tab bar still has Reports, Progress and Activity as tabs.
     private func open(_ panel: AssistantPanel, text: String? = nil) {
         speakingSince = .now
         if panel == .logMeal {
             capture = CaptureRequest(text: text)
-        } else if let tab = panel.tab {
-            openTab(tab)
         } else {
             sheet = panel
         }

@@ -527,6 +527,8 @@ buttons. A second palette ("calm mint") is selectable in Settings.
 - **Chat** has its own screen (header button): the conversation lasts for the session only and is
   never saved; a reply that points to a screen shows it as a button. Example prompts when empty.
 - **Bottom tab bar**: Assistant, Reports (daily report), Progress, Steps. Settings from the gear.
+  Everything opened from the home (quick options, the Today card) or from a chat reply opens as a
+  sheet, so a swipe down always returns where it came from (owner's request, 2026-11-10).
 - **Voice language** is chosen apart from the app's language (owner's request, 2026-11-10): Apple's
   recognizer listens for one language at a time and can't detect it. Automatic = Arabic when the app
   or the iPhone uses Arabic, else English; Arabic or English can be fixed in Settings, or by holding the
