@@ -52,6 +52,9 @@ struct MainTabView: View {
                 StepsView(showsDone: false)
             }
         }
+        // Like Apple's own apps: the glass bar shrinks while scrolling down, for more room to read, and
+        // grows back on scrolling up or a tap (owner's request, 2026-11-10).
+        .tabBarMinimizeBehavior(.onScrollDown)
     }
 }
 
