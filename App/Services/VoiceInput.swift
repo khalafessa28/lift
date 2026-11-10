@@ -49,9 +49,7 @@ final class VoiceInput {
         }
 
         do {
-            let session = AVAudioSession.sharedInstance()
-            try session.setCategory(.record, mode: .measurement, options: .duckOthers)
-            try session.setActive(true, options: .notifyOthersOnDeactivation)
+            try await Self.activateSession()
 
             let request = SFSpeechAudioBufferRecognitionRequest()
             request.requiresOnDeviceRecognition = true
@@ -117,7 +115,36 @@ final class VoiceInput {
         request = nil
         level = 0
         phase = .idle
-        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        Self.deactivateSession()
+    }
+
+    // MARK: Audio session
+    // AVAudioSession calls can block, so they run on their own serial queue: not the main thread (UI stays
+    // responsive) and not Swift's shared concurrency threads (which must never block). Being serial, a
+    // deactivation always finishes before the next activation.
+
+    nonisolated private static let sessionQueue = DispatchQueue(label: "dev.personal.lift.audio-session",
+                                                                qos: .userInitiated)
+
+    nonisolated private static func activateSession() async throws {
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
+            sessionQueue.async {
+                do {
+                    let session = AVAudioSession.sharedInstance()
+                    try session.setCategory(.record, mode: .measurement, options: .duckOthers)
+                    try session.setActive(true, options: .notifyOthersOnDeactivation)
+                    continuation.resume()
+                } catch {
+                    continuation.resume(throwing: error)
+                }
+            }
+        }
+    }
+
+    nonisolated private static func deactivateSession() {
+        sessionQueue.async {
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        }
     }
 
     fileprivate func setLevel(_ value: Double) {
@@ -154,7 +181,9 @@ final class VoiceInput {
         return min(1, Double(rms) * 12)
     }
 
-    private static func requestPermissions() async -> Bool {
+    /// Nonisolated: the speech authorization callback arrives on a background queue, so its closure must not
+    /// inherit the main actor (Swift 6 would stop the app on that mismatch).
+    nonisolated private static func requestPermissions() async -> Bool {
         let speech = await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in
             SFSpeechRecognizer.requestAuthorization { c.resume(returning: $0 == .authorized) }
         }
