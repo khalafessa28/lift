@@ -36,6 +36,8 @@ struct TransferFile: Codable, Equatable {
         var protein: Double
         var carbs: Double
         var fat: Double
+        /// The AI model that read it, when one did (SPEC §18.3).
+        var aiModel: String?
     }
 
     struct Food: Codable, Equatable {
@@ -154,7 +156,8 @@ enum DataTransfer {
             entries: entries.map {
                 .init(date: $0.date, slot: $0.slotRaw, foodId: $0.foodId, title: $0.title, titleAr: $0.titleAr,
                       servings: $0.servings, servingLabel: $0.servingLabel, servingLabelAr: $0.servingLabelAr,
-                      source: $0.sourceRaw, kcal: $0.kcal, protein: $0.protein, carbs: $0.carbs, fat: $0.fat)
+                      source: $0.sourceRaw, kcal: $0.kcal, protein: $0.protein, carbs: $0.carbs, fat: $0.fat,
+                      aiModel: $0.aiModelRaw)
             },
             foods: repo.customFoods(includeArchived: true).map {
                 .init(foodId: $0.foodId, nameEn: $0.nameEn, nameAr: $0.nameAr, servingName: $0.servingName,
@@ -209,6 +212,7 @@ enum DataTransfer {
                                      title: e.title, titleAr: e.titleAr ?? e.title, servings: e.servings ?? 1,
                                      servingLabel: e.servingLabel ?? "", servingLabelAr: e.servingLabelAr ?? "",
                                      source: e.source.flatMap(LogSource.init(rawValue:)) ?? .import, macros: macros)
+            entry.aiModelRaw = e.aiModel
             if existing.contains(entryKey(entry)) {
                 summary.skippedDuplicates += 1
                 continue

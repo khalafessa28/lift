@@ -226,6 +226,29 @@ struct RepositoryAndCoachTests {
         #expect(again.weights == 0)
     }
 
+    /// Items an AI model read keep the model — through copying a day and through export / import (SPEC §18.3).
+    @Test func loggedItemsKeepTheModelThatReadThem() throws {
+        setUpOwner()
+        let food = FoodItem(nameEn: "Mutabbaq", nameAr: "مطبق", servingName: "1 piece", servingGrams: 220,
+                            macros: Macros(kcal: 580, protein: 24, carbs: 53, fat: 31))
+        repo.context.insert(food)
+        let entry = repo.logCustomFood(food, quantity: 1, slot: .dinner, date: at(day: 7, hour: 20))
+        entry.aiModel = .geminiArgon
+        #expect(entry.aiModelRaw == "gemini-4-argon")
+
+        let copied = repo.copyDay(from: at(day: 7, hour: 0), to: at(day: 8, hour: 0))
+        #expect(copied.map(\.aiModel) == [.geminiArgon])
+
+        let data = try DataTransfer.export(repo, now: at(day: 8, hour: 22))
+        let other = try Persistence.makeContainer(inMemory: true)
+        let target = NutritionRepository(context: other.mainContext, calendar: calendar)
+        _ = try DataTransfer.importData(data, into: target)
+        #expect(target.entries(from: .distantPast, to: .distantFuture).allSatisfy { $0.aiModel == .geminiArgon })
+
+        let plain = repo.logCustomFood(food, quantity: 1, slot: .lunch, date: at(day: 8, hour: 13))
+        #expect(plain.aiModel == nil)
+    }
+
     @Test func importsDailyTotalsWithoutCalories() throws {
         let json = """
         {"version":1,"entries":[

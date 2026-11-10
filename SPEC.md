@@ -591,8 +591,11 @@ lookup or the AI, in that order of trust.
   through a JSON response format with the same schema: items (names ar/en, library id or estimate, grams,
   portion text, per-100 g kcal/protein/carbs/fat, source note), an optional category, and at most one
   clarifying question when an amount can't be inferred.
-- **Comparison**: the draft card names the model that read the meal and can have the other one read the
-  same input again. Settings → AI assistant → Compare sends one meal (text and/or photo) to two models at
+- **Comparison**: the model that reads meals is shown on the assistant page and in "Log a meal" (a chip
+  that also switches model), while reading ("Reading with …") and on the draft card, which can have the
+  other one read the same input again. Each logged item keeps the model that read it (`aiModelRaw`,
+  exported too), and the daily report shows it next to the amount, so results can be compared over
+  time. Settings → AI assistant → Compare sends one meal (text and/or photo) to two models at
   once and shows the values the app would log, the time taken and an estimated cost from list prices;
   nothing is logged from there.
 - Photos are downscaled to at most 1280 px and re-encoded as JPEG (metadata dropped) before sending.

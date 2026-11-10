@@ -116,11 +116,16 @@ struct MealCaptureView: View {
                     .padding(.top, 4)
 
                 header(capture)
+                if capture.items.isEmpty, capture.phase != .working { AIModelChip() }
 
                 if capture.phase == .working {
                     HStack(spacing: 10) {
                         ProgressView()
-                        Text("Working out the values…").font(.callout).foregroundStyle(.secondary)
+                        if let reading = capture.readingWith {
+                            Text("Reading with \(reading.name)…").font(.callout).foregroundStyle(.secondary)
+                        } else {
+                            Text("Working out the values…").font(.callout).foregroundStyle(.secondary)
+                        }
                     }
                     .transition(.opacity)
                 }

@@ -84,6 +84,8 @@ final class FoodLogEntry {
     var protein: Double = 0
     var carbs: Double = 0
     var fat: Double = 0
+    /// The AI model that read this item (SPEC §18.3), so readings can be compared over time; nil otherwise.
+    var aiModelRaw: String?
 
     init(date: Date = .now, slot: MealSlot, foodId: String? = nil, title: String, titleAr: String = "",
          servings: Double = 1, servingLabel: String = "", servingLabelAr: String = "",
@@ -106,6 +108,11 @@ final class FoodLogEntry {
     var slot: MealSlot {
         get { MealSlot(rawValue: slotRaw) ?? .snack }
         set { slotRaw = newValue.rawValue }
+    }
+
+    var aiModel: AIModel? {
+        get { aiModelRaw.flatMap(AIModel.init(rawValue:)) }
+        set { aiModelRaw = newValue?.rawValue }
     }
 
     var source: LogSource {

@@ -220,10 +220,14 @@ struct DietView: View {
         }
     }
 
+    /// The amount, and which AI model read the item when one did (to compare models, SPEC §18.3).
     private func subtitle(_ e: FoodLogEntry) -> String {
         let label = L10n.name(en: e.servingLabel, ar: e.servingLabelAr)
-        guard !label.isEmpty else { return e.source == .import ? String(localized: "Imported") : String(localized: "Quick add") }
-        return e.servings == 1 ? label : "\(e.servings.decimals(1)) × \(label)"
+        let amount = label.isEmpty
+            ? (e.source == .import ? String(localized: "Imported") : String(localized: "Quick add"))
+            : (e.servings == 1 ? label : "\(e.servings.decimals(1)) × \(label)")
+        guard let ai = e.aiModel else { return amount }
+        return "\(amount) · \(ai.name)"
     }
 
     private func shift(_ days: Int, _ calendar: Calendar) {

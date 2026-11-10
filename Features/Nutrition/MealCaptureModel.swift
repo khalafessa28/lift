@@ -30,6 +30,8 @@ final class MealCaptureModel {
     private var lastAIRequest: (text: String, photo: Data?, mode: MealAIMode)?
     /// The model behind the AI items in the draft.
     private(set) var readBy: AIModel?
+    /// The model reading right now, while the AI works.
+    private(set) var readingWith: AIModel?
 
     init(date: Date, slot: MealSlot) {
         self.date = date
@@ -133,6 +135,8 @@ final class MealCaptureModel {
                        model: AIModel? = nil) async {
         guard let ai = model.flatMap(app.mealAI(for:)) ?? app.mealAI else { return }
         lastAIRequest = (text, photo, mode)
+        readingWith = ai.model
+        defer { readingWith = nil }
         phase = .working
         let own = app.repository.customFoods()
         do {
@@ -141,7 +145,8 @@ final class MealCaptureModel {
                 ownFoods: app.aiOwnFoods(),
                 languageCode: L10n.isArabic ? "Arabic" : "English")
             let ownMatchable = own.map(MealDraftBuilder.matchable)
-            let new = result.items.map { MealDraftBuilder.item(from: $0, library: app.library, ownFoods: ownMatchable) }
+            var new = result.items.map { MealDraftBuilder.item(from: $0, library: app.library, ownFoods: ownMatchable) }
+            for i in new.indices { new[i].aiModel = ai.model }   // kept on the logged entries, to compare models
             withAnimation(.smooth) {
                 if replacing { items.removeAll { lastAIItems.contains($0.id) } }
                 items += new

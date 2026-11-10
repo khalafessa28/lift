@@ -90,8 +90,8 @@ struct AssistantView: View {
                     header
                     AssistantOrb(mood: voice.isActive ? .thinking : message.mood,
                                  speakingSince: speakingSince, level: voice.level)
-                        .frame(width: 190, height: 190)
-                        .padding(.vertical, -20)
+                        .frame(width: 170, height: 170)
+                        .padding(.vertical, -18)
                         .onTapGesture { speakingSince = .now }
 
                     greeting
@@ -179,6 +179,8 @@ struct AssistantView: View {
             Text("How can I help your nutrition goals today?")
                 .font(.title3)
                 .foregroundStyle(.white.opacity(0.85))
+            // While Claude and Gemini are compared, the model that reads meals stays in sight.
+            AIModelChip().padding(.top, 2)
         }
         .multilineTextAlignment(.center)
         .padding(.horizontal, 24)

@@ -23,6 +23,8 @@ struct DraftItem: Identifiable, Equatable, Sendable {
     var amountAssumed = false
     var barcode: String?
     var allergens: Set<Allergen> = []
+    /// The model that read this item, when the AI did.
+    var aiModel: AIModel?
 
     var grams: Double { serving.grams * quantity }
     var macros: Macros { per100g * (grams / 100) }
@@ -95,10 +97,11 @@ enum MealDraftBuilder {
     static func log(_ items: [DraftItem], slot: MealSlot, date: Date, model: AppModel) {
         let repo = model.repository
         for item in items where item.grams > 0 {
+            let entry: FoodLogEntry
             if let food = model.library.food(ref: item.ref) {
-                repo.logLibraryFood(food, serving: item.serving, quantity: item.quantity, slot: slot, date: date)
+                entry = repo.logLibraryFood(food, serving: item.serving, quantity: item.quantity, slot: slot, date: date)
             } else if let food = repo.customFood(ref: item.ref) ?? existingFood(for: item, repo: repo) {
-                repo.logCustomFood(food, quantity: item.grams / max(1, food.servingGrams), slot: slot, date: date)
+                entry = repo.logCustomFood(food, quantity: item.grams / max(1, food.servingGrams), slot: slot, date: date)
             } else {
                 let food = FoodItem(nameEn: item.nameEn, nameAr: item.nameAr,
                                     servingName: L10n.name(en: item.serving.nameEn, ar: item.serving.nameAr),
@@ -106,8 +109,9 @@ enum MealDraftBuilder {
                                     macros: (item.per100g * (item.serving.grams / 100)).rounded)
                 food.barcode = item.barcode
                 model.context.insert(food)
-                repo.logCustomFood(food, quantity: item.quantity, slot: slot, date: date)
+                entry = repo.logCustomFood(food, quantity: item.quantity, slot: slot, date: date)
             }
+            entry.aiModel = item.aiModel
         }
         model.didChange()
     }

@@ -102,6 +102,7 @@ struct NutritionRepository {
             let entry = FoodLogEntry(date: date, slot: old.slot, foodId: old.foodId, title: old.title,
                                      titleAr: old.titleAr, servings: old.servings, servingLabel: old.servingLabel,
                                      servingLabelAr: old.servingLabelAr, source: old.source, macros: old.macros)
+            entry.aiModelRaw = old.aiModelRaw
             context.insert(entry)
             return entry
         }

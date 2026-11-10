@@ -521,6 +521,16 @@
         }
       }
     },
+    "AI model: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نموذج الذكاء الاصطناعي: %@"
+          }
+        }
+      }
+    },
     "API key": {
       "localizations": {
         "ar": {
@@ -1067,6 +1077,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "اختيار صورة"
+          }
+        }
+      }
+    },
+    "Choose the model that reads meals.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختيار النموذج الذي يقرأ الوجبات."
           }
         }
       }
@@ -3077,6 +3097,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "قراءة الصور تحتاج المساعد الذكي، ويلزم لذلك مفتاح API في الإعدادات."
+          }
+        }
+      }
+    },
+    "Reading with %@…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القراءة بواسطة %@…"
           }
         }
       }
