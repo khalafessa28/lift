@@ -35,10 +35,25 @@ struct StreaksTests {
         #expect(Streaks.current(achievedDays: days, today: day(0, hour: 1), calendar: utc) == 2)
     }
 
+    /// A balanced day: calories, protein, carbs and fat all within ±10 % of their targets — none counts more.
+    @Test(arguments: [
+        (Macros(kcal: 2400, protein: 160, carbs: 290, fat: 72), true),
+        (Macros(kcal: 2250, protein: 153, carbs: 270, fat: 63), true),    // every value at −10 %
+        (Macros(kcal: 2750, protein: 187, carbs: 330, fat: 77), true),    // every value at +10 %
+        (Macros(kcal: 2400, protein: 152, carbs: 290, fat: 72), false),   // protein short
+        (Macros(kcal: 2400, protein: 160, carbs: 260, fat: 72), false),   // carbs short
+        (Macros(kcal: 2400, protein: 160, carbs: 290, fat: 78), false),   // fat over
+        (Macros(kcal: 2760, protein: 160, carbs: 290, fat: 72), false),   // calories over
+        (Macros(kcal: 2240, protein: 160, carbs: 290, fat: 72), false),   // calories short
+    ])
+    func balancedDay(eaten: Macros, expected: Bool) {
+        let target = Macros(kcal: 2500, protein: 170, carbs: 300, fat: 70)
+        #expect(DayAchievement.balanced(eaten: eaten, target: target) == expected)
+    }
+
     @Test func dayAchievementRules() {
         let target = Macros(kcal: 2500, protein: 170, carbs: 300, fat: 70)
-        #expect(DayAchievement.proteinReached(eaten: Macros(protein: 153), target: target))
-        #expect(!DayAchievement.proteinReached(eaten: Macros(protein: 152), target: target))
+        #expect(!DayAchievement.balanced(eaten: .zero, target: .zero))
         #expect(DayAchievement.logged(eaten: Macros(kcal: 1250), target: target))
         #expect(!DayAchievement.logged(eaten: Macros(kcal: 1249), target: target))
         #expect(DayAchievement.stepsReached(steps: 8000, goal: 8000))

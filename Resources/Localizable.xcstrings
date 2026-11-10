@@ -741,6 +741,16 @@
         }
       }
     },
+    "Balanced: %@ days": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأيام المتوازنة: %@"
+          }
+        }
+      }
+    },
     "Barcode": {
       "localizations": {
         "ar": {
@@ -3037,16 +3047,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "تحقق هدف البروتين اليوم."
-          }
-        }
-      }
-    },
-    "Protein: %@ days": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أيام البروتين: %@"
           }
         }
       }

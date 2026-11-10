@@ -139,7 +139,7 @@ struct RepositoryAndCoachTests {
         let coach = DailyCoach(repository: repo, library: library)
         let s = coach.snapshot(now: at(day: 8, hour: 8))
         #expect(s.streaks.logged == 7)
-        #expect(s.streaks.protein == 0)
+        #expect(s.streaks.balanced == 0)          // protein was well short, so no day was balanced
         #expect(s.lastWeek?.insights.first == .proteinShortOften(days: 7, of: 7, averageGapGrams: 60))
         #expect(s.expectedWeeklyChangeKg != nil)
     }

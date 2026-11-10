@@ -21,13 +21,17 @@ enum Streaks {
     }
 }
 
-/// What counts as "done" for a day — SPEC §12.
+/// What counts as "done" for a day — SPEC §12b.
 enum DayAchievement {
-    static let proteinRatio = 0.9
+    /// A balanced day keeps every value within this share of its target (the ±10 % of `GapTolerance`).
+    static let balancedBand = 0.1
     static let loggedRatio = 0.5
 
-    static func proteinReached(eaten: Macros, target: Macros) -> Bool {
-        target.protein > 0 && eaten.protein >= target.protein * proteinRatio
+    /// Calories, protein, carbs and fat all within ±10 % of their targets; no value counts more than another.
+    static func balanced(eaten: Macros, target: Macros) -> Bool {
+        [(eaten.kcal, target.kcal), (eaten.protein, target.protein),
+         (eaten.carbs, target.carbs), (eaten.fat, target.fat)]
+            .allSatisfy { value, goal in goal > 0 && abs(value / goal - 1) <= balancedBand + 1e-9 }
     }
 
     static func logged(eaten: Macros, target: Macros) -> Bool {

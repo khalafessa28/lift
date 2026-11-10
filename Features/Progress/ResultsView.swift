@@ -147,7 +147,7 @@ struct ResultsView: View {
         GlassCard {
             Text("Streaks").font(.headline)
             FlowLayout(spacing: 8) {
-                Pill(text: String(localized: "Protein: \(s.protein.text) days"), symbol: "bolt.heart", tint: Theme.mint)
+                Pill(text: String(localized: "Balanced: \(s.balanced.text) days"), symbol: "equal.circle", tint: Theme.mint)
                 Pill(text: String(localized: "Steps: \(s.steps.text) days"), symbol: "figure.walk", tint: Theme.sky)
                 Pill(text: String(localized: "Logged: \(s.logged.text) days"), symbol: "checkmark.circle", tint: Theme.aqua)
             }

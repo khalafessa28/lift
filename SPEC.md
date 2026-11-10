@@ -406,7 +406,8 @@ meals, and it never goes below BMR.
 ## 12b. Steps & motivation
 - Steps today and per day from HealthKit (`stepCount`); default goal 8,000 (editable).
 - Streaks (consecutive days, today counts once achieved and never breaks a streak while in
-  progress): protein goal reached (≥ 90 %), step goal reached, day logged (≥ 50 % of target kcal).
+  progress): balanced day — calories, protein, carbs and fat all within ±10 % of their targets, none
+  counting more (owner's decision, 2026-11-10) — step goal reached, day logged (≥ 50 % of target kcal).
 - Evening reminder (local, opt-in, default 20:00): scheduled for today only while a value is still
   open at the last refresh — any of calories, protein, carbs or fat with at least 20 % of its target
   left (and at least 200 kcal / 15 g / 15 g / 10 g). It names what's left of all four alike, plus two

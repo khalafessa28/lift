@@ -20,7 +20,8 @@ struct SuggestionItem: Identifiable, Equatable, Sendable {
 }
 
 struct StreakSummary: Equatable, Sendable {
-    var protein = 0
+    /// Balanced days in a row: all four values within ±10 % (SPEC §12b).
+    var balanced = 0
     var steps = 0
     var logged = 0
 }
@@ -136,8 +137,8 @@ struct DailyCoach {
 
         // Streaks over the last 60 days (today included).
         let history = repository.dayRecords(days: 60, endingOn: now)
-        snapshot.streaks.protein = Streaks.current(
-            achievedDays: Set(history.filter { DayAchievement.proteinReached(eaten: $0.eaten, target: target) }.map(\.date)),
+        snapshot.streaks.balanced = Streaks.current(
+            achievedDays: Set(history.filter { DayAchievement.balanced(eaten: $0.eaten, target: target) }.map(\.date)),
             today: now, calendar: calendar)
         snapshot.streaks.logged = Streaks.current(
             achievedDays: Set(history.filter { DayAchievement.logged(eaten: $0.eaten, target: target) }.map(\.date)),
