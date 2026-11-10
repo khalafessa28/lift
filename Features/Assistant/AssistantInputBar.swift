@@ -3,6 +3,7 @@ import SwiftUI
 /// Dual-mode input: type a request, or tap the mic and talk (live waves while listening);
 /// with `onCamera`, a camera button too (SPEC §18.1).
 struct AssistantInputBar: View {
+    @Environment(AppModel.self) private var model
     @Binding var text: String
     var voice: VoiceInput
     var placeholder: LocalizedStringKey = "Log a meal or ask…"
@@ -27,7 +28,8 @@ struct AssistantInputBar: View {
                     HStack(spacing: 10) {
                         Waveform(level: voice.level)
                             .frame(width: 54, height: 22)
-                        Text(voice.transcript.isEmpty ? String(localized: "Listening…") : voice.transcript)
+                        Text(voice.transcript.isEmpty ? String(localized: "Listening in \(voice.language.nativeName)…")
+                                                       : voice.transcript)
                             .lineLimit(1)
                             .truncationMode(.head)
                             .foregroundStyle(voice.transcript.isEmpty ? .secondary : .primary)
@@ -62,11 +64,33 @@ struct AssistantInputBar: View {
                 .frame(width: 66, height: 66)
             }
             .buttonStyle(.plain)
+            .contextMenu { languageMenu }
             .accessibilityLabel(Text(voice.isActive ? "Stop listening" : (text.isEmpty ? "Talk to the assistant" : "Send")))
+            .accessibilityHint(Text("Hold to choose the voice language."))
         }
         .padding(.horizontal, 16)
         .padding(.bottom, 4)
         .animation(.smooth(duration: 0.3), value: voice.isActive)
+    }
+
+    /// Hold the mic: choose the language to listen for (saved, used by every voice input).
+    @ViewBuilder
+    private var languageMenu: some View {
+        let current = model.profile.speechLanguage.resolved
+        Section("Voice language") {
+            ForEach([SpeechLanguage.arabic, .english]) { language in
+                Button {
+                    model.profile.speechLanguage = language
+                    model.didChange()
+                } label: {
+                    if language == current {
+                        Label(language.nativeName, systemImage: "checkmark")
+                    } else {
+                        Text(language.nativeName)
+                    }
+                }
+            }
+        }
     }
 
     private var buttonSymbol: String {

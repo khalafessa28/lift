@@ -771,6 +771,16 @@
         }
       }
     },
+    "Automatic (%@)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تلقائي (%@)"
+          }
+        }
+      }
+    },
     "Automatic: at least half the target logged": {
       "localizations": {
         "ar": {
@@ -1971,6 +1981,16 @@
         }
       }
     },
+    "Hold to choose the voice language.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الضغط المطوّل لاختيار لغة الصوت."
+          }
+        }
+      }
+    },
     "How active is a normal day?": {
       "localizations": {
         "ar": {
@@ -2231,12 +2251,12 @@
         }
       }
     },
-    "Listening…": {
+    "Listening in %@…": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "أستمع…"
+            "value": "أستمع بـ%@…"
           }
         }
       }
@@ -2741,12 +2761,12 @@
         }
       }
     },
-    "Offline voice input isn't available for this language on this iPhone yet. Type instead.": {
+    "Offline voice input in %@ isn't available on this iPhone yet. Hold the mic to switch language, or type.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الإدخال الصوتي دون إنترنت غير متاح لهذه اللغة على هذا الآيفون بعد. يمكن الكتابة بدلاً منه."
+            "value": "الإدخال الصوتي دون إنترنت بـ%@ غير متاح على هذا الآيفون بعد. الضغط المطوّل على المايك يغيّر اللغة، أو يمكن الكتابة."
           }
         }
       }
@@ -4107,6 +4127,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "ليل بنفسجي"
+          }
+        }
+      }
+    },
+    "Voice input listens for one language at a time, whatever the app's language. Holding the mic switches it too. Typing takes both.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإدخال الصوتي يفهم لغة واحدة في كل مرة، بغض النظر عن لغة التطبيق. ويمكن تغييرها أيضاً بالضغط المطوّل على المايك. أما الكتابة فتقبل اللغتين."
+          }
+        }
+      }
+    },
+    "Voice language": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لغة الصوت"
           }
         }
       }

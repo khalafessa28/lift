@@ -2,6 +2,34 @@ import AVFoundation
 import Foundation
 import Speech
 
+/// Which language the voice input listens for — chosen apart from the app's language, because Apple's
+/// speech recognizer hears one language at a time and can't tell them apart by itself (SPEC §14).
+enum SpeechLanguage: String, CaseIterable, Identifiable, Sendable {
+    /// Arabic when the app or the iPhone uses Arabic, otherwise English.
+    case automatic = ""
+    case arabic = "ar-SA"
+    case english = "en-US"
+
+    var id: String { rawValue }
+
+    /// The language actually listened for.
+    var resolved: SpeechLanguage {
+        guard self == .automatic else { return self }
+        let arabic = L10n.isArabic || Locale.preferredLanguages.contains { $0.hasPrefix("ar") }
+        return arabic ? .arabic : .english
+    }
+
+    var locale: Locale { Locale(identifier: resolved.rawValue) }
+
+    /// The language's own name, the same in both app languages so it's always recognisable.
+    var nativeName: String {
+        switch resolved {
+        case .arabic: "العربية"
+        default: "English"
+        }
+    }
+}
+
 /// Push-to-talk voice input for the assistant. Recognition is forced **on-device**
 /// (`requiresOnDeviceRecognition`), so no audio or text leaves the iPhone (SPEC §8, §14).
 @MainActor
@@ -16,6 +44,8 @@ final class VoiceInput {
     /// Live input level 0…1 for the waveform and the orb.
     private(set) var level: Double = 0
     private(set) var problem: String?
+    /// The language of the current (or last) listening.
+    private(set) var language: SpeechLanguage = .automatic
 
     private let engine = AVAudioEngine()
     private var request: SFSpeechAudioBufferRecognitionRequest?
@@ -24,27 +54,27 @@ final class VoiceInput {
 
     var isActive: Bool { phase != .idle }
 
-    func toggle(onFinished: @escaping (String) -> Void) async {
+    func toggle(language: SpeechLanguage, onFinished: @escaping (String) -> Void) async {
         if phase == .idle {
-            await start(onFinished: onFinished)
+            await start(language: language, onFinished: onFinished)
         } else {
             finish()
         }
     }
 
-    func start(onFinished: @escaping (String) -> Void) async {
+    func start(language: SpeechLanguage, onFinished: @escaping (String) -> Void) async {
         problem = nil
         transcript = ""
+        self.language = language.resolved
         self.onFinished = onFinished
 
         guard await Self.requestPermissions() else {
             problem = String(localized: "Allow the microphone and speech recognition in Settings to talk to the assistant.")
             return
         }
-        let locale = Locale(identifier: L10n.isArabic ? "ar-SA" : "en-US")
-        guard let recognizer = SFSpeechRecognizer(locale: locale), recognizer.isAvailable,
+        guard let recognizer = SFSpeechRecognizer(locale: self.language.locale), recognizer.isAvailable,
               recognizer.supportsOnDeviceRecognition else {
-            problem = String(localized: "Offline voice input isn't available for this language on this iPhone yet. Type instead.")
+            problem = String(localized: "Offline voice input in \(self.language.nativeName) isn't available on this iPhone yet. Hold the mic to switch language, or type.")
             return
         }
 

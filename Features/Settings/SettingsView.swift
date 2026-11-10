@@ -71,6 +71,15 @@ struct SettingsView: View {
                     NavigationLink { FoodPreferencesView() } label: {
                         Label("Food preferences", systemImage: "heart.text.square")
                     }
+                    Picker(selection: $profile.speechLanguage) {
+                        Text("Automatic (\(SpeechLanguage.automatic.nativeName))").tag(SpeechLanguage.automatic)
+                        Text(verbatim: SpeechLanguage.arabic.nativeName).tag(SpeechLanguage.arabic)
+                        Text(verbatim: SpeechLanguage.english.nativeName).tag(SpeechLanguage.english)
+                    } label: {
+                        Label("Voice language", systemImage: "waveform")
+                    }
+                } footer: {
+                    Text("Voice input listens for one language at a time, whatever the app's language. Holding the mic switches it too. Typing takes both.")
                 }
 
                 Section {

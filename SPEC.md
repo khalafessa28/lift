@@ -527,6 +527,10 @@ buttons. A second palette ("calm mint") is selectable in Settings.
 - **Chat** has its own screen (header button): the conversation lasts for the session only and is
   never saved; a reply that points to a screen shows it as a button. Example prompts when empty.
 - **Bottom tab bar**: Assistant, Reports (daily report), Progress, Steps. Settings from the gear.
+- **Voice language** is chosen apart from the app's language (owner's request, 2026-11-10): Apple's
+  recognizer listens for one language at a time and can't detect it. Automatic = Arabic when the app
+  or the iPhone uses Arabic, else English; Arabic or English can be fixed in Settings, or by holding the
+  mic. While listening the bar names the language. Typing accepts both languages.
 - **Input bar**: type a request, tap the mic to talk (live waveform), or the camera to add a meal
   (barcode, meal photo, label). From the home, quick actions and food descriptions ("2 eggs and a
   cup of laban") open their screen directly; questions open the chat with the answer. Voice uses Apple Speech

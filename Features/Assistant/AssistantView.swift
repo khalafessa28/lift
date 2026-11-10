@@ -126,7 +126,7 @@ struct AssistantView: View {
         .safeAreaInset(edge: .bottom) {
             AssistantInputBar(text: $input, voice: voice, onSubmit: handle,
                               onCamera: { capture = CaptureRequest(camera: true) }) {
-                Task { await voice.toggle { handle($0) } }
+                Task { await voice.toggle(language: model.profile.speechLanguage) { handle($0) } }
             }
             .padding(.top, 10)
             .background {

@@ -43,10 +43,17 @@ final class UserProfile {
     /// Which provider logs meals; both keys can be kept to compare them.
     var aiProviderRaw: String = "anthropic"
     var aiWebSearch: Bool = true
+    /// Voice input language, apart from the app's (SPEC §14); empty = automatic.
+    var speechLanguageRaw: String = ""
     var onboardingDone: Bool = false
     var createdAt: Date = Date.now
 
     init() {}
+
+    var speechLanguage: SpeechLanguage {
+        get { SpeechLanguage(rawValue: speechLanguageRaw) ?? .automatic }
+        set { speechLanguageRaw = newValue.rawValue }
+    }
 
     var aiProvider: AIProvider {
         get { AIProvider(rawValue: aiProviderRaw) ?? .anthropic }

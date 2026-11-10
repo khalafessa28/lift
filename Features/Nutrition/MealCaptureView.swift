@@ -54,7 +54,7 @@ struct MealCaptureView: View {
             .safeAreaInset(edge: .bottom) {
                 AssistantInputBar(text: $input, voice: voice, placeholder: "Describe the meal…",
                                   onSubmit: send, onCamera: { showCameraMenu = true }) {
-                    Task { await voice.toggle { send($0) } }
+                    Task { await voice.toggle(language: model.profile.speechLanguage) { send($0) } }
                 }
                 .padding(.top, 8)
                 .background {
