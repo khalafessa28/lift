@@ -31,7 +31,7 @@ struct AIMealItem: Decodable, Sendable, Equatable {
 struct AIMealResult: Decodable, Sendable, Equatable {
     var items: [AIMealItem]
     var slot: MealSlot?
-    /// At most one short question when an amount couldn't be inferred.
+    /// At most one short question when a food is unclear (amounts are asked by the app).
     var question: String?
     /// Tokens and searches used, filled by the client (not part of the model's answer).
     var usage = AIUsage()
@@ -91,8 +91,11 @@ enum MealPrompt {
         - Use what was said. Household sizes (small / medium / large plate, cup, piece, loaf, spoon) mean typical \
         Gulf home portions; give quantity, the unit in both languages and grams_per_unit.
         - For a photo, estimate the visible portions.
-        - If an amount can't be inferred at all, still give a typical portion and ask one short question in the \
-        person's language in `question`; otherwise question is null. Questions must not use gendered verb forms.
+        - Never guess an amount. When none was said ("eggs", "بيض", "كبسة"), set quantity to 0 and still give \
+        the usual unit and its grams_per_unit (e.g. 1 egg = 50 g, medium plate = 350 g); the app asks the person. \
+        A singular names one ("بيضة", "an egg" = 1).
+        - question: only when the food itself is unclear, one short question in the person's language without \
+        gendered verb forms; never about amounts. Otherwise null.
 
         Other fields:
         - name_ar in Arabic, name_en in English, both short.
@@ -159,7 +162,7 @@ enum MealPrompt {
                         "name_ar": ["type": "string"],
                         "food_id": ["anyOf": [["type": "string"], ["type": "null"]],
                                     "description": "Catalogue id or My foods id when one fits, else null"],
-                        "quantity": ["type": "number", "description": "How many units"],
+                        "quantity": ["type": "number", "description": "How many units; 0 when no amount was said"],
                         "unit_en": ["type": "string", "description": "One unit, e.g. piece, medium plate, cup, g"],
                         "unit_ar": ["type": "string"],
                         "grams_per_unit": ["type": "number"],

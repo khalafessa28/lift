@@ -128,6 +128,24 @@ struct MealMatcherTests {
         #expect(m.items.map(\.grams) == [100, 240])
     }
 
+    /// "وزيت" in the omelette's name ("بيضتان وزيت قليل") must not count as a food word.
+    /// "بيضة" is one egg; "بيض" says no amount, so the owner is asked (no guessed 2 eggs).
+    @Test func singularIsOneCollectiveAsks() {
+        let one = matcher.match("بيضة مقلية").items
+        #expect(one.first?.quantity == 1)
+        #expect(one.first?.amountAssumed == false)
+        #expect(matcher.match("بيض مقلي").items.first?.amountAssumed == true)
+        #expect(matcher.match("fried egg").items.first?.amountAssumed == false)
+        #expect(matcher.match("eggs").items.first?.amountAssumed == true)
+        #expect(matcher.match("تمر").items.first?.amountAssumed == true)
+        #expect(matcher.match("كبسة دجاج").items.first?.amountAssumed == true)
+    }
+
+    @Test func andGluedToALibraryWordStillSplits() {
+        let m = matcher.match("لبنه وزيت زيتون وخبز")
+        #expect(m.items.map { $0.food?.ref } == ["lib:labneh", "lib:olive-oil", "lib:arabic-bread"])
+    }
+
     @Test func unknownFoodIsLeftForTheAssistant() throws {
         let m = matcher.match("مطبق لحم وكوب شاي كرك")
         #expect(!m.isComplete)

@@ -159,6 +159,8 @@ struct MealCaptureView: View {
                 .font(.title2.weight(.semibold))
             Text(capture.items.isEmpty
                  ? "Type it, say it, or use the camera — for example: a medium plate of chicken kabsa and a cup of laban."
+                 : capture.missingAmounts > 0
+                 ? "Choose how much of each, then log it. More can be added below."
                  : "Adjust the amounts if needed, then log it. More can be added below.")
                 .font(.callout).foregroundStyle(.secondary)
         }
@@ -187,11 +189,15 @@ struct MealCaptureView: View {
                 ForEach(MealSlot.allCases, id: \.self) { Text($0.title).tag($0) }
             }
             .pickerStyle(.segmented)
+            if capture.missingAmounts > 0 {
+                Label("Choose the amount of each item to log the meal.", systemImage: "scalemass")
+                    .font(.footnote).foregroundStyle(Theme.amber)
+            }
             Button(action: log) {
                 Label("Log meal", systemImage: "checkmark").frame(maxWidth: .infinity)
             }
             .buttonStyle(GradientButtonStyle())
-            .disabled(capture.phase == .working)
+            .disabled(capture.phase == .working || capture.missingAmounts > 0)
             if let readBy = capture.readBy { readByRow(readBy, capture: capture) }
         }
         .padding(.horizontal, 16)
@@ -308,7 +314,7 @@ struct MealCaptureView: View {
               let index = capture.items.firstIndex(where: { $0.id == gramsFor }) else { return }
         capture.items[index].serving = MealMatcher.gramServing(grams)
         capture.items[index].quantity = 1
-        capture.items[index].amountAssumed = false
+        capture.items[index].needsAmount = false
     }
 
     private func log() {
@@ -341,39 +347,71 @@ struct DraftItemRow: View {
                 .foregroundStyle(.secondary)
                 .accessibilityLabel(Text("Remove"))
             }
-            HStack(spacing: 10) {
-                QuantityStepper(value: $item.quantity)
-                Menu {
-                    ForEach(item.servings, id: \.self) { serving in
-                        Button(Self.title(serving)) {
-                            item.serving = serving
-                            item.amountAssumed = false
-                        }
+            if item.needsAmount {
+                amountChoice
+            } else {
+                HStack(spacing: 10) {
+                    QuantityStepper(value: $item.quantity)
+                    servingMenu
+                    Spacer(minLength: 4)
+                    VStack(alignment: .trailing, spacing: 2) {
+                        Text("\(item.macros.kcal.whole) kcal").font(.subheadline.monospacedDigit())
+                        Text("\(item.macros.protein.whole) g protein").font(.caption.monospacedDigit()).foregroundStyle(Theme.mint)
                     }
-                    Divider()
-                    Button("Amount in grams…", action: onGrams)
-                } label: {
-                    HStack(spacing: 4) {
-                        Text(Self.title(item.serving)).lineLimit(2).multilineTextAlignment(.leading)
-                        Image(systemName: "chevron.up.chevron.down").font(.caption2)
-                    }
-                    .font(.subheadline)
-                    .fixedSize(horizontal: false, vertical: true)
-                }
-                Spacer(minLength: 4)
-                VStack(alignment: .trailing, spacing: 2) {
-                    Text("\(item.macros.kcal.whole) kcal").font(.subheadline.monospacedDigit())
-                    Text("\(item.macros.protein.whole) g protein").font(.caption.monospacedDigit()).foregroundStyle(Theme.mint)
                 }
             }
             HStack(spacing: 6) {
-                Text("\(item.grams.whole) g")
+                if !item.needsAmount { Text("\(item.grams.whole) g") }
                 if item.source != .library, !item.note.isEmpty { Text("· \(item.note)").lineLimit(1) }
             }
             .font(.caption).foregroundStyle(.secondary)
-            if item.amountAssumed {
-                Text("Usual portion — adjust if needed.").font(.caption).foregroundStyle(Theme.amber)
+        }
+    }
+
+    /// No amount was said: the owner picks how many of the unit (or grams); nothing is counted until then.
+    private var amountChoice: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text("How much?").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.amber)
+                servingMenu
+                Spacer(minLength: 4)
+                let perUnit = item.per100g * (item.serving.grams / 100)
+                Text("\(perUnit.kcal.whole) kcal each").font(.caption.monospacedDigit()).foregroundStyle(.secondary)
             }
+            HStack(spacing: 8) {
+                ForEach([0.5, 1, 2, 3], id: \.self) { count in
+                    Button {
+                        withAnimation(.smooth) {
+                            item.quantity = count
+                            item.needsAmount = false
+                        }
+                    } label: {
+                        Text(count.decimals(2)).font(.subheadline.weight(.semibold).monospacedDigit())
+                            .frame(minWidth: 28)
+                    }
+                    .buttonStyle(.glass)
+                }
+                Button(action: onGrams) { Text("Grams…").lineLimit(1).fixedSize() }
+                    .buttonStyle(.glass).font(.subheadline)
+            }
+        }
+    }
+
+    /// The unit: the food's servings, or grams.
+    private var servingMenu: some View {
+        Menu {
+            ForEach(item.servings, id: \.self) { serving in
+                Button(Self.title(serving)) { item.serving = serving }
+            }
+            Divider()
+            Button("Amount in grams…", action: onGrams)
+        } label: {
+            HStack(spacing: 4) {
+                Text(Self.title(item.serving)).lineLimit(2).multilineTextAlignment(.leading)
+                Image(systemName: "chevron.up.chevron.down").font(.caption2)
+            }
+            .font(.subheadline)
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 

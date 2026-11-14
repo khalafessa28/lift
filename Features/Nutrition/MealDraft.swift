@@ -19,8 +19,8 @@ struct DraftItem: Identifiable, Equatable, Sendable {
     var quantity: Double
     var source: DraftSource
     var note = ""
-    /// Nothing about the amount was said: a usual portion is shown.
-    var amountAssumed = false
+    /// Nothing about the amount was said: the owner enters it before the meal can be logged.
+    var needsAmount = false
     var barcode: String?
     var allergens: Set<Allergen> = []
     /// The model that read this item, when the AI did.
@@ -39,20 +39,25 @@ enum MealDraftBuilder {
         return DraftItem(nameEn: food.nameEn, nameAr: food.nameAr, ref: food.ref, per100g: food.per100g,
                          servings: servings, serving: matched.serving, quantity: matched.quantity,
                          source: food.ref.hasPrefix(FoodRef.customPrefix) ? .myFood : .library,
-                         amountAssumed: matched.amountAssumed, allergens: food.allergens)
+                         needsAmount: matched.amountAssumed, allergens: food.allergens)
     }
 
     /// An AI item. A library or my-food id means that food's own values are used, not the AI's.
     static func item(from ai: AIMealItem, library: FoodLibrary, ownFoods: [MatchableFood]) -> DraftItem {
         let portion = LibraryServing(nameEn: ai.unitEn, nameAr: ai.unitAr, grams: max(1, ai.gramsPerUnit))
-        let quantity = max(0.25, ai.quantity)
+        // 0 means the amount wasn't said: the owner enters it (never a guess, never a quarter portion).
+        let countMissing = ai.quantity <= 0
+        let quantity = countMissing ? 1 : max(0.25, ai.quantity)
         if let id = ai.foodId {
             let known = library.food(id: FoodRef.libraryId(id) ?? id)?.matchable ?? ownFoods.first { $0.ref == id }
             if let food = known {
+                let serving = ai.gramsPerUnit > 0 ? portion : food.defaultServing
+                var servings = food.servings
+                if !servings.contains(serving) { servings.insert(serving, at: 0) }
                 return DraftItem(nameEn: food.nameEn, nameAr: food.nameAr, ref: food.ref, per100g: food.per100g,
-                                 servings: [portion] + food.servings, serving: portion, quantity: quantity,
+                                 servings: servings, serving: serving, quantity: quantity,
                                  source: food.ref.hasPrefix(FoodRef.customPrefix) ? .myFood : .library,
-                                 allergens: food.allergens)
+                                 needsAmount: countMissing, allergens: food.allergens)
             }
         }
         var per100g = ai.per100g
@@ -64,7 +69,7 @@ enum MealDraftBuilder {
         }
         return DraftItem(nameEn: ai.nameEn, nameAr: ai.nameAr, per100g: per100g,
                          servings: [portion, MealMatcher.gramServing(100)], serving: portion, quantity: quantity,
-                         source: source, note: ai.note)
+                         source: source, note: ai.note, needsAmount: countMissing || ai.gramsPerUnit <= 0)
     }
 
     static func item(from product: BarcodeProduct) -> DraftItem {

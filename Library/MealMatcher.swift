@@ -76,7 +76,9 @@ struct MealMatcher: Sendable {
             let idWords = food.ref.split(separator: ":").last.map { $0.replacingOccurrences(of: "-", with: " ") } ?? ""
             for text in [food.nameAr, food.nameEn, idWords] + food.servings.flatMap({ [$0.nameAr, $0.nameEn] }) {
                 for token in MealTextParser.tokens(text) where Double(token) == nil {
-                    vocab.insert(token)
+                    // "وزيت" in "بيضتان وزيت قليل" is "and oil": as a known word it would stop
+                    // "لبنة وزيت زيتون" from splitting before the oil.
+                    if !Self.isAndPrefixed(token) { vocab.insert(token) }
                     set.formUnion(Self.variants(token))
                 }
             }
@@ -93,7 +95,12 @@ struct MealMatcher: Sendable {
         tokenSets = sets
         mainNames = names
         headWords = Set(names.values.flatMap { $0.compactMap(\.first) })
-        vocabulary = vocab.union(sets.values.joined())
+        vocabulary = vocab.union(sets.values.joined().filter { !Self.isAndPrefixed($0) })
+    }
+
+    /// A word glued to "و" ("ودجاج"), not a word that starts with it ("ورق", "وسط").
+    private static func isAndPrefixed(_ token: String) -> Bool {
+        token.hasPrefix("و") && token.count >= 4
     }
 
     init(library: FoodLibrary, extra: [MatchableFood] = [], boosts: [String: Double] = [:]) {
@@ -278,6 +285,13 @@ struct MealMatcher: Sendable {
         if count > 1, phrase.quantity != nil {
             return (gramServing(chosen.serving.grams / count * quantity), 1, false)
         }
-        return (chosen.serving, quantity, phrase.amountIsMissing)
+        return (chosen.serving, quantity, phrase.amountIsMissing && !namesOne(chosen.serving, in: phrase))
+    }
+
+    /// The unit's singular said on its own: "بيضة" and "egg" are one, "بيض" and "eggs" are no amount.
+    private static func namesOne(_ serving: LibraryServing, in phrase: MealPhrase) -> Bool {
+        let words = (MealTextParser.tokens(serving.nameAr) + MealTextParser.tokens(serving.nameEn))
+            .filter { Double($0) == nil && $0.count >= 3 }
+        return words.contains { phrase.tokens.contains($0) }
     }
 }

@@ -109,6 +109,33 @@ struct MealDraftTests {
         #expect(prefixed.ref == "lib:chicken-kabsa")
     }
 
+    /// No amount said (0): the owner is asked, with one egg as the unit — never a quarter egg (23 kcal).
+    @Test func zeroQuantityAsksForTheAmount() throws {
+        var egg = ai(foodId: "fried-egg")
+        egg.quantity = 0
+        egg.gramsPerUnit = 46
+        let item = MealDraftBuilder.item(from: egg, library: library, ownFoods: [])
+        #expect(item.quantity == 1)
+        #expect(item.grams == 46)
+        #expect(item.needsAmount)
+        #expect(Int(item.macros.kcal.rounded()) == 90)
+
+        egg.gramsPerUnit = 0
+        let noGrams = MealDraftBuilder.item(from: egg, library: library, ownFoods: [])
+        #expect(noGrams.grams == 46)                     // the library's "1 egg"
+
+        egg.quantity = 2                                 // "2 eggs", unit weight left out: the library's egg
+        let two = MealDraftBuilder.item(from: egg, library: library, ownFoods: [])
+        #expect(!two.needsAmount)
+        #expect(two.grams == 92)
+    }
+
+    @Test func unmatchedPartsKeepTheirAmounts() {
+        let m = MealMatcher(library: library).match("بيضتين مقلي و2 تميس")
+        #expect(m.items.first?.food?.ref == "lib:fried-egg")
+        #expect(MealCaptureModel.unmatchedText(m) == "2 تميس")
+    }
+
     @Test func estimatesKeepTheAIsValues() {
         let item = MealDraftBuilder.item(from: ai(foodId: "no-such-food", source: "web"), library: library, ownFoods: [])
         #expect(item.ref == nil)

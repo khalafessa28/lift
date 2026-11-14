@@ -38,8 +38,11 @@ final class MealCaptureModel {
         self.slot = slot
     }
 
-    var totals: Macros { items.map(\.macros).sum() }
+    /// Items with an amount; one still waiting for its amount isn't counted yet.
+    var totals: Macros { items.filter { !$0.needsAmount }.map(\.macros).sum() }
     var isEmpty: Bool { items.isEmpty }
+    /// How many items still need their amount before the meal can be logged.
+    var missingAmounts: Int { items.count { $0.needsAmount } }
 
     // MARK: Text and voice
 
@@ -70,7 +73,14 @@ final class MealCaptureModel {
             return
         }
         if app.aiReady {
-            await askAI(text: trimmed, photo: nil, mode: .meal, app: app, replacing: false)
+            // Foods found in the list keep the list's values; only the rest goes to the AI.
+            let found = match.items.compactMap(MealDraftBuilder.item(from:))
+            let rest = found.isEmpty ? trimmed : Self.unmatchedText(match)
+            if !found.isEmpty {
+                withAnimation(.smooth) { items += found }
+            }
+            described = [rest]
+            await askAI(text: rest, photo: nil, mode: .meal, app: app, replacing: false)
         } else {
             withAnimation(.smooth) {
                 items += match.items.compactMap(MealDraftBuilder.item(from:))
@@ -79,6 +89,11 @@ final class MealCaptureModel {
                 phase = .ready
             }
         }
+    }
+
+    /// The parts nothing in the list matched, amounts included ("2 تميس، كوب عصير مانجو").
+    nonisolated static func unmatchedText(_ match: MealMatch) -> String {
+        match.unmatched.map { $0.phrase.tokens.joined(separator: " ") }.joined(separator: "، ")
     }
 
     // MARK: Camera

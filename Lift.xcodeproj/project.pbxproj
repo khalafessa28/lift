@@ -23,15 +23,51 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		AA0000000000000000000064 /* App */ = {isa = PBXFileSystemSynchronizedRootGroup; path = App; sourceTree = "<group>"; };
-		AA0000000000000000000065 /* Models */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Models; sourceTree = "<group>"; };
-		AA0000000000000000000066 /* Engine */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Engine; sourceTree = "<group>"; };
-		AA0000000000000000000067 /* Library */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Library; sourceTree = "<group>"; };
-		AA0000000000000000000068 /* Features */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Features; sourceTree = "<group>"; };
-		AA0000000000000000000069 /* Health */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Health; sourceTree = "<group>"; };
-		AA000000000000000000006A /* Network */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Network; sourceTree = "<group>"; };
-		AA000000000000000000006B /* Resources */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Resources; sourceTree = "<group>"; };
-		AA000000000000000000006C /* Tests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Tests; sourceTree = "<group>"; };
+		AA0000000000000000000064 /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000065 /* Models */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Models;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000066 /* Engine */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Engine;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000067 /* Library */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Library;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000068 /* Features */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Features;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000069 /* Health */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Health;
+			sourceTree = "<group>";
+		};
+		AA000000000000000000006A /* Network */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Network;
+			sourceTree = "<group>";
+		};
+		AA000000000000000000006B /* Resources */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		AA000000000000000000006C /* Tests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Tests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -55,17 +91,25 @@
 		AA0000000000000000000002 = {
 			isa = PBXGroup;
 			children = (
-				AA0000000000000000000064, AA0000000000000000000065, AA0000000000000000000066, AA0000000000000000000067, AA0000000000000000000068, AA0000000000000000000069, AA000000000000000000006A, AA000000000000000000006B, AA000000000000000000006C,
-				AA000000000000000000000C,
-				AA0000000000000000000003,
+				AA0000000000000000000064 /* App */,
+				AA0000000000000000000065 /* Models */,
+				AA0000000000000000000066 /* Engine */,
+				AA0000000000000000000067 /* Library */,
+				AA0000000000000000000068 /* Features */,
+				AA0000000000000000000069 /* Health */,
+				AA000000000000000000006A /* Network */,
+				AA000000000000000000006B /* Resources */,
+				AA000000000000000000006C /* Tests */,
+				AA000000000000000000000C /* Lift.entitlements */,
+				AA0000000000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
 		AA0000000000000000000003 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				AA000000000000000000000A,
-				AA000000000000000000000B,
+				AA000000000000000000000A /* Lift.app */,
+				AA000000000000000000000B /* LiftTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -75,47 +119,54 @@
 /* Begin PBXNativeTarget section */
 		AA0000000000000000000014 /* Lift */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = AA0000000000000000000033;
+			buildConfigurationList = AA0000000000000000000033 /* Build configuration list for PBXNativeTarget "Lift" */;
 			buildPhases = (
-				AA000000000000000000001E,
-				AA000000000000000000001F,
-				AA0000000000000000000020,
+				AA000000000000000000001E /* Sources */,
+				AA000000000000000000001F /* Frameworks */,
+				AA0000000000000000000020 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				AA0000000000000000000064, AA0000000000000000000065, AA0000000000000000000066, AA0000000000000000000067, AA0000000000000000000068, AA0000000000000000000069, AA000000000000000000006A, AA000000000000000000006B,
+				AA0000000000000000000064 /* App */,
+				AA0000000000000000000065 /* Models */,
+				AA0000000000000000000066 /* Engine */,
+				AA0000000000000000000067 /* Library */,
+				AA0000000000000000000068 /* Features */,
+				AA0000000000000000000069 /* Health */,
+				AA000000000000000000006A /* Network */,
+				AA000000000000000000006B /* Resources */,
 			);
 			name = Lift;
 			packageProductDependencies = (
 			);
 			productName = Lift;
-			productReference = AA000000000000000000000A;
+			productReference = AA000000000000000000000A /* Lift.app */;
 			productType = "com.apple.product-type.application";
 		};
 		AA0000000000000000000015 /* LiftTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = AA0000000000000000000034;
+			buildConfigurationList = AA0000000000000000000034 /* Build configuration list for PBXNativeTarget "LiftTests" */;
 			buildPhases = (
-				AA0000000000000000000021,
-				AA0000000000000000000022,
-				AA0000000000000000000023,
+				AA0000000000000000000021 /* Sources */,
+				AA0000000000000000000022 /* Frameworks */,
+				AA0000000000000000000023 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				AA0000000000000000000029,
+				AA0000000000000000000029 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				AA000000000000000000006C,
+				AA000000000000000000006C /* Tests */,
 			);
 			name = LiftTests;
 			packageProductDependencies = (
 			);
 			productName = LiftTests;
-			productReference = AA000000000000000000000B;
+			productReference = AA000000000000000000000B /* LiftTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
@@ -137,7 +188,7 @@
 					};
 				};
 			};
-			buildConfigurationList = AA0000000000000000000032;
+			buildConfigurationList = AA0000000000000000000032 /* Build configuration list for PBXProject "Lift" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -148,12 +199,12 @@
 			mainGroup = AA0000000000000000000002;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = AA0000000000000000000003;
+			productRefGroup = AA0000000000000000000003 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				AA0000000000000000000014,
-				AA0000000000000000000015,
+				AA0000000000000000000014 /* Lift */,
+				AA0000000000000000000015 /* LiftTests */,
 			);
 		};
 /* End PBXProject section */
@@ -212,23 +263,23 @@
 				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				SDKROOT = iphoneos;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 6.0;
-				SWIFT_STRICT_CONCURRENCY = complete;
-				TARGETED_DEVICE_FAMILY = 1;
-				DEBUG_INFORMATION_FORMAT = dwarf;
-				ENABLE_TESTABILITY = YES;
-				GCC_OPTIMIZATION_LEVEL = 0;
 				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -243,6 +294,8 @@
 				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
@@ -250,13 +303,11 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				SDKROOT = iphoneos;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 6.0;
-				SWIFT_STRICT_CONCURRENCY = complete;
-				TARGETED_DEVICE_FAMILY = 1;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -371,8 +422,8 @@
 		AA0000000000000000000032 /* Build configuration list for PBXProject "Lift" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				AA000000000000000000003C,
-				AA000000000000000000003D,
+				AA000000000000000000003C /* Debug */,
+				AA000000000000000000003D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -380,8 +431,8 @@
 		AA0000000000000000000033 /* Build configuration list for PBXNativeTarget "Lift" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				AA000000000000000000003E,
-				AA000000000000000000003F,
+				AA000000000000000000003E /* Debug */,
+				AA000000000000000000003F /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -389,8 +440,8 @@
 		AA0000000000000000000034 /* Build configuration list for PBXNativeTarget "LiftTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				AA0000000000000000000040,
-				AA0000000000000000000041,
+				AA0000000000000000000040 /* Debug */,
+				AA0000000000000000000041 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

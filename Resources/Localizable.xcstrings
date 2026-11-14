@@ -241,6 +241,16 @@
         }
       }
     },
+    "%@ kcal each": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ سعرة للوحدة"
+          }
+        }
+      }
+    },
     "%@ kcal left today.": {
       "localizations": {
         "ar": {
@@ -1081,6 +1091,26 @@
         }
       }
     },
+    "Choose how much of each, then log it. More can be added below.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحديد كمية كل صنف ثم التسجيل، ويمكن إضافة المزيد من الأسفل."
+          }
+        }
+      }
+    },
+    "Choose the amount of each item to log the meal.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لتسجيل الوجبة يلزم تحديد كمية كل صنف."
+          }
+        }
+      }
+    },
     "Choose the model that reads meals.": {
       "localizations": {
         "ar": {
@@ -1861,6 +1891,16 @@
         }
       }
     },
+    "Grams…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بالغرام…"
+          }
+        }
+      }
+    },
     "HIIT": {
       "localizations": {
         "ar": {
@@ -2047,6 +2087,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "ما سرعة التنزيل المطلوبة؟"
+          }
+        }
+      }
+    },
+    "How much?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كم الكمية؟"
           }
         }
       }
@@ -4087,16 +4137,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "المستخدم للتسجيل"
-          }
-        }
-      }
-    },
-    "Usual portion — adjust if needed.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حصة معتادة — يمكن تعديلها."
           }
         }
       }
