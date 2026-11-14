@@ -28,6 +28,14 @@ struct DraftItem: Identifiable, Equatable, Sendable {
 
     var grams: Double { serving.grams * quantity }
     var macros: Macros { per100g * (grams / 100) }
+
+    /// The owner typed the weight: the item is that many grams, counted from now on.
+    mutating func setGrams(_ grams: Double) {
+        guard grams > 0 else { return }
+        serving = MealMatcher.gramServing(grams)
+        quantity = 1
+        needsAmount = false
+    }
 }
 
 /// Turns parser, AI and barcode results into draft items, and logs a confirmed draft (SPEC §18.1).
@@ -44,21 +52,19 @@ enum MealDraftBuilder {
 
     /// An AI item. A library or my-food id means that food's own values are used, not the AI's.
     static func item(from ai: AIMealItem, library: FoodLibrary, ownFoods: [MatchableFood]) -> DraftItem {
-        let portion = LibraryServing(nameEn: ai.unitEn, nameAr: ai.unitAr, grams: max(1, ai.gramsPerUnit))
         // 0 means the amount wasn't said: the owner enters it (never a guess, never a quarter portion).
         let countMissing = ai.quantity <= 0
-        let quantity = countMissing ? 1 : max(0.25, ai.quantity)
-        if let id = ai.foodId {
-            let known = library.food(id: FoodRef.libraryId(id) ?? id)?.matchable ?? ownFoods.first { $0.ref == id }
-            if let food = known {
-                let serving = ai.gramsPerUnit > 0 ? portion : food.defaultServing
-                var servings = food.servings
-                if !servings.contains(serving) { servings.insert(serving, at: 0) }
-                return DraftItem(nameEn: food.nameEn, nameAr: food.nameAr, ref: food.ref, per100g: food.per100g,
-                                 servings: servings, serving: serving, quantity: quantity,
-                                 source: food.ref.hasPrefix(FoodRef.customPrefix) ? .myFood : .library,
-                                 needsAmount: countMissing, allergens: food.allergens)
-            }
+        let known = ai.foodId.flatMap { id in
+            library.food(id: FoodRef.libraryId(id) ?? id)?.matchable ?? ownFoods.first { $0.ref == id }
+        }
+        let portion = portion(for: ai, food: known)
+        if let food = known {
+            var servings = food.servings
+            if !servings.contains(portion.serving) { servings.insert(portion.serving, at: 0) }
+            return DraftItem(nameEn: food.nameEn, nameAr: food.nameAr, ref: food.ref, per100g: food.per100g,
+                             servings: servings, serving: portion.serving, quantity: portion.quantity,
+                             source: food.ref.hasPrefix(FoodRef.customPrefix) ? .myFood : .library,
+                             needsAmount: countMissing, allergens: food.allergens)
         }
         var per100g = ai.per100g
         if per100g.kcal <= 0 { per100g.kcal = per100g.kcalFromMacros.rounded() }
@@ -67,9 +73,45 @@ enum MealDraftBuilder {
         case "label": .label
         default: .estimate
         }
+        var servings = [portion.serving]
+        if portion.serving.grams != 100 { servings.append(MealMatcher.gramServing(100)) }
         return DraftItem(nameEn: ai.nameEn, nameAr: ai.nameAr, per100g: per100g,
-                         servings: [portion, MealMatcher.gramServing(100)], serving: portion, quantity: quantity,
-                         source: source, note: ai.note, needsAmount: countMissing || ai.gramsPerUnit <= 0)
+                         servings: servings, serving: portion.serving, quantity: portion.quantity,
+                         source: source, note: ai.note, needsAmount: countMissing || portion.unknownUnit)
+    }
+
+    /// The serving and count for an AI item.
+    /// - A weight or volume ("g", "ml", "kg") is the amount itself: 200 g is 200 g, never 200 × 200 g.
+    /// - A list food uses its own serving when the AI's unit names one ("medium plate", "egg"), so the
+    ///   grams are the verified ones; otherwise the AI's unit weight.
+    /// - An unknown unit weight becomes 100 g and the owner is asked.
+    static func portion(for ai: AIMealItem, food: MatchableFood?)
+        -> (serving: LibraryServing, quantity: Double, unknownUnit: Bool) {
+        let said = ai.quantity > 0 ? ai.quantity : nil
+        let unitPhrase = MealTextParser.phrase(
+            MealTextParser.tokens(ai.unitEn) + MealTextParser.tokens(ai.unitAr), isKnown: { _ in false })
+        if let perUnit = unitPhrase.unit?.gramsPerUnit {
+            guard let said else {
+                return (food?.defaultServing ?? MealMatcher.gramServing(100), 1, false)
+            }
+            // "quantity 200, unit g" is 200 g whatever grams_per_unit says; "1 g" with grams_per_unit 200 is 200 g.
+            let byCount = said * perUnit * (unitPhrase.quantity ?? 1)
+            let grams = said <= 1 && ai.gramsPerUnit > perUnit ? said * ai.gramsPerUnit : byCount
+            return (MealMatcher.gramServing(grams), 1, false)
+        }
+        if let food {
+            var phrase = unitPhrase
+            phrase.quantity = 1              // a single unit: "1 egg" rather than "2 eggs"
+            if let serving = MealMatcher.bestServing(for: food, phrase: phrase, named: true) {
+                let count = MealMatcher.unitCount(serving)
+                let unit = count > 1 ? MealMatcher.gramServing(serving.grams / count) : serving
+                return (unit, said ?? 1, false)
+            }
+            if ai.gramsPerUnit <= 0 { return (food.defaultServing, said ?? 1, false) }
+        }
+        guard ai.gramsPerUnit > 0 else { return (MealMatcher.gramServing(100), 1, true) }
+        let serving = LibraryServing(nameEn: ai.unitEn, nameAr: ai.unitAr, grams: ai.gramsPerUnit)
+        return (serving, said ?? 1, false)
     }
 
     static func item(from product: BarcodeProduct) -> DraftItem {

@@ -21,8 +21,6 @@ struct MealCaptureView: View {
     @State private var showPhotoPicker = false
     @State private var photoItem: PhotosPickerItem?
     @State private var browse: BrowseRequest?
-    @State private var gramsFor: DraftItem.ID?
-    @State private var gramsText = ""
     @State private var loggedNote: String?
 
     enum CameraTarget: String, Identifiable {
@@ -89,11 +87,6 @@ struct MealCaptureView: View {
                 }
             }
             .sheet(item: $browse) { request in LogMealView(date: date, initialQuery: request.query) }
-            .alert("Amount in grams", isPresented: Binding(get: { gramsFor != nil }, set: { if !$0 { gramsFor = nil } })) {
-                TextField("g", text: $gramsText).keyboardType(.decimalPad)
-                Button("Cancel", role: .cancel) { gramsFor = nil }
-                Button("OK") { applyGrams() }
-            }
         }
         .task {
             start()
@@ -173,10 +166,7 @@ struct MealCaptureView: View {
         let total = capture.totals
         return GlassCard {
             ForEach($capture.items) { $item in
-                DraftItemRow(item: $item, onRemove: { capture.remove(item) }, onGrams: {
-                    gramsText = item.grams.whole
-                    gramsFor = item.id
-                })
+                DraftItemRow(item: $item, onRemove: { capture.remove(item) })
                 Divider().overlay(.white.opacity(0.08))
             }
             HStack {
@@ -307,16 +297,6 @@ struct MealCaptureView: View {
         Task { await capture.submitPhoto(jpeg, mode: mode, note: note, app: model) }
     }
 
-    private func applyGrams() {
-        defer { gramsFor = nil }
-        let text = IntentParser.westernDigits(gramsText).replacingOccurrences(of: ",", with: ".")
-        guard let grams = Double(text), grams > 0, let capture,
-              let index = capture.items.firstIndex(where: { $0.id == gramsFor }) else { return }
-        capture.items[index].serving = MealMatcher.gramServing(grams)
-        capture.items[index].quantity = 1
-        capture.items[index].needsAmount = false
-    }
-
     private func log() {
         guard let capture else { return }
         let count = capture.log(app: model)
@@ -332,7 +312,11 @@ struct MealCaptureView: View {
 struct DraftItemRow: View {
     @Binding var item: DraftItem
     var onRemove: () -> Void
-    var onGrams: () -> Void
+    /// Typing the weight in the row itself. A text field inside a system alert didn't show the digits
+    /// and didn't hand them back reliably, so typed grams were lost.
+    @State private var typingGrams = false
+    @State private var gramsText = ""
+    @FocusState private var gramsFocused: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -347,7 +331,9 @@ struct DraftItemRow: View {
                 .foregroundStyle(.secondary)
                 .accessibilityLabel(Text("Remove"))
             }
-            if item.needsAmount {
+            if typingGrams {
+                gramsField
+            } else if item.needsAmount {
                 amountChoice
             } else {
                 HStack(spacing: 10) {
@@ -391,10 +377,48 @@ struct DraftItemRow: View {
                     }
                     .buttonStyle(.glass)
                 }
-                Button(action: onGrams) { Text("Grams…").lineLimit(1).fixedSize() }
+                Button(action: startGrams) { Text("Grams…").lineLimit(1).fixedSize() }
                     .buttonStyle(.glass).font(.subheadline)
             }
         }
+    }
+
+    /// Weight typed by hand, Western or Arabic digits ("١٥٠", "٢٥٫٥").
+    private var gramsField: some View {
+        HStack(spacing: 8) {
+            TextField("Amount in grams", text: $gramsText)
+                .keyboardType(.decimalPad)
+                .focused($gramsFocused)
+                .font(.body.monospacedDigit())
+                // Centred: with the Arabic keyboard the digits were laid out right-to-left from the
+                // field's left edge and clipped, so what was typed didn't show.
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 14).padding(.vertical, 8)
+                .background(.white.opacity(0.1), in: .capsule)
+            Text("g").foregroundStyle(.secondary)
+            Button("OK", action: applyGrams)
+                .buttonStyle(.glassProminent)
+                .disabled(MealTextParser.typedGrams(gramsText) == nil)
+            Button("Cancel") { withAnimation(.smooth) { typingGrams = false } }
+                .buttonStyle(.glass)
+        }
+        .font(.subheadline)
+    }
+
+    private func startGrams() {
+        // Plain digits, no grouping ("1,000" used to read back as 1 g); empty when no amount was said.
+        gramsText = item.needsAmount ? "" : String(Int(item.grams.rounded()))
+        withAnimation(.smooth) { typingGrams = true }
+        gramsFocused = true
+    }
+
+    private func applyGrams() {
+        guard let grams = MealTextParser.typedGrams(gramsText) else { return }
+        withAnimation(.smooth) {
+            item.setGrams(grams)
+            typingGrams = false
+        }
+        gramsFocused = false
     }
 
     /// The unit: the food's servings, or grams.
@@ -404,7 +428,7 @@ struct DraftItemRow: View {
                 Button(Self.title(serving)) { item.serving = serving }
             }
             Divider()
-            Button("Amount in grams…", action: onGrams)
+            Button("Amount in grams…", action: startGrams)
         } label: {
             HStack(spacing: 4) {
                 Text(Self.title(item.serving)).lineLimit(2).multilineTextAlignment(.leading)
