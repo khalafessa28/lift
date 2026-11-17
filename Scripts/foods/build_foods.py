@@ -8,7 +8,8 @@ Values are per 100 g. Non-approximate rows follow USDA FoodData Central (public 
 approximate rows are composite dishes estimated from their ingredients.
 Columns: id, category, slots (b,l,d,s or empty = any), suggest (1/0), approx (1/0),
 kcal, protein, carbs, fat, name_en, name_ar, allergens ("milk|gluten"; best effort),
-servings ("en|ar|grams;...").
+servings ("en|ar|grams;..."), fdc_id (USDA FoodData Central SR Legacy id; required when approx = 0,
+checked by verify_usda.py), aliases (other names people use: "بيبسي|pepsi"; for matching only).
 """
 import csv
 import json
@@ -50,6 +51,10 @@ def main():
                 fail(row, "no servings")
             slots = [SLOTS[s.strip()] for s in row["slots"].split(",") if s.strip()]
             allergens = [a for a in (row.get("allergens") or "").split("|") if a]
+            fdc = (row.get("fdc_id") or "").strip()
+            if (row["approx"] == "0") != bool(fdc):
+                fail(row, "USDA rows need an fdc_id and estimates must not have one")
+            aliases = [a.strip() for a in (row.get("aliases") or "").split("|") if a.strip()]
             if not set(allergens) <= ALLERGENS:
                 fail(row, f"unknown allergen in {allergens}")
             foods.append({
@@ -63,7 +68,8 @@ def main():
                 "suggest": row["suggest"] == "1",
                 "allergens": allergens,
                 "approximate": row["approx"] == "1",
-                "source": "Estimate from ingredients" if row["approx"] == "1" else "USDA FoodData Central",
+                "source": f"USDA FoodData Central #{fdc}" if fdc else "Estimate from ingredients",
+                "aliases": aliases or None,
             })
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({"version": 1, "foods": foods}, ensure_ascii=False, indent=1) + "\n",

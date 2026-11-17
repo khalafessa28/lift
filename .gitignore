@@ -8,3 +8,6 @@ DerivedData/
 xcuserdata/
 .DS_Store
 .claude/settings.local.json
+
+# USDA FoodData Central download (dev-time verification only)
+Scripts/foods/usda/

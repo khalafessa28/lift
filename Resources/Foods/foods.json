@@ -31,7 +31,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #171477",
+   "aliases": null
   },
   {
    "id": "chicken-thigh-grilled",
@@ -39,16 +40,16 @@
    "nameEn": "Chicken thigh, grilled (skinless)",
    "nameAr": "فخذ دجاج مشوي (بدون جلد)",
    "per100g": {
-    "kcal": 209.0,
-    "protein": 26.0,
+    "kcal": 179.0,
+    "protein": 24.8,
     "carbs": 0.0,
-    "fat": 10.9
+    "fat": 8.2
    },
    "servings": [
     {
      "nameEn": "1 thigh",
      "nameAr": "فخذ",
-     "grams": 100.0
+     "grams": 116.0
     }
    ],
    "slots": [
@@ -58,7 +59,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #172388",
+   "aliases": null
   },
   {
    "id": "chicken-roasted-skin",
@@ -90,7 +92,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #171450",
+   "aliases": null
   },
   {
    "id": "shish-tawook",
@@ -122,7 +125,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "beef-ground-lean",
@@ -131,9 +135,9 @@
    "nameAr": "لحم مفروم قليل الدهن مطبوخ",
    "per100g": {
     "kcal": 204.0,
-    "protein": 25.6,
+    "protein": 25.2,
     "carbs": 0.0,
-    "fat": 10.6
+    "fat": 10.7
    },
    "servings": [
     {
@@ -149,7 +153,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #171793",
+   "aliases": null
   },
   {
    "id": "beef-steak-lean",
@@ -158,9 +163,9 @@
    "nameAr": "ستيك لحم بقري قليل الدهن مشوي",
    "per100g": {
     "kcal": 183.0,
-    "protein": 29.0,
+    "protein": 30.6,
     "carbs": 0.0,
-    "fat": 7.0
+    "fat": 5.8
    },
    "servings": [
     {
@@ -176,7 +181,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #168634",
+   "aliases": null
   },
   {
    "id": "lamb-roasted",
@@ -203,7 +209,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #174312",
+   "aliases": null
   },
   {
    "id": "kofta-grilled",
@@ -235,7 +242,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "tuna-water",
@@ -243,10 +251,10 @@
    "nameEn": "Tuna, canned in water (drained)",
    "nameAr": "تونة بالماء (مصفاة)",
    "per100g": {
-    "kcal": 116.0,
-    "protein": 25.5,
+    "kcal": 86.0,
+    "protein": 19.4,
     "carbs": 0.0,
-    "fat": 0.8
+    "fat": 1.0
    },
    "servings": [
     {
@@ -265,7 +273,8 @@
     "fish"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #173709",
+   "aliases": null
   },
   {
    "id": "tuna-oil",
@@ -295,7 +304,8 @@
     "fish"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #173708",
+   "aliases": null
   },
   {
    "id": "salmon-baked",
@@ -306,7 +316,7 @@
     "kcal": 206.0,
     "protein": 22.1,
     "carbs": 0.0,
-    "fat": 12.4
+    "fat": 12.3
    },
    "servings": [
     {
@@ -324,7 +334,8 @@
     "fish"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #175168",
+   "aliases": null
   },
   {
    "id": "hammour-grilled",
@@ -353,7 +364,8 @@
     "fish"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #171963",
+   "aliases": null
   },
   {
    "id": "shrimp-cooked",
@@ -382,7 +394,8 @@
     "shellfish"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #175180",
+   "aliases": null
   },
   {
    "id": "egg-boiled",
@@ -416,7 +429,8 @@
     "egg"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #173424",
+   "aliases": null
   },
   {
    "id": "egg-white",
@@ -450,7 +464,8 @@
     "egg"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #172183",
+   "aliases": null
   },
   {
    "id": "omelette-plain",
@@ -478,7 +493,8 @@
     "egg"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #172185",
+   "aliases": null
   },
   {
    "id": "greek-yogurt-nonfat",
@@ -507,7 +523,8 @@
     "milk"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #170894",
+   "aliases": null
   },
   {
    "id": "greek-yogurt-full",
@@ -536,7 +553,8 @@
     "milk"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #171304",
+   "aliases": null
   },
   {
    "id": "yogurt-plain",
@@ -547,7 +565,7 @@
     "kcal": 61.0,
     "protein": 3.5,
     "carbs": 4.7,
-    "fat": 3.3
+    "fat": 3.2
    },
    "servings": [
     {
@@ -572,7 +590,8 @@
     "milk"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #171284",
+   "aliases": null
   },
   {
    "id": "laban-drink",
@@ -583,7 +602,7 @@
     "kcal": 40.0,
     "protein": 3.3,
     "carbs": 4.8,
-    "fat": 0.9
+    "fat": 1.1
    },
    "servings": [
     {
@@ -603,7 +622,8 @@
     "milk"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #170874",
+   "aliases": null
   },
   {
    "id": "milk-full",
@@ -612,9 +632,9 @@
    "nameAr": "حليب كامل الدسم",
    "per100g": {
     "kcal": 61.0,
-    "protein": 3.2,
+    "protein": 3.1,
     "carbs": 4.8,
-    "fat": 3.3
+    "fat": 3.2
    },
    "servings": [
     {
@@ -632,7 +652,8 @@
     "milk"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #171265",
+   "aliases": null
   },
   {
    "id": "milk-low-fat",
@@ -661,7 +682,8 @@
     "milk"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #170872",
+   "aliases": null
   },
   {
    "id": "milk-skim",
@@ -690,7 +712,8 @@
     "milk"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #171269",
+   "aliases": null
   },
   {
    "id": "labneh",
@@ -724,7 +747,8 @@
     "milk"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "cottage-cheese",
@@ -733,7 +757,7 @@
    "nameAr": "جبن قريش قليل الدسم",
    "per100g": {
     "kcal": 81.0,
-    "protein": 10.5,
+    "protein": 10.4,
     "carbs": 4.8,
     "fat": 2.3
    },
@@ -753,7 +777,8 @@
     "milk"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #172182",
+   "aliases": null
   },
   {
    "id": "feta",
@@ -761,10 +786,10 @@
    "nameEn": "Feta cheese",
    "nameAr": "جبنة فيتا",
    "per100g": {
-    "kcal": 264.0,
+    "kcal": 265.0,
     "protein": 14.2,
-    "carbs": 4.1,
-    "fat": 21.3
+    "carbs": 3.9,
+    "fat": 21.5
    },
    "servings": [
     {
@@ -782,7 +807,8 @@
     "milk"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #173420",
+   "aliases": null
   },
   {
    "id": "halloumi",
@@ -811,7 +837,8 @@
     "milk"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "cheddar",
@@ -820,9 +847,9 @@
    "nameAr": "جبنة شيدر",
    "per100g": {
     "kcal": 403.0,
-    "protein": 24.9,
-    "carbs": 1.3,
-    "fat": 33.1
+    "protein": 22.9,
+    "carbs": 3.4,
+    "fat": 33.3
    },
    "servings": [
     {
@@ -840,7 +867,8 @@
     "milk"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #173414",
+   "aliases": null
   },
   {
    "id": "mozzarella-light",
@@ -869,7 +897,8 @@
     "milk"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #170847",
+   "aliases": null
   },
   {
    "id": "cream-cheese",
@@ -897,7 +926,8 @@
     "milk"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #173418",
+   "aliases": null
   },
   {
    "id": "cheese-triangle",
@@ -926,7 +956,8 @@
     "milk"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "whey-protein",
@@ -955,7 +986,8 @@
     "milk"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "protein-bar",
@@ -984,7 +1016,8 @@
     "soy"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "protein-shake-rtd",
@@ -1012,7 +1045,8 @@
     "milk"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "rice-white",
@@ -1054,7 +1088,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #168878",
+   "aliases": null
   },
   {
    "id": "rice-brown",
@@ -1071,7 +1106,7 @@
     {
      "nameEn": "1 cup",
      "nameAr": "كوب",
-     "grams": 195.0
+     "grams": 202.0
     }
    ],
    "slots": [
@@ -1081,7 +1116,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #169704",
+   "aliases": null
   },
   {
    "id": "bulgur",
@@ -1110,7 +1146,8 @@
     "gluten"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #170287",
+   "aliases": null
   },
   {
    "id": "oats-dry",
@@ -1138,7 +1175,8 @@
     "gluten"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #173904",
+   "aliases": null
   },
   {
    "id": "oats-cooked",
@@ -1166,7 +1204,8 @@
     "gluten"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #173905",
+   "aliases": null
   },
   {
    "id": "pasta-cooked",
@@ -1183,7 +1222,7 @@
     {
      "nameEn": "1 cup",
      "nameAr": "كوب",
-     "grams": 140.0
+     "grams": 124.0
     },
     {
      "nameEn": "medium plate",
@@ -1205,7 +1244,8 @@
     "gluten"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #169737",
+   "aliases": null
   },
   {
    "id": "quinoa-cooked",
@@ -1232,7 +1272,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #168917",
+   "aliases": null
   },
   {
    "id": "potato-boiled",
@@ -1240,16 +1281,16 @@
    "nameEn": "Potato, boiled",
    "nameAr": "بطاطس مسلوقة",
    "per100g": {
-    "kcal": 87.0,
-    "protein": 1.9,
-    "carbs": 20.1,
+    "kcal": 86.0,
+    "protein": 1.7,
+    "carbs": 20.0,
     "fat": 0.1
    },
    "servings": [
     {
      "nameEn": "1 medium",
      "nameAr": "حبة متوسطة",
-     "grams": 150.0
+     "grams": 167.0
     }
    ],
    "slots": [
@@ -1259,7 +1300,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #170440",
+   "aliases": null
   },
   {
    "id": "sweet-potato",
@@ -1270,13 +1312,13 @@
     "kcal": 90.0,
     "protein": 2.0,
     "carbs": 20.7,
-    "fat": 0.2
+    "fat": 0.1
    },
    "servings": [
     {
      "nameEn": "1 medium",
      "nameAr": "حبة متوسطة",
-     "grams": 150.0
+     "grams": 114.0
     }
    ],
    "slots": [
@@ -1287,7 +1329,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #168483",
+   "aliases": null
   },
   {
    "id": "french-fries",
@@ -1297,8 +1340,8 @@
    "per100g": {
     "kcal": 312.0,
     "protein": 3.4,
-    "carbs": 41.0,
-    "fat": 15.0
+    "carbs": 41.4,
+    "fat": 14.7
    },
    "servings": [
     {
@@ -1314,7 +1357,8 @@
    "suggest": false,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #170698",
+   "aliases": null
   },
   {
    "id": "arabic-bread",
@@ -1349,7 +1393,8 @@
     "gluten"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #174915",
+   "aliases": null
   },
   {
    "id": "arabic-bread-brown",
@@ -1357,10 +1402,10 @@
    "nameEn": "Arabic bread, whole wheat",
    "nameAr": "خبز عربي أسمر",
    "per100g": {
-    "kcal": 266.0,
+    "kcal": 262.0,
     "protein": 9.8,
-    "carbs": 55.0,
-    "fat": 2.6
+    "carbs": 55.9,
+    "fat": 1.7
    },
    "servings": [
     {
@@ -1379,7 +1424,8 @@
     "gluten"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #174916",
+   "aliases": null
   },
   {
    "id": "white-toast",
@@ -1388,8 +1434,8 @@
    "nameAr": "خبز توست أبيض",
    "per100g": {
     "kcal": 266.0,
-    "protein": 8.9,
-    "carbs": 49.2,
+    "protein": 8.8,
+    "carbs": 49.4,
     "fat": 3.3
    },
    "servings": [
@@ -1412,7 +1458,8 @@
     "gluten"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #174924",
+   "aliases": null
   },
   {
    "id": "brown-toast",
@@ -1445,7 +1492,8 @@
     "gluten"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #172688",
+   "aliases": null
   },
   {
    "id": "croissant",
@@ -1476,7 +1524,8 @@
     "egg"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #174987",
+   "aliases": null
   },
   {
    "id": "manakish-zaatar",
@@ -1505,7 +1554,8 @@
     "sesame"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "manakish-cheese",
@@ -1534,7 +1584,8 @@
     "milk"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "samosa",
@@ -1562,7 +1613,8 @@
     "gluten"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "hummus",
@@ -1570,10 +1622,10 @@
    "nameEn": "Hummus",
    "nameAr": "حمص بالطحينة",
    "per100g": {
-    "kcal": 166.0,
-    "protein": 7.9,
-    "carbs": 14.3,
-    "fat": 9.6
+    "kcal": 237.0,
+    "protein": 7.8,
+    "carbs": 15.0,
+    "fat": 17.8
    },
    "servings": [
     {
@@ -1598,7 +1650,8 @@
     "sesame"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #174289",
+   "aliases": null
   },
   {
    "id": "foul-medames",
@@ -1624,7 +1677,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "falafel",
@@ -1656,7 +1710,8 @@
    "suggest": false,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #172455",
+   "aliases": null
   },
   {
    "id": "lentils-cooked",
@@ -1683,7 +1738,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #172421",
+   "aliases": null
   },
   {
    "id": "lentil-soup",
@@ -1710,7 +1766,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "chickpeas-cooked",
@@ -1737,7 +1794,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #173757",
+   "aliases": null
   },
   {
    "id": "fasolia",
@@ -1764,7 +1822,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "cucumber",
@@ -1793,7 +1852,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #168409",
+   "aliases": null
   },
   {
    "id": "tomato",
@@ -1821,7 +1881,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #170457",
+   "aliases": null
   },
   {
    "id": "green-salad",
@@ -1848,7 +1909,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "fattoush",
@@ -1877,7 +1939,8 @@
     "gluten"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "tabbouleh",
@@ -1906,7 +1969,8 @@
     "gluten"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "broccoli",
@@ -1933,7 +1997,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #169967",
+   "aliases": null
   },
   {
    "id": "mixed-veg",
@@ -1944,7 +2009,7 @@
     "kcal": 65.0,
     "protein": 2.9,
     "carbs": 13.1,
-    "fat": 0.2
+    "fat": 0.1
    },
    "servings": [
     {
@@ -1960,7 +2025,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #170472",
+   "aliases": null
   },
   {
    "id": "carrot",
@@ -1988,7 +2054,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #170393",
+   "aliases": null
   },
   {
    "id": "bamia-stew",
@@ -2015,7 +2082,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "mulukhiyah",
@@ -2042,7 +2110,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "moutabal",
@@ -2073,7 +2142,8 @@
     "milk"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "dates",
@@ -2081,10 +2151,10 @@
    "nameEn": "Dates",
    "nameAr": "تمر",
    "per100g": {
-    "kcal": 280.0,
-    "protein": 2.2,
+    "kcal": 282.0,
+    "protein": 2.5,
     "carbs": 75.0,
-    "fat": 0.3
+    "fat": 0.4
    },
    "servings": [
     {
@@ -2105,7 +2175,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #171726",
+   "aliases": null
   },
   {
    "id": "banana",
@@ -2132,7 +2203,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #173944",
+   "aliases": null
   },
   {
    "id": "apple",
@@ -2158,7 +2230,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #171688",
+   "aliases": null
   },
   {
    "id": "orange",
@@ -2184,7 +2257,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #169097",
+   "aliases": null
   },
   {
    "id": "watermelon",
@@ -2194,8 +2268,8 @@
    "per100g": {
     "kcal": 30.0,
     "protein": 0.6,
-    "carbs": 7.6,
-    "fat": 0.2
+    "carbs": 7.5,
+    "fat": 0.1
    },
    "servings": [
     {
@@ -2210,7 +2284,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #167765",
+   "aliases": null
   },
   {
    "id": "grapes",
@@ -2236,7 +2311,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #174683",
+   "aliases": null
   },
   {
    "id": "mango",
@@ -2262,7 +2338,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #169910",
+   "aliases": null
   },
   {
    "id": "strawberries",
@@ -2289,7 +2366,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #167762",
+   "aliases": null
   },
   {
    "id": "pomegranate",
@@ -2315,7 +2393,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #169134",
+   "aliases": null
   },
   {
    "id": "almonds",
@@ -2324,7 +2403,7 @@
    "nameAr": "لوز",
    "per100g": {
     "kcal": 579.0,
-    "protein": 21.2,
+    "protein": 21.1,
     "carbs": 21.6,
     "fat": 49.9
    },
@@ -2343,7 +2422,8 @@
     "treeNuts"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #170567",
+   "aliases": null
   },
   {
    "id": "walnuts",
@@ -2371,7 +2451,8 @@
     "treeNuts"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #170187",
+   "aliases": null
   },
   {
    "id": "cashews",
@@ -2399,7 +2480,8 @@
     "treeNuts"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #170162",
+   "aliases": null
   },
   {
    "id": "pistachios",
@@ -2427,7 +2509,8 @@
     "treeNuts"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #170184",
+   "aliases": null
   },
   {
    "id": "peanut-butter",
@@ -2435,10 +2518,10 @@
    "nameEn": "Peanut butter",
    "nameAr": "زبدة الفول السوداني",
    "per100g": {
-    "kcal": 588.0,
-    "protein": 25.0,
-    "carbs": 20.0,
-    "fat": 50.0
+    "kcal": 598.0,
+    "protein": 22.2,
+    "carbs": 22.3,
+    "fat": 51.4
    },
    "servings": [
     {
@@ -2456,7 +2539,8 @@
     "peanut"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #172470",
+   "aliases": null
   },
   {
    "id": "tahini",
@@ -2486,7 +2570,8 @@
     "sesame"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #170189",
+   "aliases": null
   },
   {
    "id": "tahini-sauce",
@@ -2515,7 +2600,8 @@
     "sesame"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "olive-oil",
@@ -2544,7 +2630,8 @@
    "suggest": false,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #171413",
+   "aliases": null
   },
   {
    "id": "butter",
@@ -2553,7 +2640,7 @@
    "nameAr": "زبدة",
    "per100g": {
     "kcal": 717.0,
-    "protein": 0.9,
+    "protein": 0.8,
     "carbs": 0.1,
     "fat": 81.1
    },
@@ -2570,7 +2657,8 @@
     "milk"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #173410",
+   "aliases": null
   },
   {
    "id": "ghee",
@@ -2578,7 +2666,7 @@
    "nameEn": "Ghee",
    "nameAr": "سمن",
    "per100g": {
-    "kcal": 900.0,
+    "kcal": 876.0,
     "protein": 0.3,
     "carbs": 0.0,
     "fat": 99.5
@@ -2596,7 +2684,8 @@
     "milk"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #173412",
+   "aliases": null
   },
   {
    "id": "avocado",
@@ -2625,7 +2714,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #171705",
+   "aliases": null
   },
   {
    "id": "mayonnaise",
@@ -2636,7 +2726,7 @@
     "kcal": 680.0,
     "protein": 1.0,
     "carbs": 0.6,
-    "fat": 75.0
+    "fat": 74.8
    },
    "servings": [
     {
@@ -2651,7 +2741,8 @@
     "egg"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #171009",
+   "aliases": null
   },
   {
    "id": "garlic-sauce",
@@ -2675,7 +2766,8 @@
    "suggest": false,
    "allergens": [],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "chicken-kabsa",
@@ -2714,7 +2806,8 @@
     "milk"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "meat-machboos",
@@ -2753,7 +2846,8 @@
     "milk"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "chicken-mandi",
@@ -2792,7 +2886,8 @@
     "milk"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "chicken-biryani",
@@ -2831,7 +2926,8 @@
     "milk"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "maqluba",
@@ -2868,7 +2964,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "harees",
@@ -2898,7 +2995,8 @@
     "milk"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "jareesh",
@@ -2928,7 +3026,8 @@
     "milk"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "saloona-chicken",
@@ -2955,7 +3054,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "warak-enab",
@@ -2983,7 +3083,8 @@
    "suggest": false,
    "allergens": [],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "kibbeh-fried",
@@ -3013,7 +3114,8 @@
     "gluten"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "shawarma-chicken-sandwich",
@@ -3043,7 +3145,8 @@
     "sesame"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "shawarma-meat-sandwich",
@@ -3073,7 +3176,8 @@
     "sesame"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "falafel-sandwich",
@@ -3104,7 +3208,8 @@
     "sesame"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "cheeseburger",
@@ -3135,7 +3240,8 @@
     "sesame"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "double-burger",
@@ -3166,7 +3272,8 @@
     "sesame"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "fried-chicken",
@@ -3196,7 +3303,8 @@
     "egg"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #171475",
+   "aliases": null
   },
   {
    "id": "chicken-nuggets",
@@ -3226,7 +3334,8 @@
     "gluten"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "pizza-cheese",
@@ -3234,10 +3343,10 @@
    "nameEn": "Cheese pizza",
    "nameAr": "بيتزا بالجبن",
    "per100g": {
-    "kcal": 266.0,
-    "protein": 11.4,
-    "carbs": 33.3,
-    "fat": 9.7
+    "kcal": 268.0,
+    "protein": 10.4,
+    "carbs": 29.0,
+    "fat": 12.3
    },
    "servings": [
     {
@@ -3256,7 +3365,8 @@
     "milk"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #170317",
+   "aliases": null
   },
   {
    "id": "kunafa",
@@ -3285,7 +3395,8 @@
     "milk"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "luqaimat",
@@ -3313,7 +3424,8 @@
     "gluten"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "basbousa",
@@ -3342,7 +3454,8 @@
     "milk"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "dark-chocolate",
@@ -3370,7 +3483,8 @@
     "milk"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #170273",
+   "aliases": null
   },
   {
    "id": "milk-chocolate",
@@ -3379,7 +3493,7 @@
    "nameAr": "شوكولاتة بالحليب",
    "per100g": {
     "kcal": 535.0,
-    "protein": 7.6,
+    "protein": 7.7,
     "carbs": 59.4,
     "fat": 29.7
    },
@@ -3398,7 +3512,8 @@
     "milk"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #167587",
+   "aliases": null
   },
   {
    "id": "potato-chips",
@@ -3406,10 +3521,10 @@
    "nameEn": "Potato chips",
    "nameAr": "شيبس بطاطس",
    "per100g": {
-    "kcal": 536.0,
-    "protein": 7.0,
-    "carbs": 52.9,
-    "fat": 34.6
+    "kcal": 532.0,
+    "protein": 6.4,
+    "carbs": 53.8,
+    "fat": 34.0
    },
    "servings": [
     {
@@ -3424,7 +3539,8 @@
    "suggest": false,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #169677",
+   "aliases": null
   },
   {
    "id": "tea-biscuits",
@@ -3453,7 +3569,8 @@
     "milk"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "ice-cream",
@@ -3481,7 +3598,8 @@
     "milk"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #167575",
+   "aliases": null
   },
   {
    "id": "honey",
@@ -3507,7 +3625,8 @@
    "suggest": false,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #169640",
+   "aliases": null
   },
   {
    "id": "sugar",
@@ -3531,7 +3650,8 @@
    "suggest": false,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #169655",
+   "aliases": null
   },
   {
    "id": "rice-cakes",
@@ -3562,7 +3682,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #170250",
+   "aliases": null
   },
   {
    "id": "arabic-coffee",
@@ -3570,9 +3691,9 @@
    "nameEn": "Arabic coffee (no sugar)",
    "nameAr": "قهوة عربية (بدون سكر)",
    "per100g": {
-    "kcal": 2.0,
+    "kcal": 1.0,
     "protein": 0.1,
-    "carbs": 0.3,
+    "carbs": 0.0,
     "fat": 0.0
    },
    "servings": [
@@ -3586,7 +3707,8 @@
    "suggest": false,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #171890",
+   "aliases": null
   },
   {
    "id": "karak-tea",
@@ -3614,7 +3736,8 @@
     "milk"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "tea-sugar",
@@ -3638,7 +3761,8 @@
    "suggest": false,
    "allergens": [],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "latte",
@@ -3667,7 +3791,8 @@
     "milk"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "orange-juice",
@@ -3693,7 +3818,8 @@
    "suggest": false,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #169098",
+   "aliases": null
   },
   {
    "id": "cola",
@@ -3703,21 +3829,22 @@
    "per100g": {
     "kcal": 42.0,
     "protein": 0.0,
-    "carbs": 10.6,
-    "fat": 0.0
+    "carbs": 10.4,
+    "fat": 0.2
    },
    "servings": [
     {
-     "nameEn": "1 can",
-     "nameAr": "علبة",
-     "grams": 355.0
+     "nameEn": "1 can (330 ml)",
+     "nameAr": "علبة (330 مل)",
+     "grams": 340.0
     }
    ],
    "slots": null,
    "suggest": false,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #174852",
+   "aliases": null
   },
   {
    "id": "rice-chicken-plate",
@@ -3754,7 +3881,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "rice-meat-plate",
@@ -3791,7 +3919,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "fried-egg",
@@ -3802,7 +3931,7 @@
     "kcal": 196.0,
     "protein": 13.6,
     "carbs": 0.8,
-    "fat": 15.0
+    "fat": 14.8
    },
    "servings": [
     {
@@ -3825,7 +3954,8 @@
     "egg"
    ],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #173423",
+   "aliases": null
   },
   {
    "id": "shakshuka",
@@ -3858,7 +3988,8 @@
     "egg"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "liver-fried",
@@ -3868,7 +3999,7 @@
    "per100g": {
     "kcal": 175.0,
     "protein": 26.5,
-    "carbs": 5.1,
+    "carbs": 5.2,
     "fat": 4.7
    },
    "servings": [
@@ -3891,7 +4022,8 @@
    "suggest": true,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #168627",
+   "aliases": null
   },
   {
    "id": "protein-milk",
@@ -3920,7 +4052,8 @@
     "milk"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "egg-sandwich",
@@ -3949,7 +4082,8 @@
     "egg"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "cheese-sandwich",
@@ -3978,7 +4112,8 @@
     "milk"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "halloumi-sandwich",
@@ -4007,7 +4142,8 @@
     "milk"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "peanut-butter-sandwich",
@@ -4037,7 +4173,8 @@
     "peanut"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "instant-noodles",
@@ -4067,8 +4204,9 @@
     "gluten",
     "soy"
    ],
-   "approximate": false,
-   "source": "USDA FoodData Central"
+   "approximate": true,
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "cake-roll",
@@ -4098,7 +4236,8 @@
     "egg"
    ],
    "approximate": true,
-   "source": "Estimate from ingredients"
+   "source": "Estimate from ingredients",
+   "aliases": null
   },
   {
    "id": "diet-cola",
@@ -4106,23 +4245,24 @@
    "nameEn": "Diet cola",
    "nameAr": "مشروب غازي دايت",
    "per100g": {
-    "kcal": 1.0,
-    "protein": 0.0,
-    "carbs": 0.0,
+    "kcal": 2.0,
+    "protein": 0.1,
+    "carbs": 0.3,
     "fat": 0.0
    },
    "servings": [
     {
-     "nameEn": "1 can",
-     "nameAr": "علبة",
-     "grams": 355.0
+     "nameEn": "1 can (330 ml)",
+     "nameAr": "علبة (330 مل)",
+     "grams": 330.0
     }
    ],
    "slots": null,
    "suggest": false,
    "allergens": [],
    "approximate": false,
-   "source": "USDA FoodData Central"
+   "source": "USDA FoodData Central #175099",
+   "aliases": null
   }
  ]
 }

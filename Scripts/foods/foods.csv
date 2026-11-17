@@ -1,141 +1,141 @@
-id,category,slots,suggest,approx,kcal,protein,carbs,fat,name_en,name_ar,allergens,servings
-chicken-breast-grilled,protein,"l,d",1,0,165,31,0,3.6,"Chicken breast, grilled (skinless)",صدر دجاج مشوي (بدون جلد),,1 piece|قطعة|150;1 small piece|قطعة صغيرة|100
-chicken-thigh-grilled,protein,"l,d",1,0,209,26,0,10.9,"Chicken thigh, grilled (skinless)",فخذ دجاج مشوي (بدون جلد),,1 thigh|فخذ|100
-chicken-roasted-skin,protein,"l,d",1,0,239,27.3,0,13.6,"Chicken, roasted with skin",دجاج مشوي بالجلد,,quarter chicken|ربع دجاجة|180;half chicken|نصف دجاجة|360
-shish-tawook,protein,"l,d",1,1,160,25,3,5.5,Shish tawook (chicken skewers),شيش طاووق,,1 skewer|سيخ|120;plate (3 skewers)|صحن (3 أسياخ)|360
-beef-ground-lean,protein,"l,d",1,0,204,25.6,0,10.6,"Beef mince, lean (90%), cooked",لحم مفروم قليل الدهن مطبوخ,,portion|حصة|120
-beef-steak-lean,protein,"l,d",1,0,183,29,0,7,"Beef steak, lean, grilled",ستيك لحم بقري قليل الدهن مشوي,,1 steak|قطعة ستيك|170
-lamb-roasted,protein,"l,d",1,0,258,25.6,0,16.5,"Lamb, roasted",لحم غنم مطبوخ,,portion|حصة|120
-kofta-grilled,protein,"l,d",1,1,250,17,4,19,Kofta kebab (grilled),كباب كفتة مشوي,,1 skewer|سيخ|80;plate (3 skewers)|صحن (3 أسياخ)|240
-tuna-water,protein,"l,d,s",1,0,116,25.5,0,0.8,"Tuna, canned in water (drained)",تونة بالماء (مصفاة),fish,1 can|علبة|110
-tuna-oil,protein,"l,d,s",1,0,198,29.1,0,8.2,"Tuna, canned in oil (drained)",تونة بالزيت (مصفاة),fish,1 can|علبة|110
-salmon-baked,protein,"l,d",1,0,206,22.1,0,12.4,"Salmon, baked",سلمون مشوي,fish,1 fillet|فيليه|150
-hammour-grilled,protein,"l,d",1,0,118,24.8,0,1.3,Hammour (grouper) grilled,هامور مشوي,fish,1 fillet|فيليه|180
-shrimp-cooked,protein,"l,d",1,0,99,24,0.2,0.3,"Shrimp, cooked",روبيان مطبوخ,shellfish,portion|حصة|120
-egg-boiled,protein,"b,s",1,0,155,12.6,1.1,10.6,"Egg, boiled",بيض مسلوق,egg,1 egg|بيضة|50;2 eggs|بيضتان|100
-egg-white,protein,"b,s",1,0,52,10.9,0.7,0.2,Egg whites,بياض البيض,egg,1 white|بياض بيضة|33;4 whites|4 بياض|132
-omelette-plain,protein,b,1,0,154,10.6,0.6,11.7,"Omelette (2 eggs, little oil)",أومليت (بيضتان وزيت قليل),egg,2-egg omelette|أومليت بيضتين|120
-greek-yogurt-nonfat,dairy,"b,s",1,0,59,10.2,3.6,0.4,"Greek yogurt, plain, nonfat",زبادي يوناني سادة خالي الدسم,milk,1 cup|كوب|170
-greek-yogurt-full,dairy,"b,s",1,0,97,9,4,5,"Greek yogurt, plain, full fat",زبادي يوناني سادة كامل الدسم,milk,1 cup|كوب|170
-yogurt-plain,dairy,"b,l,d,s",1,0,61,3.5,4.7,3.3,"Yogurt, plain, whole milk",زبادي سادة كامل الدسم,milk,1 cup|كوب|245;small cup|علبة صغيرة|170
-laban-drink,dairy,"b,l,d,s",1,0,40,3.3,4.8,0.9,"Laban (cultured milk drink, low fat)",لبن رائب قليل الدسم,milk,1 cup|كوب|240
-milk-full,dairy,"b,s",1,0,61,3.2,4.8,3.3,"Milk, full fat",حليب كامل الدسم,milk,1 cup|كوب|244
-milk-low-fat,dairy,"b,s",1,0,42,3.4,5,1,"Milk, low fat (1%)",حليب قليل الدسم,milk,1 cup|كوب|244
-milk-skim,dairy,"b,s",1,0,34,3.4,5,0.1,"Milk, skim",حليب خالي الدسم,milk,1 cup|كوب|244
-labneh,dairy,"b,s",1,1,160,6,4,13,Labneh,لبنة,milk,2 tbsp|ملعقتان كبيرتان|30;small plate|صحن صغير|60
-cottage-cheese,dairy,"b,s",1,0,81,10.5,4.8,2.3,"Cottage cheese, low fat",جبن قريش قليل الدسم,milk,1/2 cup|نصف كوب|113
-feta,dairy,"b,s",1,0,264,14.2,4.1,21.3,Feta cheese,جبنة فيتا,milk,1 slice|شريحة|30
-halloumi,dairy,"b,s",1,1,321,22,2,25,"Halloumi, grilled",حلوم مشوي,milk,2 slices|شريحتان|50
-cheddar,dairy,"b,s",1,0,403,24.9,1.3,33.1,Cheddar cheese,جبنة شيدر,milk,1 slice|شريحة|28
-mozzarella-light,dairy,"b,s",1,0,254,24.3,2.8,15.9,"Mozzarella, part skim",موزاريلا قليلة الدسم,milk,1 slice|شريحة|28
-cream-cheese,dairy,b,0,0,350,6.2,5.5,34.4,Cream cheese,جبنة كريمية,milk,1 tbsp|ملعقة كبيرة|15
-cheese-triangle,dairy,"b,s",0,1,240,10,6,19,Spreadable cheese triangle,جبنة مثلثات قابلة للدهن,milk,1 triangle|مثلث|17
-whey-protein,supplements,"b,s",1,1,400,78,8,6,Whey protein powder,بروتين واي (بودرة),milk,1 scoop|سكوب|30
-protein-bar,supplements,s,1,1,333,33,38,10,Protein bar,بار بروتين,milk|soy,1 bar|بار|60
-protein-shake-rtd,supplements,s,1,1,60,9,3,1.3,Protein shake (ready to drink),مشروب بروتين جاهز,milk,1 bottle|عبوة|330
-rice-white,grains,"l,d",1,0,130,2.7,28.2,0.3,"Rice, white, cooked",أرز أبيض مطبوخ,,1 cup|كوب|158;small plate|صحن صغير|200;medium plate|صحن وسط|350;large plate|صحن كبير|500
-rice-brown,grains,"l,d",1,0,123,2.7,25.6,1,"Rice, brown, cooked",أرز بني مطبوخ,,1 cup|كوب|195
-bulgur,grains,"l,d",1,0,83,3.1,18.6,0.2,"Bulgur, cooked",برغل مطبوخ,gluten,1 cup|كوب|182
-oats-dry,grains,b,1,0,379,13.2,67.7,6.5,"Oats, rolled (dry)",شوفان (جاف),gluten,1/2 cup|نصف كوب|40
-oats-cooked,grains,b,1,0,71,2.5,12,1.5,"Oatmeal, cooked with water",شوفان مطبوخ بالماء,gluten,1 bowl|صحن|234
-pasta-cooked,grains,"l,d",1,0,158,5.8,30.9,0.9,"Pasta, cooked",مكرونة مطبوخة,gluten,1 cup|كوب|140;medium plate|صحن وسط|300;large plate|صحن كبير|450
-quinoa-cooked,grains,"l,d",1,0,120,4.4,21.3,1.9,"Quinoa, cooked",كينوا مطبوخة,,1 cup|كوب|185
-potato-boiled,grains,"l,d",1,0,87,1.9,20.1,0.1,"Potato, boiled",بطاطس مسلوقة,,1 medium|حبة متوسطة|150
-sweet-potato,grains,"l,d,s",1,0,90,2,20.7,0.2,"Sweet potato, baked",بطاطا حلوة مشوية,,1 medium|حبة متوسطة|150
-french-fries,fastfood,"l,d",0,0,312,3.4,41,15,French fries,بطاطس مقلية,,medium portion|حصة متوسطة|117
-arabic-bread,bread,"b,l,d",1,0,275,9.1,55.7,1.2,Arabic bread (white pita),خبز عربي أبيض,gluten,1 loaf|رغيف|60;large loaf|رغيف كبير|90
-arabic-bread-brown,bread,"b,l,d",1,0,266,9.8,55,2.6,"Arabic bread, whole wheat",خبز عربي أسمر,gluten,1 loaf|رغيف|64
-white-toast,bread,b,1,0,266,8.9,49.2,3.3,White toast bread,خبز توست أبيض,gluten,1 slice|شريحة|27;2 slices|شريحتان|54
-brown-toast,bread,b,1,0,252,12.4,42.7,3.5,Whole wheat toast,خبز توست أسمر,gluten,1 slice|شريحة|32;2 slices|شريحتان|64
-croissant,bread,"b,s",0,0,406,8.2,45.8,21,Croissant,كرواسون,gluten|milk|egg,1 croissant|حبة|57
-manakish-zaatar,bread,b,0,1,330,7.5,40,16,Zaatar manakish,مناقيش زعتر,gluten|sesame,1 piece|قطعة|120
-manakish-cheese,bread,b,1,1,300,11,33,14,Cheese manakish,مناقيش جبن,gluten|milk,1 piece|قطعة|150
-samosa,fastfood,s,0,1,260,7,26,14,"Samosa, meat (fried)",سمبوسة لحم مقلية,gluten,1 piece|حبة|50
-hummus,legumes,"b,l,d,s",1,0,166,7.9,14.3,9.6,Hummus,حمص بالطحينة,sesame,2 tbsp|ملعقتان كبيرتان|30;small plate|صحن صغير|120
-foul-medames,legumes,b,1,1,140,6.5,15,6,Foul medames (fava beans with oil),فول مدمس بالزيت,,1 bowl|صحن|250
-falafel,legumes,"b,s",0,0,333,13.3,31.8,17.8,Falafel,فلافل,,1 piece|حبة|17;5 pieces|5 حبات|85
-lentils-cooked,legumes,"l,d",1,0,116,9,20.1,0.4,"Lentils, cooked",عدس مطبوخ,,1 cup|كوب|198
-lentil-soup,legumes,"l,d",1,1,70,4,10,1.8,Lentil soup,شوربة عدس,,1 bowl|صحن|250
-chickpeas-cooked,legumes,"l,d",1,0,164,8.9,27.4,2.6,"Chickpeas, cooked",حمص حب مطبوخ,,1 cup|كوب|164
-fasolia,legumes,"l,d",1,1,100,6,15,2.5,White beans in tomato sauce,فاصوليا بيضاء بالطماطم,,1 bowl|صحن|250
-cucumber,vegetables,"b,l,d,s",1,0,15,0.7,3.6,0.1,Cucumber,خيار,,1 medium|حبة متوسطة|200
-tomato,vegetables,"b,l,d",1,0,18,0.9,3.9,0.2,Tomato,طماطم,,1 medium|حبة متوسطة|123
-green-salad,vegetables,"l,d",1,1,18,1,3.5,0.2,Green salad (no dressing),سلطة خضراء (بدون صوص),,1 bowl|صحن|150
-fattoush,vegetables,"l,d",0,1,120,2,12,7,Fattoush,فتوش,gluten,1 bowl|صحن|200
-tabbouleh,vegetables,"l,d",0,1,130,2.5,12,8.5,Tabbouleh,تبولة,gluten,1 cup|كوب|160
-broccoli,vegetables,"l,d",1,0,35,2.4,7.2,0.4,"Broccoli, cooked",بروكلي مطبوخ,,1 cup|كوب|156
-mixed-veg,vegetables,"l,d",1,0,65,2.9,13.1,0.2,"Mixed vegetables, boiled",خضار مشكلة مسلوقة,,1 cup|كوب|182
-carrot,vegetables,"l,d,s",1,0,41,0.9,9.6,0.2,Carrot,جزر,,1 medium|حبة متوسطة|61
-bamia-stew,dishes,"l,d",1,1,110,7,7,6,Okra stew with meat,مرق بامية باللحم,,1 bowl|صحن|250
-mulukhiyah,dishes,"l,d",1,1,80,7,4,4,Mulukhiyah with chicken,ملوخية بالدجاج,,1 bowl|صحن|250
-moutabal,vegetables,"l,d,s",0,1,130,3,8,10,Moutabal (eggplant dip),متبل باذنجان,sesame|milk,2 tbsp|ملعقتان كبيرتان|30
-dates,fruit,"b,s",1,0,280,2.2,75,0.3,Dates,تمر,,1 date|تمرة|10;3 dates|3 تمرات|30
-banana,fruit,"b,s",1,0,89,1.1,22.8,0.3,Banana,موز,,1 medium|حبة متوسطة|118
-apple,fruit,s,1,0,52,0.3,13.8,0.2,Apple,تفاح,,1 medium|حبة متوسطة|182
-orange,fruit,s,1,0,47,0.9,11.8,0.1,Orange,برتقال,,1 medium|حبة متوسطة|131
-watermelon,fruit,s,1,0,30,0.6,7.6,0.2,Watermelon,بطيخ,,1 cup|كوب|152
-grapes,fruit,s,1,0,69,0.7,18.1,0.2,Grapes,عنب,,1 cup|كوب|151
-mango,fruit,s,1,0,60,0.8,15,0.4,Mango,مانجو,,1 cup|كوب|165
-strawberries,fruit,"b,s",1,0,32,0.7,7.7,0.3,Strawberries,فراولة,,1 cup|كوب|152
-pomegranate,fruit,s,1,0,83,1.7,18.7,1.2,Pomegranate,رمان,,half|نصف حبة|140
-almonds,nuts,s,1,0,579,21.2,21.6,49.9,Almonds,لوز,treeNuts,handful|حفنة|28
-walnuts,nuts,s,0,0,654,15.2,13.7,65.2,Walnuts,عين الجمل (جوز),treeNuts,handful|حفنة|28
-cashews,nuts,s,0,0,553,18.2,30.2,43.9,Cashews,كاجو,treeNuts,handful|حفنة|28
-pistachios,nuts,s,1,0,560,20.2,27.2,45.3,Pistachios,فستق حلبي,treeNuts,handful|حفنة|28
-peanut-butter,nuts,"b,s",0,0,588,25,20,50,Peanut butter,زبدة الفول السوداني,peanut,1 tbsp|ملعقة كبيرة|16
-tahini,fats,"b,l,d",0,0,595,17,21.2,53.8,Tahini,طحينة,sesame,1 tbsp|ملعقة كبيرة|15
-tahini-sauce,fats,"l,d",0,1,280,8,10,24,Tahini sauce (diluted),صلصة طحينة,sesame,2 tbsp|ملعقتان كبيرتان|30
-olive-oil,fats,,0,0,884,0,0,100,Olive oil,زيت زيتون,,1 tbsp|ملعقة كبيرة|13.5;1 tsp|ملعقة صغيرة|4.5
-butter,fats,,0,0,717,0.9,0.1,81.1,Butter,زبدة,milk,1 tbsp|ملعقة كبيرة|14
-ghee,fats,,0,0,900,0.3,0,99.5,Ghee,سمن,milk,1 tbsp|ملعقة كبيرة|13
-avocado,fats,"b,l,d,s",1,0,160,2,8.5,14.7,Avocado,أفوكادو,,half|نصف حبة|75
-mayonnaise,fats,,0,0,680,1,0.6,75,Mayonnaise,مايونيز,egg,1 tbsp|ملعقة كبيرة|14
-garlic-sauce,fats,,0,1,560,1,5,60,Garlic sauce (toum),ثومية,,1 tbsp|ملعقة كبيرة|15
-chicken-kabsa,dishes,"l,d",1,1,165,9,19,6,Chicken kabsa,كبسة دجاج,milk,medium plate|صحن وسط|400;small plate|صحن صغير|250;large plate|صحن كبير|550
-meat-machboos,dishes,"l,d",1,1,190,9,19,9,Lamb machboos,مجبوس لحم,milk,medium plate|صحن وسط|400;small plate|صحن صغير|250;large plate|صحن كبير|550
-chicken-mandi,dishes,"l,d",1,1,170,10,18,6.5,Chicken mandi,مندي دجاج,milk,medium plate|صحن وسط|400;small plate|صحن صغير|250;large plate|صحن كبير|550
-chicken-biryani,dishes,"l,d",1,1,180,9,21,7,Chicken biryani,برياني دجاج,milk,medium plate|صحن وسط|400;small plate|صحن صغير|250;large plate|صحن كبير|550
-maqluba,dishes,"l,d",1,1,160,7,20,6,Maqluba,مقلوبة,,medium plate|صحن وسط|400;small plate|صحن صغير|250;large plate|صحن كبير|550
-harees,dishes,"l,d",1,1,110,7,13,3.5,Harees,هريس,gluten|milk,1 bowl|صحن|300
-jareesh,dishes,"l,d",1,1,100,4,15,3,Jareesh,جريش,gluten|milk,1 bowl|صحن|300
-saloona-chicken,dishes,"l,d",1,1,90,7,6,4.5,Chicken saloona (stew),صالونة دجاج,,1 bowl|صحن|300
-warak-enab,dishes,"l,d,s",0,1,150,2.5,20,7,Stuffed vine leaves,ورق عنب,,5 pieces|5 حبات|75
-kibbeh-fried,dishes,"l,d,s",0,1,280,13,22,16,"Kibbeh, fried",كبة مقلية,gluten,1 piece|حبة|60
-shawarma-chicken-sandwich,fastfood,"l,d",1,1,230,13,22,10,Chicken shawarma sandwich,ساندويتش شاورما دجاج,gluten|sesame,1 sandwich|ساندويتش|200
-shawarma-meat-sandwich,fastfood,"l,d",0,1,250,13,22,12,Meat shawarma sandwich,ساندويتش شاورما لحم,gluten|sesame,1 sandwich|ساندويتش|200
-falafel-sandwich,fastfood,"b,l,d",0,1,240,7,31,10,Falafel sandwich,ساندويتش فلافل,gluten|sesame,1 sandwich|ساندويتش|200
-cheeseburger,fastfood,"l,d",0,1,255,13.5,27,10.5,Cheeseburger,برجر بالجبن,gluten|milk|sesame,1 burger|برجر|120
-double-burger,fastfood,"l,d",0,1,260,15,20,14,Double burger,برجر مزدوج,gluten|milk|sesame,1 burger|برجر|230
-fried-chicken,fastfood,"l,d",0,0,260,24.8,9,13.2,"Fried chicken, breaded",دجاج مقلي (بروستد),gluten|egg,1 piece|قطعة|140
-chicken-nuggets,fastfood,"l,d,s",0,1,296,15.3,16.6,18.8,Chicken nuggets,ناجتس دجاج,gluten,6 pieces|6 قطع|96
-pizza-cheese,fastfood,"l,d",0,0,266,11.4,33.3,9.7,Cheese pizza,بيتزا بالجبن,gluten|milk,1 slice|شريحة|107
-kunafa,sweets,s,0,1,370,8,40,20,Kunafa,كنافة,gluten|milk,1 piece|قطعة|100
-luqaimat,sweets,s,0,1,400,4,55,18,Luqaimat,لقيمات,gluten,5 pieces|5 حبات|60
-basbousa,sweets,s,0,1,350,4.5,55,13,Basbousa,بسبوسة,gluten|milk,1 piece|قطعة|60
-dark-chocolate,sweets,s,0,0,598,7.8,45.9,42.6,Dark chocolate (70%),شوكولاتة داكنة (70%),milk,2 squares|مربعان|20
-milk-chocolate,sweets,s,0,0,535,7.6,59.4,29.7,Milk chocolate,شوكولاتة بالحليب,milk,1 bar|لوح|45
-potato-chips,sweets,s,0,0,536,7,52.9,34.6,Potato chips,شيبس بطاطس,,small bag|كيس صغير|28
-tea-biscuits,sweets,s,0,1,440,7,74,13,Tea biscuits,بسكويت شاي,gluten|milk,3 biscuits|3 حبات|21
-ice-cream,sweets,s,0,0,207,3.5,23.6,11,Vanilla ice cream,آيس كريم فانيلا,milk,1/2 cup|نصف كوب|66
-honey,sweets,b,0,0,304,0.3,82.4,0,Honey,عسل,,1 tbsp|ملعقة كبيرة|21
-sugar,sweets,,0,0,387,0,100,0,Sugar,سكر,,1 tsp|ملعقة صغيرة|4
-rice-cakes,grains,s,1,0,387,8.2,81.5,2.8,Rice cakes,كعك الأرز,,1 cake|قطعة|9;3 cakes|3 قطع|27
-arabic-coffee,beverages,,0,0,2,0.1,0.3,0,Arabic coffee (no sugar),قهوة عربية (بدون سكر),,1 cup (finjan)|فنجان|30
-karak-tea,beverages,s,0,1,80,2,12,2.5,Karak tea,شاي كرك,milk,1 cup|كوب|150
-tea-sugar,beverages,,0,1,13,0,3.3,0,Tea with sugar (2 tsp),شاي بالسكر (ملعقتان),,1 cup|كوب|240
-latte,beverages,"b,s",0,1,54,2.9,4.4,2.8,"Latte, whole milk",لاتيه بحليب كامل الدسم,milk,medium cup|كوب وسط|360
-orange-juice,beverages,b,0,0,45,0.7,10.4,0.2,Orange juice,عصير برتقال,,1 cup|كوب|248
-cola,beverages,,0,0,42,0,10.6,0,Cola,مشروب غازي (كولا),,1 can|علبة|355
-rice-chicken-plate,dishes,"l,d",1,1,160,14,17,3.6,Rice with chicken (home plate),رز ودجاج (صحن بيتي),,medium plate|صحن وسط|400;small plate|صحن صغير|250;large plate|صحن كبير|550
-rice-meat-plate,dishes,"l,d",1,1,176,11.8,16.9,6.8,Rice with meat (home plate),رز ولحم (صحن بيتي),,medium plate|صحن وسط|400;small plate|صحن صغير|250;large plate|صحن كبير|550
-fried-egg,protein,"b,s",0,0,196,13.6,0.8,15,"Egg, fried",بيض مقلي,egg,1 egg|بيضة|46;2 eggs|بيضتان|92
-shakshuka,dishes,b,1,1,110,6,5,7.5,Shakshuka,شكشوكة,egg,1 plate|صحن|250;half plate|نصف صحن|125
-liver-fried,protein,"b,l,d",1,0,175,26.5,5.1,4.7,"Liver, pan-fried",كبدة مطبوخة,,portion|حصة|120;plate|صحن|200
-protein-milk,supplements,"b,s",1,1,70,9.1,8.2,0,Protein milk (30 g protein bottle),حليب بروتين (عبوة 30غ بروتين),milk,1 bottle|عبوة|330
-egg-sandwich,fastfood,b,0,1,217,10,24,9,Egg sandwich,سندويشة بيض,gluten|egg,1 sandwich|سندويشة|140
-cheese-sandwich,fastfood,b,0,1,259,11,28,11.5,Cheese sandwich,سندويشة جبن,gluten|milk,1 sandwich|سندويشة|130
-halloumi-sandwich,fastfood,b,0,1,269,12,26,13,Halloumi sandwich,سندويشة حلوم,gluten|milk,1 sandwich|سندويشة|150
-peanut-butter-sandwich,fastfood,"b,s",0,1,335,12,38,15,Peanut butter sandwich (brown bread),سندويشة زبدة فول سوداني (خبز بر),gluten|peanut,1 sandwich|سندويشة|100
-instant-noodles,grains,"l,d,s",0,0,139,3.2,19.8,5.2,Instant noodles (prepared),نودلز سريعة التحضير,gluten|soy,1 pack|علبة|250
-cake-roll,sweets,s,0,1,381,6,50,17.5,Cake or cinnamon roll,كيك أو سينابون,gluten|milk|egg,1 piece|قطعة|120
-diet-cola,beverages,,0,0,1,0,0,0,Diet cola,مشروب غازي دايت,,1 can|علبة|355
+id,category,slots,suggest,approx,kcal,protein,carbs,fat,name_en,name_ar,allergens,servings,fdc_id,aliases
+chicken-breast-grilled,protein,"l,d",1,0,165,31,0,3.6,"Chicken breast, grilled (skinless)",صدر دجاج مشوي (بدون جلد),,1 piece|قطعة|150;1 small piece|قطعة صغيرة|100,171477,
+chicken-thigh-grilled,protein,"l,d",1,0,179,24.8,0,8.2,"Chicken thigh, grilled (skinless)",فخذ دجاج مشوي (بدون جلد),,1 thigh|فخذ|116,172388,
+chicken-roasted-skin,protein,"l,d",1,0,239,27.3,0,13.6,"Chicken, roasted with skin",دجاج مشوي بالجلد,,quarter chicken|ربع دجاجة|180;half chicken|نصف دجاجة|360,171450,
+shish-tawook,protein,"l,d",1,1,160,25,3,5.5,Shish tawook (chicken skewers),شيش طاووق,,1 skewer|سيخ|120;plate (3 skewers)|صحن (3 أسياخ)|360,,
+beef-ground-lean,protein,"l,d",1,0,204,25.2,0,10.7,"Beef mince, lean (90%), cooked",لحم مفروم قليل الدهن مطبوخ,,portion|حصة|120,171793,
+beef-steak-lean,protein,"l,d",1,0,183,30.6,0,5.8,"Beef steak, lean, grilled",ستيك لحم بقري قليل الدهن مشوي,,1 steak|قطعة ستيك|170,168634,
+lamb-roasted,protein,"l,d",1,0,258,25.6,0,16.5,"Lamb, roasted",لحم غنم مطبوخ,,portion|حصة|120,174312,
+kofta-grilled,protein,"l,d",1,1,250,17,4,19,Kofta kebab (grilled),كباب كفتة مشوي,,1 skewer|سيخ|80;plate (3 skewers)|صحن (3 أسياخ)|240,,
+tuna-water,protein,"l,d,s",1,0,86,19.4,0,1,"Tuna, canned in water (drained)",تونة بالماء (مصفاة),fish,1 can|علبة|110,173709,
+tuna-oil,protein,"l,d,s",1,0,198,29.1,0,8.2,"Tuna, canned in oil (drained)",تونة بالزيت (مصفاة),fish,1 can|علبة|110,173708,
+salmon-baked,protein,"l,d",1,0,206,22.1,0,12.3,"Salmon, baked",سلمون مشوي,fish,1 fillet|فيليه|150,175168,
+hammour-grilled,protein,"l,d",1,0,118,24.8,0,1.3,Hammour (grouper) grilled,هامور مشوي,fish,1 fillet|فيليه|180,171963,
+shrimp-cooked,protein,"l,d",1,0,99,24,0.2,0.3,"Shrimp, cooked",روبيان مطبوخ,shellfish,portion|حصة|120,175180,
+egg-boiled,protein,"b,s",1,0,155,12.6,1.1,10.6,"Egg, boiled",بيض مسلوق,egg,1 egg|بيضة|50;2 eggs|بيضتان|100,173424,
+egg-white,protein,"b,s",1,0,52,10.9,0.7,0.2,Egg whites,بياض البيض,egg,1 white|بياض بيضة|33;4 whites|4 بياض|132,172183,
+omelette-plain,protein,b,1,0,154,10.6,0.6,11.7,"Omelette (2 eggs, little oil)",أومليت (بيضتان وزيت قليل),egg,2-egg omelette|أومليت بيضتين|120,172185,
+greek-yogurt-nonfat,dairy,"b,s",1,0,59,10.2,3.6,0.4,"Greek yogurt, plain, nonfat",زبادي يوناني سادة خالي الدسم,milk,1 cup|كوب|170,170894,
+greek-yogurt-full,dairy,"b,s",1,0,97,9,4,5,"Greek yogurt, plain, full fat",زبادي يوناني سادة كامل الدسم,milk,1 cup|كوب|170,171304,
+yogurt-plain,dairy,"b,l,d,s",1,0,61,3.5,4.7,3.2,"Yogurt, plain, whole milk",زبادي سادة كامل الدسم,milk,1 cup|كوب|245;small cup|علبة صغيرة|170,171284,
+laban-drink,dairy,"b,l,d,s",1,0,40,3.3,4.8,1.1,"Laban (cultured milk drink, low fat)",لبن رائب قليل الدسم,milk,1 cup|كوب|240,170874,
+milk-full,dairy,"b,s",1,0,61,3.1,4.8,3.2,"Milk, full fat",حليب كامل الدسم,milk,1 cup|كوب|244,171265,
+milk-low-fat,dairy,"b,s",1,0,42,3.4,5,1,"Milk, low fat (1%)",حليب قليل الدسم,milk,1 cup|كوب|244,170872,
+milk-skim,dairy,"b,s",1,0,34,3.4,5,0.1,"Milk, skim",حليب خالي الدسم,milk,1 cup|كوب|244,171269,
+labneh,dairy,"b,s",1,1,160,6,4,13,Labneh,لبنة,milk,2 tbsp|ملعقتان كبيرتان|30;small plate|صحن صغير|60,,
+cottage-cheese,dairy,"b,s",1,0,81,10.4,4.8,2.3,"Cottage cheese, low fat",جبن قريش قليل الدسم,milk,1/2 cup|نصف كوب|113,172182,
+feta,dairy,"b,s",1,0,265,14.2,3.9,21.5,Feta cheese,جبنة فيتا,milk,1 slice|شريحة|30,173420,
+halloumi,dairy,"b,s",1,1,321,22,2,25,"Halloumi, grilled",حلوم مشوي,milk,2 slices|شريحتان|50,,
+cheddar,dairy,"b,s",1,0,403,22.9,3.4,33.3,Cheddar cheese,جبنة شيدر,milk,1 slice|شريحة|28,173414,
+mozzarella-light,dairy,"b,s",1,0,254,24.3,2.8,15.9,"Mozzarella, part skim",موزاريلا قليلة الدسم,milk,1 slice|شريحة|28,170847,
+cream-cheese,dairy,b,0,0,350,6.2,5.5,34.4,Cream cheese,جبنة كريمية,milk,1 tbsp|ملعقة كبيرة|15,173418,
+cheese-triangle,dairy,"b,s",0,1,240,10,6,19,Spreadable cheese triangle,جبنة مثلثات قابلة للدهن,milk,1 triangle|مثلث|17,,
+whey-protein,supplements,"b,s",1,1,400,78,8,6,Whey protein powder,بروتين واي (بودرة),milk,1 scoop|سكوب|30,,
+protein-bar,supplements,s,1,1,333,33,38,10,Protein bar,بار بروتين,milk|soy,1 bar|بار|60,,
+protein-shake-rtd,supplements,s,1,1,60,9,3,1.3,Protein shake (ready to drink),مشروب بروتين جاهز,milk,1 bottle|عبوة|330,,
+rice-white,grains,"l,d",1,0,130,2.7,28.2,0.3,"Rice, white, cooked",أرز أبيض مطبوخ,,1 cup|كوب|158;small plate|صحن صغير|200;medium plate|صحن وسط|350;large plate|صحن كبير|500,168878,
+rice-brown,grains,"l,d",1,0,123,2.7,25.6,1,"Rice, brown, cooked",أرز بني مطبوخ,,1 cup|كوب|202,169704,
+bulgur,grains,"l,d",1,0,83,3.1,18.6,0.2,"Bulgur, cooked",برغل مطبوخ,gluten,1 cup|كوب|182,170287,
+oats-dry,grains,b,1,0,379,13.2,67.7,6.5,"Oats, rolled (dry)",شوفان (جاف),gluten,1/2 cup|نصف كوب|40,173904,
+oats-cooked,grains,b,1,0,71,2.5,12,1.5,"Oatmeal, cooked with water",شوفان مطبوخ بالماء,gluten,1 bowl|صحن|234,173905,
+pasta-cooked,grains,"l,d",1,0,158,5.8,30.9,0.9,"Pasta, cooked",مكرونة مطبوخة,gluten,1 cup|كوب|124;medium plate|صحن وسط|300;large plate|صحن كبير|450,169737,
+quinoa-cooked,grains,"l,d",1,0,120,4.4,21.3,1.9,"Quinoa, cooked",كينوا مطبوخة,,1 cup|كوب|185,168917,
+potato-boiled,grains,"l,d",1,0,86,1.7,20,0.1,"Potato, boiled",بطاطس مسلوقة,,1 medium|حبة متوسطة|167,170440,
+sweet-potato,grains,"l,d,s",1,0,90,2,20.7,0.1,"Sweet potato, baked",بطاطا حلوة مشوية,,1 medium|حبة متوسطة|114,168483,
+french-fries,fastfood,"l,d",0,0,312,3.4,41.4,14.7,French fries,بطاطس مقلية,,medium portion|حصة متوسطة|117,170698,
+arabic-bread,bread,"b,l,d",1,0,275,9.1,55.7,1.2,Arabic bread (white pita),خبز عربي أبيض,gluten,1 loaf|رغيف|60;large loaf|رغيف كبير|90,174915,
+arabic-bread-brown,bread,"b,l,d",1,0,262,9.8,55.9,1.7,"Arabic bread, whole wheat",خبز عربي أسمر,gluten,1 loaf|رغيف|64,174916,
+white-toast,bread,b,1,0,266,8.8,49.4,3.3,White toast bread,خبز توست أبيض,gluten,1 slice|شريحة|27;2 slices|شريحتان|54,174924,
+brown-toast,bread,b,1,0,252,12.4,42.7,3.5,Whole wheat toast,خبز توست أسمر,gluten,1 slice|شريحة|32;2 slices|شريحتان|64,172688,
+croissant,bread,"b,s",0,0,406,8.2,45.8,21,Croissant,كرواسون,gluten|milk|egg,1 croissant|حبة|57,174987,
+manakish-zaatar,bread,b,0,1,330,7.5,40,16,Zaatar manakish,مناقيش زعتر,gluten|sesame,1 piece|قطعة|120,,
+manakish-cheese,bread,b,1,1,300,11,33,14,Cheese manakish,مناقيش جبن,gluten|milk,1 piece|قطعة|150,,
+samosa,fastfood,s,0,1,260,7,26,14,"Samosa, meat (fried)",سمبوسة لحم مقلية,gluten,1 piece|حبة|50,,
+hummus,legumes,"b,l,d,s",1,0,237,7.8,15,17.8,Hummus,حمص بالطحينة,sesame,2 tbsp|ملعقتان كبيرتان|30;small plate|صحن صغير|120,174289,
+foul-medames,legumes,b,1,1,140,6.5,15,6,Foul medames (fava beans with oil),فول مدمس بالزيت,,1 bowl|صحن|250,,
+falafel,legumes,"b,s",0,0,333,13.3,31.8,17.8,Falafel,فلافل,,1 piece|حبة|17;5 pieces|5 حبات|85,172455,
+lentils-cooked,legumes,"l,d",1,0,116,9,20.1,0.4,"Lentils, cooked",عدس مطبوخ,,1 cup|كوب|198,172421,
+lentil-soup,legumes,"l,d",1,1,70,4,10,1.8,Lentil soup,شوربة عدس,,1 bowl|صحن|250,,
+chickpeas-cooked,legumes,"l,d",1,0,164,8.9,27.4,2.6,"Chickpeas, cooked",حمص حب مطبوخ,,1 cup|كوب|164,173757,
+fasolia,legumes,"l,d",1,1,100,6,15,2.5,White beans in tomato sauce,فاصوليا بيضاء بالطماطم,,1 bowl|صحن|250,,
+cucumber,vegetables,"b,l,d,s",1,0,15,0.7,3.6,0.1,Cucumber,خيار,,1 medium|حبة متوسطة|200,168409,
+tomato,vegetables,"b,l,d",1,0,18,0.9,3.9,0.2,Tomato,طماطم,,1 medium|حبة متوسطة|123,170457,
+green-salad,vegetables,"l,d",1,1,18,1,3.5,0.2,Green salad (no dressing),سلطة خضراء (بدون صوص),,1 bowl|صحن|150,,
+fattoush,vegetables,"l,d",0,1,120,2,12,7,Fattoush,فتوش,gluten,1 bowl|صحن|200,,
+tabbouleh,vegetables,"l,d",0,1,130,2.5,12,8.5,Tabbouleh,تبولة,gluten,1 cup|كوب|160,,
+broccoli,vegetables,"l,d",1,0,35,2.4,7.2,0.4,"Broccoli, cooked",بروكلي مطبوخ,,1 cup|كوب|156,169967,
+mixed-veg,vegetables,"l,d",1,0,65,2.9,13.1,0.1,"Mixed vegetables, boiled",خضار مشكلة مسلوقة,,1 cup|كوب|182,170472,
+carrot,vegetables,"l,d,s",1,0,41,0.9,9.6,0.2,Carrot,جزر,,1 medium|حبة متوسطة|61,170393,
+bamia-stew,dishes,"l,d",1,1,110,7,7,6,Okra stew with meat,مرق بامية باللحم,,1 bowl|صحن|250,,
+mulukhiyah,dishes,"l,d",1,1,80,7,4,4,Mulukhiyah with chicken,ملوخية بالدجاج,,1 bowl|صحن|250,,
+moutabal,vegetables,"l,d,s",0,1,130,3,8,10,Moutabal (eggplant dip),متبل باذنجان,sesame|milk,2 tbsp|ملعقتان كبيرتان|30,,
+dates,fruit,"b,s",1,0,282,2.5,75,0.4,Dates,تمر,,1 date|تمرة|10;3 dates|3 تمرات|30,171726,
+banana,fruit,"b,s",1,0,89,1.1,22.8,0.3,Banana,موز,,1 medium|حبة متوسطة|118,173944,
+apple,fruit,s,1,0,52,0.3,13.8,0.2,Apple,تفاح,,1 medium|حبة متوسطة|182,171688,
+orange,fruit,s,1,0,47,0.9,11.8,0.1,Orange,برتقال,,1 medium|حبة متوسطة|131,169097,
+watermelon,fruit,s,1,0,30,0.6,7.5,0.1,Watermelon,بطيخ,,1 cup|كوب|152,167765,
+grapes,fruit,s,1,0,69,0.7,18.1,0.2,Grapes,عنب,,1 cup|كوب|151,174683,
+mango,fruit,s,1,0,60,0.8,15,0.4,Mango,مانجو,,1 cup|كوب|165,169910,
+strawberries,fruit,"b,s",1,0,32,0.7,7.7,0.3,Strawberries,فراولة,,1 cup|كوب|152,167762,
+pomegranate,fruit,s,1,0,83,1.7,18.7,1.2,Pomegranate,رمان,,half|نصف حبة|140,169134,
+almonds,nuts,s,1,0,579,21.1,21.6,49.9,Almonds,لوز,treeNuts,handful|حفنة|28,170567,
+walnuts,nuts,s,0,0,654,15.2,13.7,65.2,Walnuts,عين الجمل (جوز),treeNuts,handful|حفنة|28,170187,
+cashews,nuts,s,0,0,553,18.2,30.2,43.9,Cashews,كاجو,treeNuts,handful|حفنة|28,170162,
+pistachios,nuts,s,1,0,560,20.2,27.2,45.3,Pistachios,فستق حلبي,treeNuts,handful|حفنة|28,170184,
+peanut-butter,nuts,"b,s",0,0,598,22.2,22.3,51.4,Peanut butter,زبدة الفول السوداني,peanut,1 tbsp|ملعقة كبيرة|16,172470,
+tahini,fats,"b,l,d",0,0,595,17,21.2,53.8,Tahini,طحينة,sesame,1 tbsp|ملعقة كبيرة|15,170189,
+tahini-sauce,fats,"l,d",0,1,280,8,10,24,Tahini sauce (diluted),صلصة طحينة,sesame,2 tbsp|ملعقتان كبيرتان|30,,
+olive-oil,fats,,0,0,884,0,0,100,Olive oil,زيت زيتون,,1 tbsp|ملعقة كبيرة|13.5;1 tsp|ملعقة صغيرة|4.5,171413,
+butter,fats,,0,0,717,0.8,0.1,81.1,Butter,زبدة,milk,1 tbsp|ملعقة كبيرة|14,173410,
+ghee,fats,,0,0,876,0.3,0,99.5,Ghee,سمن,milk,1 tbsp|ملعقة كبيرة|13,173412,
+avocado,fats,"b,l,d,s",1,0,160,2,8.5,14.7,Avocado,أفوكادو,,half|نصف حبة|75,171705,
+mayonnaise,fats,,0,0,680,1,0.6,74.8,Mayonnaise,مايونيز,egg,1 tbsp|ملعقة كبيرة|14,171009,
+garlic-sauce,fats,,0,1,560,1,5,60,Garlic sauce (toum),ثومية,,1 tbsp|ملعقة كبيرة|15,,
+chicken-kabsa,dishes,"l,d",1,1,165,9,19,6,Chicken kabsa,كبسة دجاج,milk,medium plate|صحن وسط|400;small plate|صحن صغير|250;large plate|صحن كبير|550,,
+meat-machboos,dishes,"l,d",1,1,190,9,19,9,Lamb machboos,مجبوس لحم,milk,medium plate|صحن وسط|400;small plate|صحن صغير|250;large plate|صحن كبير|550,,
+chicken-mandi,dishes,"l,d",1,1,170,10,18,6.5,Chicken mandi,مندي دجاج,milk,medium plate|صحن وسط|400;small plate|صحن صغير|250;large plate|صحن كبير|550,,
+chicken-biryani,dishes,"l,d",1,1,180,9,21,7,Chicken biryani,برياني دجاج,milk,medium plate|صحن وسط|400;small plate|صحن صغير|250;large plate|صحن كبير|550,,
+maqluba,dishes,"l,d",1,1,160,7,20,6,Maqluba,مقلوبة,,medium plate|صحن وسط|400;small plate|صحن صغير|250;large plate|صحن كبير|550,,
+harees,dishes,"l,d",1,1,110,7,13,3.5,Harees,هريس,gluten|milk,1 bowl|صحن|300,,
+jareesh,dishes,"l,d",1,1,100,4,15,3,Jareesh,جريش,gluten|milk,1 bowl|صحن|300,,
+saloona-chicken,dishes,"l,d",1,1,90,7,6,4.5,Chicken saloona (stew),صالونة دجاج,,1 bowl|صحن|300,,
+warak-enab,dishes,"l,d,s",0,1,150,2.5,20,7,Stuffed vine leaves,ورق عنب,,5 pieces|5 حبات|75,,
+kibbeh-fried,dishes,"l,d,s",0,1,280,13,22,16,"Kibbeh, fried",كبة مقلية,gluten,1 piece|حبة|60,,
+shawarma-chicken-sandwich,fastfood,"l,d",1,1,230,13,22,10,Chicken shawarma sandwich,ساندويتش شاورما دجاج,gluten|sesame,1 sandwich|ساندويتش|200,,
+shawarma-meat-sandwich,fastfood,"l,d",0,1,250,13,22,12,Meat shawarma sandwich,ساندويتش شاورما لحم,gluten|sesame,1 sandwich|ساندويتش|200,,
+falafel-sandwich,fastfood,"b,l,d",0,1,240,7,31,10,Falafel sandwich,ساندويتش فلافل,gluten|sesame,1 sandwich|ساندويتش|200,,
+cheeseburger,fastfood,"l,d",0,1,255,13.5,27,10.5,Cheeseburger,برجر بالجبن,gluten|milk|sesame,1 burger|برجر|120,,
+double-burger,fastfood,"l,d",0,1,260,15,20,14,Double burger,برجر مزدوج,gluten|milk|sesame,1 burger|برجر|230,,
+fried-chicken,fastfood,"l,d",0,0,260,24.8,9,13.2,"Fried chicken, breaded",دجاج مقلي (بروستد),gluten|egg,1 piece|قطعة|140,171475,
+chicken-nuggets,fastfood,"l,d,s",0,1,296,15.3,16.6,18.8,Chicken nuggets,ناجتس دجاج,gluten,6 pieces|6 قطع|96,,
+pizza-cheese,fastfood,"l,d",0,0,268,10.4,29,12.3,Cheese pizza,بيتزا بالجبن,gluten|milk,1 slice|شريحة|107,170317,
+kunafa,sweets,s,0,1,370,8,40,20,Kunafa,كنافة,gluten|milk,1 piece|قطعة|100,,
+luqaimat,sweets,s,0,1,400,4,55,18,Luqaimat,لقيمات,gluten,5 pieces|5 حبات|60,,
+basbousa,sweets,s,0,1,350,4.5,55,13,Basbousa,بسبوسة,gluten|milk,1 piece|قطعة|60,,
+dark-chocolate,sweets,s,0,0,598,7.8,45.9,42.6,Dark chocolate (70%),شوكولاتة داكنة (70%),milk,2 squares|مربعان|20,170273,
+milk-chocolate,sweets,s,0,0,535,7.7,59.4,29.7,Milk chocolate,شوكولاتة بالحليب,milk,1 bar|لوح|45,167587,
+potato-chips,sweets,s,0,0,532,6.4,53.8,34,Potato chips,شيبس بطاطس,,small bag|كيس صغير|28,169677,
+tea-biscuits,sweets,s,0,1,440,7,74,13,Tea biscuits,بسكويت شاي,gluten|milk,3 biscuits|3 حبات|21,,
+ice-cream,sweets,s,0,0,207,3.5,23.6,11,Vanilla ice cream,آيس كريم فانيلا,milk,1/2 cup|نصف كوب|66,167575,
+honey,sweets,b,0,0,304,0.3,82.4,0,Honey,عسل,,1 tbsp|ملعقة كبيرة|21,169640,
+sugar,sweets,,0,0,387,0,100,0,Sugar,سكر,,1 tsp|ملعقة صغيرة|4,169655,
+rice-cakes,grains,s,1,0,387,8.2,81.5,2.8,Rice cakes,كعك الأرز,,1 cake|قطعة|9;3 cakes|3 قطع|27,170250,
+arabic-coffee,beverages,,0,0,1,0.1,0,0,Arabic coffee (no sugar),قهوة عربية (بدون سكر),,1 cup (finjan)|فنجان|30,171890,
+karak-tea,beverages,s,0,1,80,2,12,2.5,Karak tea,شاي كرك,milk,1 cup|كوب|150,,
+tea-sugar,beverages,,0,1,13,0,3.3,0,Tea with sugar (2 tsp),شاي بالسكر (ملعقتان),,1 cup|كوب|240,,
+latte,beverages,"b,s",0,1,54,2.9,4.4,2.8,"Latte, whole milk",لاتيه بحليب كامل الدسم,milk,medium cup|كوب وسط|360,,
+orange-juice,beverages,b,0,0,45,0.7,10.4,0.2,Orange juice,عصير برتقال,,1 cup|كوب|248,169098,
+cola,beverages,,0,0,42,0,10.4,0.2,Cola,مشروب غازي (كولا),,1 can (330 ml)|علبة (330 مل)|340,174852,
+rice-chicken-plate,dishes,"l,d",1,1,160,14,17,3.6,Rice with chicken (home plate),رز ودجاج (صحن بيتي),,medium plate|صحن وسط|400;small plate|صحن صغير|250;large plate|صحن كبير|550,,
+rice-meat-plate,dishes,"l,d",1,1,176,11.8,16.9,6.8,Rice with meat (home plate),رز ولحم (صحن بيتي),,medium plate|صحن وسط|400;small plate|صحن صغير|250;large plate|صحن كبير|550,,
+fried-egg,protein,"b,s",0,0,196,13.6,0.8,14.8,"Egg, fried",بيض مقلي,egg,1 egg|بيضة|46;2 eggs|بيضتان|92,173423,
+shakshuka,dishes,b,1,1,110,6,5,7.5,Shakshuka,شكشوكة,egg,1 plate|صحن|250;half plate|نصف صحن|125,,
+liver-fried,protein,"b,l,d",1,0,175,26.5,5.2,4.7,"Liver, pan-fried",كبدة مطبوخة,,portion|حصة|120;plate|صحن|200,168627,
+protein-milk,supplements,"b,s",1,1,70,9.1,8.2,0,Protein milk (30 g protein bottle),حليب بروتين (عبوة 30غ بروتين),milk,1 bottle|عبوة|330,,
+egg-sandwich,fastfood,b,0,1,217,10,24,9,Egg sandwich,سندويشة بيض,gluten|egg,1 sandwich|سندويشة|140,,
+cheese-sandwich,fastfood,b,0,1,259,11,28,11.5,Cheese sandwich,سندويشة جبن,gluten|milk,1 sandwich|سندويشة|130,,
+halloumi-sandwich,fastfood,b,0,1,269,12,26,13,Halloumi sandwich,سندويشة حلوم,gluten|milk,1 sandwich|سندويشة|150,,
+peanut-butter-sandwich,fastfood,"b,s",0,1,335,12,38,15,Peanut butter sandwich (brown bread),سندويشة زبدة فول سوداني (خبز بر),gluten|peanut,1 sandwich|سندويشة|100,,
+instant-noodles,grains,"l,d,s",0,1,139,3.2,19.8,5.2,Instant noodles (prepared),نودلز سريعة التحضير,gluten|soy,1 pack|علبة|250,,
+cake-roll,sweets,s,0,1,381,6,50,17.5,Cake or cinnamon roll,كيك أو سينابون,gluten|milk|egg,1 piece|قطعة|120,,
+diet-cola,beverages,,0,0,2,0.1,0.3,0,Diet cola,مشروب غازي دايت,,1 can (330 ml)|علبة (330 مل)|330,175099,
