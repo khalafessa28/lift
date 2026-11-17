@@ -103,6 +103,9 @@ struct NutritionRepository {
                                      titleAr: old.titleAr, servings: old.servings, servingLabel: old.servingLabel,
                                      servingLabelAr: old.servingLabelAr, source: old.source, macros: old.macros)
             entry.aiModelRaw = old.aiModelRaw
+            entry.inputText = old.inputText
+            entry.readerRaw = old.readerRaw
+            entry.grams = old.grams
             context.insert(entry)
             return entry
         }

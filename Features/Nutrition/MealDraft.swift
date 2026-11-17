@@ -25,6 +25,8 @@ struct DraftItem: Identifiable, Equatable, Sendable {
     var allergens: Set<Allergen> = []
     /// The model that read this item, when the AI did.
     var aiModel: AIModel?
+    /// What the owner typed or said (or "photo: …" / "barcode: …"), kept on the logged entry.
+    var inputText: String?
 
     var grams: Double { serving.grams * quantity }
     var macros: Macros { per100g * (grams / 100) }
@@ -159,6 +161,9 @@ enum MealDraftBuilder {
                 entry = repo.logCustomFood(food, quantity: item.quantity, slot: slot, date: date)
             }
             entry.aiModel = item.aiModel
+            entry.inputText = item.inputText
+            entry.readerRaw = item.source.rawValue
+            entry.grams = (item.grams * 10).rounded() / 10
         }
         model.didChange()
     }

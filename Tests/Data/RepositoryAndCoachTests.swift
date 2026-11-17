@@ -249,6 +249,35 @@ struct RepositoryAndCoachTests {
         #expect(plain.aiModel == nil)
     }
 
+    /// What the owner typed, where the values came from and the grams travel with the entry (SPEC §18.1).
+    @Test func loggedItemsKeepWhatWasTyped() throws {
+        setUpOwner()
+        let food = FoodItem(nameEn: "Tea", nameAr: "شاي", servingName: "1 cup", servingGrams: 240,
+                            macros: Macros(kcal: 2, protein: 0, carbs: 0.7, fat: 0))
+        repo.context.insert(food)
+        let entry = repo.logCustomFood(food, quantity: 2, slot: .breakfast, date: at(day: 7, hour: 8))
+        entry.inputText = "كوبين شاي"
+        entry.readerRaw = DraftSource.myFood.rawValue
+        entry.grams = 480
+
+        let copied = repo.copyDay(from: at(day: 7, hour: 0), to: at(day: 8, hour: 0))
+        #expect(copied.first?.inputText == "كوبين شاي")
+
+        let data = try DataTransfer.export(repo, now: at(day: 8, hour: 22))
+        let other = try Persistence.makeContainer(inMemory: true)
+        let target = NutritionRepository(context: other.mainContext, calendar: calendar)
+        _ = try DataTransfer.importData(data, into: target)
+        let imported = target.entries(from: .distantPast, to: .distantFuture)
+        #expect(imported.count == 2)
+        #expect(imported.allSatisfy { $0.inputText == "كوبين شاي" && $0.readerRaw == "myFood" && $0.grams == 480 })
+
+        // Files from before these fields still import, with nothing filled in.
+        let old = #"{"entries":[{"date":"2026-11-01T08:00:00Z","slot":"breakfast","title":"Eggs","protein":12,"carbs":1,"fat":10}]}"#
+        _ = try DataTransfer.importData(Data(old.utf8), into: target)
+        let eggs = target.entries(from: .distantPast, to: .distantFuture).first { $0.title == "Eggs" }
+        #expect(eggs?.inputText == nil && eggs?.grams == nil)
+    }
+
     @Test func importsDailyTotalsWithoutCalories() throws {
         let json = """
         {"version":1,"entries":[
