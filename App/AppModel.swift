@@ -153,6 +153,59 @@ final class AppModel {
         save()
     }
 
+    // MARK: Attendance & recovery (SPEC §19.4)
+
+    /// Trained today: a done or partial check-in, or any workout in Health.
+    func trainedToday(now: Date = .now) -> Bool {
+        !workoutsToday.isEmpty || training.checkIns(on: now).contains { $0.status != .missed }
+    }
+
+    /// Advice for today, offline, in the order of SPEC §19.4.
+    func recoveryAdvice(now: Date = .now) -> [RecoveryAdvice] {
+        let repo = training
+        let missed = Set(repo.checkIns(on: now).filter { $0.status == .missed }.compactMap(\.planDayId))
+        let today = repo.planDays(on: now).filter { $0.kind != .rest && !missed.contains($0.dayId) }.map(repo.draft(of:))
+        let tomorrowDate = calendar.date(byAdding: .day, value: 1, to: now) ?? now
+        let tomorrow = repo.planDays(on: tomorrowDate).filter { $0.kind != .rest }.map(repo.draft(of:))
+        let since = calendar.date(byAdding: .day, value: -14, to: calendar.startOfDay(for: now)) ?? now
+        let recent = repo.checkIns(from: since, to: .distantFuture).map(repo.record(of:))
+        let input = RecoveryInput(today: today, tomorrow: tomorrow, trainedToday: trainedToday(now: now),
+                                  sleepLastNight: sleepLastNight, proteinLeft: snapshot.status?.remaining.protein,
+                                  checkIns: recent)
+        return RecoveryAdvisor.advice(input, catalog: exercises.catalog)
+    }
+
+    /// This week and the four before it, oldest first; empty without an active plan.
+    func attendance(now: Date = .now) -> [WeekAttendance] {
+        let repo = training
+        guard let plan = repo.activePlan() else { return [] }
+        var sessions: [Int: Int] = [:]
+        for day in plan.sortedDays where day.kind != .rest { sessions[day.weekday, default: 0] += 1 }
+        return TrainingAttendance.weeks(sessionsByWeekday: sessions, checkIns: repo.allCheckIns().map(repo.record(of:)),
+                                        since: plan.createdAt, now: now, count: 5, calendar: calendar)
+    }
+
+    func saveCheckIn(_ record: CheckInRecord) {
+        training.checkIn(record)
+        save()
+        revision += 1
+        Task {
+            if record.status != .missed { _ = await EveningReminder.requestPermission() }
+            await refreshRecoveryReminder()
+        }
+    }
+
+    func deleteCheckIn(_ row: SessionCheckIn) {
+        training.delete(row)
+        save()
+        revision += 1
+    }
+
+    /// The post-workout notification: at most one a day, only once a workout is recorded.
+    func refreshRecoveryReminder(now: Date = .now) async {
+        await RecoveryReminder.notifyIfNeeded(advice: recoveryAdvice(now: now), now: now)
+    }
+
     // MARK: Refresh
 
     /// Pulls steps and weigh-ins from Health (if enabled), then recomputes today.
@@ -177,6 +230,7 @@ final class AppModel {
         }
         recompute(now: now)
         await refreshReminder(now: now)
+        await refreshRecoveryReminder(now: now)
     }
 
     func recompute(now: Date = .now) {

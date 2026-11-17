@@ -14,6 +14,8 @@ struct TrainingView: View {
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(spacing: 16) {
+                    let advice = model.recoveryAdvice()
+                    if !advice.isEmpty { RecoveryCard(advice: advice) }
                     if let plan {
                         TodaySessionCard(plan: plan)
                         WeekStrip(plan: plan)
@@ -104,8 +106,10 @@ struct CoachDestination: View {
 struct TodaySessionCard: View {
     @Environment(AppModel.self) private var model
     var plan: TrainingPlan
+    @State private var checkInDay: PlanDay?
 
     var body: some View {
+        let _ = model.revision
         let library = model.exercises
         let today = model.training.planDays(on: .now).filter { $0.kind != .rest }
         GlassCard {
@@ -119,13 +123,44 @@ struct TodaySessionCard: View {
                 Text("Rest is when muscles rebuild: sleep well and reach your protein today.")
                     .font(.footnote).foregroundStyle(.secondary)
             } else {
+                let checkIns = model.training.checkIns(on: .now)
                 ForEach(today) { day in
                     NavigationLink(value: CoachRoute.planDay(day.dayId)) {
                         PlanDaySummary(day: day)
                     }
                     .buttonStyle(.plain)
+                    checkInRow(day, checkIn: checkIns.first { $0.planDayId == day.dayId })
+                }
+                if checkIns.isEmpty, let workout = model.workoutsToday.first {
+                    Label("Health recorded a workout today (\(workout.source), \(Int((workout.duration / 60).rounded()).text) min). Check in to link it.",
+                          systemImage: "heart.fill")
+                        .font(.footnote).foregroundStyle(.secondary)
                 }
             }
+        }
+        .sheet(item: $checkInDay) { CheckInSheet(day: $0) }
+    }
+
+    @ViewBuilder
+    private func checkInRow(_ day: PlanDay, checkIn: SessionCheckIn?) -> some View {
+        if let checkIn {
+            Button { checkInDay = day } label: {
+                HStack {
+                    Label { Text(checkIn.status.title) } icon: { Image(systemName: checkIn.status.symbol) }
+                        .foregroundStyle(checkIn.status == .missed ? Color.secondary : Theme.mint)
+                    if let effort = checkIn.effort {
+                        Text("Effort \(effort.text)/\(10.text)").font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Text("Edit").font(.callout)
+                }
+            }
+            .buttonStyle(.plain)
+        } else {
+            Button { checkInDay = day } label: {
+                Label("Check in", systemImage: "checkmark.circle").frame(maxWidth: .infinity).padding(.vertical, 4)
+            }
+            .buttonStyle(GradientButtonStyle())
         }
     }
 
@@ -184,10 +219,20 @@ struct WeekStrip: View {
     var plan: TrainingPlan
 
     var body: some View {
+        let _ = model.revision
         let today = model.calendar.component(.weekday, from: .now)
         let days = plan.sortedDays
+        let statuses = weekStatuses()
+        let weeks = model.attendance()
         GlassCard(padding: 14) {
-            Text("This week").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            HStack {
+                Text("This week").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                Spacer()
+                if let current = weeks.last, current.planned > 0 {
+                    Text("Sessions: \(current.score.formatted(.number.precision(.fractionLength(0...1)).locale(L10n.locale))) of \(current.planned.text)")
+                        .font(.caption).foregroundStyle(current.verdict == .slipping ? Theme.amber : Theme.mint)
+                }
+            }
             HStack(spacing: 4) {
                 ForEach(TrainingText.orderedWeekdays, id: \.self) { weekday in
                     let kinds = days.filter { $0.weekday == weekday && $0.kind != .rest }.map(\.kind)
@@ -206,12 +251,42 @@ struct WeekStrip: View {
                         .overlay {
                             if weekday == today { Circle().stroke(Theme.mint, lineWidth: 2).padding(-3) }
                         }
+                        .overlay(alignment: .bottomTrailing) {
+                            if let status = statuses[weekday] {
+                                Image(systemName: status.symbol)
+                                    .font(.caption2.weight(.bold))
+                                    .foregroundStyle(status == .missed ? Color.secondary : Theme.mint)
+                                    .background(Circle().fill(.background).padding(-1))
+                                    .offset(x: 4, y: 4)
+                            }
+                        }
                     }
                     .frame(maxWidth: .infinity)
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(Text("\(TrainingText.weekdayName(weekday)): \(kinds.first.map { String(localized: $0.title) } ?? String(localized: "Rest"))"))
+                    .accessibilityValue(statuses[weekday].map { Text($0.title) } ?? Text(verbatim: ""))
                 }
             }
+            let past = weeks.dropLast().filter { $0.planned > 0 }
+            if !past.isEmpty {
+                let done = past.map(\.score).reduce(0, +)
+                let planned = past.map(\.planned).reduce(0, +)
+                Text("Previous weeks: \(done.formatted(.number.precision(.fractionLength(0...1)).locale(L10n.locale))) of \(planned.text) sessions")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
         }
+    }
+
+    /// The best status checked in on each weekday of the current week.
+    private func weekStatuses() -> [Int: CheckInStatus] {
+        guard let week = model.calendar.dateInterval(of: .weekOfYear, for: .now) else { return [:] }
+        var result: [Int: CheckInStatus] = [:]
+        let rank: [CheckInStatus: Int] = [.missed: 0, .partial: 1, .done: 2]
+        for row in model.training.checkIns(from: week.start, to: week.end) {
+            let weekday = model.calendar.component(.weekday, from: row.date)
+            if let old = result[weekday], rank[old, default: 0] >= rank[row.status, default: 0] { continue }
+            result[weekday] = row.status
+        }
+        return result
     }
 }

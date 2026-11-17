@@ -491,6 +491,16 @@
         }
       }
     },
+    "%@ · %@ min · %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ دقيقة · %@"
+          }
+        }
+      }
+    },
     "%@ · rest %@ s": {
       "localizations": {
         "ar": {
@@ -527,6 +537,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ — الأدق"
+          }
+        }
+      }
+    },
+    "%@/%@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/%@"
           }
         }
       }
@@ -587,6 +607,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "0"
+          }
+        }
+      }
+    },
+    "1 = very easy, 10 = nothing left.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "١ = سهل جداً، ١٠ = لم يبقَ أي جهد."
           }
         }
       }
@@ -1481,6 +1511,16 @@
         }
       }
     },
+    "Check in": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل الجلسة"
+          }
+        }
+      }
+    },
     "Check the sets and reps of “%@”.": {
       "localizations": {
         "ar": {
@@ -1951,6 +1991,16 @@
         }
       }
     },
+    "Delete check-in": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف التسجيل"
+          }
+        }
+      }
+    },
     "Describe the meal…": {
       "localizations": {
         "ar": {
@@ -2027,6 +2077,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "أكل بقدر الحرق مع ثبات الوزن"
+          }
+        }
+      }
+    },
+    "Edit": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعديل"
+          }
+        }
+      }
+    },
+    "Effort": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجهد"
+          }
+        }
+      }
+    },
+    "Effort %@/%@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجهد %@/%@"
           }
         }
       }
@@ -2621,12 +2701,42 @@
         }
       }
     },
+    "Have a protein-rich meal and aim for 7–9 hours of sleep tonight.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُنصح بوجبة غنية بالبروتين، ونوم ٧–٩ ساعات الليلة."
+          }
+        }
+      }
+    },
     "Health and reminders": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "الصحة والتذكيرات"
+          }
+        }
+      }
+    },
+    "Health recorded a workout today (%@, %@ min). Check in to link it.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجّل تطبيق الصحة تمريناً اليوم (%@، %@ دقيقة). يمكن ربطه عند تسجيل الجلسة."
+          }
+        }
+      }
+    },
+    "Health workout": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمرين من تطبيق الصحة"
           }
         }
       }
@@ -2741,6 +2851,26 @@
         }
       }
     },
+    "High": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شديدة"
+          }
+        }
+      }
+    },
+    "High soreness twice in a row suggests an extra rest day.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الألم الشديد مرتين متتاليتين يعني الحاجة إلى يوم راحة إضافي."
+          }
+        }
+      }
+    },
     "Hold to choose the voice language.": {
       "localizations": {
         "ar": {
@@ -2777,6 +2907,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "كيف أساعدك في أهدافك الغذائية اليوم؟"
+          }
+        }
+      }
+    },
+    "How did it go?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كيف كانت الجلسة؟"
           }
         }
       }
@@ -3027,6 +3167,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "آخر 7 أيام"
+          }
+        }
+      }
+    },
+    "Last night's sleep: about %@ h. Today's session is hard: cut the sets by a third or choose a lighter session.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مدة النوم الليلة الماضية نحو %@ ساعة. جلسة اليوم شاقة: يُنصح بتقليل المجموعات بمقدار الثلث أو اختيار جلسة أخف."
           }
         }
       }
@@ -3441,6 +3591,16 @@
         }
       }
     },
+    "Missed": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فائتة"
+          }
+        }
+      }
+    },
     "Model": {
       "localizations": {
         "ar": {
@@ -3721,6 +3881,16 @@
         }
       }
     },
+    "None": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد"
+          }
+        }
+      }
+    },
     "Not counting the gym — that comes later.": {
       "localizations": {
         "ar": {
@@ -3737,6 +3907,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "غير موجود في القائمة: %@"
+          }
+        }
+      }
+    },
+    "Not linked": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير مرتبط"
+          }
+        }
+      }
+    },
+    "Note": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملاحظة"
           }
         }
       }
@@ -3851,6 +4041,16 @@
         }
       }
     },
+    "Optional": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختياري"
+          }
+        }
+      }
+    },
     "Or %@ min of %@ — about %@ kcal.": {
       "localizations": {
         "ar": {
@@ -3907,6 +4107,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "السرعة محدودة بـ %@ كغ أسبوعياً للأمان"
+          }
+        }
+      }
+    },
+    "Partly done": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "منجزة جزئياً"
           }
         }
       }
@@ -4041,6 +4251,16 @@
         }
       }
     },
+    "Previous weeks: %@ of %@ sessions": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأسابيع السابقة: %@ من %@ جلسة"
+          }
+        }
+      }
+    },
     "Profile": {
       "localizations": {
         "ar": {
@@ -4087,6 +4307,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "البروتين (غ)"
+          }
+        }
+      }
+    },
+    "Protein left today: %@ g. Aim for 7–9 hours of sleep tonight.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المتبقي من البروتين اليوم: %@ غ. والهدف نوم ٧–٩ ساعات الليلة."
           }
         }
       }
@@ -4271,6 +4501,16 @@
         }
       }
     },
+    "Recovery starts now": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاستشفاء يبدأ الآن"
+          }
+        }
+      }
+    },
     "Remove": {
       "localizations": {
         "ar": {
@@ -4407,6 +4647,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "جري"
+          }
+        }
+      }
+    },
+    "Same muscles tomorrow": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العضلات نفسها غداً"
           }
         }
       }
@@ -4611,6 +4861,16 @@
         }
       }
     },
+    "Sessions: %@ of %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجلسات: %@ من %@"
+          }
+        }
+      }
+    },
     "Set by you": {
       "localizations": {
         "ar": {
@@ -4657,6 +4917,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "القشريات (الروبيان)"
+          }
+        }
+      }
+    },
+    "Short night": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نوم قليل"
           }
         }
       }
@@ -4757,6 +5027,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "مشي متوسط، أو تمرين خفيف 1–3 أيام أسبوعياً"
+          }
+        }
+      }
+    },
+    "Sore two sessions in a row": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ألم عضلي في جلستين متتاليتين"
+          }
+        }
+      }
+    },
+    "Soreness": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الألم العضلي"
+          }
+        }
+      }
+    },
+    "Soreness now": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الألم العضلي الآن"
+          }
+        }
+      }
+    },
+    "Soreness was high on the last two check-ins. Add an extra rest day before training those muscles again.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كان الألم العضلي شديداً في آخر تسجيلين. يُنصح بيوم راحة إضافي قبل تمرين هذه العضلات مرة أخرى."
           }
         }
       }
@@ -5381,12 +5691,32 @@
         }
       }
     },
+    "Today's protein is covered. Aim for 7–9 hours of sleep tonight.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتمل بروتين اليوم. والهدف نوم ٧–٩ ساعات الليلة."
+          }
+        }
+      }
+    },
     "Today's workouts": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "تمارين اليوم"
+          }
+        }
+      }
+    },
+    "Tomorrow trains %@ hard again with no rest day between. Go lighter tomorrow or swap the two days.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمرين الغد يُجهد %@ مرة أخرى دون يوم راحة بينهما. يُنصح بتخفيف تمرين الغد أو تبديل اليومين."
           }
         }
       }

@@ -277,3 +277,71 @@ enum TrainingText {
             .map(\.key)
     }
 }
+
+extension CheckInStatus {
+    var title: LocalizedStringResource {
+        switch self {
+        case .done: "Done"
+        case .partial: "Partly done"
+        case .missed: "Missed"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .done: "checkmark.circle.fill"
+        case .partial: "circle.lefthalf.filled"
+        case .missed: "xmark.circle"
+        }
+    }
+}
+
+/// Soreness 0–3 as words (SPEC §19.4).
+enum SorenessText {
+    static func title(_ level: Int) -> LocalizedStringResource {
+        switch level {
+        case ..<1: "None"
+        case 1: "Light"
+        case 2: "Moderate"
+        default: "High"
+        }
+    }
+}
+
+/// Recovery advice as text (SPEC §19.4).
+extension RecoveryAdvice {
+    var symbol: String {
+        switch self {
+        case .postWorkout: "bed.double.fill"
+        case .sameMuscleNoRest: "exclamationmark.arrow.triangle.2.circlepath"
+        case .shortSleepBeforeHard: "moon.haze"
+        case .highSorenessRepeat: "bandage"
+        }
+    }
+
+    var title: String {
+        switch self {
+        case .postWorkout: String(localized: "Recovery starts now")
+        case .sameMuscleNoRest: String(localized: "Same muscles tomorrow")
+        case .shortSleepBeforeHard: String(localized: "Short night")
+        case .highSorenessRepeat: String(localized: "Sore two sessions in a row")
+        }
+    }
+
+    var text: String {
+        switch self {
+        case .postWorkout(let protein?) where protein > 0:
+            String(localized: "Protein left today: \(protein.text) g. Aim for 7–9 hours of sleep tonight.")
+        case .postWorkout(.some):
+            String(localized: "Today's protein is covered. Aim for 7–9 hours of sleep tonight.")
+        case .postWorkout(nil):
+            String(localized: "Have a protein-rich meal and aim for 7–9 hours of sleep tonight.")
+        case .sameMuscleNoRest(let groups):
+            String(localized: "Tomorrow trains \(groups.map { String(localized: $0.title) }.formatted(.list(type: .and).locale(L10n.locale))) hard again with no rest day between. Go lighter tomorrow or swap the two days.")
+        case .shortSleepBeforeHard(let hours):
+            String(localized: "Last night's sleep: about \(hours.formatted(.number.precision(.fractionLength(0...1)).locale(L10n.locale))) h. Today's session is hard: cut the sets by a third or choose a lighter session.")
+        case .highSorenessRepeat:
+            String(localized: "Soreness was high on the last two check-ins. Add an extra rest day before training those muscles again.")
+        }
+    }
+}
