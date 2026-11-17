@@ -1,6 +1,7 @@
 # Lift — Personal Nutrition, Activity & Workout Tracker for iPhone
 
 > Product & technical specification. This is the single source of truth for what the app does.
+> Where each health rule and number comes from: `SOURCES.md`.
 > It describes **behaviour**, not code. Implement everything from this document.
 >
 > v1 is built for one person (the owner) on iPhone. The owner's goal is **body recomposition**

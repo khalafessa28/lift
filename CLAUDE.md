@@ -2,6 +2,8 @@
 
 Personal nutrition, activity & workout tracker for iPhone (v1, one user, goal: body recomposition).
 The full product spec is in `SPEC.md` — read it before any task and treat it as the source of truth.
+`SOURCES.md` maps every health rule and number to its source (or marks it a design choice);
+update its row whenever such a rule changes.
 
 ## Hard rules
 - **Clean-room**: never open, fetch or copy code from the openGym project (AGPL). Build from `SPEC.md` only.

@@ -1,0 +1,117 @@
+# SOURCES — where every rule and number in the app comes from
+
+Checked on 2026-11-17 against each paper's PubMed or publisher record (abstract level unless noted).
+Every row has one status:
+
+- **Sourced**: the number appears in the cited source and was confirmed there.
+- **Sourced, adapted**: the source supports the idea, but the app's exact number is our pick inside or near it.
+- **Mismatch**: the app differs from the current source; a fix is pending the owner's decision.
+- **Design choice**: no source; a product decision the owner can change.
+- **Unverified**: a source exists but its exact wording was not confirmed (only secondary summaries were reachable).
+
+When a rule changes in code, update its row here in the same commit.
+
+---
+
+## 1. Energy (Engine/Nutrition)
+
+| Rule in the app | Code | Status | Source |
+|---|---|---|---|
+| BMR = 10·kg + 6.25·cm − 5·age + 5 (men) / − 161 (women) | `EnergyEngine.bmr` | **Sourced** | Mifflin MD, St Jeor ST et al. *A new predictive equation for resting energy expenditure in healthy individuals.* Am J Clin Nutr 1990;51(2):241–247. doi:10.1093/ajcn/51.2.241 — [PubMed 2305711](https://pubmed.ncbi.nlm.nih.gov/2305711/) |
+| Activity multipliers 1.2 / 1.375 / 1.55 / 1.725 / 1.9 | `ActivityLevel.factor` | **Unverified** | A widespread convention; no primary source found. Physical-activity-level ranges from doubly-labelled-water studies (FAO/WHO/UNU) are similar (1.2 bed-bound to ~1.9–2.0 very active). Calibration (§15.3) corrects for the error. |
+| Burn with Apple Watch: BMR × 1.1 + active energy | `EnergyBalance.burn` | **Design choice** | 1.1 ≈ the thermic effect of food (~10 %) plus light movement, with no single source for this exact form. |
+| Burn from steps: BMR × 1.2 + steps × 0.0004 kcal/kg | `kcalPerStepPerKg` | **Design choice** | Derived: ~0.5 kcal/kg/km walking ÷ ~1,300 steps/km. Not from one paper. |
+| Calories from macros 4 / 4 / 9 kcal per g | `Macros.kcalFromMacros` | **Sourced** | Atwater general factors — FAO Food and Nutrition Paper 77, *Food energy: methods of analysis and conversion factors* (2003). [fao.org/3/Y5022E](https://www.fao.org/3/Y5022E/y5022e04.htm) |
+| 7,700 kcal = 1 kg of body weight | `EnergyEngine.kcalPerKg` | **Sourced, with known error** | The classic 3,500 kcal/lb rule. Hall KD. *What is the required energy deficit per unit weight loss?* Int J Obes 2008;32:573–576 ([PubMed 17848938](https://pubmed.ncbi.nlm.nih.gov/17848938/)) shows it **overestimates** the deficit needed by leaner people and over long periods. The app keeps it for simplicity and corrects with calibration from weigh-ins (§15.3). |
+| Expected-change band TDEE ± 10 % | `Projection.tdeeUncertainty` | **Design choice** | Roughly the typical error of prediction equations; not a cited figure. |
+
+## 2. Goals and pace
+
+| Rule | Code | Status | Source |
+|---|---|---|---|
+| Fat loss at most 1 % of body weight per week (paces 0.25–1 kg) | `maxLossShareOfWeight` | **Sourced** | Helms ER, Aragon AA, Fitschen PJ. *Evidence-based recommendations for natural bodybuilding contest preparation.* JISSN 2014;11:20 — 0.5–1 %/week to keep muscle. [PMC4033492](https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/) |
+| Deficit never above 25 % of TDEE, never below BMR | `maxDeficitShare` | **Design choice** | Safety cap. |
+| Muscle gain at most 0.5 kg/week (paces 0.25 / 0.5) | `maxGainRateKg` | **Sourced, adapted** | Iraki J, Fitschen P, Espinar S, Helms E. *Nutrition recommendations for bodybuilders in the off-season.* Sports 2019;7(7):154 — 0.25–0.5 % of body weight per week. [PMC6680710](https://pmc.ncbi.nlm.nih.gov/articles/PMC6680710/). Fixed kg is slightly above 0.5 % for people under 100 kg. |
+| Recomposition = TDEE − 10 % | `recompositionShare` | **Sourced idea, design number** | Recomposition in trained people is documented: Barakat C et al. *Body recomposition: can trained individuals build muscle and lose fat at the same time?* Strength Cond J 2020;42(5):7–21. doi:10.1519/SSC.0000000000000584. The 10 % is our pick for a "modest deficit". |
+
+## 3. Macros
+
+| Rule | Code | Status | Source |
+|---|---|---|---|
+| Protein 1.6–2.2 g/kg, default 2.0 | `proteinPerKgRange` | **Sourced, adapted** | Morton RW et al. Br J Sports Med 2018;52(6):376–384 ([PubMed 28698222](https://pubmed.ncbi.nlm.nih.gov/28698222/)): gains in fat-free mass plateau at ~1.62 g/kg/day. The 2.2 upper bound is the paper's upper confidence limit as usually quoted — **not confirmed** from the full text. The ISSN position stand (Jäger R et al. JISSN 2017;14:20, [PMC5477153](https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/)) recommends 1.4–2.0 g/kg, and up to 2.3–3.1 g/kg of **lean** mass in a deficit. |
+| Fat 0.8 g/kg default, never below 0.6 g/kg | `fatPerKg`, `minFatPerKg` | **Design choice** | Common practice, with no single source. Helms 2014 gives fat as 15–30 % of calories instead. |
+| Carbs = calories left | `EnergyEngine.targets` | **Design choice** | |
+| Short / over = 10 % off target | `GapAnalyzer.band` | **Design choice** | |
+| "Often" = ≥ 30 % of days, ≥ 2 days; weekday pattern = 1.2× average | `PeriodAnalyzer` | **Design choice** | |
+
+## 4. Weight trend and calibration
+
+| Rule | Code | Status | Source |
+|---|---|---|---|
+| 7-day average weight; 28-day least-squares slope; ≥ 4 weigh-ins over ≥ 14 days | `WeightTrend` | **Design choice** | Standard smoothing; thresholds are ours. |
+| Adaptive TDEE = intake − slope × 7,700 / 7; factor clamped 0.6–1.25; ≥ 10 complete days | `Calibration` | **Design choice** | Energy-balance arithmetic (inherits the 7,700 error above). Clamp and thresholds are ours. |
+| Week judged on ≥ 3 logged days, month on ≥ 10; maintenance tolerance ±150 kcal | `Adherence` | **Design choice** | |
+
+## 5. Compensation (cardio and steps)
+
+MET formula: kcal/min = (MET − 1) × 3.5 × kg / 200 (net of resting burn) — standard MET arithmetic.
+Values from the **2024 Adult Compendium of Physical Activities** (Herrmann SD et al. J Sport Health Sci 2024,
+[PubMed 38242596](https://pubmed.ncbi.nlm.nih.gov/38242596/); tables at [pacompendium.com](https://pacompendium.com/conditioning-exercise)).
+
+| Activity | App MET | 2024 Compendium | Status |
+|---|---|---|---|
+| Stationary bike, general | 6.8 | 6.8 | **Sourced** |
+| Elliptical, moderate | 5.0 | 5.0 | **Sourced** |
+| Rowing machine | 7.0 | 5.0 (< 100 W, moderate); 7.5 (100–149 W, vigorous) | **Mismatch**: 7.0 is the 2011 value |
+| Brisk walk | 4.3 | 4.8 (3.5–3.9 mph, brisk) | **Mismatch**: 4.3 is the 2011 value for 3.5 mph |
+
+Caps (≤ 6,000 extra steps, ≤ 45 min cardio, ≤ 150 kcal/day spread over ≤ 7 days, never below BMR): **Design choice**.
+
+## 6. Food values (Resources/Foods/foods.json)
+
+- 86 of 140 foods are labelled "USDA FoodData Central" (public domain, [fdc.nal.usda.gov](https://fdc.nal.usda.gov/)).
+  **Unverified**: the values were entered from memory, and no FDC id is stored per food, so a row cannot be traced
+  to its USDA record. Fix in the nutrition rebuild: add an `fdc_id` column and check every row.
+- 54 of 140 (Gulf composite dishes) are **estimated from ingredients** and marked `approx` in the app.
+
+## 7. Training (Engine/Training)
+
+| Rule | Code | Status | Source |
+|---|---|---|---|
+| ≥ 10 hard sets per muscle per week | `PlanValidator.minWeeklySets` | **Sourced** | Schoenfeld BJ, Ogborn D, Krieger JW. *Dose-response relationship between weekly resistance training volume and increases in muscle mass.* J Sports Sci 2017;35(11):1073–1082. Dose-response shown up to 10+ sets per muscle per week, mostly in untrained people. |
+| ≤ 20 sets per muscle per week | `maxWeeklySets` | **Design choice** | Common practical ceiling; the 2017 paper had too few high-volume studies to set an upper limit. |
+| 6 sets minimum for someone new | `minWeeklySets(.new)` | **Design choice** | |
+| Secondary muscle = ½ set | `WeeklyVolume` | **Sourced** | Pelland JC et al. *The resistance training dose-response: meta-regressions exploring the effects of weekly volume and frequency on muscle hypertrophy and strength gain.* Sports Med 2025, doi:10.1007/s40279-025-02344-w (preprint on SportRxiv 2024). The "fractional" method (indirect set = 0.5) fit the data best. |
+| Same muscle not hard two days in a row | `consecutiveHard` | **Sourced, adapted** | ACSM 2009 (below): 24–48 h recovery between sessions; ACSM 2011 (Garber CE et al. Med Sci Sports Exerc 2011;43(7):1334–1359): each major muscle group 2–3 days/week. The 48 h figure is **unverified** in the 2011 text. |
+| Hard day = ≥ 4 primary sets, or a hard class | `WeeklyVolume.hardGroups` | **Design choice** | |
+| Classes count hard 4 / moderate 2 / light 0 sets per loaded muscle | `ClassIntensity.setsPerMuscle` | **Design choice** | No study measures classes in sets. |
+| Rep ranges: new 8–12 (compound), others 6–10 compound / 10–15 isolation | `StarterPlans.prescription` | **Sourced, adapted** | Ratamess NA et al. *ACSM position stand: Progression models in resistance training for healthy adults.* Med Sci Sports Exerc 2009;41(3):687–708 ([PubMed 19204579](https://pubmed.ncbi.nlm.nih.gov/19204579/)): novices 8–12 RM, 2–3 days/week; intermediate/advanced 1–12 RM, periodized. |
+| Rest 120–150 s compound, 60–75 s isolation | `prescription` | **Sourced, adapted** | Schoenfeld BJ et al. *Longer interset rest periods enhance muscle strength and hypertrophy in resistance-trained men.* J Strength Cond Res 2016;30(7):1805–1812 ([PubMed 26605807](https://pubmed.ncbi.nlm.nih.gov/26605807/)): 3 min beat 1 min. Our exact seconds are picks. |
+| Session minutes = sets × (40 s + rest) | `TrainingCatalog.minutes` | **Design choice** | |
+| Templates by days per week (full body 2–3, upper/lower 4, PPL 5–6) | `StarterPlans` | **Design choice** | Common splits; fits the ACSM frequencies above. |
+
+## 8. Recovery (SPEC §19.4)
+
+| Rule | Status | Source |
+|---|---|---|
+| Sleep target 7–9 h | **Sourced** (≥ 7 h) / **Unverified** (9 h upper) | Watson NF et al. AASM/SRS consensus, *Sleep* 2015;38(6):843–844 ([PMC4434546](https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/)): adults ≥ 7 h. The 7–9 h range is the National Sleep Foundation's (Hirshkowitz M et al. *Sleep Health* 2015) — not yet checked at the source. |
+| Short sleep = under 6 h before a hard session | **Design choice** | |
+| Post-workout protein reminder | **Sourced** | ISSN 2017 above: 20–40 g doses every 3–4 h. |
+
+## 9. Exercise library and AI
+
+- **Exercise data and images**: free-exercise-db ([github.com/yuhonas/free-exercise-db](https://github.com/yuhonas/free-exercise-db)),
+  Unlicense (public domain), pinned commit `f00c92c`. Community-made, not a scientific reference. The image licence
+  is asked about in that repository's issue #12 with no answer seen.
+- **Arabic and English how-to text, cues and goal notes** (`Scripts/exercises/exercises_ar.csv`): written by the
+  assistant from general coaching knowledge, with no source per exercise. **Design choice**, owner review wanted.
+- **Class catalogue** (`classes.json`): intensities and loaded muscles are our estimates. **Design choice**.
+- **AI coach and meal assistant answers**: from the model's own knowledge, uncited. Safeguards: every proposed plan
+  passes `PlanValidator`, nothing is saved without the owner's tap, pain and injury questions are referred to a professional.
+
+## 10. Open items
+
+1. Decide the two MET mismatches (rowing 7.0 → 5.0 moderate, brisk walk 4.3 → 4.8).
+2. Add `fdc_id` to foods.csv and check every USDA row (part of the nutrition rebuild).
+3. Confirm from full texts: Morton 2018 upper limit 2.2, ACSM 2011 "48 h", NSF 7–9 h, activity multipliers' origin.
+4. Later (SPEC §17 knowledge library): let the coach cite these rows by id.
