@@ -58,6 +58,8 @@
 - Source: **free-exercise-db** (github.com/yuhonas/free-exercise-db), public domain (Unlicense),
   876 exercises, each with: `id`, `name`, `force`, `level`, `mechanic`, `equipment`,
   `primaryMuscles`, `secondaryMuscles`, `instructions[]`, `category`, `images[]` (2 JPGs).
+- **Curated** (owner's decision, 2026-11-17): about 120 common gym exercises are bundled, each with an
+  Arabic name, how-to and cues (written for the app, AR + EN) and a note on how it serves the goal.
 - Bundle `exercises.json` and the images **inside the app** (no runtime download).
   Provide a small script (`Scripts/import-exercises.swift` or shell) that pulls a pinned
   commit, converts to the app's format, and drops it into the asset folder.
@@ -152,23 +154,25 @@ Each `WorkoutEntry` stamps the plan it was built from (`planned*` fields) so the
 9. Arabic + English, full RTL check. A visible note that targets are general estimates,
    not medical advice.
 
-### Phase 1B — Workout MVP (usable in the gym)
-1. **Library** — browse, search, view exercise detail (images + instructions).
-2. **Routines** — create/edit routines, assign to weekdays, reorder items, set sets/reps/rest.
-3. **Starter plans** — Push/Pull/Legs, Upper/Lower, Full Body 3×, 5×5. Loading one creates
-   ordinary editable routines.
-4. **Today screen** — today's routine (by weekday) with a big "Start" button; on a rest day,
-   say when the next session is. Latest body weight + quick "log weight".
-5. **Guided workout** — one exercise at a time (swipe/next), sets as rows:
-   weight & reps pre-filled from the engine's prescription, tap ✓ to complete a set,
-   rest timer starts automatically, add/remove set, swap exercise, notes. Screen stays awake.
-6. **Rest timer** — countdown with ±15 s, haptic + local notification at the end
-   (works when the app is backgrounded).
-7. **History** — list of workouts; open, edit any set, change the date, delete;
-   "log a past workout" manually.
-8. **Unit toggle** kg/lb with correct conversion of stored data on display (store kg internally).
-9. **Arabic + English**, full RTL layout check.
-10. **Export / import** all data as one JSON file (Share sheet / Files). This is the backup.
+### Phase 1B — Personal coach (owner's decision, 2026-11-17; details in §19)
+1. **Training profile** — days a week, preferred weekdays, gym (machines & free weights), group classes or
+   a mix, experience, session length, limitations.
+2. **Plan building by conversation** — the coach interviews the owner (like the meal assistant) and
+   proposes a weekly plan; the app validates it and the owner approves it. Offline: a fixed interview and
+   starter templates (full body, upper/lower, push/pull/legs, gym + classes).
+3. **Plan** — a week of days (gym, class, cardio, rest); each gym day holds exercises with sets, rep range
+   and rest. Everything editable; swap an exercise for one that works the same muscles.
+4. **Exercise library** — about 120 curated exercises (§2) with Arabic names, how-to, cues, target
+   muscles and how the exercise serves the goal; a catalogue of group classes.
+5. **Coach Q&A** — questions about exercises, terms and the plan, answered in the chat.
+6. **Attendance & check-in** — per session: done / partial / missed, effort 1–10, soreness, a note;
+   workouts from Health (Apple Watch, GymNation …) are linked to the plan day.
+7. **Recovery** — after a workout, a recovery notification (protein left today, sleep); warnings when the
+   same muscle is trained hard with no rest day between, or after a short night before a hard session.
+8. Arabic + English, full RTL check; export / import includes the training data.
+
+Moved to the next stage: guided set-by-set logging, rest timer, history editing, the progression engine
+(§5), PRs and 1RM — the former 1B items 5–7 and phase 2 items 1–3.
 
 ### Phase 2 — Progress
 1. **Progression engine** (section 5) with a visible "why this number?" line per exercise.
@@ -607,3 +611,53 @@ lookup or the AI, in that order of trust.
 - **Label photo** → the AI reads the per-100 g (or per-serving) values.
 - **Meal photo** → the AI lists the items with estimated portions; the owner confirms before logging.
 
+
+## 19. Personal coach (phase 1B — owner's decision, 2026-11-17)
+
+### 19.1 Training profile
+Days per week (1–7), preferred weekdays (optional), modality (gym | classes | mixed), experience
+(new | some | experienced), session length in minutes, limitations (free text, e.g. "lower back").
+Asked by the coach's interview, editable in Settings.
+
+### 19.2 Plan
+- A plan is a week of days; each day is gym, class (one class type from the catalogue), cardio or rest.
+  Gym days list exercises from the library with sets, rep range (`repsMin`–`reps`), rest seconds and a note.
+- One plan is active. Plans come from the AI, a template or manual editing; each keeps its rationale
+  ("why this split").
+- **Validation** (Engine, offline; returns reasons the UI shows on the proposal):
+  - every exercise id exists in the library;
+  - the number of training days matches the profile;
+  - weekly hard sets per major muscle (chest, back, shoulders, quads, hamstrings, glutes): 10–20;
+    6–20 for a new trainee — below or above is flagged, not blocked;
+  - the same major muscle trained hard on two consecutive days is flagged;
+  - an estimated session length (sets × (work 40 s + rest)) above the profile's length is flagged.
+- Classes count toward weekly volume by intensity: hard 4, moderate 2, light 0 sets per loaded muscle group.
+- **Templates** (offline): 1–3 days full body; 4 upper/lower; 5–6 push/pull/legs; classes and mixed
+  modality put classes on non-consecutive days around the gym days. New trainees: 2–3 sets of 8–12,
+  compound lifts first.
+
+### 19.3 Coach conversation (online, with limits)
+- Uses the provider and key of §18.3, with a separate "Coach uses AI" switch in Settings.
+- Sent upstream, and nothing else: the training profile, goal, sex, age, weight rounded to the kg, the
+  current plan, check-ins of the last 4 weeks and the library's exercise ids and names. Never the food
+  diary, Health samples or the name.
+- The model answers in text (it may cite library exercise ids, shown as cards) or proposes a plan through
+  a strict `propose_plan` tool (Gemini: the same JSON schema) using library ids only. The app validates the
+  proposal (§19.2) and shows it; nothing changes until the owner accepts it.
+- Interview: one question at a time — days, goals, gym/classes, experience, session length, limitations.
+- No medical advice; pain or injury questions are referred to a professional. Arabic is gender-neutral.
+- The conversation lasts for the session only. Offline or without a key: the fixed interview and templates.
+
+### 19.4 Attendance & recovery
+- Check-in per plan day: done | partial | missed, effort 1–10, soreness 0–3, note; linked to a Health
+  workout of that day when there is one.
+- Adherence: sessions done ÷ planned, for this week and each of the last 4 weeks; one missed day never
+  decides a week.
+- **Recovery advisor** (Engine, offline), in order:
+  1. After a workout (check-in or a new Health workout today): protein left today and a sleep target of
+     7–9 h; one local notification per day.
+  2. **Same muscle, no rest**: tomorrow's plan trains hard a major muscle trained hard today → suggest a
+     lighter version or swapping days.
+  3. **Short sleep before a hard session**: under 6 h last night and today is a gym day or a hard class →
+     suggest lowering the sets by a third or a lighter session.
+  4. **Soreness**: soreness 3 on two check-ins in a row → suggest an extra rest day.
