@@ -49,6 +49,39 @@ final class AppModel {
         return TrainingLimits(daysPerWeek: p.daysPerWeek, experience: p.experience, sessionMinutes: p.sessionMinutes)
     }
 
+    /// The coach's conversation (SPEC §19.3) — kept for this session only, never saved.
+    let coachChat = CoachChatModel()
+
+    /// The coach uses the same provider and model as meal logging, once the owner turned it on.
+    var coachAI: (any CoachAI)? {
+        _ = aiKeyRevision
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-fakeCoach") { return FakeCoachAI() }
+        #endif
+        guard training.profile().coachAIEnabled else { return nil }
+        let m = profile.aiModel
+        guard let key = APIKeyStore.read(m.provider), !key.isEmpty else { return nil }
+        switch m.provider {
+        case .anthropic: return ClaudeCoachAI(client: AnthropicClient(apiKey: key), model: m)
+        case .gemini: return GeminiCoachAI(client: GeminiClient(apiKey: key), model: m)
+        }
+    }
+
+    /// Some provider has a key, so the coach could be turned on.
+    var coachAIPossible: Bool { hasAIKey(profile.aiProvider) }
+
+    func setCoachAI(_ on: Bool) {
+        training.profile().coachAIEnabled = on
+        aiKeyRevision += 1
+        save()
+    }
+
+    /// What the coach may know right now.
+    func coachContext(now: Date = .now) -> CoachContext {
+        CoachContextBuilder(nutrition: repository, training: training, library: exercises, calendar: calendar)
+            .context(now: now, languageCode: L10n.languageCode)
+    }
+
     /// Saves a plan as the active one and records the change.
     @discardableResult
     func usePlan(_ draft: PlanDraft) -> TrainingPlan {

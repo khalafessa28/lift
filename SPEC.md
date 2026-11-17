@@ -647,9 +647,13 @@ Asked by the coach's interview, editable in Settings.
 - Sent upstream, and nothing else: the training profile, goal, sex, age, weight rounded to the kg, the
   current plan, check-ins of the last 4 weeks and the library's exercise ids and names. Never the food
   diary, Health samples or the name.
-- The model answers in text (it may cite library exercise ids, shown as cards) or proposes a plan through
-  a strict `propose_plan` tool (Gemini: the same JSON schema) using library ids only. The app validates the
-  proposal (§19.2) and shows it; nothing changes until the owner accepts it.
+- Both providers answer in one JSON format (Claude: `output_config.format` JSON schema; Gemini: the same
+  schema as its response format): a short message, the library exercise ids it mentions (shown as buttons),
+  an optional plan using library ids only, and the training profile the interview learned. The app checks the
+  proposal (§19.2) and shows it with its notes; nothing changes until the owner accepts it. On accepting,
+  exercises and classes missing from the library are left out and the learned profile is saved.
+- Claude's history is replayed exactly as sent and received (append-only, thinking blocks included); Gemini
+  gets earlier turns as text because interactions aren't stored.
 - Interview: one question at a time — days, goals, gym/classes, experience, session length, limitations.
 - No medical advice; pain or injury questions are referred to a professional. Arabic is gender-neutral.
 - The conversation lasts for the session only. Offline or without a key: the fixed interview and templates.

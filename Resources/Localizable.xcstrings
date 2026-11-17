@@ -111,6 +111,16 @@
         }
       }
     },
+    "%@ exercises": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمارين: %@"
+          }
+        }
+      }
+    },
     "%@ exercises · about %@ min": {
       "localizations": {
         "ar": {
@@ -781,6 +791,16 @@
         }
       }
     },
+    "Add an API key in Settings": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة مفتاح في الإعدادات"
+          }
+        }
+      }
+    },
     "Add an API key in Settings to use the assistant.": {
       "localizations": {
         "ar": {
@@ -981,6 +1001,26 @@
         }
       }
     },
+    "Ask for a plan, about an exercise, or about recovery.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طلب خطة، أو سؤال عن تمرين أو عن الاستشفاء."
+          }
+        }
+      }
+    },
+    "Ask the coach…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سؤال للمدرب…"
+          }
+        }
+      }
+    },
     "Assistant": {
       "localizations": {
         "ar": {
@@ -1177,6 +1217,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "بناء خطة جديدة"
+          }
+        }
+      }
+    },
+    "Build a plan offline": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بناء خطة دون اتصال"
+          }
+        }
+      }
+    },
+    "Build a plan offline instead": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بناء الخطة دون اتصال بدلاً من ذلك"
+          }
+        }
+      }
+    },
+    "Build me a training plan": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أبي خطة تمارين"
           }
         }
       }
@@ -2741,6 +2811,16 @@
         }
       }
     },
+    "How should I recover after leg day?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كيف يكون الاستشفاء بعد يوم الأرجل؟"
+          }
+        }
+      }
+    },
     "How tall are you?": {
       "localizations": {
         "ar": {
@@ -3611,6 +3691,16 @@
         }
       }
     },
+    "No internet connection. Your plan, the library and building a plan offline still work.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد اتصال بالإنترنت. الخطة والمكتبة وبناء الخطة دون اتصال تعمل كالمعتاد."
+          }
+        }
+      }
+    },
     "No plan yet": {
       "localizations": {
         "ar": {
@@ -3901,6 +3991,16 @@
         }
       }
     },
+    "Plan it with the coach": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التخطيط مع المدرب"
+          }
+        }
+      }
+    },
     "Plan: %@ %@ a week": {
       "localizations": {
         "ar": {
@@ -3957,6 +4057,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "التقدم"
+          }
+        }
+      }
+    },
+    "Proposed plan": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخطة المقترحة"
           }
         }
       }
@@ -4591,6 +4701,16 @@
         }
       }
     },
+    "Show the plan": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض الخطة"
+          }
+        }
+      }
+    },
     "Since %@: %@ kcal ≈ %@ kg": {
       "localizations": {
         "ar": {
@@ -5001,6 +5121,56 @@
         }
       }
     },
+    "The coach chat needs the AI assistant: add a key in Settings and turn on the coach.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "محادثة المدرب تحتاج المساعد الذكي: إضافة مفتاح في الإعدادات وتفعيل المدرب."
+          }
+        }
+      }
+    },
+    "The coach chat uses AI": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "محادثة المدرب تعمل بالذكاء الاصطناعي"
+          }
+        }
+      }
+    },
+    "The coach couldn't answer that. Try asking differently.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر على المدرب الإجابة. يمكن صياغة السؤال بطريقة أخرى."
+          }
+        }
+      }
+    },
+    "The coach is busy. Try again in a moment.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المدرب مشغول. يمكن المحاولة بعد لحظات."
+          }
+        }
+      }
+    },
+    "The coach uses the same model. It sends a training summary — days, goal, age, sex, weight rounded to the kg, your plan and recent check-ins — never your food diary, Health data or name.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم المدرب النموذج نفسه، ويرسل ملخص التدريب فقط: الأيام والهدف والعمر والجنس والوزن مقرّباً لأقرب كيلو والخطة والحصص الأخيرة. لا يرسل يوميات الطعام ولا بيانات صحتي ولا الاسم."
+          }
+        }
+      }
+    },
     "The cumulative deficit restarts when the goal or pace changes. Calibration compares what you log with your weight trend, so approximate portions still add up.": {
       "localizations": {
         "ar": {
@@ -5091,6 +5261,16 @@
         }
       }
     },
+    "This plan is now in use": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه الخطة معتمدة الآن"
+          }
+        }
+      }
+    },
     "This product isn't in the barcode database. A photo of its label works too.": {
       "localizations": {
         "ar": {
@@ -5137,6 +5317,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "نصائح"
+          }
+        }
+      }
+    },
+    "To chat, the coach sends a training summary — days, goal, age, sex, weight rounded to the kg, your plan and recent check-ins — to the AI service you chose. Never your food diary, Health data or name.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "للمحادثة، يرسل المدرب ملخص التدريب (الأيام والهدف والعمر والجنس والوزن مقرّباً لأقرب كيلو والخطة والحصص الأخيرة) إلى خدمة الذكاء الاصطناعي المختارة. لا يرسل يوميات الطعام ولا بيانات صحتي ولا الاسم."
           }
         }
       }
@@ -5231,6 +5421,16 @@
         }
       }
     },
+    "Training coach chat": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "محادثة مدرب التمرين"
+          }
+        }
+      }
+    },
     "Traps": {
       "localizations": {
         "ar": {
@@ -5267,6 +5467,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "من الخيارات: %1$@ أو %2$@."
+          }
+        }
+      }
+    },
+    "Turn on the AI coach": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تفعيل المدرب الذكي"
           }
         }
       }
@@ -5581,6 +5791,16 @@
         }
       }
     },
+    "What does the Romanian deadlift work?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما العضلات التي تعمل في الرفعة الرومانية؟"
+          }
+        }
+      }
+    },
     "What should I call you?": {
       "localizations": {
         "ar": {
@@ -5837,6 +6057,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "الخطة المقترحة"
+          }
+        }
+      }
+    },
+    "Your training coach": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مدرب التمرين"
           }
         }
       }

@@ -53,6 +53,14 @@ struct AISettingsView: View {
             } footer: {
                 Text("What you type, say or photograph to log a meal is sent to the service that reads it (Anthropic or Google). Your diary, weight and Health data stay on this iPhone.")
             }
+
+            Section {
+                Toggle("Training coach chat", isOn: Binding(get: { model.training.profile().coachAIEnabled },
+                                                            set: { model.setCoachAI($0) }))
+                    .disabled(keyed.isEmpty)
+            } footer: {
+                Text("The coach uses the same model. It sends a training summary — days, goal, age, sex, weight rounded to the kg, your plan and recent check-ins — never your food diary, Health data or name.")
+            }
         }
         .scrollContentBackground(.hidden)
         .background(AssistantBackground())

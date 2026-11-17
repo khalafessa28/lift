@@ -5,6 +5,7 @@ struct TrainingView: View {
     @Environment(AppModel.self) private var model
     @State private var path = NavigationPath()
     @State private var showSetup = false
+    @State private var showCoach = false
 
     var body: some View {
         let _ = model.revision
@@ -39,6 +40,14 @@ struct TrainingView: View {
                 CoachDestination(route: route)
             }
             .sheet(isPresented: $showSetup) { TrainingSetupView() }
+            .sheet(isPresented: $showCoach) { CoachChatView() }
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button { showCoach = true } label: {
+                        Label("Coach", systemImage: "bubble.left.and.text.bubble.right")
+                    }
+                }
+            }
         }
     }
 
@@ -47,10 +56,15 @@ struct TrainingView: View {
             Label("Your training plan", systemImage: "figure.strengthtraining.traditional").font(.headline)
             Text("Tell the coach how many days you can train and whether you prefer the gym, classes or both — it builds a weekly plan for your goal.")
                 .font(.callout).foregroundStyle(.secondary)
-            Button { showSetup = true } label: {
-                Text("Build my plan").frame(maxWidth: .infinity).padding(.vertical, 6)
+            Button { showCoach = true } label: {
+                Label("Plan it with the coach", systemImage: "bubble.left.and.text.bubble.right")
+                    .frame(maxWidth: .infinity).padding(.vertical, 6)
             }
             .buttonStyle(GradientButtonStyle())
+            Button { showSetup = true } label: {
+                Text("Build my plan").frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.glass)
         }
     }
 
