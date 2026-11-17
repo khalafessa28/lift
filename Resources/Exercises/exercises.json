@@ -1694,6 +1694,216 @@
     "ex-Dead_Bug-0.jpg",
     "ex-Dead_Bug-1.jpg"
    ]
+  },
+  {
+   "id": "Dumbbell_Squat",
+   "nameEn": "Dumbbell squat",
+   "nameAr": "سكوات بالدمبل",
+   "equipment": "dumbbell",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings",
+    "lower back"
+   ],
+   "howToEn": [
+    "Hold a dumbbell in each hand at the sides, feet shoulder-width apart",
+    "Sit the hips back and down with the chest up",
+    "Go down until the thighs are about parallel",
+    "Stand up through the whole foot"
+   ],
+   "howToAr": [
+    "حمل دمبل في كل يد على الجانبين والقدمان بعرض الكتفين",
+    "نزول الورك للخلف وللأسفل مع رفع الصدر",
+    "النزول حتى يقارب الفخذ الموازاة للأرض",
+    "الصعود بالضغط على القدم كاملة"
+   ],
+   "cuesEn": [
+    "Knees track over the toes",
+    "Heels stay down",
+    "Arms hang straight"
+   ],
+   "cuesAr": [
+    "الركبتان باتجاه أصابع القدم",
+    "الكعبان ثابتان",
+    "الذراعان متدليتان باستقامة"
+   ],
+   "goalEn": "The home version of the squat: trains the whole leg with only a pair of dumbbells.",
+   "goalAr": "النسخة المنزلية من السكوات: تشغّل الساق كاملة بزوج دمبل فقط.",
+   "images": [
+    "ex-Dumbbell_Squat-0.jpg",
+    "ex-Dumbbell_Squat-1.jpg"
+   ]
+  },
+  {
+   "id": "Stiff-Legged_Dumbbell_Deadlift",
+   "nameEn": "Dumbbell Romanian deadlift",
+   "nameAr": "رفعة رومانية بالدمبل",
+   "equipment": "dumbbell",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [
+    "glutes",
+    "lower back"
+   ],
+   "howToEn": [
+    "Stand with a dumbbell in each hand in front of the thighs",
+    "With a slight knee bend, push the hips back and lower the dumbbells along the legs",
+    "Stop when the back of the thighs is stretched, back still flat",
+    "Squeeze the glutes to stand up"
+   ],
+   "howToAr": [
+    "الوقوف مع دمبل في كل يد أمام الفخذين",
+    "مع ثني خفيف للركبتين، دفع الورك للخلف وإنزال الدمبل بمحاذاة الساقين",
+    "التوقف عند الإحساس بشدّ خلف الفخذ مع بقاء الظهر مستقيماً",
+    "شدّ عضلات المؤخرة للعودة إلى الوقوف"
+   ],
+   "cuesEn": [
+    "Flat back",
+    "Dumbbells close to the legs",
+    "Hips move back, not down"
+   ],
+   "cuesAr": [
+    "الظهر مستقيم",
+    "الدمبل قريب من الساقين",
+    "الورك يتحرك للخلف لا للأسفل"
+   ],
+   "goalEn": "Builds the back of the thighs and the glutes at home; strong hamstrings balance the quads and protect the knees.",
+   "goalAr": "يبني عضلات خلف الفخذ والمؤخرة في المنزل؛ قوة خلف الفخذ توازن الفخذ الأمامي وتحمي الركبة.",
+   "images": [
+    "ex-Stiff-Legged_Dumbbell_Deadlift-0.jpg",
+    "ex-Stiff-Legged_Dumbbell_Deadlift-1.jpg"
+   ]
+  },
+  {
+   "id": "Single_Leg_Glute_Bridge",
+   "nameEn": "Single-leg glute bridge",
+   "nameAr": "جسر المؤخرة برجل واحدة",
+   "equipment": "body only",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "primaryMuscles": [
+    "glutes"
+   ],
+   "secondaryMuscles": [
+    "hamstrings"
+   ],
+   "howToEn": [
+    "Lie on the back, one knee bent with the foot flat, the other leg straight",
+    "Push through the heel to lift the hips",
+    "Squeeze the glutes at the top, then lower slowly",
+    "Finish the reps, then switch legs"
+   ],
+   "howToAr": [
+    "الاستلقاء على الظهر مع ثني ركبة وتثبيت القدم على الأرض ومدّ الرجل الأخرى",
+    "الدفع بالكعب لرفع الورك",
+    "شدّ المؤخرة في الأعلى ثم النزول ببطء",
+    "إكمال التكرارات ثم تبديل الرجل"
+   ],
+   "cuesEn": [
+    "Hips stay level",
+    "Push through the heel",
+    "No arching of the lower back"
+   ],
+   "cuesAr": [
+    "الورك مستوٍ",
+    "الدفع بالكعب",
+    "دون تقوّس أسفل الظهر"
+   ],
+   "goalEn": "Trains the glutes with no equipment; strong glutes help posture and every lower-body lift.",
+   "goalAr": "يشغّل عضلات المؤخرة دون أي أداة؛ قوتها تحسّن القوام وكل تمارين الجزء السفلي.",
+   "images": [
+    "ex-Single_Leg_Glute_Bridge-0.jpg",
+    "ex-Single_Leg_Glute_Bridge-1.jpg"
+   ]
+  },
+  {
+   "id": "Bent_Over_Two-Dumbbell_Row",
+   "nameEn": "Bent-over dumbbell row",
+   "nameAr": "سحب الدمبل بانحناء",
+   "equipment": "dumbbell",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "middle back"
+   ],
+   "secondaryMuscles": [
+    "biceps",
+    "lats",
+    "shoulders"
+   ],
+   "howToEn": [
+    "Hold a dumbbell in each hand, hinge forward with a flat back",
+    "Pull both dumbbells to the lower ribs",
+    "Squeeze the shoulder blades, then lower with control"
+   ],
+   "howToAr": [
+    "حمل دمبل في كل يد والانحناء للأمام مع ظهر مستقيم",
+    "سحب الدمبلين نحو أسفل الأضلاع",
+    "ضمّ لوحي الكتف ثم الإنزال بتحكم"
+   ],
+   "cuesEn": [
+    "Flat back",
+    "Elbows close to the body",
+    "No jerking"
+   ],
+   "cuesAr": [
+    "الظهر مستقيم",
+    "المرفقان قريبان من الجسم",
+    "دون اندفاع"
+   ],
+   "goalEn": "The main back exercise for home training: a strong back balances pressing and supports posture.",
+   "goalAr": "تمرين الظهر الأساسي في التدريب المنزلي: الظهر القوي يوازن تمارين الدفع ويدعم القوام.",
+   "images": [
+    "ex-Bent_Over_Two-Dumbbell_Row-0.jpg",
+    "ex-Bent_Over_Two-Dumbbell_Row-1.jpg"
+   ]
+  },
+  {
+   "id": "Standing_Dumbbell_Triceps_Extension",
+   "nameEn": "Overhead dumbbell triceps extension",
+   "nameAr": "تمديد الترايسبس بالدمبل فوق الرأس",
+   "equipment": "dumbbell",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "primaryMuscles": [
+    "triceps"
+   ],
+   "secondaryMuscles": [],
+   "howToEn": [
+    "Hold one dumbbell overhead with both hands",
+    "Lower it behind the head by bending the elbows",
+    "Straighten the arms back up"
+   ],
+   "howToAr": [
+    "حمل دمبل واحد فوق الرأس باليدين",
+    "إنزاله خلف الرأس بثني المرفقين",
+    "فرد الذراعين للأعلى من جديد"
+   ],
+   "cuesEn": [
+    "Elbows point forward",
+    "Upper arms stay still",
+    "Core braced"
+   ],
+   "cuesAr": [
+    "المرفقان للأمام",
+    "العضد ثابت",
+    "البطن مشدود"
+   ],
+   "goalEn": "Isolates the triceps (the back of the arm) and supports every pressing movement.",
+   "goalAr": "يعزل الترايسبس (خلف الذراع) ويدعم كل تمارين الدفع.",
+   "images": [
+    "ex-Standing_Dumbbell_Triceps_Extension-0.jpg",
+    "ex-Standing_Dumbbell_Triceps_Extension-1.jpg"
+   ]
   }
  ]
 }

@@ -104,6 +104,9 @@ final class CoachChatModel {
         profile.experience = TrainingExperience(rawValue: p.experience) ?? profile.experience
         profile.sessionMinutes = min(max(p.sessionMinutes, 15), 180)
         profile.limitations = p.limitations
+        if let goal = p.goal.flatMap(TrainingGoal.init(rawValue:)) { profile.goal = goal }
+        // The owner answered these in the chat and accepted the plan built on them.
+        if profile.intakeAt == nil { profile.intakeAt = .now }
     }
 
     static func message(for error: AIError) -> String {

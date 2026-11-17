@@ -3,15 +3,23 @@ import Foundation
 /// Why a starter plan looks the way it does; the UI turns it into the "why this split" line.
 enum PlanRationale: Equatable, Sendable {
     case fullBody(days: Int)
+    /// Four days, upper and lower twice.
     case upperLower
+    /// Upper / lower on 2 or 6 days.
+    case upperLowerDays(Int)
+    /// Upper and lower days plus one full-body day (3 or 5 days).
+    case upperLowerFull(days: Int)
     case pushPullLegs(days: Int)
     case classesOnly(days: Int)
     case mixed(gymDays: Int, classDays: Int)
+    case homeFullBody(days: Int)
+    case homeUpperLower(days: Int)
 }
 
 /// Names of starter plan days; the UI localizes them.
 enum PlanDayLabel: String, Equatable, Sendable {
     case fullBodyA, fullBodyB, fullBodyC, upperA, upperB, lowerA, lowerB, push, pull, legs
+    case homeFullA, homeFullB, homeFullC, homeUpper, homeLower
 }
 
 struct StarterPlan: Equatable, Sendable {
@@ -29,6 +37,7 @@ enum StarterPlans {
         var modality: TrainingModality
         var experience: TrainingExperience
         var sessionMinutes: Int = 60
+        var goal: TrainingGoal = .recomposition
     }
 
     private struct Slot {
@@ -65,7 +74,26 @@ enum StarterPlans {
                 i("Dumbbell_Bicep_Curl"), i("Hammer_Curls")],
         .legs: [c("Barbell_Squat"), c("Romanian_Deadlift"), c("Leg_Press"), i("Lying_Leg_Curls"),
                 c("Barbell_Hip_Thrust"), i("Standing_Calf_Raises"), i("Cable_Crunch")],
+        // Home: a pair of dumbbells and the floor; no bench, bar or machines.
+        .homeFullA: [c("Dumbbell_Squat"), c("Pushups"), c("Bent_Over_Two-Dumbbell_Row"),
+                     c("Stiff-Legged_Dumbbell_Deadlift"), c("Dumbbell_Shoulder_Press"), i("Plank")],
+        .homeFullB: [c("Split_Squat_with_Dumbbells"), c("Pushups"), c("One-Arm_Dumbbell_Row"),
+                     i("Single_Leg_Glute_Bridge"), i("Side_Lateral_Raise"), i("Dead_Bug")],
+        .homeFullC: [c("Dumbbell_Lunges"), c("Pushups"), c("Bent_Over_Two-Dumbbell_Row"),
+                     c("Stiff-Legged_Dumbbell_Deadlift"), i("Dumbbell_Bicep_Curl"),
+                     i("Standing_Dumbbell_Triceps_Extension")],
+        .homeUpper: [c("Pushups"), c("Bent_Over_Two-Dumbbell_Row"), c("Dumbbell_Shoulder_Press"),
+                     c("One-Arm_Dumbbell_Row"), i("Side_Lateral_Raise"), i("Dumbbell_Bicep_Curl"),
+                     i("Standing_Dumbbell_Triceps_Extension")],
+        .homeLower: [c("Dumbbell_Squat"), c("Stiff-Legged_Dumbbell_Deadlift"), c("Split_Squat_with_Dumbbells"),
+                     i("Single_Leg_Glute_Bridge"), i("Plank"), i("Dead_Bug")],
     ]
+
+    /// Exercises a home plan may use: no bench, bar, cable or machine.
+    static let homeExerciseIds: Set<String> = Set(
+        [PlanDayLabel.homeFullA, .homeFullB, .homeFullC, .homeUpper, .homeLower].flatMap { label in
+            (templates[label] ?? []).map(\.id)
+        })
 
     /// Exercise ids every template uses — the library must contain them.
     static var exerciseIds: Set<String> { Set(templates.values.flatMap { $0.map(\.id) }) }
@@ -109,46 +137,133 @@ enum StarterPlans {
         return (0..<count).map { days[Int((Double($0) * step).rounded())] }
     }
 
+    /// The first (recommended) plan for the profile.
     static func plan(for profile: Profile, catalog: TrainingCatalog) -> StarterPlan {
+        options(for: profile, catalog: catalog)[0]
+    }
+
+    /// Plans that suit the profile, recommended first (SPEC §19.2). Alternatives are kept only when the
+    /// plan checker finds nothing; the first is always kept.
+    static func options(for profile: Profile, catalog: TrainingCatalog) -> [StarterPlan] {
         let weekdays = weekdays(for: profile)
         let days = weekdays.count
-        var planDays: [PlanDraft.Day] = []
-        var dayLabels: [PlanDayLabel?] = []
-        let rationale: PlanRationale
+        var candidates: [StarterPlan] = []
         switch profile.modality {
         case .gym:
-            dayLabels = gymLabels(days)
-            planDays = zip(weekdays, gymLabels(days)).map { gymDay(weekday: $0, label: $1, profile: profile) }
-            rationale = gymRationale(days)
-        case .classes:
-            planDays = weekdays.map { PlanDraft.Day(weekday: $0, kind: .class) }
-            dayLabels = Array(repeating: nil, count: days)
-            rationale = .classesOnly(days: days)
-        case .mixed:
-            let classDays = days / 2
-            let gymDays = days - classDays
-            let labels = gymLabels(gymDays)
-            var gymIndex = 0, classIndex = 0
-            // Alternate gym and class days, starting with the gym, so gym days are rarely back to back.
-            for (index, weekday) in weekdays.enumerated() {
-                if (index % 2 == 0 && gymIndex < gymDays) || classIndex >= classDays {
-                    planDays.append(gymDay(weekday: weekday, label: labels[gymIndex], profile: profile))
-                    dayLabels.append(labels[gymIndex])
-                    gymIndex += 1
-                } else {
-                    planDays.append(.init(weekday: weekday, kind: .class))
-                    dayLabels.append(nil)
-                    classIndex += 1
-                }
+            for (labels, rationale) in gymSplits(days) {
+                candidates.append(build(labels: labels, rationale: rationale, weekdays: weekdays, profile: profile,
+                                        catalog: catalog))
             }
-            rationale = .mixed(gymDays: gymDays, classDays: classDays)
+        case .home:
+            for (labels, rationale) in homeSplits(weekdays) {
+                candidates.append(build(labels: labels, rationale: rationale, weekdays: weekdays, profile: profile,
+                                        catalog: catalog))
+            }
+        case .classes:
+            var plan = PlanDraft(name: "", source: .template,
+                                 days: weekdays.map { PlanDraft.Day(weekday: $0, kind: .class) })
+            pickClasses(&plan, rotation: classRotation, catalog: catalog)
+            candidates.append(StarterPlan(draft: plan, rationale: .classesOnly(days: days),
+                                          labels: Array(repeating: nil, count: days)))
+        case .mixed:
+            // More gym days first (strength keeps muscle), then more classes.
+            var splits = [days - days / 2]
+            if days >= 3, days / 2 != days - days / 2 { splits.append(days / 2) }
+            for gymDays in splits where gymDays >= 1 && gymDays < days {
+                candidates.append(mixed(gymDays: gymDays, weekdays: weekdays, profile: profile, catalog: catalog))
+            }
+            if candidates.isEmpty {
+                candidates.append(build(labels: gymLabels(days), rationale: gymRationale(days), weekdays: weekdays,
+                                        profile: profile, catalog: catalog))
+            }
+        }
+        let limits = TrainingLimits(daysPerWeek: days, experience: profile.experience,
+                                    sessionMinutes: profile.sessionMinutes)
+        let first = candidates[0]
+        let alternatives = candidates.dropFirst().filter {
+            PlanValidator.validate($0.draft, limits: limits, catalog: catalog).isEmpty
+        }
+        return [first] + alternatives
+    }
+
+    /// Gym splits for a number of days, recommended first.
+    static func gymSplits(_ days: Int) -> [([PlanDayLabel], PlanRationale)] {
+        switch days {
+        case ...1: [([.fullBodyA], .fullBody(days: 1))]
+        case 2: [([.fullBodyA, .fullBodyB], .fullBody(days: 2)),
+                 ([.upperA, .lowerA], .upperLowerDays(2))]
+        case 3: [([.fullBodyA, .fullBodyB, .fullBodyC], .fullBody(days: 3)),
+                 ([.upperA, .lowerA, .fullBodyB], .upperLowerFull(days: 3)),
+                 ([.push, .pull, .legs], .pushPullLegs(days: 3))]
+        case 4: [([.upperA, .lowerA, .upperB, .lowerB], .upperLower),
+                 ([.push, .pull, .legs, .upperB], .pushPullLegs(days: 4))]
+        case 5: [([.push, .pull, .legs, .upperB, .lowerB], .pushPullLegs(days: 5)),
+                 ([.upperA, .lowerA, .upperB, .lowerB, .fullBodyB], .upperLowerFull(days: 5))]
+        case 6: [([.push, .pull, .legs, .push, .pull, .legs], .pushPullLegs(days: 6)),
+                 ([.upperA, .lowerA, .upperB, .lowerB, .upperA, .lowerA], .upperLowerDays(6))]
+        default: [(gymLabels(days), gymRationale(days))]
+        }
+    }
+
+    /// Home splits (dumbbells and bodyweight) for the chosen weekdays, recommended first.
+    static func homeSplits(_ weekdays: [Int]) -> [([PlanDayLabel], PlanRationale)] {
+        let days = weekdays.count
+        let full: [PlanDayLabel] = [.homeFullA, .homeFullB, .homeFullC]
+        let upperLower = alternating(weekdays, .homeUpper, .homeLower)
+        switch days {
+        case ...3:
+            let fullBody = ([PlanDayLabel](full.prefix(max(days, 1))), PlanRationale.homeFullBody(days: max(days, 1)))
+            return days >= 2 ? [fullBody, (upperLower, .homeUpperLower(days: days))] : [fullBody]
+        default:
+            return [(upperLower, .homeUpperLower(days: days))]
+        }
+    }
+
+    /// Alternates two labels over the weekdays, and also across the week's end: with an odd count,
+    /// Saturday would repeat Sunday's label, so it takes the other one when its own previous day is free.
+    static func alternating(_ weekdays: [Int], _ a: PlanDayLabel, _ b: PlanDayLabel) -> [PlanDayLabel] {
+        var labels = weekdays.indices.map { $0 % 2 == 0 ? a : b }
+        if let last = weekdays.last, let first = weekdays.first, labels.count > 2,
+           last == 7, first == 1, labels[labels.count - 1] == labels[0],
+           weekdays[weekdays.count - 2] != 6 {
+            labels[labels.count - 1] = labels[0] == a ? b : a
+        }
+        return labels
+    }
+
+    private static func build(labels: [PlanDayLabel], rationale: PlanRationale, weekdays: [Int], profile: Profile,
+                              catalog: TrainingCatalog) -> StarterPlan {
+        let planDays = zip(weekdays, labels).map { gymDay(weekday: $0, label: $1, profile: profile) }
+        var plan = PlanDraft(name: "", source: .template, days: planDays)
+        balanceVolume(&plan, experience: profile.experience, catalog: catalog)
+        fitSessions(&plan, minutes: profile.sessionMinutes)
+        return StarterPlan(draft: plan, rationale: rationale, labels: Array(labels.prefix(planDays.count)))
+    }
+
+    private static func mixed(gymDays: Int, weekdays: [Int], profile: Profile, catalog: TrainingCatalog) -> StarterPlan {
+        let days = weekdays.count
+        let classDays = days - gymDays
+        let labels = gymLabels(gymDays)
+        var planDays: [PlanDraft.Day] = []
+        var dayLabels: [PlanDayLabel?] = []
+        var gymIndex = 0, classIndex = 0
+        // Alternate gym and class days, starting with the gym, so gym days are rarely back to back.
+        for (index, weekday) in weekdays.enumerated() {
+            if (index % 2 == 0 && gymIndex < gymDays) || classIndex >= classDays {
+                planDays.append(gymDay(weekday: weekday, label: labels[gymIndex], profile: profile))
+                dayLabels.append(labels[gymIndex])
+                gymIndex += 1
+            } else {
+                planDays.append(.init(weekday: weekday, kind: .class))
+                dayLabels.append(nil)
+                classIndex += 1
+            }
         }
         var plan = PlanDraft(name: "", source: .template, days: planDays)
         balanceVolume(&plan, experience: profile.experience, catalog: catalog)
         fitSessions(&plan, minutes: profile.sessionMinutes)
-        pickClasses(&plan, rotation: profile.modality == .classes ? classRotation : mixedClassRotation,
-                    catalog: catalog)
-        return StarterPlan(draft: plan, rationale: rationale, labels: dayLabels)
+        pickClasses(&plan, rotation: mixedClassRotation, catalog: catalog)
+        return StarterPlan(draft: plan, rationale: .mixed(gymDays: gymDays, classDays: classDays), labels: dayLabels)
     }
 
     /// Fills class days from the rotation, skipping a class that would train a muscle hard right next to

@@ -159,6 +159,54 @@ struct TrainingPlanTests {
         }
     }
 
+    /// Every option for every days × place × experience: the first is the recommended plan, alternatives
+    /// pass the checker with no notes, home plans need only dumbbells and the floor.
+    @Test(arguments: [1, 2, 3, 4, 5, 6], [TrainingModality.gym, .home, .mixed, .classes])
+    func optionsSuitTheIntake(days: Int, modality: TrainingModality) {
+        for experience in TrainingExperience.allCases {
+            let profile = StarterPlans.Profile(daysPerWeek: days, modality: modality, experience: experience,
+                                               sessionMinutes: 90)
+            let options = StarterPlans.options(for: profile, catalog: catalog)
+            #expect(!options.isEmpty)
+            #expect(options[0] == StarterPlans.plan(for: profile, catalog: catalog))
+            #expect(Set(options.map(\.rationale.token)).count == options.count, "duplicate options")
+            for option in options {
+                #expect(Set(option.draft.trainingDays.map(\.weekday)).count == days)
+                #expect(option.labels.count == option.draft.days.count)
+                #expect(PlanRationale(token: option.rationale.token) == option.rationale)
+            }
+            for option in options.dropFirst() {
+                let issues = PlanValidator.validate(option.draft, limits: limits(days, experience), catalog: catalog)
+                #expect(issues.isEmpty, "\(days) \(modality) \(experience) \(option.rationale): \(issues)")
+            }
+            if modality == .home {
+                let ids = Set(options.flatMap { $0.draft.days.flatMap { $0.items.map(\.exerciseId) } })
+                #expect(ids.isSubset(of: StarterPlans.homeExerciseIds))
+                let structural = PlanValidator.validate(options[0].draft, limits: limits(days, experience),
+                                                        catalog: catalog).filter {
+                    if case .lowVolume = $0 { return false }
+                    return true
+                }
+                #expect(structural.isEmpty, "home \(days) \(experience): \(structural)")
+            }
+        }
+    }
+
+    @Test func threeGymDaysOfferThreeSplits() {
+        let options = StarterPlans.options(for: .init(daysPerWeek: 3, modality: .gym, experience: .some),
+                                           catalog: catalog)
+        #expect(options.map(\.rationale) == [.fullBody(days: 3), .upperLowerFull(days: 3), .pushPullLegs(days: 3)])
+    }
+
+    @Test func homeExercisesAreInTheLibraryAndNeedNoMachines() {
+        let library = try! ExerciseLibrary.loadBundled()
+        for id in StarterPlans.homeExerciseIds {
+            let exercise = library.exercises.first { $0.id == id }
+            #expect(exercise != nil, "\(id) missing")
+            #expect([Equipment.dumbbell, .bodyOnly, .kettlebells].contains(exercise?.equipment ?? .other), "\(id)")
+        }
+    }
+
     @Test func preferredWeekdaysAreUsedAndSpread() {
         #expect(StarterPlans.weekdays(for: .init(daysPerWeek: 3, preferredWeekdays: [1, 2, 3, 4, 5, 6, 7],
                                                  modality: .gym, experience: .new)) == [1, 4, 7])
@@ -182,7 +230,8 @@ struct TrainingPlanTests {
 @Suite("Plan names follow the language")
 struct PlanTokenTests {
     @Test(arguments: [PlanRationale.fullBody(days: 3), .upperLower, .pushPullLegs(days: 5), .classesOnly(days: 4),
-                      .mixed(gymDays: 2, classDays: 2)])
+                      .mixed(gymDays: 2, classDays: 2), .upperLowerDays(6), .upperLowerFull(days: 3),
+                      .homeFullBody(days: 2), .homeUpperLower(days: 4)])
     func rationaleTokensRoundTrip(rationale: PlanRationale) {
         #expect(PlanRationale(token: rationale.token) == rationale)
     }

@@ -40,7 +40,9 @@ struct CoachContextBuilder {
             },
             classes: library.classes.map { .init(id: $0.id, nameEn: $0.nameEn, intensity: $0.intensity.rawValue) },
             todayWeekday: calendar.component(.weekday, from: now),
-            languageCode: languageCode)
+            languageCode: languageCode,
+            intakeDone: tp.intakeDone,
+            trainingGoal: tp.goalRaw)
     }
 
     /// "weekday 1 gym Full body A: Barbell_Squat 3×8–12, …" — ids, so the model can edit the plan precisely.

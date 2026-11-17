@@ -1,8 +1,13 @@
 import Foundation
 
-/// Where the owner trains (SPEC §19.1).
+/// Where the owner trains (SPEC §19.1). `home` = dumbbells and bodyweight, no machines or bench.
 enum TrainingModality: String, Codable, Sendable, CaseIterable {
-    case gym, classes, mixed
+    case gym, home, classes, mixed
+}
+
+/// What the training is for (SPEC §19.1). Defaults to the nutrition goal.
+enum TrainingGoal: String, Codable, Sendable, CaseIterable {
+    case recomposition, fatLoss, muscleGain, fitness
 }
 
 enum TrainingExperience: String, Codable, Sendable, CaseIterable {

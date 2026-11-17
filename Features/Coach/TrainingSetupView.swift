@@ -1,28 +1,47 @@
 import SwiftUI
 
-/// Builds a plan offline from a few answers (SPEC §19.2 templates): days, weekdays, gym or classes,
-/// experience and session length. The coach chat (online) comes on top of this.
+/// The plan intake form (SPEC §19.1): goal, where, how many days and which, experience, session length and
+/// limits. Its answers go into the training profile; then the suitable plans for them are shown to pick from.
+/// The coach chat starts here too, so it never builds a plan on assumed values.
 struct TrainingSetupView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
 
+    @State private var goal: TrainingGoal = .recomposition
+    @State private var modality: TrainingModality = .gym
     @State private var days = 3
     @State private var weekdays: Set<Int> = []
-    @State private var modality: TrainingModality = .gym
     @State private var experience: TrainingExperience = .new
     @State private var minutes = 60
     @State private var limitations = ""
     @State private var loaded = false
+    @State private var showOptions = false
 
     var body: some View {
         NavigationStack {
             Form {
+                Section("Your goal") {
+                    Picker("Goal", selection: $goal) {
+                        ForEach(TrainingGoal.allCases, id: \.self) { Text($0.title).tag($0) }
+                    }
+                    .pickerStyle(.inline)
+                    .labelsHidden()
+                }
+
+                Section("Where do you train?") {
+                    Picker("Place", selection: $modality) {
+                        ForEach(TrainingModality.allCases, id: \.self) { Text($0.title).tag($0) }
+                    }
+                    .pickerStyle(.inline)
+                    .labelsHidden()
+                }
+
                 Section {
-                    Stepper(value: $days, in: 1...7) {
+                    Stepper(value: $days, in: 1...6) {
                         LabeledContent("Days a week", value: days.text)
                     }
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Preferred days (optional)").font(.subheadline)
+                        Text("Which days suit you?").font(.subheadline)
                         HStack(spacing: 4) {
                             ForEach(TrainingText.orderedWeekdays, id: \.self) { weekday in
                                 let on = weekdays.contains(weekday)
@@ -41,15 +60,13 @@ struct TrainingSetupView: View {
                                 .accessibilityAddTraits(on ? .isSelected : [])
                             }
                         }
+                        Text(weekdayHint).font(.caption).foregroundStyle(weekdays.count == days ? Theme.mint : .secondary)
                     }
                 } header: {
                     Text("When")
                 }
 
-                Section("How") {
-                    Picker("Training", selection: $modality) {
-                        ForEach(TrainingModality.allCases, id: \.self) { Text($0.title).tag($0) }
-                    }
+                Section("Level and time") {
                     Picker("Experience", selection: $experience) {
                         ForEach(TrainingExperience.allCases, id: \.self) { Text($0.title).tag($0) }
                     }
@@ -60,17 +77,23 @@ struct TrainingSetupView: View {
                 }
 
                 Section {
-                    NavigationLink {
-                        PlanPreviewView(starter: starter, onUse: use)
+                    Button {
+                        saveIntake()
+                        showOptions = true
                     } label: {
-                        Text("Show my plan").font(.headline)
+                        Text("Show suitable plans").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
                     }
+                    .buttonStyle(GradientButtonStyle())
+                    .listRowBackground(Color.clear)
                 } footer: {
-                    Text("The plan follows your goal: building muscle while losing fat. You can change any day later.")
+                    Text("Your answers are saved for the coach, so it never assumes them.")
                 }
             }
-            .navigationTitle(Text("Build my plan"))
+            .navigationTitle(Text("Plan form"))
             .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(isPresented: $showOptions) {
+                PlanOptionsView(options: options, onUse: use)
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
             }
@@ -78,17 +101,31 @@ struct TrainingSetupView: View {
         }
     }
 
-    private var starter: StarterPlan {
-        StarterPlans.plan(for: .init(daysPerWeek: days, preferredWeekdays: Array(weekdays), modality: modality,
-                                     experience: experience, sessionMinutes: minutes),
-                          catalog: model.exercises.catalog)
+    private var weekdayHint: String {
+        switch weekdays.count {
+        case 0: String(localized: "Optional: without a choice, the days are spread over the week.")
+        case days: String(localized: "Your days are set.")
+        case ..<days: String(localized: "Picked \(weekdays.count.text) of \(days.text): the rest are spread out.")
+        default: String(localized: "Picked \(weekdays.count.text) for \(days.text) days: the best spread among them is used.")
+        }
+    }
+
+    private var profile: StarterPlans.Profile {
+        .init(daysPerWeek: days, preferredWeekdays: Array(weekdays), modality: modality, experience: experience,
+              sessionMinutes: minutes, goal: goal)
+    }
+
+    private var options: [StarterPlan] {
+        StarterPlans.options(for: profile, catalog: model.exercises.catalog)
     }
 
     private func load() {
         guard !loaded else { return }
         loaded = true
         let p = model.training.profile()
-        days = p.daysPerWeek
+        goal = p.goal ?? TrainingGoal(model.profile.goal)
+        guard p.intakeDone else { return }  // defaults are not answers: start from the form's own defaults
+        days = min(p.daysPerWeek, 6)
         weekdays = Set(p.preferredWeekdays)
         modality = p.modality
         experience = p.experience
@@ -96,14 +133,14 @@ struct TrainingSetupView: View {
         limitations = p.limitations
     }
 
+    private func saveIntake() {
+        model.saveTrainingIntake(goal: goal, modality: modality, days: days, weekdays: Array(weekdays),
+                                 experience: experience, minutes: minutes,
+                                 limitations: limitations.trimmingCharacters(in: .whitespacesAndNewlines))
+    }
+
     private func use(_ starter: StarterPlan) {
-        let p = model.training.profile()
-        p.daysPerWeek = days
-        p.preferredWeekdays = Array(weekdays)
-        p.modality = modality
-        p.experience = experience
-        p.sessionMinutes = minutes
-        p.limitations = limitations
+        saveIntake()
         var draft = starter.draft
         // Keys, not text: the names follow the phone's language (TrainingText).
         draft.name = starter.rationale.token
@@ -112,6 +149,45 @@ struct TrainingSetupView: View {
         }
         model.usePlan(draft)
         dismiss()
+    }
+}
+
+/// The plans that suit the intake answers, recommended first; each opens its full preview.
+struct PlanOptionsView: View {
+    @Environment(AppModel.self) private var model
+    var options: [StarterPlan]
+    var onUse: (StarterPlan) -> Void
+
+    var body: some View {
+        let library = model.exercises
+        List {
+            Section {
+                ForEach(Array(options.enumerated()), id: \.offset) { index, option in
+                    NavigationLink {
+                        PlanPreviewView(starter: option, onUse: onUse)
+                    } label: {
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack {
+                                Text(option.rationale.name).font(.headline)
+                                if index == 0 {
+                                    Pill(text: String(localized: "Recommended"), symbol: "star.fill")
+                                }
+                            }
+                            Text(option.rationale.text).font(.callout).foregroundStyle(.secondary)
+                            ForEach(Array(option.draft.days.enumerated()), id: \.offset) { dayIndex, day in
+                                Text("\(TrainingText.weekdayName(day.weekday)) — \(option.labels[dayIndex]?.title ?? TrainingText.title(of: day, library: library))")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                        .padding(.vertical, 4)
+                    }
+                }
+            } footer: {
+                Text("Every plan is checked: enough weekly sets per muscle, no muscle trained hard two days in a row, sessions within your time. Any day can be changed later, or with the coach.")
+            }
+        }
+        .navigationTitle(Text("Suitable plans"))
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

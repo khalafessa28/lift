@@ -111,8 +111,30 @@ extension TrainingModality {
     var title: LocalizedStringResource {
         switch self {
         case .gym: "Gym (machines & weights)"
+        case .home: "Home (dumbbells & bodyweight)"
         case .classes: "Group classes"
-        case .mixed: "Both"
+        case .mixed: "Gym + classes"
+        }
+    }
+}
+
+extension TrainingGoal {
+    var title: LocalizedStringResource {
+        switch self {
+        case .recomposition: "Build muscle and lose fat"
+        case .fatLoss: "Lose fat"
+        case .muscleGain: "Build muscle"
+        case .fitness: "General fitness"
+        }
+    }
+
+    /// The training goal that matches the nutrition goal.
+    init(_ nutrition: NutritionGoal) {
+        switch nutrition {
+        case .fatLoss: self = .fatLoss
+        case .muscleGain: self = .muscleGain
+        case .maintain: self = .fitness
+        case .recomposition: self = .recomposition
         }
     }
 }
@@ -140,6 +162,11 @@ extension PlanDayLabel {
         case .push: String(localized: "Push: chest, shoulders, triceps")
         case .pull: String(localized: "Pull: back, biceps")
         case .legs: String(localized: "Legs & glutes")
+        case .homeFullA: String(localized: "Home full body A")
+        case .homeFullB: String(localized: "Home full body B")
+        case .homeFullC: String(localized: "Home full body C")
+        case .homeUpper: String(localized: "Home upper body")
+        case .homeLower: String(localized: "Home lower body")
         }
     }
 }
@@ -150,6 +177,10 @@ extension PlanRationale {
         switch self {
         case .fullBody(let days): "template:fullBody:\(days)"
         case .upperLower: "template:upperLower"
+        case .upperLowerDays(let days): "template:upperLowerDays:\(days)"
+        case .upperLowerFull(let days): "template:upperLowerFull:\(days)"
+        case .homeFullBody(let days): "template:homeFullBody:\(days)"
+        case .homeUpperLower(let days): "template:homeUpperLower:\(days)"
         case .pushPullLegs(let days): "template:pushPullLegs:\(days)"
         case .classesOnly(let days): "template:classes:\(days)"
         case .mixed(let gym, let classes): "template:mixed:\(gym):\(classes)"
@@ -163,6 +194,10 @@ extension PlanRationale {
         switch (parts[1], numbers.count) {
         case ("fullBody", 1): self = .fullBody(days: numbers[0])
         case ("upperLower", 0): self = .upperLower
+        case ("upperLowerDays", 1): self = .upperLowerDays(numbers[0])
+        case ("upperLowerFull", 1): self = .upperLowerFull(days: numbers[0])
+        case ("homeFullBody", 1): self = .homeFullBody(days: numbers[0])
+        case ("homeUpperLower", 1): self = .homeUpperLower(days: numbers[0])
         case ("pushPullLegs", 1): self = .pushPullLegs(days: numbers[0])
         case ("classes", 1): self = .classesOnly(days: numbers[0])
         case ("mixed", 2): self = .mixed(gymDays: numbers[0], classDays: numbers[1])
@@ -174,6 +209,10 @@ extension PlanRationale {
         switch self {
         case .fullBody(let days): String(localized: "Full body, \(days.text) days")
         case .upperLower: String(localized: "Upper / lower")
+        case .upperLowerDays(let days): String(localized: "Upper / lower, \(days.text) days")
+        case .upperLowerFull(let days): String(localized: "Upper / lower + full body, \(days.text) days")
+        case .homeFullBody(let days): String(localized: "Home full body, \(days.text) days")
+        case .homeUpperLower(let days): String(localized: "Home upper / lower, \(days.text) days")
         case .pushPullLegs(let days): String(localized: "Push / pull / legs, \(days.text) days")
         case .classesOnly: String(localized: "Group classes")
         case .mixed: String(localized: "Gym + classes")
@@ -186,6 +225,14 @@ extension PlanRationale {
             String(localized: "With few days, training the whole body each session works every muscle often enough to grow while fat comes down.")
         case .upperLower:
             String(localized: "Four days split into upper and lower body: each muscle is trained twice a week with a rest day in between.")
+        case .upperLowerDays:
+            String(localized: "Upper and lower body on alternating days: each session is shorter and focused, and the muscles of one half rest while the other trains.")
+        case .upperLowerFull:
+            String(localized: "An upper day, a lower day and a full-body day: a middle ground between full body and a split, with every muscle trained at least twice.")
+        case .homeFullBody:
+            String(localized: "For home with a pair of dumbbells: every session trains the whole body, so each muscle is worked often enough without machines.")
+        case .homeUpperLower:
+            String(localized: "For home with a pair of dumbbells: upper and lower body alternate, so you can train on more days in a row.")
         case .pushPullLegs:
             String(localized: "Pushing, pulling and legs on separate days, so each session goes deeper while the other muscles recover.")
         case .classesOnly:

@@ -14,6 +14,11 @@ final class TrainingProfile {
     var limitations: String = ""
     /// The coach may send the training summary to the AI (SPEC §19.3).
     var coachAIEnabled: Bool = false
+    /// `TrainingGoal` raw value; empty until the intake form is filled.
+    var goalRaw: String = ""
+    /// When the owner filled the intake form. Until then the values above are defaults, not answers,
+    /// and the coach must ask before proposing a plan.
+    var intakeAt: Date?
     var createdAt: Date = Date.now
 
     init() {}
@@ -32,6 +37,13 @@ final class TrainingProfile {
         get { TrainingExperience(rawValue: experienceRaw) ?? .new }
         set { experienceRaw = newValue.rawValue }
     }
+
+    var goal: TrainingGoal? {
+        get { TrainingGoal(rawValue: goalRaw) }
+        set { goalRaw = newValue?.rawValue ?? "" }
+    }
+
+    var intakeDone: Bool { intakeAt != nil }
 }
 
 /// A weekly training plan (SPEC §19.2). One is active at a time.

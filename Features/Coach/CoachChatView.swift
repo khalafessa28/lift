@@ -12,7 +12,6 @@ struct CoachChatView: View {
     @State private var showSettings = false
 
     private let examples: [LocalizedStringResource] = [
-        "Build me a training plan",
         "What does the Romanian deadlift work?",
         "How should I recover after leg day?",
     ]
@@ -64,6 +63,11 @@ struct CoachChatView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } }
                 ToolbarItem(placement: .primaryAction) {
+                    Button { showSetup = true } label: {
+                        Label("Plan form", systemImage: "list.bullet.clipboard")
+                    }
+                }
+                ToolbarItem(placement: .primaryAction) {
                     Button { withAnimation(.smooth) { chat.clear() } } label: {
                         Label("Clear the chat", systemImage: "trash")
                     }
@@ -100,6 +104,13 @@ struct CoachChatView: View {
             Text("Your training coach").font(.headline)
             Text("Ask for a plan, about an exercise, or about recovery.")
                 .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            Button { showSetup = true } label: {
+                Label("Build me a training plan", systemImage: "list.bullet.clipboard")
+                    .font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity).padding(.vertical, 4)
+            }
+            .buttonStyle(GradientButtonStyle())
+            Text("A short form first: goal, place, days and level. Then the suitable plans to choose from.")
+                .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
             ForEach(examples.indices, id: \.self) { i in
                 Button { send(String(localized: examples[i])) } label: {
                     Text(examples[i]).font(.subheadline)

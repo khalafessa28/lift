@@ -70,6 +70,22 @@ final class AppModel {
     /// Some provider has a key, so the coach could be turned on.
     var coachAIPossible: Bool { hasAIKey(profile.aiProvider) }
 
+    /// Saves the plan intake form's answers (SPEC §19.1); from now on the coach treats them as known.
+    func saveTrainingIntake(goal: TrainingGoal, modality: TrainingModality, days: Int, weekdays: [Int],
+                            experience: TrainingExperience, minutes: Int, limitations: String) {
+        let p = training.profile()
+        p.goal = goal
+        p.modality = modality
+        p.daysPerWeek = days
+        p.preferredWeekdays = weekdays
+        p.experience = experience
+        p.sessionMinutes = minutes
+        p.limitations = limitations
+        p.intakeAt = .now
+        save()
+        revision += 1
+    }
+
     func setCoachAI(_ on: Bool) {
         training.profile().coachAIEnabled = on
         aiKeyRevision += 1

@@ -47,6 +47,11 @@ struct CoachContext: Sendable, Equatable {
     /// `Calendar` weekday of today (1 = Sunday).
     var todayWeekday: Int
     var languageCode: String
+    /// The owner filled the intake form (or answered it in the chat). Until then the training profile
+    /// holds defaults, not answers, and is not sent.
+    var intakeDone: Bool = true
+    /// `TrainingGoal` raw value from the intake; empty when unknown.
+    var trainingGoal: String = ""
 }
 
 /// One message of the conversation as the provider saw it. `raw` is Claude's exact content (sent or
@@ -110,9 +115,10 @@ struct AITrainingProfile: Decodable, Sendable, Equatable {
     var experience: String
     var sessionMinutes: Int
     var limitations: String
+    var goal: String?
 
     enum CodingKeys: String, CodingKey {
-        case modality, experience, limitations, daysPerWeek = "days_per_week",
+        case modality, experience, limitations, goal, daysPerWeek = "days_per_week",
              preferredWeekdays = "preferred_weekdays", sessionMinutes = "session_minutes"
     }
 }
@@ -157,10 +163,14 @@ enum CoachPrompt {
     recovery, briefly and practically.
     - Explain how an exercise works the muscles and how that serves the goal.
 
-    Interview: when there is no plan yet, or the person asks for a new one, ask what you still need, ONE short \
-    question per message, in this order, skipping what you already know: days a week (and preferred days), gym / \
-    classes / both, experience, session length, injuries or limits. Once you know enough, propose the plan. Fill \
-    `profile` with what you learned whenever you propose a plan, otherwise null.
+    Interview: never propose a plan before you know, from the person (the intake form or this conversation): \
+    days a week, which weekdays suit them, the goal, where they train (gym with machines and weights; home with \
+    dumbbells and bodyweight; group classes; or gym + classes), experience, session length and injuries or limits. \
+    "About the person" says whether the intake form was filled. If it was not, and they ask for a plan, first \
+    suggest the short plan form (the app shows a "Plan form" button), or ask the missing items yourself, ONE short \
+    question per message, in the order above. Never assume a value they did not give. Once everything is known, \
+    propose the plan, and fill `profile` with what you learned whenever you propose one, otherwise null.
+    Home plans may use only exercises whose equipment is dumbbell, kettlebells or body only.
 
     Plans (the `plan` field; null unless you are proposing one now):
     - Use only exercise ids and class ids from the catalogue. List training days only; other days are rest days.
@@ -204,9 +214,13 @@ enum CoachPrompt {
         var lines = ["About the person (for this message):"]
         let weight = context.weightKg.map { ", about \($0) kg" } ?? ""
         lines.append("- \(context.sex), \(context.age) years\(weight); goal: \(context.goal).")
-        if context.hasPlan || context.daysPerWeek > 0 {
+        if !context.intakeDone {
+            lines.append("- Intake form: NOT filled yet. Days, weekdays, goal, place, experience, session length and "
+                         + "limits are unknown; ask before proposing a plan.")
+        } else {
             let days = context.preferredWeekdays.map(String.init).joined(separator: ",")
-            lines.append("- Training profile: \(context.daysPerWeek) days a week"
+            if !context.trainingGoal.isEmpty { lines.append("- Training goal: \(context.trainingGoal).") }
+            lines.append("- Training profile (from the intake form): \(context.daysPerWeek) days a week"
                          + (days.isEmpty ? "" : " (preferred weekdays \(days))")
                          + ", \(context.modality), experience \(context.experience), sessions \(context.sessionMinutes) min"
                          + (context.limitations.isEmpty ? "." : ", limitations: \(context.limitations)."))
@@ -295,14 +309,15 @@ enum CoachPrompt {
                 "type": "object",
                 "additionalProperties": false,
                 "required": ["days_per_week", "preferred_weekdays", "modality", "experience", "session_minutes",
-                             "limitations"],
+                             "limitations", "goal"],
                 "properties": [
                     "days_per_week": ["type": "integer"],
                     "preferred_weekdays": ["type": "array", "items": ["type": "integer"]],
-                    "modality": ["type": "string", "enum": ["gym", "classes", "mixed"]],
+                    "modality": ["type": "string", "enum": ["gym", "home", "classes", "mixed"]],
                     "experience": ["type": "string", "enum": ["new", "some", "experienced"]],
                     "session_minutes": ["type": "integer"],
                     "limitations": ["type": "string"],
+                    "goal": ["type": "string", "enum": ["recomposition", "fatLoss", "muscleGain", "fitness"]],
                 ],
             ]),
         ],

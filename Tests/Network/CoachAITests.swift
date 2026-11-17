@@ -104,6 +104,23 @@ struct CoachAITests {
         #expect(state.contains("weekday 1 gym fullBodyA"))
         #expect(state.contains("2 days ago: Full body A, done, effort 7/10, soreness 1/3"))
     }
+
+    /// Before the intake form, the defaults are not sent as answers and the coach is told to ask.
+    @Test func intakeNotFilledHidesDefaultsAndAsks() {
+        var context = Self.context
+        context.intakeDone = false
+        let state = CoachPrompt.state(context)
+        #expect(state.contains("Intake form: NOT filled yet"))
+        #expect(!state.contains("days a week (preferred"))
+        #expect(!state.contains("Training profile"))
+        #expect(CoachPrompt.instructions.contains("never propose a plan before you know"))
+
+        context.intakeDone = true
+        context.trainingGoal = "fatLoss"
+        let filled = CoachPrompt.state(context)
+        #expect(filled.contains("Training profile (from the intake form)"))
+        #expect(filled.contains("Training goal: fatLoss."))
+    }
 }
 
 /// What the app sends: never the diary, Health data or the owner's name (SPEC §19.3).
