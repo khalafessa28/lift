@@ -18,7 +18,8 @@ When a rule changes in code, update its row here in the same commit.
 | Rule in the app | Code | Status | Source |
 |---|---|---|---|
 | BMR = 10·kg + 6.25·cm − 5·age + 5 (men) / − 161 (women) | `EnergyEngine.bmr` | **Sourced** | Mifflin MD, St Jeor ST et al. *A new predictive equation for resting energy expenditure in healthy individuals.* Am J Clin Nutr 1990;51(2):241–247. doi:10.1093/ajcn/51.2.241 — [PubMed 2305711](https://pubmed.ncbi.nlm.nih.gov/2305711/) |
-| Activity multipliers 1.2 / 1.375 / 1.55 / 1.725 / 1.9 | `ActivityLevel.factor` | **Unverified** | A widespread convention; no primary source found. Physical-activity-level ranges from doubly-labelled-water studies (FAO/WHO/UNU) are similar (1.2 bed-bound to ~1.9–2.0 very active). Calibration (§15.3) corrects for the error. |
+| BMR = 370 + 21.6 × lean kg (when body-fat % is known) | `EnergyEngine.bmr` | **Unverified (textbook)** | Katch-McArdle, as given in McArdle WD, Katch FI, Katch VL, *Exercise Physiology* (textbook; primary derivation not checked). The closely related Cunningham equation, 500 + 22 × fat-free mass: Cunningham JJ, Am J Clin Nutr 1980;33(11):2372–2374 ([PubMed 7435418](https://pubmed.ncbi.nlm.nih.gov/7435418/)), gives values about 10 % higher (≈1,710 vs 1,558 kcal for 55 kg lean). |
+| Activity multipliers 1.2 / 1.375 / 1.55 / 1.725 / 1.9 | `ActivityLevel.factor` | **Unverified** | A widespread convention; no primary source found. Physical-activity-level ranges from doubly-labelled-water studies (FAO/WHO/UNU) are similar (1.2 bed-bound to ~1.9–2.0 very active). Used only as a fallback: once ≥ 7 of the last 14 days have Health data, TDEE is the measured burn (§10.1). |
 | Burn with Apple Watch: BMR × 1.1 + active energy | `EnergyBalance.burn` | **Design choice** | 1.1 ≈ the thermic effect of food (~10 %) plus light movement, with no single source for this exact form. |
 | Burn from steps: BMR × 1.2 + steps × 0.0004 kcal/kg | `kcalPerStepPerKg` | **Design choice** | Derived: ~0.5 kcal/kg/km walking ÷ ~1,300 steps/km. Not from one paper. |
 | Calories from macros 4 / 4 / 9 kcal per g | `Macros.kcalFromMacros` | **Sourced** | Atwater general factors — FAO Food and Nutrition Paper 77, *Food energy: methods of analysis and conversion factors* (2003). [fao.org/3/Y5022E](https://www.fao.org/3/Y5022E/y5022e04.htm) |
@@ -49,7 +50,7 @@ When a rule changes in code, update its row here in the same commit.
 | Rule | Code | Status | Source |
 |---|---|---|---|
 | 7-day average weight; 28-day least-squares slope; ≥ 4 weigh-ins over ≥ 14 days | `WeightTrend` | **Design choice** | Standard smoothing; thresholds are ours. |
-| Adaptive TDEE = intake − slope × 7,700 / 7; factor clamped 0.6–1.25; ≥ 10 complete days | `Calibration` | **Design choice** | Energy-balance arithmetic (inherits the 7,700 error above). Clamp and thresholds are ours. |
+| Adaptive TDEE = intake − slope × 7,700 / 7; factor clamped 0.6–1.25; ≥ 10 complete days | `Calibration` | **Design choice** | Energy-balance arithmetic (inherits the 7,700 error above). Clamp and thresholds are ours. Since 2026-11-17 the factor only flags under/over-logging (outside 0.9–1.1); it never scales targets. |
 | Week judged on ≥ 3 logged days, month on ≥ 10; maintenance tolerance ±150 kcal | `Adherence` | **Design choice** | |
 
 ## 5. Compensation (cardio and steps)

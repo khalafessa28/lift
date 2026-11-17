@@ -7,7 +7,8 @@ update its row whenever such a rule changes.
 
 ## Hard rules
 - **Clean-room**: never open, fetch or copy code from the openGym project (AGPL). Build from `SPEC.md` only.
-- **Apple frameworks only.** No Swift packages, no SDKs, no analytics. Ask before adding any dependency.
+- **Apple frameworks first.** Third-party SDKs/packages are allowed when they clearly improve the app
+  (owner's decision, 2026-11-17), but ask before adding each one and say what it sends off-device. No analytics.
 - **Network only in `Network/`** (owner's decision, 2026-11-09; Gemini added 2026-11-10): the AI meal assistant
   (Anthropic Messages API or Google Gemini Interactions API, raw `URLSession`, one key per provider in the
   Keychain) and nutrition lookups (Open Food Facts). Nothing else goes online:

@@ -144,6 +144,26 @@ struct RepositoryAndCoachTests {
         #expect(s.expectedWeeklyChangeKg != nil)
     }
 
+    /// SPEC §10.1: ≥ 7 of the last 14 days with steps → the target uses the measured burn, and body fat → lean-mass BMR.
+    @Test func targetsUseMeasuredBurnAndLeanMass() throws {
+        setUpOwner()
+        let p = repo.profile()
+        p.bodyFatPercent = 20
+        // Nov 1–7 (yesterday back), 10,000 steps a day; today's partial steps never count.
+        var steps: [Date: Int] = [:]
+        for d in 1...7 { steps[calendar.startOfDay(for: at(day: d, hour: 12))] = 10_000 }
+        steps[calendar.startOfDay(for: at(day: 8, hour: 12))] = 500
+        let coach = DailyCoach(repository: repo, library: library, dailySteps: steps)
+        let t = try #require(coach.targets(asOf: at(day: 8, hour: 12))?.0)
+        let bmr = 370 + 21.6 * 68.0                                // 85 kg × 0.8 lean
+        #expect(abs(t.bmr - bmr) < 0.001)
+        #expect(abs(t.tdee - (bmr * 1.2 + 10_000 * 0.0004 * 85)) < 1)
+        #expect(t.kcalReasons.contains { if case .measuredTDEE(_, 7) = $0 { true } else { false } })
+        // Without Health data the activity factor is the fallback.
+        let plain = try #require(DailyCoach(repository: repo, library: library).targets(asOf: at(day: 8, hour: 12))?.0)
+        #expect(plain.tdee == bmr * 1.55)
+    }
+
     @Test func weekBalanceCountsOnlyCompleteDays() {
         setUpOwner()
         let p = repo.profile()

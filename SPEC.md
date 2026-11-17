@@ -316,9 +316,12 @@ if the exact target isn't possible. Show as a simple visual bar.
 ## 10. Daily targets
 
 ### 10.1 Energy & macros
-- **BMR** — Mifflin-St Jeor: `10·kg + 6.25·cm − 5·age + 5` (male) / `− 161` (female).
-- **TDEE** = BMR × activity factor: sedentary 1.2, light 1.375, moderate 1.55, active 1.725,
-  very active 1.9.
+- **BMR** — Katch-McArdle `370 + 21.6 × lean kg` when a body-fat % is entered (lean kg = kg × (1 − bf%));
+  otherwise Mifflin-St Jeor: `10·kg + 6.25·cm − 5·age + 5` (male) / `− 161` (female).
+- **TDEE, measured first** (owner's decision, 2026-11-17): the average daily burn of §15.2 over the last 14 days,
+  counting only days with Health data (active energy or steps), once there are ≥ 7 such days. Otherwise
+  TDEE = BMR × activity factor: sedentary 1.2, light 1.375, moderate 1.55, active 1.725, very active 1.9.
+  The same TDEE drives the target and the planned deficit, so the two never disagree.
 - **Calories** by goal — see §15 (pace-based loss/gain, maintenance = TDEE,
   recomposition = TDEE × 0.90). Never below BMR (if it would be, use BMR and say so).
 - **Protein** = proteinPerKg × weight (default 2.0, allowed 1.6–2.2).
@@ -340,6 +343,17 @@ if the exact target isn't possible. Show as a simple visual bar.
   from `Scripts/foods/foods.csv`.
 - Search by Arabic or English name; Arabic search ignores diacritics and treats
   أ/إ/آ = ا, ة = ه, ى = ي.
+- **Rebuild (owner's decision, 2026-11-17; plan in `docs/reports/rebuild-plan.md`)** — the library is the only
+  source of numbers for foods it has:
+  - Grows to ~800–1,500 foods: everyday drinks as separate foods (plain tea, tea with sugar, tea with milk, karak,
+    Arabic coffee…), Gulf breakfast, common Saudi packaged products (label or Open Food Facts, with barcode) and
+    USDA generics. Every non-approximate row keeps its FoodData Central id.
+  - **Recipes**: Gulf dishes are stored as ingredient lists (grams per portion of verified foods) instead of one
+    approximate number; the draft shows the components and each can be changed.
+  - **Portion table**: each food lists its household servings (cup, spoon, piece, slice, can, small / medium /
+    large plate) with the gram weight and its source in `SOURCES.md`.
+- **Accuracy test**: a golden set of the owner's real phrases with reference values (food, grams, kcal) runs as a
+  test. Target: the right food in ≥ 95 % of phrases and kcal within ±10 % for foods the library has.
 
 ## 11. Gaps, suggestions & compensation
 
@@ -433,7 +447,7 @@ meals, and it never goes below BMR.
 ### 15.1 Goal and pace (asked during onboarding, editable in Settings)
 | Goal | Daily calories |
 |---|---|
-| Lose weight | TDEE − pace × 7,700 / 7 (pace 0.25 / 0.5 / 0.75 / 1 kg a week) |
+| Lose weight | TDEE − pace × 7,700 / 7 (pace 0.25 / 0.4 / 0.5 / 0.75 / 1 kg a week) |
 | Maintain | TDEE |
 | Gain (muscle) | TDEE + pace × 7,700 / 7 (pace 0.25 / 0.5 kg a week) |
 | Recomposition | TDEE × 0.90 |
@@ -448,12 +462,11 @@ never below BMR. Each cap adds a "why this number?" reason. Optional target weig
   also mark a day incomplete. From 21:00 an incomplete day with something logged triggers
   "Is today's log complete?".
 - Burn per day, best source first: active energy from Health, BMR × 1.1 + active; steps,
-  BMR × 1.2 + steps × 0.0004 × kg; otherwise TDEE. Scaled by the calibration factor so it is in
-  the units the owner logs in.
-- **Week** (calendar week, locale's first weekday): planned = (TDEE × factor − target) × 7;
+  BMR × 1.2 + steps × 0.0004 × kg; otherwise TDEE. Always in real kcal (never scaled by calibration).
+- **Week** (calendar week, locale's first weekday): planned = (TDEE − target) × 7;
   actual = Σ(burn − intake) over complete days; remaining days = days not yet counted (today
   included until complete); "about N kcal a day keeps you on plan" = (planned − actual) ÷ remaining.
-- **Cumulative** since the goal start: Σ(burn − intake); expected kg = −Σ ÷ (7,700 × factor).
+- **Cumulative** since the goal start: Σ(burn − intake); expected kg = −Σ ÷ 7,700.
 - **Commitment** (progress screen): the last four calendar weeks and the last 30 days, each judged on
   the average daily (burn − intake) over its complete days ÷ the planned daily deficit:
   ≥ 150% beyond plan, ≥ 80% on plan, ≥ 50% close, below that off plan. A week needs 3 complete
@@ -464,9 +477,12 @@ never below BMR. Each cap adds a "why this number?" reason. Optional target weig
 Portions are estimated, so logged calories are systematically off. Over the last 28 days, with
 ≥ 10 complete days and ≥ 4 weigh-ins spanning ≥ 14 days:
 adaptive TDEE = average logged intake − weekly weight change × 7,700 / 7;
-factor = adaptive ÷ formula TDEE, clamped to 0.6–1.25. When calibration is on, the calorie target,
-BMR floor and burn are multiplied by the factor (protein and fat stay in grams; carbs absorb the
-change). The UI shows the factor ("logs ≈ 82 % of the formula") or what data is still needed.
+factor = adaptive ÷ TDEE, clamped to 0.6–1.25.
+**The factor never changes a target or the burn** (owner's decision, 2026-11-17): scaling the calorie target
+while protein and fat stayed in grams pushed the target below BMR and carbs toward zero (≈ 1,150 kcal and
+22 g carbs for the owner). It is a check on the logging instead: below 0.9 the UI says the logs come to about
+N % of what the weight trend implies, so portions are probably logged smaller than they are; above 1.1, larger;
+in between, that the logs match the weight trend. Otherwise it shows what data is still needed.
 
 ## 16. Faster logging, preferences & Health sources (step 1, phase 1)
 
@@ -578,6 +594,11 @@ lookup or the AI, in that order of trust.
 - Units: g, kg, ml, cup, spoon, piece, slice, plate, bowl, can, loaf, sandwich; sizes small / medium / large.
 - Matching uses the §10.2 normalization over the library and my foods; the portion is the matching
   serving × the amount, or grams when given.
+- **Honest matching (rebuild, 2026-11-17)**: each match carries a confidence. A weak match, or two close
+  candidates, is never picked silently: the draft shows the choices ("plain tea? with sugar? karak?"). Known traps
+  are explicit rules (tea is not karak; "a slice of cheese" is sliced cheese).
+- **Learned portions**: when the owner changes the serving of a food, that serving becomes the default for that
+  food next time. Frequent combinations can be saved as a meal and logged again with one tap.
 
 ### 18.3 AI service
 - Two providers, so the owner can compare them (owner's decision, 2026-11-10); each has its own key and
@@ -605,6 +626,11 @@ lookup or the AI, in that order of trust.
   nothing is logged from there.
 - Photos are downscaled to at most 1280 px and re-encoded as JPEG (metadata dropped) before sending.
 - Offline, a wrong key or a quota error never blocks logging: the local draft and manual entry work.
+- **The AI reads, the library counts (rebuild, 2026-11-17)**: the catalogue sent to the model holds ids and names
+  only, no values. The model splits a plate into its components (a known dish maps to its recipe) and picks a
+  library or my-food id for each; the app takes the values from the library. Only a food with no fitting id gets
+  the model's estimate, shown with an "estimate" badge, and it is saved to my foods only after the owner confirms
+  it. With web search off, Claude is forced to call `record_meal`.
 
 ### 18.4 Camera
 - **Barcode** (VisionKit) → Open Food Facts (no key) → per-100 g values → the owner gives the amount;

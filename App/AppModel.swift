@@ -37,7 +37,9 @@ final class AppModel {
 
     var context: ModelContext { container.mainContext }
     var repository: NutritionRepository { NutritionRepository(context: context, calendar: calendar) }
-    var coach: DailyCoach { DailyCoach(repository: repository, library: library) }
+    var coach: DailyCoach {
+        DailyCoach(repository: repository, library: library, dailySteps: dailySteps, dailyActive: activeEnergyByDay)
+    }
     var profile: UserProfile { repository.profile() }
     var training: TrainingRepository { TrainingRepository(context: context, calendar: calendar) }
 
@@ -250,7 +252,7 @@ final class AppModel {
     }
 
     func recompute(now: Date = .now) {
-        snapshot = coach.snapshot(now: now, stepsToday: stepsToday, dailySteps: dailySteps, dailyActive: activeEnergyByDay)
+        snapshot = coach.snapshot(now: now, stepsToday: stepsToday)
         revision += 1
     }
 

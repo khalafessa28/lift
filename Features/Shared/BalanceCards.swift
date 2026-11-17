@@ -71,7 +71,7 @@ struct WeekBudgetCard: View {
     }
 }
 
-/// "Calibrated from your weigh-ins…" or what is still needed.
+/// Whether the logs match the weight trend (SPEC §15.3), or what data is still needed.
 struct CalibrationLine: View {
     var status: CalibrationStatus?
 
@@ -79,9 +79,16 @@ struct CalibrationLine: View {
         switch status {
         case .calibrated(let r):
             Label {
-                Text("Calibrated from your weigh-ins: logs ≈ \(Int((r.factor * 100).rounded()).text)% of the formula")
+                switch r.loggingCheck {
+                case .under(let percent):
+                    Text("Your logs come to about \(percent.text)% of what your weight trend implies — portions are probably logged smaller than they are")
+                case .over(let percent):
+                    Text("Your logs come to about \(percent.text)% of what your weight trend implies — portions are probably logged larger than they are")
+                case .matches:
+                    Text("Your logs match your weight trend")
+                }
             } icon: {
-                Image(systemName: "scope")
+                Image(systemName: r.loggingCheck == .matches ? "checkmark.seal" : "exclamationmark.triangle")
             }
             .font(.caption).foregroundStyle(.secondary)
         case .needsData(let weighIns, let days):

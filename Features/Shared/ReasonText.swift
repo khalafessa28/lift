@@ -142,6 +142,10 @@ enum ReasonText {
         switch reason {
         case .bmr(let kcal):
             String(localized: "Resting burn (BMR): \(kcal.whole) kcal")
+        case .bmrLeanMass(let kcal, let lean):
+            String(localized: "Resting burn from \(lean.whole) kg lean mass: \(kcal.whole) kcal")
+        case .measuredTDEE(let kcal, let days):
+            String(localized: "Measured burn, average of \(days.text) days from Health: \(kcal.whole) kcal")
         case .tdee(let kcal, let activity):
             String(localized: "With your activity (\(String(localized: activity.title))): \(kcal.whole) kcal")
         case .goalAdjustment(let goal, let p):
@@ -156,8 +160,6 @@ enum ReasonText {
             String(localized: "Pace limited to \(kg.decimals(2)) kg a week for safety")
         case .deficitCapped(let p):
             String(localized: "Deficit limited to \(p.text)% of your daily burn")
-        case .calibrated(let p):
-            String(localized: "Calibrated from your weigh-ins: your logs come to about \(p.text)% of the formula")
         case .bmrFloor(let kcal):
             String(localized: "Raised to your resting burn (\(kcal.whole) kcal) — never lower")
         case .proteinPerKg(let g), .fatPerKg(let g):
