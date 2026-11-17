@@ -930,6 +930,45 @@
    "aliases": null
   },
   {
+   "id": "cheese-slices",
+   "category": "dairy",
+   "nameEn": "Processed cheese slices",
+   "nameAr": "جبنة شرائح",
+   "per100g": {
+    "kcal": 366.0,
+    "protein": 18.1,
+    "carbs": 4.8,
+    "fat": 30.7
+   },
+   "servings": [
+    {
+     "nameEn": "1 slice",
+     "nameAr": "شريحة",
+     "grams": 21.0
+    },
+    {
+     "nameEn": "2 slices",
+     "nameAr": "شريحتان",
+     "grams": 42.0
+    }
+   ],
+   "slots": [
+    "breakfast"
+   ],
+   "suggest": false,
+   "allergens": [
+    "milk"
+   ],
+   "approximate": false,
+   "source": "USDA FoodData Central #170853",
+   "aliases": [
+    "جبن شرائح",
+    "جبنة توست",
+    "جبنة سلايس",
+    "cheese slice"
+   ]
+  },
+  {
    "id": "cheese-triangle",
    "category": "dairy",
    "nameEn": "Spreadable cheese triangle",
@@ -957,7 +996,13 @@
    ],
    "approximate": true,
    "source": "Estimate from ingredients",
-   "aliases": null
+   "aliases": [
+    "كيري",
+    "kiri",
+    "جبنة كيري",
+    "جبن مثلثات",
+    "جبنة مثلثات"
+   ]
   },
   {
    "id": "whey-protein",
@@ -1426,6 +1471,86 @@
    "approximate": false,
    "source": "USDA FoodData Central #174916",
    "aliases": null
+  },
+  {
+   "id": "samoli",
+   "category": "bread",
+   "nameEn": "Samoli (white bread roll)",
+   "nameAr": "خبز صامولي",
+   "per100g": {
+    "kcal": 279.0,
+    "protein": 9.8,
+    "carbs": 50.1,
+    "fat": 3.9
+   },
+   "servings": [
+    {
+     "nameEn": "1 roll",
+     "nameAr": "حبة",
+     "grams": 60.0
+    }
+   ],
+   "slots": [
+    "breakfast",
+    "dinner"
+   ],
+   "suggest": false,
+   "allergens": [
+    "gluten"
+   ],
+   "approximate": false,
+   "source": "USDA FoodData Central #172796",
+   "aliases": [
+    "صامولي",
+    "صامولية",
+    "samoli",
+    "bun"
+   ]
+  },
+  {
+   "id": "tamees",
+   "category": "bread",
+   "nameEn": "Tamees (Afghan flatbread)",
+   "nameAr": "خبز تميس",
+   "per100g": {
+    "kcal": 280.0,
+    "protein": 8.5,
+    "carbs": 52.0,
+    "fat": 4.0
+   },
+   "servings": [
+    {
+     "nameEn": "1 loaf",
+     "nameAr": "حبة",
+     "grams": 250.0
+    },
+    {
+     "nameEn": "half loaf",
+     "nameAr": "نصف حبة",
+     "grams": 125.0
+    },
+    {
+     "nameEn": "quarter loaf",
+     "nameAr": "ربع حبة",
+     "grams": 62.5
+    }
+   ],
+   "slots": [
+    "breakfast",
+    "dinner"
+   ],
+   "suggest": false,
+   "allergens": [
+    "gluten",
+    "sesame"
+   ],
+   "approximate": true,
+   "source": "Estimate from ingredients",
+   "aliases": [
+    "تميس",
+    "تميز",
+    "tamees"
+   ]
   },
   {
    "id": "white-toast",
@@ -3711,6 +3836,78 @@
    "aliases": null
   },
   {
+   "id": "tea-black",
+   "category": "beverages",
+   "nameEn": "Tea, black, plain",
+   "nameAr": "شاي أحمر سادة",
+   "per100g": {
+    "kcal": 1.0,
+    "protein": 0.0,
+    "carbs": 0.3,
+    "fat": 0.0
+   },
+   "servings": [
+    {
+     "nameEn": "1 cup",
+     "nameAr": "كوب",
+     "grams": 240.0
+    },
+    {
+     "nameEn": "1 small glass (istikana)",
+     "nameAr": "استكانة",
+     "grams": 100.0
+    }
+   ],
+   "slots": null,
+   "suggest": false,
+   "allergens": [],
+   "approximate": false,
+   "source": "USDA FoodData Central #173227",
+   "aliases": [
+    "شاهي",
+    "شاي احمر",
+    "شاي سادة",
+    "black tea",
+    "tea"
+   ]
+  },
+  {
+   "id": "tea-milk",
+   "category": "beverages",
+   "nameEn": "Tea with milk and sugar",
+   "nameAr": "شاي بالحليب",
+   "per100g": {
+    "kcal": 22.0,
+    "protein": 0.4,
+    "carbs": 4.1,
+    "fat": 0.4
+   },
+   "servings": [
+    {
+     "nameEn": "1 cup",
+     "nameAr": "كوب",
+     "grams": 240.0
+    },
+    {
+     "nameEn": "1 small glass (istikana)",
+     "nameAr": "استكانة",
+     "grams": 100.0
+    }
+   ],
+   "slots": null,
+   "suggest": false,
+   "allergens": [
+    "milk"
+   ],
+   "approximate": true,
+   "source": "Estimate from ingredients",
+   "aliases": [
+    "شاي حليب",
+    "شاهي حليب",
+    "milk tea"
+   ]
+  },
+  {
    "id": "karak-tea",
    "category": "beverages",
    "nameEn": "Karak tea",
@@ -3762,7 +3959,11 @@
    "allergens": [],
    "approximate": true,
    "source": "Estimate from ingredients",
-   "aliases": null
+   "aliases": [
+    "شاي سكر",
+    "شاهي سكر",
+    "شاي بسكر"
+   ]
   },
   {
    "id": "latte",
@@ -3844,7 +4045,15 @@
    "allergens": [],
    "approximate": false,
    "source": "USDA FoodData Central #174852",
-   "aliases": null
+   "aliases": [
+    "بيبسي",
+    "pepsi",
+    "كوكاكولا",
+    "كوكا كولا",
+    "coke",
+    "غازي",
+    "مشروب غازي"
+   ]
   },
   {
    "id": "rice-chicken-plate",
@@ -4207,6 +4416,43 @@
    "approximate": true,
    "source": "Estimate from ingredients",
    "aliases": null
+  },
+  {
+   "id": "cake-slice",
+   "category": "sweets",
+   "nameEn": "Cake, plain (pound cake)",
+   "nameAr": "كيك سادة",
+   "per100g": {
+    "kcal": 353.0,
+    "protein": 5.0,
+    "carbs": 53.6,
+    "fat": 14.0
+   },
+   "servings": [
+    {
+     "nameEn": "1 slice",
+     "nameAr": "شريحة",
+     "grams": 61.0
+    },
+    {
+     "nameEn": "1 piece",
+     "nameAr": "قطعة",
+     "grams": 61.0
+    }
+   ],
+   "slots": null,
+   "suggest": false,
+   "allergens": [
+    "gluten",
+    "egg",
+    "milk"
+   ],
+   "approximate": false,
+   "source": "USDA FoodData Central #172704",
+   "aliases": [
+    "كيكة",
+    "cake"
+   ]
   },
   {
    "id": "cake-roll",

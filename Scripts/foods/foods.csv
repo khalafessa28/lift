@@ -29,7 +29,8 @@ halloumi,dairy,"b,s",1,1,321,22,2,25,"Halloumi, grilled",حلوم مشوي,milk,
 cheddar,dairy,"b,s",1,0,403,22.9,3.4,33.3,Cheddar cheese,جبنة شيدر,milk,1 slice|شريحة|28,173414,
 mozzarella-light,dairy,"b,s",1,0,254,24.3,2.8,15.9,"Mozzarella, part skim",موزاريلا قليلة الدسم,milk,1 slice|شريحة|28,170847,
 cream-cheese,dairy,b,0,0,350,6.2,5.5,34.4,Cream cheese,جبنة كريمية,milk,1 tbsp|ملعقة كبيرة|15,173418,
-cheese-triangle,dairy,"b,s",0,1,240,10,6,19,Spreadable cheese triangle,جبنة مثلثات قابلة للدهن,milk,1 triangle|مثلث|17,,
+cheese-slices,dairy,b,0,0,366,18.1,4.8,30.7,Processed cheese slices,جبنة شرائح,milk,1 slice|شريحة|21;2 slices|شريحتان|42,170853,جبن شرائح|جبنة توست|جبنة سلايس|cheese slice
+cheese-triangle,dairy,"b,s",0,1,240,10,6,19,Spreadable cheese triangle,جبنة مثلثات قابلة للدهن,milk,1 triangle|مثلث|17,,كيري|kiri|جبنة كيري|جبن مثلثات|جبنة مثلثات
 whey-protein,supplements,"b,s",1,1,400,78,8,6,Whey protein powder,بروتين واي (بودرة),milk,1 scoop|سكوب|30,,
 protein-bar,supplements,s,1,1,333,33,38,10,Protein bar,بار بروتين,milk|soy,1 bar|بار|60,,
 protein-shake-rtd,supplements,s,1,1,60,9,3,1.3,Protein shake (ready to drink),مشروب بروتين جاهز,milk,1 bottle|عبوة|330,,
@@ -45,6 +46,8 @@ sweet-potato,grains,"l,d,s",1,0,90,2,20.7,0.1,"Sweet potato, baked",بطاطا �
 french-fries,fastfood,"l,d",0,0,312,3.4,41.4,14.7,French fries,بطاطس مقلية,,medium portion|حصة متوسطة|117,170698,
 arabic-bread,bread,"b,l,d",1,0,275,9.1,55.7,1.2,Arabic bread (white pita),خبز عربي أبيض,gluten,1 loaf|رغيف|60;large loaf|رغيف كبير|90,174915,
 arabic-bread-brown,bread,"b,l,d",1,0,262,9.8,55.9,1.7,"Arabic bread, whole wheat",خبز عربي أسمر,gluten,1 loaf|رغيف|64,174916,
+samoli,bread,"b,d",0,0,279,9.8,50.1,3.9,Samoli (white bread roll),خبز صامولي,gluten,1 roll|حبة|60,172796,صامولي|صامولية|samoli|bun
+tamees,bread,"b,d",0,1,280,8.5,52,4,Tamees (Afghan flatbread),خبز تميس,gluten|sesame,1 loaf|حبة|250;half loaf|نصف حبة|125;quarter loaf|ربع حبة|62.5,,تميس|تميز|tamees
 white-toast,bread,b,1,0,266,8.8,49.4,3.3,White toast bread,خبز توست أبيض,gluten,1 slice|شريحة|27;2 slices|شريحتان|54,174924,
 brown-toast,bread,b,1,0,252,12.4,42.7,3.5,Whole wheat toast,خبز توست أسمر,gluten,1 slice|شريحة|32;2 slices|شريحتان|64,172688,
 croissant,bread,"b,s",0,0,406,8.2,45.8,21,Croissant,كرواسون,gluten|milk|egg,1 croissant|حبة|57,174987,
@@ -121,11 +124,13 @@ honey,sweets,b,0,0,304,0.3,82.4,0,Honey,عسل,,1 tbsp|ملعقة كبيرة|21,
 sugar,sweets,,0,0,387,0,100,0,Sugar,سكر,,1 tsp|ملعقة صغيرة|4,169655,
 rice-cakes,grains,s,1,0,387,8.2,81.5,2.8,Rice cakes,كعك الأرز,,1 cake|قطعة|9;3 cakes|3 قطع|27,170250,
 arabic-coffee,beverages,,0,0,1,0.1,0,0,Arabic coffee (no sugar),قهوة عربية (بدون سكر),,1 cup (finjan)|فنجان|30,171890,
+tea-black,beverages,,0,0,1,0,0.3,0,"Tea, black, plain",شاي أحمر سادة,,1 cup|كوب|240;1 small glass (istikana)|استكانة|100,173227,شاهي|شاي احمر|شاي سادة|black tea|tea
+tea-milk,beverages,,0,1,22,0.4,4.1,0.4,Tea with milk and sugar,شاي بالحليب,milk,1 cup|كوب|240;1 small glass (istikana)|استكانة|100,,شاي حليب|شاهي حليب|milk tea
 karak-tea,beverages,s,0,1,80,2,12,2.5,Karak tea,شاي كرك,milk,1 cup|كوب|150,,
-tea-sugar,beverages,,0,1,13,0,3.3,0,Tea with sugar (2 tsp),شاي بالسكر (ملعقتان),,1 cup|كوب|240,,
+tea-sugar,beverages,,0,1,13,0,3.3,0,Tea with sugar (2 tsp),شاي بالسكر (ملعقتان),,1 cup|كوب|240,,شاي سكر|شاهي سكر|شاي بسكر
 latte,beverages,"b,s",0,1,54,2.9,4.4,2.8,"Latte, whole milk",لاتيه بحليب كامل الدسم,milk,medium cup|كوب وسط|360,,
 orange-juice,beverages,b,0,0,45,0.7,10.4,0.2,Orange juice,عصير برتقال,,1 cup|كوب|248,169098,
-cola,beverages,,0,0,42,0,10.4,0.2,Cola,مشروب غازي (كولا),,1 can (330 ml)|علبة (330 مل)|340,174852,
+cola,beverages,,0,0,42,0,10.4,0.2,Cola,مشروب غازي (كولا),,1 can (330 ml)|علبة (330 مل)|340,174852,بيبسي|pepsi|كوكاكولا|كوكا كولا|coke|غازي|مشروب غازي
 rice-chicken-plate,dishes,"l,d",1,1,160,14,17,3.6,Rice with chicken (home plate),رز ودجاج (صحن بيتي),,medium plate|صحن وسط|400;small plate|صحن صغير|250;large plate|صحن كبير|550,,
 rice-meat-plate,dishes,"l,d",1,1,176,11.8,16.9,6.8,Rice with meat (home plate),رز ولحم (صحن بيتي),,medium plate|صحن وسط|400;small plate|صحن صغير|250;large plate|صحن كبير|550,,
 fried-egg,protein,"b,s",0,0,196,13.6,0.8,14.8,"Egg, fried",بيض مقلي,egg,1 egg|بيضة|46;2 eggs|بيضتان|92,173423,
@@ -137,5 +142,6 @@ cheese-sandwich,fastfood,b,0,1,259,11,28,11.5,Cheese sandwich,سندويشة ج�
 halloumi-sandwich,fastfood,b,0,1,269,12,26,13,Halloumi sandwich,سندويشة حلوم,gluten|milk,1 sandwich|سندويشة|150,,
 peanut-butter-sandwich,fastfood,"b,s",0,1,335,12,38,15,Peanut butter sandwich (brown bread),سندويشة زبدة فول سوداني (خبز بر),gluten|peanut,1 sandwich|سندويشة|100,,
 instant-noodles,grains,"l,d,s",0,1,139,3.2,19.8,5.2,Instant noodles (prepared),نودلز سريعة التحضير,gluten|soy,1 pack|علبة|250,,
+cake-slice,sweets,,0,0,353,5,53.6,14,"Cake, plain (pound cake)",كيك سادة,gluten|egg|milk,1 slice|شريحة|61;1 piece|قطعة|61,172704,كيكة|cake
 cake-roll,sweets,s,0,1,381,6,50,17.5,Cake or cinnamon roll,كيك أو سينابون,gluten|milk|egg,1 piece|قطعة|120,,
 diet-cola,beverages,,0,0,2,0.1,0.3,0,Diet cola,مشروب غازي دايت,,1 can (330 ml)|علبة (330 مل)|330,175099,

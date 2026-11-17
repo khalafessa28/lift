@@ -162,3 +162,69 @@ struct MealMatcherTests {
         #expect(withBoost.match("كبسة دجاج").items.first?.food?.ref == "custom:abc")
     }
 }
+
+/// The everyday phrases of the 2026-11-17 accuracy diagnosis (docs/reports/nutrition-diagnosis.md):
+/// each must keep giving the same food and grams. `assumed`: no amount was said.
+@Suite("Everyday phrases — diagnosis regression")
+struct EverydayPhraseTests {
+    struct Case: Sendable, CustomTestStringConvertible {
+        var text: String
+        var foods: [String]
+        var grams: [Double]
+        var assumed: [Bool]? = nil
+        var testDescription: String { text }
+    }
+
+    static let matcher = MealMatcher(library: try! FoodLibrary.loadBundled())
+
+    static let cases: [Case] = [
+        .init(text: "بيضتين مقلية", foods: ["fried-egg"], grams: [92]),
+        .init(text: "2 بيض مسلوق", foods: ["egg-boiled"], grams: [100]),
+        .init(text: "بيض", foods: ["egg-boiled"], grams: [50], assumed: [true]),
+        .init(text: "جبنة كيري حبتين", foods: ["cheese-triangle"], grams: [34]),
+        .init(text: "شريحة جبن", foods: ["cheese-slices"], grams: [21]),
+        .init(text: "ملعقة زبدة فول سوداني", foods: ["peanut-butter"], grams: [16]),
+        .init(text: "صحن رز ودجاج", foods: ["rice-chicken-plate"], grams: [400]),
+        .init(text: "صحن كبسة", foods: ["chicken-kabsa"], grams: [400]),
+        .init(text: "صحن كبسة كبير", foods: ["chicken-kabsa"], grams: [550]),
+        .init(text: "نص صحن رز", foods: ["rice-white"], grams: [175]),
+        .init(text: "صحن مندي", foods: ["chicken-mandi"], grams: [400]),
+        .init(text: "ربع دجاج", foods: ["chicken-roasted-skin"], grams: [180]),
+        .init(text: "خبز تميس", foods: ["tamees"], grams: [250], assumed: [true]),
+        .init(text: "ربع تميس", foods: ["tamees"], grams: [63]),
+        .init(text: "رغيف خبز", foods: ["arabic-bread"], grams: [60]),
+        .init(text: "حبة صامولي", foods: ["samoli"], grams: [60]),
+        .init(text: "سندويش شاورما", foods: ["shawarma-chicken-sandwich"], grams: [200]),
+        .init(text: "شاورما", foods: ["shawarma-chicken-sandwich"], grams: [200], assumed: [true]),
+        .init(text: "كوب شاي بالحليب", foods: ["tea-milk"], grams: [240]),
+        .init(text: "شاي", foods: ["tea-black"], grams: [240], assumed: [true]),
+        .init(text: "شاهي", foods: ["tea-black"], grams: [240], assumed: [true]),
+        .init(text: "كاس شاي سكر", foods: ["tea-sugar"], grams: [240]),
+        .init(text: "استكانة شاي", foods: ["tea-black"], grams: [100]),
+        .init(text: "علبة بيبسي", foods: ["cola"], grams: [340]),
+        .init(text: "قهوة عربية فنجانين", foods: ["arabic-coffee"], grams: [60]),
+        .init(text: "كوب حليب", foods: ["milk-full"], grams: [244]),
+        .init(text: "تمر 5 حبات", foods: ["dates"], grams: [50]),
+        .init(text: "٣ تمرات", foods: ["dates"], grams: [30]),
+        .init(text: "حبة موز", foods: ["banana"], grams: [118]),
+        .init(text: "تفاحة", foods: ["apple"], grams: [182]),
+        .init(text: "صحن سلطة", foods: ["green-salad"], grams: [150]),
+        .init(text: "صحن فول", foods: ["foul-medames"], grams: [250]),
+        .init(text: "صحن شوربة عدس", foods: ["lentil-soup"], grams: [250]),
+        .init(text: "كرك", foods: ["karak-tea"], grams: [150], assumed: [true]),
+        .init(text: "قطعة كيك", foods: ["cake-slice"], grams: [61]),
+        .init(text: "ملعقة عسل", foods: ["honey"], grams: [21]),
+        .init(text: "لبن", foods: ["laban-drink"], grams: [240], assumed: [true]),
+        .init(text: "فطور: بيضتين وجبنة وخبز", foods: ["egg-boiled", "feta", "arabic-bread"], grams: [100, 30, 60]),
+        .init(text: "صدر دجاج مشوي 200 غرام", foods: ["chicken-breast-grilled"], grams: [200]),
+        .init(text: "علبة تونة", foods: ["tuna-water"], grams: [110]),
+    ]
+
+    @Test(arguments: cases)
+    func phrase(_ c: Case) {
+        let items = Self.matcher.match(c.text).items
+        #expect(items.map { $0.food?.ref } == c.foods.map { "lib:\($0)" })
+        #expect(items.map { $0.grams.rounded() } == c.grams)
+        if let assumed = c.assumed { #expect(items.map(\.amountAssumed) == assumed) }
+    }
+}

@@ -25,6 +25,8 @@ struct LibraryFood: Codable, Hashable, Sendable, Identifiable {
     var source: String
     /// Best-effort allergen tags (SPEC §16).
     var allergens: [Allergen]?
+    /// Other names people use ("بيبسي", "كيري"), for matching only.
+    var aliases: [String]?
 
     var allergenSet: Set<Allergen> { Set(allergens ?? []) }
 
