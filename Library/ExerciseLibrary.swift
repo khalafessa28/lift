@@ -90,6 +90,14 @@ struct ExerciseLibrary: Sendable {
 
     func exercise(id: String) -> LibraryExercise? { byId[id] }
 
+    /// What the training rules need (Engine/Training never reads the library itself).
+    var catalog: TrainingCatalog {
+        TrainingCatalog(
+            exercises: byId.mapValues { .init(primary: $0.primaryMuscles, secondary: $0.secondaryMuscles,
+                                              isCompound: $0.isCompound) },
+            classes: classById.mapValues { .init(intensity: $0.intensity, muscles: $0.muscles) })
+    }
+
     func gymClass(id: String?) -> GymClass? { id.flatMap { classById[$0] } }
 
     /// URL of a bundled image.

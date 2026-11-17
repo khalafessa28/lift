@@ -628,13 +628,19 @@ Asked by the coach's interview, editable in Settings.
   - every exercise id exists in the library;
   - the number of training days matches the profile;
   - weekly hard sets per major muscle (chest, back, shoulders, quads, hamstrings, glutes): 10–20;
-    6–20 for a new trainee — below or above is flagged, not blocked;
-  - the same major muscle trained hard on two consecutive days is flagged;
+    6–20 for a new trainee — below or above is flagged, not blocked. A set counts fully for the
+    exercise's primary muscles; for the minimum, its secondary muscles count half a set; the maximum
+    counts primary sets only (so pressing doesn't inflate the shoulders);
+  - the same major muscle trained hard (≥ 4 primary sets, or a hard class) on two consecutive days is
+    flagged (Saturday → Sunday counts);
   - an estimated session length (sets × (work 40 s + rest)) above the profile's length is flagged.
 - Classes count toward weekly volume by intensity: hard 4, moderate 2, light 0 sets per loaded muscle group.
-- **Templates** (offline): 1–3 days full body; 4 upper/lower; 5–6 push/pull/legs; classes and mixed
-  modality put classes on non-consecutive days around the gym days. New trainees: 2–3 sets of 8–12,
-  compound lifts first.
+- **Templates** (offline): 1–3 days full body; 4 upper/lower; 5–6 push/pull/legs; mixed modality gives
+  half the days (rounded down) to classes, alternating with gym days. Classes are picked from a rotation,
+  skipping any that would train a muscle hard the day before or after another hard day. Compound lifts
+  first; new trainees 3 × 8–12 (compound) and 2 × 10–15 (isolation). Sets are then balanced into the
+  weekly range (one set at a time, 2–5 per exercise) and trailing exercises dropped while a session is
+  longer than the owner's session length (at least three stay).
 
 ### 19.3 Coach conversation (online, with limits)
 - Uses the provider and key of §18.3, with a separate "Coach uses AI" switch in Settings.
