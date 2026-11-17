@@ -99,6 +99,21 @@ struct MealCalculationTests {
         #expect(bowl.grams == 250)
     }
 
+    /// A list id means the list's verified values, whatever the AI said; an estimate that doesn't add up
+    /// is flagged on the draft (SPEC §18.3).
+    @Test func listValuesWinAndOddEstimatesAreFlagged() {
+        let rice = draft(ai("rice-white", quantity: 1, unitEn: "cup", unitAr: "كوب", grams: 158, kcal: 500))
+        #expect(rice.per100g.kcal == 130)
+        #expect(rice.source == .library && rice.issues.isEmpty)
+
+        let fine = draft(ai(nil, quantity: 1, unitEn: "piece", unitAr: "قطعة", grams: 100))
+        #expect(fine.issues.isEmpty)
+        let odd = draft(ai(nil, quantity: 1, unitEn: "piece", unitAr: "قطعة", grams: 100, kcal: 90))
+        #expect(odd.issues == [.kcalMismatch(stated: 90, fromMacros: 192)])
+        let huge = draft(ai(nil, quantity: 3, unitEn: "plate", unitAr: "صحن", grams: 900))
+        #expect(huge.issues == [.portionTooLarge(grams: 2700)])
+    }
+
     @Test func noAmountIsAskedWithASensibleUnit() {
         let kabsa = draft(ai("chicken-kabsa", quantity: 0, unitEn: "medium plate", unitAr: "صحن وسط", grams: 400))
         #expect(kabsa.needsAmount)

@@ -131,9 +131,9 @@ struct MealDraftTests {
     }
 
     @Test func unmatchedPartsKeepTheirAmounts() {
-        let m = MealMatcher(library: library).match("بيضتين مقلي و2 تميس")
+        let m = MealMatcher(library: library).match("بيضتين مقلي و2 معصوب")
         #expect(m.items.first?.food?.ref == "lib:fried-egg")
-        #expect(MealCaptureModel.unmatchedText(m) == "2 تميس")
+        #expect(MealCaptureModel.unmatchedText(m) == "2 معصوب")
     }
 
     @Test func estimatesKeepTheAIsValues() {

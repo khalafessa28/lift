@@ -351,6 +351,11 @@ struct DraftItemRow: View {
                 if item.source != .library, !item.note.isEmpty { Text("· \(item.note)").lineLimit(1) }
             }
             .font(.caption).foregroundStyle(.secondary)
+            if let issue = item.issues.first {
+                Label(issue.text, systemImage: "exclamationmark.triangle.fill")
+                    .font(.caption).foregroundStyle(Theme.amber)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
     }
 

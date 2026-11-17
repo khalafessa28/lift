@@ -69,10 +69,25 @@ Caps (≤ 6,000 extra steps, ≤ 45 min cardio, ≤ 150 kcal/day spread over ≤
 
 ## 6. Food values (Resources/Foods/foods.json)
 
-- 86 of 140 foods are labelled "USDA FoodData Central" (public domain, [fdc.nal.usda.gov](https://fdc.nal.usda.gov/)).
-  **Unverified**: the values were entered from memory, and no FDC id is stored per food, so a row cannot be traced
-  to its USDA record. Fix in the nutrition rebuild: add an `fdc_id` column and check every row.
-- 54 of 140 (Gulf composite dishes) are **estimated from ingredients** and marked `approx` in the app.
+- **89 of 146 foods: Sourced.** Each row of `Scripts/foods/foods.csv` with `approx = 0` carries its USDA
+  FoodData Central SR Legacy id (`fdc_id`, public domain, [fdc.nal.usda.gov](https://fdc.nal.usda.gov/)), and
+  `python3 -I Scripts/foods/verify_usda.py` checks kcal, protein, carbs and fat against the official download
+  (kcal to the unit, macros to 0.1 g). First run, 2026-11-17: 33 of 85 rows differed and were corrected, e.g.
+  chicken thigh 209 → 179 kcal, canned light tuna in water 116 → 86, hummus 166 → 237, peanut butter 588 → 598,
+  ghee 900 → 876.
+- Choices among USDA records (**Sourced, adapted**): hummus = "Hummus, commercial" (restaurant style, with oil);
+  dates = Deglet Noor (SR has no Khalas or Sukkari); Arabic coffee = brewed coffee; samoli = hamburger roll;
+  sliced cheese = processed American cheese; plain cake = butter pound cake.
+- Serving weights follow USDA household portions where one fits (egg, slice, cup, medium fruit, thigh).
+  **Design choices**: Gulf plate sizes (rice and dishes: small 250, medium 350–400, large 500–550 g), date 10 g
+  (Gulf dates are larger than USDA's 7 g Deglet Noor), samoli 60 g (USDA bun 44 g), soda can 330 ml,
+  istikana tea glass 100 ml, tamees loaf 250 g.
+- **57 of 146 are estimates** (`approx = 1`, shown as approximate in the app): Gulf and Levantine composite dishes,
+  sandwiches, sweets, karak, tea with milk, tamees and instant noodles (SR has no prepared record). They are built
+  from ingredients, not checked against a single source.
+- **AI estimates** (foods outside the list): a list id always means the list's values. Other estimates, labels
+  and barcodes are checked by `ValuePlausibility` (kcal vs 4p+4c+9f within 15 % or 12 kcal, ≤ 900 kcal/100 g,
+  macros ≤ 100 g/100 g, ≤ 2 kg per item); the draft card shows a warning when one fails. **Design choice.**
 
 ## 7. Training (Engine/Training)
 
@@ -111,6 +126,6 @@ Caps (≤ 6,000 extra steps, ≤ 45 min cardio, ≤ 150 kcal/day spread over ≤
 
 ## 10. Open items
 
-1. Add `fdc_id` to foods.csv and check every USDA row (part of the nutrition rebuild).
+1. Check the 57 estimated foods against recipes or labels, starting with the most logged.
 2. Confirm from full texts: Morton 2018 upper limit 2.2, ACSM 2011 "48 h", NSF 7–9 h, activity multipliers' origin.
 3. Later (SPEC §17 knowledge library): let the coach cite these rows by id.

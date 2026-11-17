@@ -31,6 +31,14 @@ struct DraftItem: Identifiable, Equatable, Sendable {
     var grams: Double { serving.grams * quantity }
     var macros: Macros { per100g * (grams / 100) }
 
+    /// Values from an estimate, a label or a barcode that look wrong; list foods are trusted (SPEC §18.3).
+    var issues: [ValueIssue] {
+        switch source {
+        case .library, .myFood: []
+        case .estimate, .web, .label, .barcode: ValuePlausibility.issues(per100g: per100g, grams: needsAmount ? 0 : grams)
+        }
+    }
+
     /// The owner typed the weight: the item is that many grams, counted from now on.
     mutating func setGrams(_ grams: Double) {
         guard grams > 0 else { return }

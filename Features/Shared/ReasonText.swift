@@ -283,3 +283,21 @@ enum AdherenceText {
         }
     }
 }
+
+/// Why an estimate needs a second look (SPEC §18.3).
+extension ValueIssue {
+    var text: String {
+        switch self {
+        case .kcalMismatch(let stated, let fromMacros):
+            String(localized: "Check these values: \(stated.text) kcal per 100 g, but the macros add up to \(fromMacros.text).")
+        case .tooDense:
+            String(localized: "Check these values: more than 900 kcal per 100 g isn't possible for food.")
+        case .macrosOver100g:
+            String(localized: "Check these values: protein, carbs and fat add up to more than 100 g per 100 g.")
+        case .negative:
+            String(localized: "Check these values: a value is below zero.")
+        case .portionTooLarge(let grams):
+            String(localized: "Check the amount: \(grams.text) g is a very large portion.")
+        }
+    }
+}
