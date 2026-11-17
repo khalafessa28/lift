@@ -62,8 +62,8 @@ Values from the **2024 Adult Compendium of Physical Activities** (Herrmann SD et
 |---|---|---|---|
 | Stationary bike, general | 6.8 | 6.8 | **Sourced** |
 | Elliptical, moderate | 5.0 | 5.0 | **Sourced** |
-| Rowing machine | 7.0 | 5.0 (< 100 W, moderate); 7.5 (100–149 W, vigorous) | **Mismatch**: 7.0 is the 2011 value |
-| Brisk walk | 4.3 | 4.8 (3.5–3.9 mph, brisk) | **Mismatch**: 4.3 is the 2011 value for 3.5 mph |
+| Rowing machine, moderate | 5.0 | 5.0 (< 100 W, moderate effort) | **Sourced** (was 7.0, the 2011 value; fixed 2026-11-17) |
+| Brisk walk | 4.8 | 4.8 (3.5–3.9 mph, brisk) | **Sourced** (was 4.3, the 2011 value; fixed 2026-11-17) |
 
 Caps (≤ 6,000 extra steps, ≤ 45 min cardio, ≤ 150 kcal/day spread over ≤ 7 days, never below BMR): **Design choice**.
 
@@ -111,7 +111,6 @@ Caps (≤ 6,000 extra steps, ≤ 45 min cardio, ≤ 150 kcal/day spread over ≤
 
 ## 10. Open items
 
-1. Decide the two MET mismatches (rowing 7.0 → 5.0 moderate, brisk walk 4.3 → 4.8).
-2. Add `fdc_id` to foods.csv and check every USDA row (part of the nutrition rebuild).
-3. Confirm from full texts: Morton 2018 upper limit 2.2, ACSM 2011 "48 h", NSF 7–9 h, activity multipliers' origin.
-4. Later (SPEC §17 knowledge library): let the coach cite these rows by id.
+1. Add `fdc_id` to foods.csv and check every USDA row (part of the nutrition rebuild).
+2. Confirm from full texts: Morton 2018 upper limit 2.2, ACSM 2011 "48 h", NSF 7–9 h, activity multipliers' origin.
+3. Later (SPEC §17 knowledge library): let the coach cite these rows by id.

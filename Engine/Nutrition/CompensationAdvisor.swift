@@ -3,13 +3,13 @@ import Foundation
 enum CardioKind: String, CaseIterable, Codable, Sendable {
     case stationaryBike, elliptical, rowing, briskWalk
 
-    /// Compendium of Physical Activities, moderate effort.
+    /// 2024 Adult Compendium of Physical Activities, moderate effort (SOURCES.md §5).
     var met: Double {
         switch self {
-        case .stationaryBike: 6.8
-        case .elliptical: 5.0
-        case .rowing: 7.0
-        case .briskWalk: 4.3
+        case .stationaryBike: 6.8   // bicycling, stationary, general
+        case .elliptical: 5.0       // elliptical trainer, moderate effort
+        case .rowing: 5.0           // rowing, stationary, < 100 W, moderate effort
+        case .briskWalk: 4.8        // walking 3.5–3.9 mph, brisk
         }
     }
 }
