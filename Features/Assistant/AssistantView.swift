@@ -42,6 +42,9 @@ struct MainTabView: View {
             Tab("Assistant", systemImage: "sparkles", value: AppTab.assistant) {
                 AssistantView()
             }
+            Tab("Training", systemImage: "dumbbell", value: AppTab.training) {
+                TrainingView()
+            }
             Tab("Reports", systemImage: "doc.text", value: AppTab.diet) {
                 DietView(showsDone: false)
             }

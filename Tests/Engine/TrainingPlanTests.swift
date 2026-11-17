@@ -178,3 +178,17 @@ struct TrainingPlanTests {
         #expect(roomy.draft.days[0].items.count == 6)
     }
 }
+
+@Suite("Plan names follow the language")
+struct PlanTokenTests {
+    @Test(arguments: [PlanRationale.fullBody(days: 3), .upperLower, .pushPullLegs(days: 5), .classesOnly(days: 4),
+                      .mixed(gymDays: 2, classDays: 2)])
+    func rationaleTokensRoundTrip(rationale: PlanRationale) {
+        #expect(PlanRationale(token: rationale.token) == rationale)
+    }
+
+    @Test func freeTextIsNotAToken() {
+        #expect(PlanRationale(token: "My own plan") == nil)
+        #expect(PlanRationale(token: "template:unknown") == nil)
+    }
+}

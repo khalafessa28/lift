@@ -64,14 +64,17 @@ struct TrainingRepository {
     /// A plan as plain values.
     func draft(of plan: TrainingPlan) -> PlanDraft {
         PlanDraft(name: plan.name, source: plan.source, rationale: plan.rationale, aiModel: plan.aiModelRaw,
-                  days: plan.sortedDays.map { day in
-                      .init(weekday: day.weekday, kind: day.kind, title: day.title, focusMuscles: day.focusMuscles,
-                            classId: day.classId, cardioMinutes: day.cardioMinutes,
-                            items: day.sortedItems.map {
-                                .init(exerciseId: $0.exerciseId, sets: $0.sets, repsMin: $0.repsMin, reps: $0.reps,
-                                      restSeconds: $0.restSeconds, note: $0.note)
-                            })
-                  })
+                  days: plan.sortedDays.map(draft(of:)))
+    }
+
+    /// A plan day as plain values.
+    func draft(of day: PlanDay) -> PlanDraft.Day {
+        .init(weekday: day.weekday, kind: day.kind, title: day.title, focusMuscles: day.focusMuscles,
+              classId: day.classId, cardioMinutes: day.cardioMinutes,
+              items: day.sortedItems.map {
+                  .init(exerciseId: $0.exerciseId, sets: $0.sets, repsMin: $0.repsMin, reps: $0.reps,
+                        restSeconds: $0.restSeconds, note: $0.note)
+              })
     }
 
     /// The active plan's days for a date's weekday (several when a day holds e.g. gym + class).

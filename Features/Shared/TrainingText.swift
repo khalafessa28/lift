@@ -1,0 +1,279 @@
+import SwiftUI
+
+/// Names and sentences for the training types (the Engine returns enums; the UI localizes them).
+extension MuscleGroup {
+    var title: LocalizedStringResource {
+        switch self {
+        case .chest: "Chest"
+        case .back: "Back muscles"
+        case .shoulders: "Shoulders"
+        case .quads: "Front thighs"
+        case .hamstrings: "Back thighs"
+        case .glutes: "Glutes"
+        case .lowerBack: "Lower back"
+        case .arms: "Arms"
+        case .core: "Core"
+        case .calves: "Calves"
+        }
+    }
+}
+
+extension Muscle {
+    var title: LocalizedStringResource {
+        switch self {
+        case .abdominals: "Abs"
+        case .abductors: "Outer hips"
+        case .adductors: "Inner thighs"
+        case .biceps: "Biceps"
+        case .calves: "Calves"
+        case .chest: "Chest"
+        case .forearms: "Forearms"
+        case .glutes: "Glutes"
+        case .hamstrings: "Back thighs"
+        case .lats: "Lats"
+        case .lowerBack: "Lower back"
+        case .middleBack: "Middle back"
+        case .neck: "Neck"
+        case .quadriceps: "Front thighs"
+        case .shoulders: "Shoulders"
+        case .traps: "Traps"
+        case .triceps: "Triceps"
+        }
+    }
+}
+
+extension Equipment {
+    var title: LocalizedStringResource {
+        switch self {
+        case .barbell: "Barbell"
+        case .dumbbell: "Dumbbells"
+        case .cable: "Cable"
+        case .machine: "Machine"
+        case .kettlebells: "Kettlebell"
+        case .bands: "Bands"
+        case .bodyOnly: "Bodyweight"
+        case .ezBar: "EZ bar"
+        case .other: "Other"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .barbell, .ezBar: "figure.strengthtraining.traditional"
+        case .dumbbell, .kettlebells: "dumbbell"
+        case .cable, .bands: "cable.connector"
+        case .machine: "gearshape.2"
+        case .bodyOnly: "figure.core.training"
+        case .other: "circle.dashed"
+        }
+    }
+}
+
+extension ClassIntensity {
+    var title: LocalizedStringResource {
+        switch self {
+        case .light: "Light"
+        case .moderate: "Moderate"
+        case .hard: "Hard"
+        }
+    }
+
+    @MainActor var tint: Color {
+        switch self {
+        case .light: Theme.mint
+        case .moderate: Theme.sky
+        case .hard: Theme.amber
+        }
+    }
+}
+
+extension PlanDayKind {
+    var title: LocalizedStringResource {
+        switch self {
+        case .gym: "Gym"
+        case .class: "Class"
+        case .cardio: "Cardio"
+        case .rest: "Rest"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .gym: "dumbbell.fill"
+        case .class: "figure.mixed.cardio"
+        case .cardio: "figure.run"
+        case .rest: "moon.zzz"
+        }
+    }
+}
+
+extension TrainingModality {
+    var title: LocalizedStringResource {
+        switch self {
+        case .gym: "Gym (machines & weights)"
+        case .classes: "Group classes"
+        case .mixed: "Both"
+        }
+    }
+}
+
+extension TrainingExperience {
+    var title: LocalizedStringResource {
+        switch self {
+        case .new: "New to the gym"
+        case .some: "Some experience"
+        case .experienced: "Experienced"
+        }
+    }
+}
+
+extension PlanDayLabel {
+    var title: String {
+        switch self {
+        case .fullBodyA: String(localized: "Full body A")
+        case .fullBodyB: String(localized: "Full body B")
+        case .fullBodyC: String(localized: "Full body C")
+        case .upperA: String(localized: "Upper body A")
+        case .upperB: String(localized: "Upper body B")
+        case .lowerA: String(localized: "Lower body A")
+        case .lowerB: String(localized: "Lower body B")
+        case .push: String(localized: "Push: chest, shoulders, triceps")
+        case .pull: String(localized: "Pull: back, biceps")
+        case .legs: String(localized: "Legs & glutes")
+        }
+    }
+}
+
+extension PlanRationale {
+    /// Saved as the plan's name, so the name and the "why" follow the phone's language later.
+    var token: String {
+        switch self {
+        case .fullBody(let days): "template:fullBody:\(days)"
+        case .upperLower: "template:upperLower"
+        case .pushPullLegs(let days): "template:pushPullLegs:\(days)"
+        case .classesOnly(let days): "template:classes:\(days)"
+        case .mixed(let gym, let classes): "template:mixed:\(gym):\(classes)"
+        }
+    }
+
+    init?(token: String) {
+        let parts = token.split(separator: ":").map(String.init)
+        guard parts.count >= 2, parts[0] == "template" else { return nil }
+        let numbers = parts.dropFirst(2).compactMap { Int($0) }
+        switch (parts[1], numbers.count) {
+        case ("fullBody", 1): self = .fullBody(days: numbers[0])
+        case ("upperLower", 0): self = .upperLower
+        case ("pushPullLegs", 1): self = .pushPullLegs(days: numbers[0])
+        case ("classes", 1): self = .classesOnly(days: numbers[0])
+        case ("mixed", 2): self = .mixed(gymDays: numbers[0], classDays: numbers[1])
+        default: return nil
+        }
+    }
+
+    var name: String {
+        switch self {
+        case .fullBody(let days): String(localized: "Full body, \(days.text) days")
+        case .upperLower: String(localized: "Upper / lower")
+        case .pushPullLegs(let days): String(localized: "Push / pull / legs, \(days.text) days")
+        case .classesOnly: String(localized: "Group classes")
+        case .mixed: String(localized: "Gym + classes")
+        }
+    }
+
+    var text: String {
+        switch self {
+        case .fullBody:
+            String(localized: "With few days, training the whole body each session works every muscle often enough to grow while fat comes down.")
+        case .upperLower:
+            String(localized: "Four days split into upper and lower body: each muscle is trained twice a week with a rest day in between.")
+        case .pushPullLegs:
+            String(localized: "Pushing, pulling and legs on separate days, so each session goes deeper while the other muscles recover.")
+        case .classesOnly:
+            String(localized: "Classes picked so hard sessions are never back to back. Adding two short strength sessions later would help keep muscle.")
+        case .mixed(let gym, let classes):
+            String(localized: "\(gym.text) gym days for strength and \(classes.text) class days for energy burn, alternating so muscles recover.")
+        }
+    }
+}
+
+extension PlanIssue {
+    var text: String {
+        switch self {
+        case .unknownExercise(let id):
+            String(localized: "“\(id)” is not in the exercise library.")
+        case .unknownClass(let id):
+            String(localized: "The class “\(id)” is not in the catalogue.")
+        case .invalidItem(let id):
+            String(localized: "Check the sets and reps of “\(id)”.")
+        case .dayCount(let planned, let expected):
+            String(localized: "\(planned.text) training days, but the profile says \(expected.text).")
+        case .weekdayTwice(let weekday):
+            String(localized: "Two gym sessions on \(TrainingText.weekdayName(weekday)).")
+        case .lowVolume(let group, let sets, let minimum):
+            String(localized: "\(String(localized: group.title)): \(sets.decimals(1)) sets a week, below \(minimum.text).")
+        case .highVolume(let group, let sets, let maximum):
+            String(localized: "\(String(localized: group.title)): \(sets.decimals(1)) sets a week, above \(maximum.text).")
+        case .consecutiveHard(let group, let first, let second):
+            String(localized: "\(String(localized: group.title)) is trained hard on \(TrainingText.weekdayName(first)) and again on \(TrainingText.weekdayName(second)).")
+        case .sessionTooLong(let weekday, let minutes, let limit):
+            String(localized: "\(TrainingText.weekdayName(weekday)) takes about \(minutes.text) min, more than \(limit.text).")
+        }
+    }
+}
+
+enum TrainingText {
+    /// Weekday name for a `Calendar` weekday number (1 = Sunday), in the phone's language.
+    static func weekdayName(_ weekday: Int, short: Bool = false) -> String {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.locale = Locale(identifier: L10n.languageCode)
+        let names = short ? calendar.shortStandaloneWeekdaySymbols : calendar.standaloneWeekdaySymbols
+        return names[(weekday - 1 + 7) % 7]
+    }
+
+    /// Weekdays in the phone's week order (e.g. Sunday first, or Saturday first).
+    static var orderedWeekdays: [Int] {
+        let first = L10n.calendar.firstWeekday
+        return (0..<7).map { (first - 1 + $0) % 7 + 1 }
+    }
+
+    /// The title shown for a plan day: a template label, its own title, the class name, or the kind.
+    static func title(of day: PlanDay, library: ExerciseLibrary) -> String {
+        dayTitle(day.title, kind: day.kind, classId: day.classId, library: library)
+    }
+
+    static func title(of day: PlanDraft.Day, library: ExerciseLibrary) -> String {
+        dayTitle(day.title, kind: day.kind, classId: day.classId, library: library)
+    }
+
+    private static func dayTitle(_ title: String, kind: PlanDayKind, classId: String?, library: ExerciseLibrary) -> String {
+        if let label = PlanDayLabel(rawValue: title) { return label.title }
+        if !title.isEmpty { return title }
+        if kind == .class, let c = library.gymClass(id: classId) { return c.name(arabic: L10n.isArabic) }
+        return String(localized: kind.title)
+    }
+
+    /// A plan's name and "why": localized for template plans, as written for the others.
+    static func name(of plan: TrainingPlan) -> String {
+        PlanRationale(token: plan.name)?.name ?? plan.name
+    }
+
+    static func rationale(of plan: TrainingPlan) -> String {
+        PlanRationale(token: plan.name)?.text ?? plan.rationale
+    }
+
+    static func exerciseName(_ id: String, library: ExerciseLibrary) -> String {
+        library.exercise(id: id)?.name(arabic: L10n.isArabic) ?? id
+    }
+
+    /// "3 × 8–12".
+    static func prescription(sets: Int, repsMin: Int, reps: Int) -> String {
+        repsMin == reps ? "\(sets.text) × \(reps.text)" : "\(sets.text) × \(repsMin.text)–\(reps.text)"
+    }
+
+    /// Major groups a day works (primary sets), most first.
+    static func focus(of day: PlanDraft.Day, catalog: TrainingCatalog) -> [MuscleGroup] {
+        WeeklyVolume.load(of: day, catalog: catalog, secondaryWeight: 0)
+            .sorted { $0.value > $1.value || ($0.value == $1.value && $0.key.rawValue < $1.key.rawValue) }
+            .map(\.key)
+    }
+}

@@ -1,7 +1,7 @@
 import Foundation
 
 enum AppTab: Hashable {
-    case assistant, diet, progress, steps
+    case assistant, training, diet, progress, steps
 }
 
 /// What the assistant does after a typed or spoken request.

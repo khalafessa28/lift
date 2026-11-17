@@ -19,7 +19,8 @@ struct LiftApp: App {
             DemoData.seed(NutritionRepository(context: container.mainContext), library: library)
         }
         #endif
-        _model = State(initialValue: AppModel(container: container, library: library))
+        let exercises = (try? ExerciseLibrary.loadBundled()) ?? .empty
+        _model = State(initialValue: AppModel(container: container, library: library, exercises: exercises))
     }
 
     var body: some Scene {

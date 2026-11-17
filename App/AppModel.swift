@@ -9,6 +9,8 @@ import SwiftUI
 final class AppModel {
     let container: ModelContainer
     let library: FoodLibrary
+    /// Bundled exercises and class types (SPEC §2, §19).
+    let exercises: ExerciseLibrary
     let health = HealthService()
     var calendar = Calendar.current
 
@@ -25,9 +27,10 @@ final class AppModel {
     private(set) var revision = 0
     var lastError: String?
 
-    init(container: ModelContainer, library: FoodLibrary) {
+    init(container: ModelContainer, library: FoodLibrary, exercises: ExerciseLibrary = .empty) {
         self.container = container
         self.library = library
+        self.exercises = exercises
         let repo = NutritionRepository(context: container.mainContext)
         self.snapshot = DailyCoach(repository: repo, library: library).snapshot()
     }
@@ -36,6 +39,23 @@ final class AppModel {
     var repository: NutritionRepository { NutritionRepository(context: context, calendar: calendar) }
     var coach: DailyCoach { DailyCoach(repository: repository, library: library) }
     var profile: UserProfile { repository.profile() }
+    var training: TrainingRepository { TrainingRepository(context: context, calendar: calendar) }
+
+    // MARK: Training (SPEC §19)
+
+    /// The owner's training limits, for the plan checker.
+    var trainingLimits: TrainingLimits {
+        let p = training.profile()
+        return TrainingLimits(daysPerWeek: p.daysPerWeek, experience: p.experience, sessionMinutes: p.sessionMinutes)
+    }
+
+    /// Saves a plan as the active one and records the change.
+    @discardableResult
+    func usePlan(_ draft: PlanDraft) -> TrainingPlan {
+        let plan = training.save(draft)
+        didChange()
+        return plan
+    }
 
     // MARK: AI meal capture (SPEC §18)
 
