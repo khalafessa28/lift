@@ -5,25 +5,50 @@ import SwiftUI
 struct SwapExerciseSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
-    var item: PlanExercise
+    /// The plan slot to swap, or…
+    var item: PlanExercise?
+    /// …an exercise in a workout (the plan stays as it is).
+    var entry: WorkoutEntry?
     @State private var equipment: Equipment?
+
+    init(item: PlanExercise) { self.item = item }
+    init(entry: WorkoutEntry) { self.entry = entry }
+
+    private var currentId: String { item?.exerciseId ?? entry?.exerciseId ?? "" }
+
+    private var inSession: Set<String> {
+        if let item { return Set(item.day?.sortedItems.map(\.exerciseId) ?? []) }
+        return Set(entry?.workout?.sortedEntries.map(\.exerciseId) ?? [])
+    }
+
+    private func pick(_ id: String) {
+        if let item { model.swapExercise(item, to: id) }
+        if let entry {
+            model.workouts.swap(entry, to: id)
+            model.workoutDidChange()
+        }
+        dismiss()
+    }
 
     var body: some View {
         let library = model.exercises
-        let inSession = Set(item.day?.sortedItems.map(\.exerciseId) ?? [])
-        let all = library.alternatives(to: item.exerciseId, excluding: inSession, limit: 40)
+        let all = library.alternatives(to: currentId, excluding: inSession, limit: 40)
         let gear = Equipment.allCases.filter { kind in all.contains { $0.equipment == kind } }
         let shown = equipment.map { kind in all.filter { $0.equipment == kind } } ?? all
         NavigationStack {
             List {
                 Section {
-                    if let current = library.exercise(id: item.exerciseId) {
+                    if let current = library.exercise(id: currentId) {
                         ExerciseRow(exercise: current)
                     }
                 } header: {
-                    Text("Now in the plan")
+                    if item != nil { Text("Now in the plan") } else { Text("Now in this workout") }
                 } footer: {
-                    Text("Sets, reps and rest stay the same.")
+                    if item != nil {
+                        Text("Sets, reps and rest stay the same.")
+                    } else {
+                        Text("Only this workout changes; the plan stays the same.")
+                    }
                 }
 
                 if gear.count > 1 {
@@ -43,10 +68,7 @@ struct SwapExerciseSheet: View {
 
                 Section {
                     ForEach(shown) { alt in
-                        Button {
-                            model.swapExercise(item, to: alt.id)
-                            dismiss()
-                        } label: {
+                        Button { pick(alt.id) } label: {
                             ExerciseRow(exercise: alt).frame(maxWidth: .infinity, alignment: .leading)
                         }
                         .buttonStyle(.plain)

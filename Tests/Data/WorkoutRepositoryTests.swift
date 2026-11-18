@@ -47,9 +47,14 @@ struct WorkoutRepositoryTests {
         // No weight yet, so no warm-up sets; reps start at the bottom of the range.
         #expect(squat.sortedSets.map(\.kind) == [.working, .working, .working])
         #expect(squat.sortedSets.allSatisfy { $0.weight == nil && $0.reps == 8 })
-        // Warm-ups can be added once a weight is typed.
+        // Warm-ups can be added once a weight is typed; the first weight fills the empty sets after it.
         #expect(!workouts.addWarmups(to: squat))
-        squat.sortedSets[0].weight = 60
+        // Typing "62.5" into set 2 arrives as 6, 62, 62.5; set 3 follows each step.
+        for value in [6, 62, 62.5] { workouts.setWeight(squat.sortedSets[1], value) }
+        #expect(squat.sortedSets.map(\.weight) == [nil, 62.5, 62.5])
+        // Set 1 fills nothing below that was set on purpose.
+        workouts.setWeight(squat.sortedSets[0], 60)
+        #expect(squat.sortedSets.map(\.weight) == [60, 62.5, 62.5])
         #expect(workouts.addWarmups(to: squat))
         #expect(squat.sortedSets.map(\.kind) == [.warmup, .warmup, .working, .working, .working])
         #expect(squat.sortedSets.map(\.order) == [0, 1, 2, 3, 4])

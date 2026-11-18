@@ -6,6 +6,7 @@ struct TrainingView: View {
     @State private var path = NavigationPath()
     @State private var showSetup = false
     @State private var showCoach = false
+    @State private var resuming: Workout?
 
     var body: some View {
         let _ = model.revision
@@ -16,6 +17,17 @@ struct TrainingView: View {
                 VStack(spacing: 16) {
                     let advice = model.recoveryAdvice()
                     if !advice.isEmpty { RecoveryCard(advice: advice) }
+                    if let active = model.workouts.active(),
+                       !model.training.planDays(on: .now).contains(where: { $0.dayId == active.planDayId }) {
+                        GlassCard {
+                            Label("Workout in progress", systemImage: "figure.strengthtraining.traditional").font(.headline)
+                            Text(active.title).font(.callout).foregroundStyle(.secondary)
+                            Button { resuming = active } label: {
+                                Label("Resume workout", systemImage: "play.fill").frame(maxWidth: .infinity).padding(.vertical, 4)
+                            }
+                            .buttonStyle(GradientButtonStyle())
+                        }
+                    }
                     if let plan {
                         TodaySessionCard(plan: plan)
                         WeekStrip(plan: plan)
@@ -26,6 +38,12 @@ struct TrainingView: View {
                     } else {
                         noPlanCard
                     }
+                    Button { path.append(CoachRoute.history) } label: {
+                        entryRow(title: "Workout history",
+                                 subtitle: String(localized: "\(model.workouts.finished().count.text) workouts logged"),
+                                 symbol: "clock.arrow.circlepath")
+                    }
+                    .buttonStyle(.plain)
                     Button { path.append(CoachRoute.library) } label: {
                         entryRow(title: "Exercise library",
                                  subtitle: String(localized: "\(model.exercises.exercises.count.text) exercises, \(model.exercises.classes.count.text) classes"),
@@ -43,6 +61,7 @@ struct TrainingView: View {
             }
             .sheet(isPresented: $showSetup) { TrainingSetupView() }
             .sheet(isPresented: $showCoach) { CoachChatView() }
+            .fullScreenCover(item: $resuming) { WorkoutView(workout: $0) }
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button { showCoach = true } label: {
@@ -99,6 +118,7 @@ struct CoachDestination: View {
         case .plan: PlanView()
         case .planDay(let id): PlanDayView(dayId: id)
         case .planExercise(let dayId, let order): PlanExerciseDetailView(dayId: dayId, order: order)
+        case .history: WorkoutHistoryView()
         }
     }
 }
@@ -108,6 +128,7 @@ struct TodaySessionCard: View {
     @Environment(AppModel.self) private var model
     var plan: TrainingPlan
     @State private var checkInDay: PlanDay?
+    @State private var openWorkout: Workout?
 
     var body: some View {
         let _ = model.revision
@@ -130,7 +151,8 @@ struct TodaySessionCard: View {
                         PlanDaySummary(day: day)
                     }
                     .buttonStyle(.plain)
-                    checkInRow(day, checkIn: checkIns.first { $0.planDayId == day.dayId })
+                    if day.kind == .gym { workoutRow(day) }
+                    checkInRow(day, checkIn: checkIns.first { $0.planDayId == day.dayId }, primary: day.kind != .gym)
                 }
                 if checkIns.isEmpty, let workout = model.workoutsToday.first {
                     Label("Health recorded a workout today (\(workout.source), \(Int((workout.duration / 60).rounded()).text) min). Check in to link it.",
@@ -140,10 +162,42 @@ struct TodaySessionCard: View {
             }
         }
         .sheet(item: $checkInDay) { CheckInSheet(day: $0) }
+        .fullScreenCover(item: $openWorkout) { WorkoutView(workout: $0) }
+    }
+
+    /// Start, resume or reopen today's logged workout for a gym day.
+    @ViewBuilder
+    private func workoutRow(_ day: PlanDay) -> some View {
+        let workouts = model.workouts
+        if let active = workouts.active(), active.planDayId == day.dayId {
+            Button { openWorkout = active } label: {
+                Label("Resume workout", systemImage: "play.fill").frame(maxWidth: .infinity).padding(.vertical, 4)
+            }
+            .buttonStyle(GradientButtonStyle())
+        } else if let done = workouts.finished().first(where: {
+            $0.planDayId == day.dayId && model.calendar.isDate($0.startedAt, inSameDayAs: .now)
+        }) {
+            Button { openWorkout = done } label: {
+                HStack {
+                    Label("Workout logged: \(WorkoutLog.doneHardSets(workouts.record(of: done)).text) sets", systemImage: "checkmark.seal.fill")
+                        .foregroundStyle(Theme.mint)
+                    Spacer()
+                    Image(systemName: "chevron.forward").font(.footnote).foregroundStyle(.tertiary)
+                }
+            }
+            .buttonStyle(.plain)
+        } else {
+            Button {
+                openWorkout = model.startWorkout(from: day, title: TrainingText.title(of: day, library: model.exercises))
+            } label: {
+                Label("Start workout", systemImage: "play.fill").frame(maxWidth: .infinity).padding(.vertical, 4)
+            }
+            .buttonStyle(GradientButtonStyle())
+        }
     }
 
     @ViewBuilder
-    private func checkInRow(_ day: PlanDay, checkIn: SessionCheckIn?) -> some View {
+    private func checkInRow(_ day: PlanDay, checkIn: SessionCheckIn?, primary: Bool) -> some View {
         if let checkIn {
             Button { checkInDay = day } label: {
                 HStack {
@@ -158,10 +212,17 @@ struct TodaySessionCard: View {
             }
             .buttonStyle(.plain)
         } else {
-            Button { checkInDay = day } label: {
-                Label("Check in", systemImage: "checkmark.circle").frame(maxWidth: .infinity).padding(.vertical, 4)
+            if primary {
+                Button { checkInDay = day } label: {
+                    Label("Check in", systemImage: "checkmark.circle").frame(maxWidth: .infinity).padding(.vertical, 4)
+                }
+                .buttonStyle(GradientButtonStyle())
+            } else {
+                Button { checkInDay = day } label: {
+                    Text("Check in without logging").font(.callout).frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.glass)
             }
-            .buttonStyle(GradientButtonStyle())
         }
     }
 

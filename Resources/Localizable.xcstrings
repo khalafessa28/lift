@@ -111,6 +111,26 @@
         }
       }
     },
+    "%@ each leg": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ لكل ساق"
+          }
+        }
+      }
+    },
+    "%@ each way": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ في كل اتجاه"
+          }
+        }
+      }
+    },
     "%@ exercises": {
       "localizations": {
         "ar": {
@@ -401,6 +421,16 @@
         }
       }
     },
+    "%@ min, easy pace": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ دقائق بوتيرة سهلة"
+          }
+        }
+      }
+    },
     "%@ of %@ kcal a day · days counted: %@": {
       "localizations": {
         "ar": {
@@ -451,6 +481,16 @@
         }
       }
     },
+    "%@ sets · %@ min · %@ %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ مجموعة · %2$@ دقيقة · %3$@ %4$@"
+          }
+        }
+      }
+    },
     "%@ takes about %@ min, more than %@.": {
       "localizations": {
         "ar": {
@@ -487,6 +527,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ أيام تمرين، والملف التدريبي يحدد %2$@."
+          }
+        }
+      }
+    },
+    "%@ workouts logged": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ حصة مسجّلة"
           }
         }
       }
@@ -601,6 +651,16 @@
         }
       }
     },
+    "+15": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+١٥"
+          }
+        }
+      }
+    },
     "/ %@": {
       "localizations": {
         "ar": {
@@ -637,6 +697,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "حصة واحدة"
+          }
+        }
+      }
+    },
+    "15 seconds less": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "١٥ ثانية أقل"
+          }
+        }
+      }
+    },
+    "15 seconds more": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "١٥ ثانية أكثر"
           }
         }
       }
@@ -781,6 +861,16 @@
         }
       }
     },
+    "About 5–8 minutes before the first set: warm muscles and joints work better and are less likely to get hurt.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نحو ٥–٨ دقائق قبل أول مجموعة: العضلات والمفاصل الدافئة تعمل أفضل وتقلّ احتمالات إصابتها."
+          }
+        }
+      }
+    },
     "Abs": {
       "localizations": {
         "ar": {
@@ -861,12 +951,32 @@
         }
       }
     },
+    "Add drop set": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة مجموعة تنازلية"
+          }
+        }
+      }
+    },
     "Add exercise": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "إضافة تمرين"
+          }
+        }
+      }
+    },
+    "Add set": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة مجموعة"
           }
         }
       }
@@ -897,6 +1007,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "إضافة إلى سجلي"
+          }
+        }
+      }
+    },
+    "Add warm-up sets": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة مجموعات إحماء"
           }
         }
       }
@@ -1087,6 +1207,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "صحتي (Apple Health)"
+          }
+        }
+      }
+    },
+    "Arm circles": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تدوير الذراعين"
           }
         }
       }
@@ -1297,6 +1427,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "وزن الجسم"
+          }
+        }
+      }
+    },
+    "Bodyweight squats": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سكوات بوزن الجسم"
           }
         }
       }
@@ -1561,6 +1701,16 @@
         }
       }
     },
+    "Cat–cow": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمرين القطة والبقرة"
+          }
+        }
+      }
+    },
     "Change the photo": {
       "localizations": {
         "ar": {
@@ -1587,6 +1737,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "تسجيل الجلسة"
+          }
+        }
+      }
+    },
+    "Check in without logging": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل الحضور دون تفاصيل"
           }
         }
       }
@@ -1647,6 +1807,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "يُرجى مراجعة القيم: مجموع البروتين والكارب والدهون أكثر من 100 غ لكل 100 غ."
+          }
+        }
+      }
+    },
+    "Check-in": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحضور"
           }
         }
       }
@@ -1981,6 +2151,16 @@
         }
       }
     },
+    "D": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ت"
+          }
+        }
+      }
+    },
     "Daily goal": {
       "localizations": {
         "ar": {
@@ -2121,6 +2301,16 @@
         }
       }
     },
+    "Delete this workout?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف هذه الحصة؟"
+          }
+        }
+      }
+    },
     "Describe the meal…": {
       "localizations": {
         "ar": {
@@ -2151,6 +2341,36 @@
         }
       }
     },
+    "Discard": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجاهل"
+          }
+        }
+      }
+    },
+    "Discard this workout?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجاهل هذه الحصة؟"
+          }
+        }
+      }
+    },
+    "Discard workout": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجاهل الحصة"
+          }
+        }
+      }
+    },
     "Don't suggest this": {
       "localizations": {
         "ar": {
@@ -2171,6 +2391,16 @@
         }
       }
     },
+    "Drop set": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجموعة تنازلية"
+          }
+        }
+      }
+    },
     "Dumbbells": {
       "localizations": {
         "ar": {
@@ -2187,6 +2417,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "بار EZ"
+          }
+        }
+      }
+    },
+    "Easy push-ups on a bench": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضغط سهل على مقعد"
           }
         }
       }
@@ -2371,6 +2611,16 @@
         }
       }
     },
+    "Extra set": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجموعة إضافية"
+          }
+        }
+      }
+    },
     "Faster than planned — keep protein high to protect muscle.": {
       "localizations": {
         "ar": {
@@ -2441,12 +2691,42 @@
         }
       }
     },
+    "Finish": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنهاء"
+          }
+        }
+      }
+    },
+    "Finish anyway": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنهاء على أي حال"
+          }
+        }
+      }
+    },
     "First": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "الأول"
+          }
+        }
+      }
+    },
+    "First heavy exercise for these muscles: do two lighter sets first — about half the weight × 8, then about 80% × 4.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أول تمرين ثقيل لهذه العضلات: مجموعتان أخف قبله — نحو نصف الوزن × ٨، ثم نحو ٨٠٪ × ٤."
           }
         }
       }
@@ -3031,6 +3311,16 @@
         }
       }
     },
+    "Hide, keep going later": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إخفاء والمتابعة لاحقاً"
+          }
+        }
+      }
+    },
     "High": {
       "localizations": {
         "ar": {
@@ -3047,6 +3337,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "الألم الشديد مرتين متتاليتين يعني الحاجة إلى يوم راحة إضافي."
+          }
+        }
+      }
+    },
+    "Hip circles": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تدوير الورك"
           }
         }
       }
@@ -3381,12 +3681,32 @@
         }
       }
     },
+    "Its sets are removed for good; the check-in stays.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُحذف مجموعاتها نهائياً، ويبقى تسجيل الحضور."
+          }
+        }
+      }
+    },
     "Judged on the average of complete days, so one heavy day doesn't break the week.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "الحكم على متوسط الأيام المكتملة، فيوم ثقيل واحد لا يُفسد الأسبوع."
+          }
+        }
+      }
+    },
+    "Keep going": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متابعة التمرين"
           }
         }
       }
@@ -3441,6 +3761,16 @@
         }
       }
     },
+    "Last time: %@%@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر مرة: %1$@%2$@"
+          }
+        }
+      }
+    },
     "Lats": {
       "localizations": {
         "ar": {
@@ -3477,6 +3807,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "المتبقي اليوم: %1$@ سعرة، بروتين %2$@ غ، كارب %3$@ غ، دهون %4$@ غ."
+          }
+        }
+      }
+    },
+    "Leg swings": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرجحة الساقين"
           }
         }
       }
@@ -3537,6 +3877,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "خفيفة"
+          }
+        }
+      }
+    },
+    "Light cardio": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كارديو خفيف"
           }
         }
       }
@@ -3821,12 +4171,42 @@
         }
       }
     },
+    "Make it: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحويلها إلى: %@"
+          }
+        }
+      }
+    },
     "Male": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "ذكر"
+          }
+        }
+      }
+    },
+    "Mark set done": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعليم المجموعة كمكتملة"
+          }
+        }
+      }
+    },
+    "Mark warm-up done": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعليم الإحماء كمكتمل"
           }
         }
       }
@@ -4211,6 +4591,16 @@
         }
       }
     },
+    "No workouts yet": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا حصص مسجّلة بعد"
+          }
+        }
+      }
+    },
     "None": {
       "localizations": {
         "ar": {
@@ -4261,6 +4651,16 @@
         }
       }
     },
+    "Nothing from it is kept.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لن يُحفظ منها شيء."
+          }
+        }
+      }
+    },
     "Nothing hidden. Long-press a suggestion to stop seeing it.": {
       "localizations": {
         "ar": {
@@ -4297,6 +4697,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "الحالي في الخطة"
+          }
+        }
+      }
+    },
+    "Now in this workout": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحالي في هذه الحصة"
           }
         }
       }
@@ -4377,6 +4787,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "من اختياراتك المعتادة"
+          }
+        }
+      }
+    },
+    "Only this workout changes; the plan stays the same.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتغيّر هذا التمرين في هذه الحصة فقط، وتبقى الخطة كما هي."
           }
         }
       }
@@ -4691,6 +5111,16 @@
         }
       }
     },
+    "Protein and sleep do the rebuilding now. Rating the effort helps the coach plan the next sessions.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البروتين والنوم يتوليان البناء الآن. تقييم الجهد يساعد المدرب على تخطيط الحصص القادمة."
+          }
+        }
+      }
+    },
     "Protein left today: %@ g. Aim for 7–9 hours of sleep tonight.": {
       "localizations": {
         "ar": {
@@ -4797,6 +5227,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "رُفعت إلى معدل الحرق في الراحة (%@ سعرة)، ولا تنزل عنه"
+          }
+        }
+      }
+    },
+    "Rate effort and soreness": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تقييم الجهد والألم"
           }
         }
       }
@@ -4931,6 +5371,16 @@
         }
       }
     },
+    "Remove set": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف المجموعة"
+          }
+        }
+      }
+    },
     "Remove the photo": {
       "localizations": {
         "ar": {
@@ -4961,6 +5411,16 @@
         }
       }
     },
+    "Reps": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التكرارات"
+          }
+        }
+      }
+    },
     "Reps: stop when one or two more would be possible with good form. When every set reaches the top of the range, add a little weight.": {
       "localizations": {
         "ar": {
@@ -4987,6 +5447,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "يوم راحة"
+          }
+        }
+      }
+    },
+    "Rest is over": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهت الراحة"
           }
         }
       }
@@ -5037,6 +5507,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "النتائج"
+          }
+        }
+      }
+    },
+    "Resume workout": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متابعة الحصة"
           }
         }
       }
@@ -5281,12 +5761,32 @@
         }
       }
     },
+    "Set": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المجموعة"
+          }
+        }
+      }
+    },
     "Set by you": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "محدد يدوياً"
+          }
+        }
+      }
+    },
+    "Set done": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المجموعة مكتملة"
           }
         }
       }
@@ -5441,6 +5941,16 @@
         }
       }
     },
+    "Skip rest": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تخطي الراحة"
+          }
+        }
+      }
+    },
     "Sleep": {
       "localizations": {
         "ar": {
@@ -5467,6 +5977,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "بعض الخبرة"
+          }
+        }
+      }
+    },
+    "Some planned sets are not ticked.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بعض المجموعات المخططة غير مُعلَّمة."
           }
         }
       }
@@ -5547,6 +6067,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "وضعية البداية والنهاية"
+          }
+        }
+      }
+    },
+    "Start this workout now": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدء هذه الحصة الآن"
+          }
+        }
+      }
+    },
+    "Start today's session from the Training tab; every set you tick is kept here.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبدأ حصة اليوم من تبويب التمرين، وكل مجموعة مُعلَّمة تُحفظ هنا."
+          }
+        }
+      }
+    },
+    "Start workout": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدء الحصة"
           }
         }
       }
@@ -6111,6 +6661,16 @@
         }
       }
     },
+    "Time for the next set.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حان وقت المجموعة التالية."
+          }
+        }
+      }
+    },
     "Tips": {
       "localizations": {
         "ar": {
@@ -6521,6 +7081,26 @@
         }
       }
     },
+    "Volume": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحجم"
+          }
+        }
+      }
+    },
+    "W": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إ"
+          }
+        }
+      }
+    },
     "Waist (cm, optional)": {
       "localizations": {
         "ar": {
@@ -6557,6 +7137,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "مشي"
+          }
+        }
+      }
+    },
+    "Warm-up": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإحماء"
+          }
+        }
+      }
+    },
+    "Warm-up done": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتمل الإحماء"
           }
         }
       }
@@ -6831,12 +7431,72 @@
         }
       }
     },
+    "Working set": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجموعة أساسية"
+          }
+        }
+      }
+    },
     "Workout": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "تمرين"
+          }
+        }
+      }
+    },
+    "Workout done": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتملت الحصة"
+          }
+        }
+      }
+    },
+    "Workout history": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجل الحصص"
+          }
+        }
+      }
+    },
+    "Workout in progress": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حصة جارية"
+          }
+        }
+      }
+    },
+    "Workout logged: %@ sets": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحصة مسجّلة: %@ مجموعة"
+          }
+        }
+      }
+    },
+    "Workout saved": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حُفظت الحصة"
           }
         }
       }
@@ -7161,6 +7821,16 @@
         }
       }
     },
+    "–": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "–"
+          }
+        }
+      }
+    },
     "—": {
       "localizations": {
         "ar": {
@@ -7177,6 +7847,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "«%@» غير موجود في مكتبة التمارين."
+          }
+        }
+      }
+    },
+    "−15": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "−١٥"
           }
         }
       }

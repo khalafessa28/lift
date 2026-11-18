@@ -42,6 +42,39 @@ final class AppModel {
     }
     var profile: UserProfile { repository.profile() }
     var training: TrainingRepository { TrainingRepository(context: context, calendar: calendar) }
+    var workouts: WorkoutRepository { WorkoutRepository(context: context, calendar: calendar) }
+    /// The rest timer between sets (SPEC §4, phase 2).
+    let restTimer = RestTimer()
+
+    // MARK: Workouts (SPEC §3, phase 2 #1)
+
+    /// Starts logging a plan day. Asks once for notifications so the rest timer can ring in the background.
+    @discardableResult
+    func startWorkout(from day: PlanDay, title: String, now: Date = .now) -> Workout {
+        let workout = workouts.start(from: day, title: title, catalog: exercises.catalog, now: now)
+        workoutDidChange()
+        Task { _ = await EveningReminder.requestPermission() }
+        return workout
+    }
+
+    /// Saves set edits without recomputing the nutrition snapshot.
+    func workoutDidChange() {
+        save()
+        revision += 1
+    }
+
+    func finishWorkout(_ workout: Workout, now: Date = .now) {
+        workouts.finish(workout, training: training, now: now)
+        restTimer.stop()
+        didChange()
+        Task { await refreshRecoveryReminder() }
+    }
+
+    func deleteWorkout(_ workout: Workout) {
+        if !workout.isFinished { restTimer.stop() }
+        workouts.delete(workout)
+        didChange()
+    }
 
     // MARK: Training (SPEC §19)
 

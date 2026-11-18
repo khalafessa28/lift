@@ -96,6 +96,19 @@ struct WorkoutRepository {
         return true
     }
 
+    /// Sets a weight. Later working sets that are not done follow it while they are empty or still hold
+    /// this set's old weight, so the first weight typed fills the rest, keystroke by keystroke, and a
+    /// weight changed on purpose further down is left alone.
+    func setWeight(_ set: WorkoutSet, _ kg: Double?) {
+        let old = set.weight
+        set.weight = kg
+        guard let kg, set.kind == .working, let entry = set.entry else { return }
+        for later in entry.sortedSets where later.order > set.order && later.kind == .working && !later.done
+            && (later.weight == nil || later.weight == old) {
+            later.weight = kg
+        }
+    }
+
     func remove(_ set: WorkoutSet) {
         let entry = set.entry
         entry?.sets?.removeAll { $0 === set }

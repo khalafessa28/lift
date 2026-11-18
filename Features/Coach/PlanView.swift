@@ -135,6 +135,7 @@ struct PlanDayView: View {
     @State private var swapping: PlanExercise?
     @State private var editing: PlanExercise?
     @State private var adding = false
+    @State private var openWorkout: Workout?
 
     var body: some View {
         let _ = model.revision
@@ -185,6 +186,17 @@ struct PlanDayView: View {
                         Button { adding = true } label: {
                             Label("Add exercise", systemImage: "plus.circle")
                         }
+                        if !day.sortedItems.isEmpty {
+                            Button {
+                                if let active = model.workouts.active(), active.planDayId == day.dayId {
+                                    openWorkout = active
+                                } else {
+                                    openWorkout = model.startWorkout(from: day, title: TrainingText.title(of: day, library: library))
+                                }
+                            } label: {
+                                Label("Start this workout now", systemImage: "play.fill")
+                            }
+                        }
                     } header: {
                         Text("Exercises")
                     } footer: {
@@ -216,6 +228,7 @@ struct PlanDayView: View {
             .sheet(item: $swapping) { SwapExerciseSheet(item: $0) }
             .sheet(item: $editing) { PrescriptionSheet(item: $0) }
             .sheet(isPresented: $adding) { AddExerciseSheet(day: day) }
+            .fullScreenCover(item: $openWorkout) { WorkoutView(workout: $0) }
         } else {
             ContentUnavailableView("Day not found", systemImage: "calendar")
         }

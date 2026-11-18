@@ -392,3 +392,50 @@ extension RecoveryAdvice {
         }
     }
 }
+
+extension WarmupMove {
+    var title: LocalizedStringResource {
+        switch self {
+        case .lightCardio: "Light cardio"
+        case .armCircles: "Arm circles"
+        case .inclinePushUps: "Easy push-ups on a bench"
+        case .catCow: "Cat–cow"
+        case .bodyweightSquats: "Bodyweight squats"
+        case .hipCircles: "Hip circles"
+        case .legSwings: "Leg swings"
+        }
+    }
+
+    /// How much: minutes for cardio, repetitions for the moves.
+    var amount: String {
+        switch self {
+        case .lightCardio: String(localized: "\(Warmup.cardioMinutes.text) min, easy pace")
+        case .armCircles, .hipCircles: String(localized: "\(Warmup.moveReps.text) each way")
+        case .legSwings: String(localized: "\(Warmup.moveReps.text) each leg")
+        case .inclinePushUps, .catCow, .bodyweightSquats: String(localized: "× \(Warmup.moveReps.text)")
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .lightCardio: "figure.walk"
+        case .armCircles: "arrow.trianglehead.2.clockwise.rotate.90"
+        case .inclinePushUps: "figure.strengthtraining.functional"
+        case .catCow: "figure.flexibility"
+        case .bodyweightSquats: "figure.cross.training"
+        case .hipCircles: "figure.cooldown"
+        case .legSwings: "figure.step.training"
+        }
+    }
+}
+
+extension SetKind {
+    var title: LocalizedStringResource {
+        switch self {
+        case .warmup: "Warm-up"
+        case .working: "Working set"
+        case .drop: "Drop set"
+        case .extra: "Extra set"
+        }
+    }
+}
