@@ -11,3 +11,7 @@ xcuserdata/
 
 # USDA FoodData Central download (dev-time verification only)
 Scripts/foods/usda/
+
+# Owner design references and idea notes (local only)
+Design /
+idea/
