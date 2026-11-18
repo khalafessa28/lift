@@ -98,6 +98,7 @@ struct CoachDestination: View {
         case .gymClass(let id): ClassDetailView(classId: id)
         case .plan: PlanView()
         case .planDay(let id): PlanDayView(dayId: id)
+        case .planExercise(let dayId, let order): PlanExerciseDetailView(dayId: dayId, order: order)
         }
     }
 }

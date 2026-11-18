@@ -131,8 +131,10 @@ struct VolumeBar: View {
 struct PlanDayView: View {
     @Environment(AppModel.self) private var model
     var dayId: String
+    @State private var swapping: PlanExercise?
 
     var body: some View {
+        let _ = model.revision
         let library = model.exercises
         if let day = model.training.activePlan()?.sortedDays.first(where: { $0.dayId == dayId }) {
             List {
@@ -143,14 +145,28 @@ struct PlanDayView: View {
                 case .gym:
                     Section {
                         ForEach(day.sortedItems, id: \.persistentModelID) { item in
-                            NavigationLink(value: CoachRoute.exercise(item.exerciseId)) {
+                            NavigationLink(value: CoachRoute.planExercise(dayId: day.dayId, order: item.order)) {
                                 PlanExerciseRow(item: item)
+                            }
+                            .swipeActions(edge: .trailing) {
+                                Button { swapping = item } label: {
+                                    Label("Swap", systemImage: "arrow.triangle.swap")
+                                }
+                                .tint(Theme.sky)
+                            }
+                            .contextMenu {
+                                Button { swapping = item } label: {
+                                    Label("Swap exercise", systemImage: "arrow.triangle.swap")
+                                }
                             }
                         }
                     } header: {
                         Text("Exercises")
                     } footer: {
-                        Text("Reps: stop when one or two more would be possible with good form. When every set reaches the top of the range, add a little weight.")
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text("Reps: stop when one or two more would be possible with good form. When every set reaches the top of the range, add a little weight.")
+                            Text("Machine taken or exercise too hard? Swipe the exercise, or open it, to swap it for one that works the same muscles.")
+                        }
                     }
                 case .class:
                     if let c = library.gymClass(id: day.classId) {
@@ -166,8 +182,27 @@ struct PlanDayView: View {
             .background(AssistantBackground())
             .navigationTitle(Text("\(TrainingText.weekdayName(day.weekday))"))
             .navigationBarTitleDisplayMode(.inline)
+            .sheet(item: $swapping) { SwapExerciseSheet(item: $0) }
         } else {
             ContentUnavailableView("Day not found", systemImage: "calendar")
+        }
+    }
+}
+
+/// An exercise opened from a plan day: the detail page plus swapping in place. Follows the slot,
+/// so after a swap it shows the new exercise.
+struct PlanExerciseDetailView: View {
+    @Environment(AppModel.self) private var model
+    var dayId: String
+    var order: Int
+
+    var body: some View {
+        let _ = model.revision
+        if let item = model.training.activePlan()?.sortedDays.first(where: { $0.dayId == dayId })?
+            .sortedItems.first(where: { $0.order == order }) {
+            ExerciseDetailView(exerciseId: item.exerciseId, planItem: item)
+        } else {
+            ContentUnavailableView("Exercise not found", systemImage: "questionmark.circle")
         }
     }
 }

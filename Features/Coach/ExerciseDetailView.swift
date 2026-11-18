@@ -5,7 +5,10 @@ import SwiftUI
 struct ExerciseDetailView: View {
     @Environment(AppModel.self) private var model
     var exerciseId: String
+    /// Set when opened from a plan day: the exercise can then be swapped in place.
+    var planItem: PlanExercise? = nil
     @State private var frame = 0
+    @State private var swapping: PlanExercise?
 
     var body: some View {
         let arabic = L10n.isArabic
@@ -13,6 +16,7 @@ struct ExerciseDetailView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     photos(ex)
+                        .id(ex.id)
 
                     VStack(alignment: .leading, spacing: 8) {
                         Text(ex.name(arabic: arabic)).font(.title2.weight(.semibold))
@@ -22,6 +26,14 @@ struct ExerciseDetailView: View {
                             Pill(text: ex.isCompound ? String(localized: "Compound") : String(localized: "Isolation"),
                                  symbol: ex.isCompound ? "square.stack.3d.up" : "scope", tint: Theme.frost)
                         }
+                    }
+
+                    if let planItem {
+                        Button { swapping = planItem } label: {
+                            Label("Swap exercise", systemImage: "arrow.triangle.swap")
+                                .frame(maxWidth: .infinity).padding(.vertical, 6)
+                        }
+                        .buttonStyle(.glass)
                     }
 
                     GlassCard {
@@ -64,17 +76,33 @@ struct ExerciseDetailView: View {
                         Text(arabic ? ex.goalAr : ex.goalEn).fixedSize(horizontal: false, vertical: true)
                     }
 
-                    let alternatives = model.exercises.alternatives(to: ex.id, limit: 4)
+                    let inSession = Set(planItem?.day?.sortedItems.map(\.exerciseId) ?? [])
+                    let alternatives = model.exercises.alternatives(to: ex.id, excluding: inSession, limit: 4)
                     if !alternatives.isEmpty {
                         SectionTitle(title: "Works the same muscles")
-                        ForEach(alternatives) { alt in
-                            NavigationLink(value: CoachRoute.exercise(alt.id)) {
-                                ExerciseRow(exercise: alt)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .padding(10)
-                                    .glassEffect(.regular, in: .rect(cornerRadius: 16))
+                        Group {
+                            if planItem == nil {
+                                Text("Alternatives for when the equipment is taken or the exercise is too hard.")
+                            } else {
+                                Text("Alternatives for when the equipment is taken or the exercise is too hard. “Use” puts one in the plan; sets, reps and rest stay the same.")
                             }
-                            .buttonStyle(.plain)
+                        }
+                        .font(.caption).foregroundStyle(.secondary)
+                        ForEach(alternatives) { alt in
+                            HStack(spacing: 8) {
+                                NavigationLink(value: CoachRoute.exercise(alt.id)) {
+                                    ExerciseRow(exercise: alt)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                }
+                                .buttonStyle(.plain)
+                                if let planItem {
+                                    Button("Use") { model.swapExercise(planItem, to: alt.id) }
+                                        .buttonStyle(.glass)
+                                        .accessibilityHint(Text("Replaces the exercise in the plan"))
+                                }
+                            }
+                            .padding(10)
+                            .glassEffect(.regular, in: .rect(cornerRadius: 16))
                         }
                     }
 
@@ -86,7 +114,9 @@ struct ExerciseDetailView: View {
             .background(AssistantBackground())
             .navigationTitle(Text(ex.name(arabic: arabic)))
             .navigationBarTitleDisplayMode(.inline)
-            .task {
+            .sheet(item: $swapping) { SwapExerciseSheet(item: $0) }
+            .task(id: ex.id) {
+                frame = 0
                 // Alternate start and end positions, like a slow animation.
                 while !Task.isCancelled {
                     try? await Task.sleep(for: .seconds(1.4))

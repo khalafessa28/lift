@@ -125,13 +125,31 @@ struct ExerciseLibrary: Sendable {
         return scored.sorted { ($0.1, $0.0.nameEn) < ($1.1, $1.0.nameEn) }.prefix(limit).map(\.0)
     }
 
-    /// Exercises that train the same primary muscle groups — for swapping one in the plan.
-    func alternatives(to id: String, limit: Int = 8) -> [LibraryExercise] {
+    /// Exercises that train the same primary muscle groups — for swapping one in the plan when the
+    /// equipment is taken or the exercise is too hard. Ranked: same main muscles first, then other
+    /// equipment (a busy machine is the usual reason), then easier levels, then name.
+    /// `excluding` drops exercises already in the same session.
+    func alternatives(to id: String, excluding: Set<String> = [], equipment: Equipment? = nil,
+                      limit: Int = 8) -> [LibraryExercise] {
         guard let ex = byId[id] else { return [] }
         let groups = ex.primaryGroups
+        func rank(_ e: LibraryExercise) -> (Int, Int, Int, String) {
+            (e.primaryGroups == groups ? 0 : 1, e.equipment == ex.equipment ? 1 : 0, Self.levelRank(e.level), e.nameEn)
+        }
         return exercises
-            .filter { $0.id != id && !$0.primaryGroups.isDisjoint(with: groups) }
-            .sorted { ($0.primaryGroups == groups ? 0 : 1, $0.nameEn) < ($1.primaryGroups == groups ? 0 : 1, $1.nameEn) }
+            .filter { $0.id != id && !excluding.contains($0.id) && !$0.primaryGroups.isDisjoint(with: groups) }
+            .filter { equipment == nil || $0.equipment == equipment }
+            .sorted { rank($0) < rank($1) }
             .prefix(limit).map { $0 }
+    }
+
+    /// beginner 0, intermediate 1, expert 2; unknown levels sort last.
+    static func levelRank(_ level: String) -> Int {
+        switch level {
+        case "beginner": 0
+        case "intermediate": 1
+        case "expert": 2
+        default: 3
+        }
     }
 }

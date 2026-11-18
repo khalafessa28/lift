@@ -98,6 +98,8 @@ enum CoachRoute: Hashable {
     case gymClass(String)
     case plan
     case planDay(String)
+    /// An exercise opened from a plan day, so it can be swapped in place.
+    case planExercise(dayId: String, order: Int)
 }
 
 struct FilterChip: View {

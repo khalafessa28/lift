@@ -891,6 +891,16 @@
         }
       }
     },
+    "All": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكل"
+          }
+        }
+      }
+    },
     "All equipment": {
       "localizations": {
         "ar": {
@@ -947,6 +957,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "أيضاً"
+          }
+        }
+      }
+    },
+    "Alternatives for when the equipment is taken or the exercise is too hard.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدائل عند انشغال الجهاز أو صعوبة التمرين."
+          }
+        }
+      }
+    },
+    "Alternatives for when the equipment is taken or the exercise is too hard. “Use” puts one in the plan; sets, reps and rest stay the same.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدائل عند انشغال الجهاز أو صعوبة التمرين. «استخدام» يضع البديل في الخطة، وتبقى المجموعات والتكرارات والراحة كما هي."
           }
         }
       }
@@ -3701,6 +3731,16 @@
         }
       }
     },
+    "Machine taken or exercise too hard? Swipe the exercise, or open it, to swap it for one that works the same muscles.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجهاز مشغول أو التمرين صعب؟ اسحب التمرين أو افتحه لاستبداله بتمرين يعمل على العضلات نفسها."
+          }
+        }
+      }
+    },
     "Main": {
       "localizations": {
         "ar": {
@@ -4011,6 +4051,16 @@
         }
       }
     },
+    "No alternatives": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد بدائل"
+          }
+        }
+      }
+    },
     "No complete days yet": {
       "localizations": {
         "ar": {
@@ -4157,6 +4207,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "لا حاجة لإضافة شيء الآن، اليوم مكتمل."
+          }
+        }
+      }
+    },
+    "Now in the plan": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحالي في الخطة"
           }
         }
       }
@@ -4801,6 +4861,16 @@
         }
       }
     },
+    "Replaces the exercise in the plan": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستبدل التمرين في الخطة"
+          }
+        }
+      }
+    },
     "Reports": {
       "localizations": {
         "ar": {
@@ -5151,6 +5221,16 @@
         }
       }
     },
+    "Sets, reps and rest stay the same.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبقى المجموعات والتكرارات والراحة كما هي."
+          }
+        }
+      }
+    },
     "Settings": {
       "localizations": {
         "ar": {
@@ -5497,6 +5577,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "فائض هذا الأسبوع"
+          }
+        }
+      }
+    },
+    "Swap": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استبدال"
+          }
+        }
+      }
+    },
+    "Swap exercise": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استبدال التمرين"
           }
         }
       }
@@ -6147,6 +6247,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "الجزء العلوي ب"
+          }
+        }
+      }
+    },
+    "Use": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدام"
           }
         }
       }

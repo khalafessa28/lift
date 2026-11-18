@@ -58,6 +58,31 @@ struct ExerciseLibraryTests {
         #expect(!alts.map(\.id).contains("Barbell_Bench_Press_-_Medium_Grip"))
     }
 
+    @Test func alternativesPutSameMusclesThenOtherEquipmentThenEasierFirst() throws {
+        let id = "Barbell_Bench_Press_-_Medium_Grip"
+        let original = try #require(library.exercise(id: id))
+        let alts = library.alternatives(to: id, limit: 50)
+        // Same main muscles before partial overlaps.
+        let exact = alts.map { $0.primaryGroups == original.primaryGroups }
+        #expect(exact == exact.sorted { $0 && !$1 })
+        // Within the same-muscle block, other equipment comes before the same equipment.
+        let block = alts.filter { $0.primaryGroups == original.primaryGroups }
+        let sameGear = block.map { $0.equipment == original.equipment }
+        #expect(sameGear == sameGear.sorted { !$0 && $1 })
+        // Within one equipment bucket, easier levels first.
+        let otherGear = block.filter { $0.equipment != original.equipment }.map { ExerciseLibrary.levelRank($0.level) }
+        #expect(otherGear == otherGear.sorted())
+    }
+
+    @Test func alternativesSkipTheSessionAndFilterEquipment() throws {
+        let id = "Barbell_Bench_Press_-_Medium_Grip"
+        let first = try #require(library.alternatives(to: id).first)
+        #expect(!library.alternatives(to: id, excluding: [first.id], limit: 50).map(\.id).contains(first.id))
+        let dumbbells = library.alternatives(to: id, equipment: .dumbbell, limit: 50)
+        #expect(!dumbbells.isEmpty)
+        #expect(dumbbells.allSatisfy { $0.equipment == .dumbbell })
+    }
+
     @Test func unknownEquipmentReadsAsOther() throws {
         let data = Data(#"["sled"]"#.utf8)
         #expect(try JSONDecoder().decode([Equipment].self, from: data) == [.other])

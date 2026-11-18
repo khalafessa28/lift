@@ -108,6 +108,15 @@ final class AppModel {
         return plan
     }
 
+    /// Puts another exercise in this slot of the plan; sets, reps and rest stay (SPEC §4, 1B #3).
+    /// The note was written for the old exercise, so it goes.
+    func swapExercise(_ item: PlanExercise, to exerciseId: String) {
+        guard item.exerciseId != exerciseId else { return }
+        item.exerciseId = exerciseId
+        item.note = ""
+        didChange()
+    }
+
     // MARK: AI meal capture (SPEC §18)
 
     /// Bumped when an API key changes, so views re-read `aiReady`.
