@@ -127,16 +127,19 @@ struct VolumeBar: View {
     }
 }
 
-/// One plan day: its exercises with sets, reps and rest, or the class it holds.
+/// One plan day: its exercises with sets, reps and rest, or the class it holds. Gym days can be
+/// edited here: add, remove, reorder, change sets and reps, swap; any day can move to another weekday.
 struct PlanDayView: View {
     @Environment(AppModel.self) private var model
     var dayId: String
     @State private var swapping: PlanExercise?
+    @State private var editing: PlanExercise?
+    @State private var adding = false
 
     var body: some View {
         let _ = model.revision
         let library = model.exercises
-        if let day = model.training.activePlan()?.sortedDays.first(where: { $0.dayId == dayId }) {
+        if let plan = model.training.activePlan(), let day = plan.sortedDays.first(where: { $0.dayId == dayId }) {
             List {
                 Section {
                     PlanDaySummary(day: day).listRowBackground(Color.clear)
@@ -149,23 +152,45 @@ struct PlanDayView: View {
                                 PlanExerciseRow(item: item)
                             }
                             .swipeActions(edge: .trailing) {
+                                Button(role: .destructive) { model.removeExercise(item) } label: {
+                                    Label("Remove", systemImage: "trash")
+                                }
                                 Button { swapping = item } label: {
                                     Label("Swap", systemImage: "arrow.triangle.swap")
                                 }
                                 .tint(Theme.sky)
+                                Button { editing = item } label: {
+                                    Label("Sets and reps", systemImage: "slider.horizontal.3")
+                                }
+                                .tint(Theme.frost)
                             }
                             .contextMenu {
+                                Button { editing = item } label: {
+                                    Label("Sets and reps", systemImage: "slider.horizontal.3")
+                                }
                                 Button { swapping = item } label: {
                                     Label("Swap exercise", systemImage: "arrow.triangle.swap")
                                 }
+                                Button(role: .destructive) { model.removeExercise(item) } label: {
+                                    Label("Remove", systemImage: "trash")
+                                }
                             }
+                        }
+                        .onDelete { offsets in
+                            let items = day.sortedItems
+                            for index in offsets where index < items.count { model.removeExercise(items[index]) }
+                        }
+                        .onMove { model.moveExercises(in: day, from: $0, to: $1) }
+
+                        Button { adding = true } label: {
+                            Label("Add exercise", systemImage: "plus.circle")
                         }
                     } header: {
                         Text("Exercises")
                     } footer: {
                         VStack(alignment: .leading, spacing: 10) {
                             Text("Reps: stop when one or two more would be possible with good form. When every set reaches the top of the range, add a little weight.")
-                            Text("Machine taken or exercise too hard? Swipe the exercise, or open it, to swap it for one that works the same muscles.")
+                            Text("Swipe an exercise to change its sets and reps, swap it or remove it. Tap Edit to reorder.")
                         }
                     }
                 case .class:
@@ -182,9 +207,40 @@ struct PlanDayView: View {
             .background(AssistantBackground())
             .navigationTitle(Text("\(TrainingText.weekdayName(day.weekday))"))
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) { moveMenu(day, plan: plan) }
+                if day.kind == .gym, !day.sortedItems.isEmpty {
+                    ToolbarItem(placement: .primaryAction) { EditButton() }
+                }
+            }
             .sheet(item: $swapping) { SwapExerciseSheet(item: $0) }
+            .sheet(item: $editing) { PrescriptionSheet(item: $0) }
+            .sheet(isPresented: $adding) { AddExerciseSheet(day: day) }
         } else {
             ContentUnavailableView("Day not found", systemImage: "calendar")
+        }
+    }
+
+    /// Moves the day to another weekday; a weekday that already has training swaps with this one.
+    private func moveMenu(_ day: PlanDay, plan: TrainingPlan) -> some View {
+        Menu {
+            Section {
+                ForEach(TrainingText.orderedWeekdays.filter { $0 != day.weekday }, id: \.self) { weekday in
+                    let there = plan.sortedDays.filter { $0.weekday == weekday && $0.kind != .rest }
+                    Button { model.moveDay(day, to: weekday) } label: {
+                        if there.isEmpty {
+                            Text(TrainingText.weekdayName(weekday))
+                        } else {
+                            Text(TrainingText.weekdayName(weekday))
+                            Text("Swaps with \(there.map { TrainingText.title(of: $0, library: model.exercises) }.formatted(.list(type: .and).locale(L10n.locale)))")
+                        }
+                    }
+                }
+            } header: {
+                Text("Move to")
+            }
+        } label: {
+            Label("Move day", systemImage: "calendar.badge.clock")
         }
     }
 }

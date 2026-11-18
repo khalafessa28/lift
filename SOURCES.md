@@ -104,6 +104,7 @@ Caps (≤ 6,000 extra steps, ≤ 45 min cardio, ≤ 150 kcal/day spread over ≤
 | Rep ranges: new 8–12 (compound), others 6–10 compound / 10–15 isolation | `StarterPlans.prescription` | **Sourced, adapted** | Ratamess NA et al. *ACSM position stand: Progression models in resistance training for healthy adults.* Med Sci Sports Exerc 2009;41(3):687–708 ([PubMed 19204579](https://pubmed.ncbi.nlm.nih.gov/19204579/)): novices 8–12 RM, 2–3 days/week; intermediate/advanced 1–12 RM, periodized. |
 | Rest 120–150 s compound, 60–75 s isolation | `prescription` | **Sourced, adapted** | Schoenfeld BJ et al. *Longer interset rest periods enhance muscle strength and hypertrophy in resistance-trained men.* J Strength Cond Res 2016;30(7):1805–1812 ([PubMed 26605807](https://pubmed.ncbi.nlm.nih.gov/26605807/)): 3 min beat 1 min. Our exact seconds are picks. |
 | Session minutes = sets × (40 s + rest) | `TrainingCatalog.minutes` | **Design choice** | |
+| Hand edits: 1–8 sets, 1–30 reps, rest 30–300 s; added exercises start from the starter prescription | `TrainingRepository.update`, `AppModel.addExercise` | **Design choice** | Bounds only stop typos; the volume and recovery checks still flag the plan. |
 | Templates by days per week (full body 2–3, upper/lower 4, PPL 5–6) | `StarterPlans` | **Design choice** | Common splits; fits the ACSM frequencies above. |
 
 ## 8. Recovery (SPEC §19.4)

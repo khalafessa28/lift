@@ -431,6 +431,16 @@
         }
       }
     },
+    "%@ s": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ث"
+          }
+        }
+      }
+    },
     "%@ sets": {
       "localizations": {
         "ar": {
@@ -851,6 +861,16 @@
         }
       }
     },
+    "Add exercise": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة تمرين"
+          }
+        }
+      }
+    },
     "Add to favorites": {
       "localizations": {
         "ar": {
@@ -877,6 +897,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "إضافة إلى سجلي"
+          }
+        }
+      }
+    },
+    "Adds the exercise to this day": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يضيف التمرين إلى هذا اليوم"
           }
         }
       }
@@ -2401,6 +2431,16 @@
         }
       }
     },
+    "Fewest reps": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أقل عدد تكرارات"
+          }
+        }
+      }
+    },
     "First": {
       "localizations": {
         "ar": {
@@ -2507,6 +2547,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "الأطعمة التي تحتوي عليها لن تُقترح أبداً، ويظهر تنبيه عند تسجيلها. التصنيفات للاسترشاد فقط، والملصق هو المرجع دائماً."
+          }
+        }
+      }
+    },
+    "For building muscle most sets land between 6 and 15 reps. Rest about 2 minutes after big lifts and about 1 minute after small ones.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لبناء العضل تقع معظم المجموعات بين ٦ و١٥ تكراراً. الراحة نحو دقيقتين بعد التمارين الكبيرة ونحو دقيقة بعد الصغيرة."
           }
         }
       }
@@ -3281,6 +3331,16 @@
         }
       }
     },
+    "In your plan": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في خطتك"
+          }
+        }
+      }
+    },
     "Injuries or limits (optional)": {
       "localizations": {
         "ar": {
@@ -3731,16 +3791,6 @@
         }
       }
     },
-    "Machine taken or exercise too hard? Swipe the exercise, or open it, to swap it for one that works the same muscles.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الجهاز مشغول أو التمرين صعب؟ اسحب التمرين أو افتحه لاستبداله بتمرين يعمل على العضلات نفسها."
-          }
-        }
-      }
-    },
     "Main": {
       "localizations": {
         "ar": {
@@ -3891,12 +3941,42 @@
         }
       }
     },
+    "Most reps": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أعلى عدد تكرارات"
+          }
+        }
+      }
+    },
     "Mostly sitting": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "جلوس معظم الوقت"
+          }
+        }
+      }
+    },
+    "Move day": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل اليوم"
+          }
+        }
+      }
+    },
+    "Move to": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل إلى"
           }
         }
       }
@@ -5211,12 +5291,42 @@
         }
       }
     },
+    "Sets": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المجموعات"
+          }
+        }
+      }
+    },
+    "Sets and reps": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المجموعات والتكرارات"
+          }
+        }
+      }
+    },
     "Sets per week": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "المجموعات في الأسبوع"
+          }
+        }
+      }
+    },
+    "Sets, reps and rest start from your experience; change them after adding.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبدأ المجموعات والتكرارات والراحة حسب مستوى الخبرة، ويمكن تعديلها بعد الإضافة."
           }
         }
       }
@@ -5601,12 +5711,32 @@
         }
       }
     },
+    "Swaps with %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتبادل المكان مع %@"
+          }
+        }
+      }
+    },
     "Swimming": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "سباحة"
+          }
+        }
+      }
+    },
+    "Swipe an exercise to change its sets and reps, swap it or remove it. Tap Edit to reorder.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سحب التمرين جانباً يتيح تعديل المجموعات والتكرارات أو استبداله أو حذفه. زر «تعديل» يتيح إعادة الترتيب."
           }
         }
       }

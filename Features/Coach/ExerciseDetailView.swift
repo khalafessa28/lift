@@ -9,6 +9,7 @@ struct ExerciseDetailView: View {
     var planItem: PlanExercise? = nil
     @State private var frame = 0
     @State private var swapping: PlanExercise?
+    @State private var editing: PlanExercise?
 
     var body: some View {
         let arabic = L10n.isArabic
@@ -29,11 +30,22 @@ struct ExerciseDetailView: View {
                     }
 
                     if let planItem {
-                        Button { swapping = planItem } label: {
-                            Label("Swap exercise", systemImage: "arrow.triangle.swap")
-                                .frame(maxWidth: .infinity).padding(.vertical, 6)
+                        GlassCard {
+                            Label("In your plan", systemImage: "calendar").font(.headline)
+                            Text("\(TrainingText.prescription(sets: planItem.sets, repsMin: planItem.repsMin, reps: planItem.reps)) · rest \(planItem.restSeconds.text) s")
+                                .font(.callout.monospacedDigit())
+                            HStack(spacing: 10) {
+                                Button { editing = planItem } label: {
+                                    Label("Sets and reps", systemImage: "slider.horizontal.3")
+                                        .frame(maxWidth: .infinity).padding(.vertical, 4)
+                                }
+                                Button { swapping = planItem } label: {
+                                    Label("Swap", systemImage: "arrow.triangle.swap")
+                                        .frame(maxWidth: .infinity).padding(.vertical, 4)
+                                }
+                            }
+                            .buttonStyle(.glass)
                         }
-                        .buttonStyle(.glass)
                     }
 
                     GlassCard {
@@ -115,6 +127,7 @@ struct ExerciseDetailView: View {
             .navigationTitle(Text(ex.name(arabic: arabic)))
             .navigationBarTitleDisplayMode(.inline)
             .sheet(item: $swapping) { SwapExerciseSheet(item: $0) }
+            .sheet(item: $editing) { PrescriptionSheet(item: $0) }
             .task(id: ex.id) {
                 frame = 0
                 // Alternate start and end positions, like a slow animation.

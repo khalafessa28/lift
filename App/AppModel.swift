@@ -117,6 +117,36 @@ final class AppModel {
         didChange()
     }
 
+    func updatePrescription(_ item: PlanExercise, sets: Int, repsMin: Int, reps: Int, restSeconds: Int) {
+        training.update(item, sets: sets, repsMin: repsMin, reps: reps, restSeconds: restSeconds)
+        didChange()
+    }
+
+    /// Adds an exercise to a gym day with the starter sets, reps and rest for the owner's experience.
+    func addExercise(_ exerciseId: String, to day: PlanDay) {
+        let compound = exercises.exercise(id: exerciseId)?.isCompound ?? true
+        let p = StarterPlans.prescription(compound: compound, experience: training.profile().experience)
+        training.add(exerciseId, to: day, sets: p.sets, repsMin: p.repsMin, reps: p.reps, restSeconds: p.rest)
+        didChange()
+    }
+
+    func removeExercise(_ item: PlanExercise) {
+        training.remove(item)
+        didChange()
+    }
+
+    func moveExercises(in day: PlanDay, from source: IndexSet, to destination: Int) {
+        training.moveItems(in: day, from: source, to: destination)
+        didChange()
+    }
+
+    /// Moves a day to another weekday (swapping with what is there); tomorrow's recovery advice may change.
+    func moveDay(_ day: PlanDay, to weekday: Int) {
+        training.move(day, to: weekday)
+        didChange()
+        Task { await refreshRecoveryReminder() }
+    }
+
     // MARK: AI meal capture (SPEC §18)
 
     /// Bumped when an API key changes, so views re-read `aiReady`.

@@ -96,6 +96,45 @@ struct TrainingRepositoryTests {
         #expect(again.checkIns == 0)
     }
 
+    @Test func editingSetsRepsAndRestClampsAndOrdersTheRange() throws {
+        let item = try #require(training.save(draft).sortedDays[0].sortedItems.first)
+        training.update(item, sets: 4, repsMin: 6, reps: 10, restSeconds: 150)
+        #expect((item.sets, item.repsMin, item.reps, item.restSeconds) == (4, 6, 10, 150))
+        training.update(item, sets: 0, repsMin: 15, reps: 10, restSeconds: 999)
+        #expect((item.sets, item.repsMin, item.reps, item.restSeconds) == (1, 10, 15, 300))
+    }
+
+    @Test func addRemoveAndReorderKeepOrdersContiguous() throws {
+        let day = training.save(draft).sortedDays[0]
+        let added = training.add("Wide-Grip_Lat_Pulldown", to: day, sets: 3, repsMin: 8, reps: 12, restSeconds: 120)
+        #expect(day.sortedItems.map(\.exerciseId) == ["Barbell_Squat", "Dumbbell_Bench_Press", "Wide-Grip_Lat_Pulldown"])
+        #expect(added.order == 2)
+
+        // Move the last to the top, like dragging it in the list.
+        training.moveItems(in: day, from: [2], to: 0)
+        #expect(day.sortedItems.map(\.exerciseId) == ["Wide-Grip_Lat_Pulldown", "Barbell_Squat", "Dumbbell_Bench_Press"])
+        // And the first down past the second.
+        training.moveItems(in: day, from: [0], to: 2)
+        #expect(day.sortedItems.map(\.exerciseId) == ["Barbell_Squat", "Wide-Grip_Lat_Pulldown", "Dumbbell_Bench_Press"])
+
+        training.remove(day.sortedItems[0])
+        #expect(day.sortedItems.map(\.exerciseId) == ["Wide-Grip_Lat_Pulldown", "Dumbbell_Bench_Press"])
+        #expect(day.sortedItems.map(\.order) == [0, 1])
+    }
+
+    @Test func movingADaySwapsWithTrainingAndReplacesRest() throws {
+        let plan = training.save(draft)
+        let gym = try #require(plan.sortedDays.first { $0.kind == .gym })
+        // Onto Wednesday (4), a rest row: the rest row goes.
+        training.move(gym, to: 4)
+        #expect(plan.sortedDays.map { "\($0.weekday)\($0.kind.rawValue)" } == ["3class", "4gym"])
+        // Onto Tuesday (3), the class: they swap.
+        training.move(gym, to: 3)
+        #expect(plan.sortedDays.map { "\($0.weekday)\($0.kind.rawValue)" } == ["3gym", "4class"])
+        // Check-ins point at the day, not the weekday, so a move keeps them.
+        #expect(plan.sortedDays[0].dayId == gym.dayId)
+    }
+
     @Test func versionOneFilesStillImport() throws {
         let nutrition = NutritionRepository(context: container.mainContext, calendar: calendar)
         let json = #"{"version":1,"entries":[]}"#

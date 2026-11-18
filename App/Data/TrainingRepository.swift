@@ -77,6 +77,77 @@ struct TrainingRepository {
               })
     }
 
+    // MARK: Editing a plan (SPEC §4, 1B #3)
+
+    /// Bounds for hand edits, so a slip of the finger cannot make an invalid plan.
+    static let setsRange = 1...8
+    static let repsRange = 1...30
+    static let restRange = 30...300
+
+    /// Sets, rep range and rest for one exercise, clamped; a reversed range is put in order.
+    func update(_ item: PlanExercise, sets: Int, repsMin: Int, reps: Int, restSeconds: Int) {
+        let low = Self.clamp(repsMin, Self.repsRange)
+        let high = Self.clamp(reps, Self.repsRange)
+        item.sets = Self.clamp(sets, Self.setsRange)
+        item.repsMin = min(low, high)
+        item.reps = max(low, high)
+        item.restSeconds = Self.clamp(restSeconds, Self.restRange)
+    }
+
+    /// Adds an exercise at the end of a gym day.
+    @discardableResult
+    func add(_ exerciseId: String, to day: PlanDay, sets: Int, repsMin: Int, reps: Int, restSeconds: Int) -> PlanExercise {
+        let item = PlanExercise(exerciseId: exerciseId, order: (day.sortedItems.last?.order ?? -1) + 1,
+                                sets: 1, repsMin: 1, reps: 1, restSeconds: Self.restRange.lowerBound)
+        update(item, sets: sets, repsMin: repsMin, reps: reps, restSeconds: restSeconds)
+        context.insert(item)
+        item.day = day
+        if day.items == nil { day.items = [] }
+        if !(day.items?.contains(item) ?? false) { day.items?.append(item) }
+        return item
+    }
+
+    func remove(_ item: PlanExercise) {
+        let day = item.day
+        day?.items?.removeAll { $0 === item }
+        context.delete(item)
+        if let day { renumber(day.sortedItems) }
+    }
+
+    /// Reorders a day's exercises like `List.onMove`.
+    func moveItems(in day: PlanDay, from source: IndexSet, to destination: Int) {
+        let items = day.sortedItems
+        let moving = source.filter { $0 < items.count }.map { items[$0] }
+        var kept = items.enumerated().filter { !source.contains($0.offset) }.map(\.element)
+        let at = min(max(destination - source.filter { $0 < destination }.count, 0), kept.count)
+        kept.insert(contentsOf: moving, at: at)
+        renumber(kept)
+    }
+
+    /// Moves a training day to another weekday. Training days already there swap to the old weekday;
+    /// rest rows on the target go, since an empty weekday already reads as rest.
+    func move(_ day: PlanDay, to weekday: Int) {
+        guard (1...7).contains(weekday), weekday != day.weekday, let plan = day.plan else { return }
+        let from = day.weekday
+        for other in plan.sortedDays where other.weekday == weekday {
+            if other.kind == .rest {
+                plan.days?.removeAll { $0 === other }
+                context.delete(other)
+            } else {
+                other.weekday = from
+            }
+        }
+        day.weekday = weekday
+    }
+
+    private static func clamp(_ value: Int, _ range: ClosedRange<Int>) -> Int {
+        min(max(value, range.lowerBound), range.upperBound)
+    }
+
+    private func renumber(_ items: [PlanExercise]) {
+        for (index, item) in items.enumerated() where item.order != index { item.order = index }
+    }
+
     /// The active plan's days for a date's weekday (several when a day holds e.g. gym + class).
     func planDays(on date: Date) -> [PlanDay] {
         let weekday = calendar.component(.weekday, from: date)
