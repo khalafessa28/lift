@@ -1081,6 +1081,16 @@
         }
       }
     },
+    "All muscles together; the plan aims for about %@–%@ sets a week for each main muscle.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لكل العضلات معاً؛ الخطة تستهدف نحو %1$@–%2$@ مجموعة أسبوعياً لكل عضلة رئيسية."
+          }
+        }
+      }
+    },
     "Allergies and foods to avoid": {
       "localizations": {
         "ar": {
@@ -1827,6 +1837,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "الحضور"
+          }
+        }
+      }
+    },
+    "Checked in": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حضور مسجّل"
           }
         }
       }
@@ -3131,6 +3151,16 @@
         }
       }
     },
+    "Goal %@ %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الهدف %1$@ %2$@"
+          }
+        }
+      }
+    },
     "Goal reached": {
       "localizations": {
         "ar": {
@@ -3227,6 +3257,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "شاقة"
+          }
+        }
+      }
+    },
+    "Hard sets per week": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المجموعات الفعلية أسبوعياً"
           }
         }
       }
@@ -3841,6 +3881,16 @@
         }
       }
     },
+    "Last %@ weeks": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر %@ أسبوعاً"
+          }
+        }
+      }
+    },
     "Last 7 days": {
       "localizations": {
         "ar": {
@@ -4001,6 +4051,16 @@
         }
       }
     },
+    "Line": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخط"
+          }
+        }
+      }
+    },
     "Listening in %@…": {
       "localizations": {
         "ar": {
@@ -4057,6 +4117,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "تكرار وجبة سابقة"
+          }
+        }
+      }
+    },
+    "Log a workout from the Training tab to see your sets per week here.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل حصة من تبويب التمرين يُظهر هنا المجموعات أسبوعياً."
           }
         }
       }
@@ -5187,6 +5257,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "الخطة: %1$@ %2$@ أسبوعياً"
+          }
+        }
+      }
+    },
+    "Planned pace": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوتيرة المخططة"
           }
         }
       }
@@ -7021,6 +7101,26 @@
         }
       }
     },
+    "Training days in the last %@ weeks: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أيام التمرين في آخر %1$@ أسبوعاً: %2$@"
+          }
+        }
+      }
+    },
+    "Training days: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أيام التمرين: %@"
+          }
+        }
+      }
+    },
     "Traps": {
       "localizations": {
         "ar": {
@@ -7371,6 +7471,16 @@
         }
       }
     },
+    "Week": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأسبوع"
+          }
+        }
+      }
+    },
     "Week of %@": {
       "localizations": {
         "ar": {
@@ -7691,6 +7801,16 @@
         }
       }
     },
+    "Workout logged": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حصة مسجّلة"
+          }
+        }
+      }
+    },
     "Workout logged · sets: %@": {
       "localizations": {
         "ar": {
@@ -7907,6 +8027,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "خطة التمرين"
+          }
+        }
+      }
+    },
+    "Your weigh-ins": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أوزانك المسجّلة"
           }
         }
       }

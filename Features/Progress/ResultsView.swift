@@ -50,6 +50,7 @@ struct ResultsView: View {
                     }
 
                     weightCard(weights: weights, unit: unit)
+                    TrainingProgressCard()
                     streaks(snapshot.streaks)
                 }
                 .padding(16)
@@ -139,15 +140,44 @@ struct ResultsView: View {
                     .buttonStyle(.glass)
             }
             if weights.count >= 2 {
-                Chart(weights, id: \.date) { w in
-                    LineMark(x: .value("Day", w.date), y: .value("Weight", unit.fromKg(w.kg)))
-                        .interpolationMethod(.catmullRom)
-                        .foregroundStyle(Theme.sky)
-                    PointMark(x: .value("Day", w.date), y: .value("Weight", unit.fromKg(w.kg)))
-                        .foregroundStyle(Theme.sky)
+                let target = model.profile.targetWeightKg
+                let path = goalPath(weights: weights)
+                Chart {
+                    ForEach(weights, id: \.date) { w in
+                        LineMark(x: .value("Day", w.date), y: .value("Weight", unit.fromKg(w.kg)),
+                                 series: .value("Line", "weight"))
+                            .interpolationMethod(.catmullRom)
+                            .foregroundStyle(Theme.sky)
+                        PointMark(x: .value("Day", w.date), y: .value("Weight", unit.fromKg(w.kg)))
+                            .foregroundStyle(Theme.sky)
+                    }
+                    ForEach(Array(path.enumerated()), id: \.offset) { _, p in
+                        LineMark(x: .value("Day", p.date), y: .value("Weight", unit.fromKg(p.kg)),
+                                 series: .value("Line", "plan"))
+                            .foregroundStyle(Theme.mint.opacity(0.8))
+                            .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+                    }
+                    if let target {
+                        RuleMark(y: .value("Target", unit.fromKg(target)))
+                            .foregroundStyle(.white.opacity(0.5))
+                            .lineStyle(StrokeStyle(lineWidth: 1, dash: [2, 3]))
+                            .annotation(position: .top, alignment: .leading) {
+                                Text("Goal \(unit.fromKg(target).decimals(1)) \(String(localized: unit.title))")
+                                    .font(.caption2).foregroundStyle(.secondary)
+                            }
+                    }
                 }
                 .chartYScale(domain: .automatic(includesZero: false))
-                .frame(height: 150)
+                .frame(height: 170)
+                if !path.isEmpty {
+                    HStack(spacing: 12) {
+                        Label { Text("Your weigh-ins") } icon: { Circle().fill(Theme.sky).frame(width: 8, height: 8) }
+                        Label { Text("Planned pace") } icon: {
+                            Capsule().fill(Theme.mint.opacity(0.8)).frame(width: 14, height: 2)
+                        }
+                    }
+                    .font(.caption).foregroundStyle(.secondary)
+                }
             } else if let w = weights.last {
                 Text("\(unit.fromKg(w.kg).decimals(1)) \(String(localized: unit.title))").font(.title2.weight(.semibold))
             } else {
@@ -157,6 +187,22 @@ struct ResultsView: View {
                 Text("Waist: \(waist.waistCm.decimals(1)) cm").font(.callout).foregroundStyle(.secondary)
             }
         }
+    }
+
+    /// The planned pace from the goal's start weigh-in towards the target, clipped to the weigh-ins shown.
+    private func goalPath(weights: [BodyWeight]) -> [(date: Date, kg: Double)] {
+        let p = model.profile
+        guard let target = p.targetWeightKg, let first = weights.first, let last = weights.last else { return [] }
+        let all = model.repository.weights()
+        let start = p.goalStartDate.flatMap { s in all.first { $0.date >= s } } ?? first
+        let path = ProgressCharts.goalPath(start: start.date, startKg: start.kg, targetKg: target,
+                                           weeklyRateKg: p.weeklyRateKg, until: last.date)
+        guard path.count == 2, path[0].date < first.date else { return path }
+        // The goal started before the period shown: begin the line where the plan stood on the first day shown.
+        let span = path[1].date.timeIntervalSince(path[0].date)
+        guard span > 0, first.date < path[1].date else { return [] }
+        let t = first.date.timeIntervalSince(path[0].date) / span
+        return [(first.date, path[0].kg + (path[1].kg - path[0].kg) * t), path[1]]
     }
 
     private func streaks(_ s: StreakSummary) -> some View {

@@ -10,6 +10,10 @@ struct WorkoutHistoryView: View {
         let _ = model.revision
         let workouts = model.workouts.finished()
         List {
+            Section {
+                ActivityHeatmap(weeks: 26)
+            }
+            .listRowBackground(Color.clear)
             if workouts.isEmpty {
                 ContentUnavailableView("No workouts yet", systemImage: "dumbbell",
                                        description: Text("Start today's session from the Training tab; every set you tick is kept here."))
