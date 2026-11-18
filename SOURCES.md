@@ -110,6 +110,10 @@ Caps (≤ 6,000 extra steps, ≤ 45 min cardio, ≤ 150 kcal/day spread over ≤
 | Warm-up sets: 50% × 8 then 80% × 4 of the working weight, snapped down to 2.5 kg; only before the first compound exercise of each muscle group | `Warmup.sets`, `Warmup.entriesNeedingWarmup` | **Sourced, adapted** | Crossover trial of a 40% then 80% warm-up before 3 × 6 at 80% 1RM ([PMC7558980](https://pmc.ncbi.nlm.nih.gov/articles/PMC7558980/)); a heavier last warm-up set beat a light one in several small studies ([Stronger by Science review](https://www.strongerbyscience.com/?p=61279)). Evidence is small and partly conflicting; our shares, reps and the first-compound rule are picks. |
 | Session reading: hit = every planned working set done with ≥ the bottom of the range; warm-ups and extra sets ignored | `WorkoutLog.reading` | **Design choice** | SPEC §5.1. |
 | Check-in from a finished workout: all planned working sets → done, some → partial, none → missed | `WorkoutLog.status` | **Design choice** | |
+| Double progression: +1 rep per set at a fixed weight; every planned set at the top of the range → add weight, reps back to the bottom | `Progression.next` | **Sourced, adapted** | ACSM 2009 position stand (above, PubMed 19204579): a 2–10% load increase once the current load can be done for 1–2 reps over the target. SPEC §5.3 rule; the one-rep step is a pick. |
+| Increment 5 kg lower body and back, 2.5 kg everything else (dumbbells too, per hand) | `Progression.increment` | **Design choice** | SPEC §5.2. Kept in kg also when the display is lb. |
+| Three sessions in a row without beating the best total reps at a weight → deload to 90%, rounded down | `Progression.stallCount`, `deloadFactor` | **Design choice** | SPEC §5.3. |
+| Bodyweight: +1 rep per set; all at the top → +1 set, up to 6; then add weight or a harder variation | `Progression.bodyweight` | **Design choice** | SPEC §5.4. |
 
 ## 8. Recovery (SPEC §19.4)
 

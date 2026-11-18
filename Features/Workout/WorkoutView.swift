@@ -221,6 +221,22 @@ private struct EntryCard: View {
             }
 
             if let last = lastTime { Text(last).font(.caption).foregroundStyle(.secondary) }
+            if !workout.isFinished {
+                let next = model.workouts.prescription(
+                    for: entry.exerciseId,
+                    plan: PlanTarget(sets: entry.plannedSets, repsMin: entry.plannedRepsMin, reps: entry.plannedReps),
+                    catalog: model.exercises.catalog, before: workout.startedAt)
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Today: \(TrainingText.target(next, unit: model.profile.weightUnit))")
+                            .font(.caption.weight(.semibold).monospacedDigit())
+                        Text(TrainingText.reason(next.reason, unit: model.profile.weightUnit))
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                } icon: {
+                    Image(systemName: "chart.line.uptrend.xyaxis").foregroundStyle(Theme.mint)
+                }
+            }
 
             if suggestWarmup && !hasWarmups && !workout.isFinished {
                 VStack(alignment: .leading, spacing: 6) {

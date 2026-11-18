@@ -24,7 +24,7 @@ struct SwapExerciseSheet: View {
     private func pick(_ id: String) {
         if let item { model.swapExercise(item, to: id) }
         if let entry {
-            model.workouts.swap(entry, to: id)
+            model.workouts.swap(entry, to: id, catalog: model.exercises.catalog)
             model.workoutDidChange()
         }
         dismiss()

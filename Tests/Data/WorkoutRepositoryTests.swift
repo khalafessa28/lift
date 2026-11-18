@@ -61,7 +61,7 @@ struct WorkoutRepositoryTests {
         #expect(!workouts.addWarmups(to: squat))
     }
 
-    @Test func nextWorkoutCopiesLastWeightsAndWarmsUpTheFirstCompoundOnly() throws {
+    @Test func nextWorkoutFollowsTheEngineAndWarmsUpTheFirstCompoundOnly() throws {
         let day = gymDay()
         let first = workouts.start(from: day, title: "A", catalog: catalog, now: at(day: 15, hour: 18))
         for (i, set) in first.sortedEntries[0].sortedSets.enumerated() {
@@ -75,7 +75,9 @@ struct WorkoutRepositoryTests {
         let next = workouts.start(from: day, title: "A", catalog: catalog, now: at(day: 22, hour: 18))
         let squat = next.sortedEntries[0]
         #expect(squat.sortedSets.map(\.kind) == [.warmup, .warmup, .working, .working, .working])
-        #expect(squat.sortedSets.filter { $0.kind == .working }.map(\.reps) == [10, 9, 8])
+        // The engine asks for one more rep per set at the same weight (SPEC §5.3).
+        #expect(squat.sortedSets.filter { $0.kind == .working }.map(\.reps) == [11, 10, 9])
+        #expect(squat.sortedSets.filter { $0.kind == .working }.allSatisfy { $0.weight == 60 })
         #expect(squat.sortedSets.filter { $0.kind == .warmup }.map(\.weight) == [30, 47.5])
         // The isolation exercise was never done: no weight, no warm-up.
         #expect(next.sortedEntries[1].sortedSets.map(\.kind) == [.working, .working])

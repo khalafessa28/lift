@@ -7,6 +7,8 @@ struct TrainingCatalog: Sendable {
         var primary: [Muscle]
         var secondary: [Muscle]
         var isCompound: Bool
+        /// Needs no equipment: progresses in reps and sets, not weight (SPEC §5.4).
+        var isBodyweight: Bool = false
     }
 
     struct GymClass: Sendable, Equatable {

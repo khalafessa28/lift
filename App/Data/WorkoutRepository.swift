@@ -39,12 +39,27 @@ struct WorkoutRepository {
         return nil
     }
 
+    /// This exercise's finished entries before `date`, newest first, as plain values.
+    func history(for exerciseId: String, before date: Date = .distantFuture) -> [LoggedEntry] {
+        finished().filter { $0.startedAt < date }.flatMap { workout in
+            workout.sortedEntries.filter { $0.exerciseId == exerciseId }.map(record(of:))
+        }
+    }
+
+    /// The next target for an exercise (SPEC §5), from its history before `date`.
+    func prescription(for exerciseId: String, plan: PlanTarget, catalog: TrainingCatalog,
+                      before date: Date = .distantFuture) -> Prescription {
+        let ex = catalog.exercises[exerciseId]
+        let groups = Set((ex?.primary ?? []).map(\.group))
+        return Progression.next(plan: plan, history: history(for: exerciseId, before: date),
+                                increment: Progression.increment(for: groups), isBodyweight: ex?.isBodyweight ?? false)
+    }
+
     // MARK: Starting
 
-    /// Starts a workout from a plan day. Working sets are filled from the last time each exercise was done
-    /// (weight and reps per set); otherwise reps start at the bottom of the range and the weight is left
-    /// for the owner. Warm-up sets go before the first compound exercise of each muscle group when its
-    /// weight is known.
+    /// Starts a workout from a plan day. Working sets get the progression engine's target (SPEC §5): weight
+    /// and reps per set, or the bottom of the range and an open weight the first time. Warm-up sets go
+    /// before the first compound exercise of each muscle group when its weight is known.
     @discardableResult
     func start(from day: PlanDay, title: String, catalog: TrainingCatalog, now: Date = .now) -> Workout {
         let workout = Workout(startedAt: now, planDayId: day.dayId, title: title)
@@ -55,11 +70,10 @@ struct WorkoutRepository {
             let entry = WorkoutEntry(exerciseId: item.exerciseId, order: index, plannedSets: item.sets,
                                      plannedRepsMin: item.repsMin, plannedReps: item.reps,
                                      plannedRestSeconds: item.restSeconds)
-            let last = lastEntry(for: item.exerciseId, before: now)?.sortedSets.filter { $0.kind == .working } ?? []
-            var sets: [LoggedSet] = (0..<max(item.sets, 0)).map { i in
-                let previous = last.isEmpty ? nil : last[min(i, last.count - 1)]
-                return LoggedSet(kind: .working, weight: previous?.weight, reps: previous?.reps ?? item.repsMin)
-            }
+            let next = prescription(for: item.exerciseId,
+                                    plan: PlanTarget(sets: item.sets, repsMin: item.repsMin, reps: item.reps),
+                                    catalog: catalog, before: now)
+            var sets: [LoggedSet] = next.reps.map { LoggedSet(kind: .working, weight: next.weight, reps: $0) }
             if warm.contains(index) {
                 sets = Warmup.sets(beforeWorkingWeight: sets.first?.weight) + sets
             }
@@ -122,16 +136,19 @@ struct WorkoutRepository {
         set.completedAt = done ? now : nil
     }
 
-    /// Swaps an exercise in the workout only (the plan stays). Weights from the old exercise do not carry.
-    func swap(_ entry: WorkoutEntry, to exerciseId: String, now: Date = .now) {
+    /// Swaps an exercise in the workout only (the plan stays). Sets not done yet take the new exercise's
+    /// target; weights from the old exercise do not carry. Its progression starts from this session.
+    func swap(_ entry: WorkoutEntry, to exerciseId: String, catalog: TrainingCatalog = .init(), now: Date = .now) {
         guard entry.exerciseId != exerciseId else { return }
+        let started = entry.workout?.startedAt ?? now
         entry.exerciseId = exerciseId
-        let last = lastEntry(for: exerciseId, before: now)?.sortedSets.filter { $0.kind == .working } ?? []
-        for set in entry.sortedSets where set.kind == .warmup { remove(set) }
-        for (i, set) in entry.sortedSets.enumerated() where !set.done {
-            let previous = last.isEmpty ? nil : last[min(i, last.count - 1)]
-            set.weight = previous?.weight
-            set.reps = previous?.reps ?? entry.plannedRepsMin
+        let next = prescription(for: exerciseId,
+                                plan: PlanTarget(sets: entry.plannedSets, repsMin: entry.plannedRepsMin, reps: entry.plannedReps),
+                                catalog: catalog, before: started)
+        for set in entry.sortedSets where set.kind == .warmup && !set.done { remove(set) }
+        for (i, set) in entry.sortedSets.filter({ $0.kind != .warmup }).enumerated() where !set.done {
+            set.weight = next.weight
+            set.reps = next.reps.isEmpty ? entry.plannedRepsMin : next.reps[min(i, next.reps.count - 1)]
         }
     }
 

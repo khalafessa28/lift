@@ -55,7 +55,7 @@ struct WorkoutRow: View {
                 Text(workout.startedAt.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).locale(L10n.locale)))
                     .font(.caption).foregroundStyle(.secondary)
             }
-            Text("\(WorkoutLog.doneHardSets(record).text) sets · \(minutes.text) min · \(unit.fromKg(WorkoutLog.volume(record)).decimals(0)) \(String(localized: unit.title))")
+            Text("Sets: \(WorkoutLog.doneHardSets(record).text) · \(minutes.text) min · \(unit.fromKg(WorkoutLog.volume(record)).decimals(0)) \(String(localized: unit.title))")
                 .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
         }
         .padding(.vertical, 4)

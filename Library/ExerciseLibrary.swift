@@ -94,7 +94,7 @@ struct ExerciseLibrary: Sendable {
     var catalog: TrainingCatalog {
         TrainingCatalog(
             exercises: byId.mapValues { .init(primary: $0.primaryMuscles, secondary: $0.secondaryMuscles,
-                                              isCompound: $0.isCompound) },
+                                              isCompound: $0.isCompound, isBodyweight: $0.equipment == .bodyOnly) },
             classes: classById.mapValues { .init(intensity: $0.intensity, muscles: $0.muscles) })
     }
 

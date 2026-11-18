@@ -481,12 +481,12 @@
         }
       }
     },
-    "%@ sets · %@ min · %@ %@": {
+    "%@ sets at the top of the range — time to add weight or a harder variation.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ مجموعة · %2$@ دقيقة · %3$@ %4$@"
+            "value": "%@ مجموعات في أعلى المدى — حان وقت إضافة وزن أو تمرين أصعب."
           }
         }
       }
@@ -527,16 +527,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ أيام تمرين، والملف التدريبي يحدد %2$@."
-          }
-        }
-      }
-    },
-    "%@ workouts logged": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ حصة مسجّلة"
           }
         }
       }
@@ -1037,6 +1027,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "يمكن تعديل الكميات عند الحاجة ثم التسجيل، وإضافة المزيد من الأسفل."
+          }
+        }
+      }
+    },
+    "Aim for one more rep per set than last time.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الهدف تكرار إضافي في كل مجموعة عن المرة الماضية."
           }
         }
       }
@@ -2541,6 +2541,26 @@
         }
       }
     },
+    "Every set at the top of the range — one more set (%@ now), reps back to the bottom.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل المجموعات في أعلى المدى — مجموعة إضافية (%@ الآن)، والتكرارات تعود إلى أسفل المدى."
+          }
+        }
+      }
+    },
+    "Every set reached the top of the range last time — +%@, reps back to the bottom.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وصلت كل المجموعات إلى أعلى المدى في المرة الماضية — زيادة %@، والتكرارات تعود إلى أسفل المدى."
+          }
+        }
+      }
+    },
     "Exercise library": {
       "localizations": {
         "ar": {
@@ -2727,6 +2747,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "أول تمرين ثقيل لهذه العضلات: مجموعتان أخف قبله — نحو نصف الوزن × ٨، ثم نحو ٨٠٪ × ٤."
+          }
+        }
+      }
+    },
+    "First time: pick a weight you can lift for every rep with good form, stopping one or two reps short of failure.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أول مرة: اختيار وزن يُرفع به كل تكرار بأداء سليم، مع التوقف قبل العجز بتكرار أو اثنين."
           }
         }
       }
@@ -4501,6 +4531,16 @@
         }
       }
     },
+    "Next session: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحصة القادمة: %@"
+          }
+        }
+      }
+    },
     "Next: %@ — %@": {
       "localizations": {
         "ar": {
@@ -4581,12 +4621,32 @@
         }
       }
     },
+    "No progress in the last %@ sessions — same weight, same goal. After %@ the weight drops a little.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تقدّم في آخر %1$@ حصص — الوزن نفسه والهدف نفسه. بعد %2$@ ينخفض الوزن قليلاً."
+          }
+        }
+      }
+    },
     "No weigh-ins yet.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "لا توجد قياسات وزن بعد."
+          }
+        }
+      }
+    },
+    "No weight was logged last time — enter what you lift so the next target can be worked out.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُسجَّل وزن في المرة الماضية — تسجيل الوزن المرفوع يسمح بحساب الهدف القادم."
           }
         }
       }
@@ -4997,6 +5057,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "المكان"
+          }
+        }
+      }
+    },
+    "Plan changed — starting from your new target at the same weight.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغيّرت الخطة — البداية من الهدف الجديد بالوزن نفسه."
           }
         }
       }
@@ -5551,6 +5621,16 @@
         }
       }
     },
+    "Same weight; aim for one more rep per set than last time.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوزن نفسه، والهدف تكرار إضافي في كل مجموعة عن المرة الماضية."
+          }
+        }
+      }
+    },
     "Save": {
       "localizations": {
         "ar": {
@@ -5837,6 +5917,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "تبقى المجموعات والتكرارات والراحة كما هي."
+          }
+        }
+      }
+    },
+    "Sets: %@ · %@ min · %@ %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المجموعات: %1$@ · %2$@ دقيقة · %3$@ %4$@"
           }
         }
       }
@@ -6177,6 +6267,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "تمارين القوة"
+          }
+        }
+      }
+    },
+    "Stuck %@ sessions in a row at %@ — back off to %@ and build up again.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توقّف التقدّم %1$@ حصص متتالية عند %2$@ — تخفيف إلى %3$@ ثم البناء من جديد."
           }
         }
       }
@@ -6757,6 +6857,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "تمارين اليوم"
+          }
+        }
+      }
+    },
+    "Today: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليوم: %@"
           }
         }
       }
@@ -7481,12 +7591,12 @@
         }
       }
     },
-    "Workout logged: %@ sets": {
+    "Workout logged · sets: %@": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الحصة مسجّلة: %@ مجموعة"
+            "value": "الحصة مسجّلة · المجموعات: %@"
           }
         }
       }
@@ -7497,6 +7607,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "حُفظت الحصة"
+          }
+        }
+      }
+    },
+    "Workouts logged: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحصص المسجّلة: %@"
           }
         }
       }

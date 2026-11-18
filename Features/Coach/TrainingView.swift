@@ -40,7 +40,7 @@ struct TrainingView: View {
                     }
                     Button { path.append(CoachRoute.history) } label: {
                         entryRow(title: "Workout history",
-                                 subtitle: String(localized: "\(model.workouts.finished().count.text) workouts logged"),
+                                 subtitle: String(localized: "Workouts logged: \(model.workouts.finished().count.text)"),
                                  symbol: "clock.arrow.circlepath")
                     }
                     .buttonStyle(.plain)
@@ -144,6 +144,7 @@ struct TodaySessionCard: View {
                 }
                 Text("Rest is when muscles rebuild: sleep well and reach your protein today.")
                     .font(.footnote).foregroundStyle(.secondary)
+                offDayCheckIns(today: today)
             } else {
                 let checkIns = model.training.checkIns(on: .now)
                 ForEach(today) { day in
@@ -165,6 +166,32 @@ struct TodaySessionCard: View {
         .fullScreenCover(item: $openWorkout) { WorkoutView(workout: $0) }
     }
 
+    /// Check-ins recorded today for plan days that are not today's (a session moved to another day),
+    /// so they can still be rated or removed.
+    @ViewBuilder
+    private func offDayCheckIns(today: [PlanDay]) -> some View {
+        let rows = model.training.checkIns(on: .now).filter { row in
+            !today.contains { $0.dayId == row.planDayId }
+        }
+        ForEach(rows) { row in
+            if let day = plan.sortedDays.first(where: { $0.dayId == row.planDayId }) {
+                Button { checkInDay = day } label: {
+                    HStack {
+                        Label {
+                            Text("\(TrainingText.title(of: day, library: model.exercises)): \(String(localized: row.status.title))")
+                        } icon: {
+                            Image(systemName: row.status.symbol)
+                        }
+                        .foregroundStyle(row.status == .missed ? Color.secondary : Theme.mint)
+                        Spacer()
+                        Text("Edit").font(.callout)
+                    }
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
     /// Start, resume or reopen today's logged workout for a gym day.
     @ViewBuilder
     private func workoutRow(_ day: PlanDay) -> some View {
@@ -179,7 +206,7 @@ struct TodaySessionCard: View {
         }) {
             Button { openWorkout = done } label: {
                 HStack {
-                    Label("Workout logged: \(WorkoutLog.doneHardSets(workouts.record(of: done)).text) sets", systemImage: "checkmark.seal.fill")
+                    Label("Workout logged · sets: \(WorkoutLog.doneHardSets(workouts.record(of: done)).text)", systemImage: "checkmark.seal.fill")
                         .foregroundStyle(Theme.mint)
                     Spacer()
                     Image(systemName: "chevron.forward").font(.footnote).foregroundStyle(.tertiary)

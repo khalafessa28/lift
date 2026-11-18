@@ -34,6 +34,15 @@ struct ExerciseDetailView: View {
                             Label("In your plan", systemImage: "calendar").font(.headline)
                             Text("\(TrainingText.prescription(sets: planItem.sets, repsMin: planItem.repsMin, reps: planItem.reps)) · rest \(planItem.restSeconds.text) s")
                                 .font(.callout.monospacedDigit())
+                            let next = model.workouts.prescription(
+                                for: ex.id, plan: PlanTarget(sets: planItem.sets, repsMin: planItem.repsMin, reps: planItem.reps),
+                                catalog: model.exercises.catalog)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Next session: \(TrainingText.target(next, unit: model.profile.weightUnit))")
+                                    .font(.subheadline.weight(.semibold).monospacedDigit())
+                                Text(TrainingText.reason(next.reason, unit: model.profile.weightUnit))
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
                             HStack(spacing: 10) {
                                 Button { editing = planItem } label: {
                                     Label("Sets and reps", systemImage: "slider.horizontal.3")

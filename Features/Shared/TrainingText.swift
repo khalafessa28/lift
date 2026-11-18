@@ -439,3 +439,39 @@ extension SetKind {
         }
     }
 }
+
+extension TrainingText {
+    /// "62.5 kg × 11, 10, 9", or "× 8, 8, 8" when the weight is open.
+    static func target(_ p: Prescription, unit: WeightUnit) -> String {
+        let reps = p.reps.map(\.text).joined(separator: L10n.isArabic ? "، " : ", ")
+        guard let kg = p.weight else { return "× \(reps)" }
+        return "\(unit.fromKg(kg).decimals(1)) \(String(localized: unit.title)) × \(reps)"
+    }
+
+    /// The "why this number?" line under a target (SPEC §5.5).
+    static func reason(_ r: ProgressionReason, unit: WeightUnit) -> String {
+        func w(_ kg: Double) -> String { "\(unit.fromKg(kg).decimals(1)) \(String(localized: unit.title))" }
+        switch r {
+        case .firstTime:
+            return String(localized: "First time: pick a weight you can lift for every rep with good form, stopping one or two reps short of failure.")
+        case .noWeightYet:
+            return String(localized: "No weight was logged last time — enter what you lift so the next target can be worked out.")
+        case .planChanged:
+            return String(localized: "Plan changed — starting from your new target at the same weight.")
+        case .addWeight(let step):
+            return String(localized: "Every set reached the top of the range last time — +\(w(step)), reps back to the bottom.")
+        case .addReps:
+            return String(localized: "Same weight; aim for one more rep per set than last time.")
+        case .hold(let stalls):
+            return String(localized: "No progress in the last \(stalls.text) sessions — same weight, same goal. After \(Progression.stallsBeforeDeload.text) the weight drops a little.")
+        case .deload(let from, let to):
+            return String(localized: "Stuck \(Progression.stallsBeforeDeload.text) sessions in a row at \(w(from)) — back off to \(w(to)) and build up again.")
+        case .bodyweightAddRep:
+            return String(localized: "Aim for one more rep per set than last time.")
+        case .bodyweightAddSet(let sets):
+            return String(localized: "Every set at the top of the range — one more set (\(sets.text) now), reps back to the bottom.")
+        case .bodyweightMaxed:
+            return String(localized: "\(Progression.maxBodyweightSets.text) sets at the top of the range — time to add weight or a harder variation.")
+        }
+    }
+}
