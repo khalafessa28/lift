@@ -6,7 +6,8 @@ enum Persistence {
     static var models: [any PersistentModel.Type] {
         [UserProfile.self, FoodItem.self, FoodLogEntry.self, MealTemplate.self, MealTemplateItem.self,
          BodyWeight.self, BodyMeasurement.self, DayCompletion.self,
-         TrainingProfile.self, TrainingPlan.self, PlanDay.self, PlanExercise.self, SessionCheckIn.self]
+         TrainingProfile.self, TrainingPlan.self, PlanDay.self, PlanExercise.self, SessionCheckIn.self,
+         Workout.self, WorkoutEntry.self, WorkoutSet.self]
     }
 
     static func makeContainer(inMemory: Bool = false) throws -> ModelContainer {

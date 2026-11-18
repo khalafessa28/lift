@@ -77,6 +77,13 @@ struct TrainingRepositoryTests {
         training.save(draft, createdAt: at(day: 10, hour: 9))
         training.checkIn(.init(date: at(day: 15, hour: 18), planDayId: nil, kind: .gym, title: "A", status: .done,
                                effort: 7))
+        let workouts = WorkoutRepository(context: container.mainContext, calendar: calendar)
+        let logged = LoggedWorkout(startedAt: at(day: 15, hour: 17), endedAt: at(day: 15, hour: 18), title: "A",
+                                   generalWarmupDone: true, entries: [
+            .init(exerciseId: "Barbell_Squat", plannedSets: 1, plannedRepsMin: 8, plannedReps: 12, plannedRestSeconds: 120,
+                  sets: [.init(kind: .warmup, weight: 30, reps: 8, done: true), .init(weight: 60, reps: 9, done: true)]),
+        ])
+        workouts.insert(logged)
         let nutrition = NutritionRepository(context: container.mainContext, calendar: calendar)
         let data = try DataTransfer.export(nutrition, now: at(day: 16, hour: 22))
 
@@ -85,6 +92,8 @@ struct TrainingRepositoryTests {
         let first = try DataTransfer.importData(data, into: target, applyProfile: true)
         #expect(first.plans == 1)
         #expect(first.checkIns == 1)
+        #expect(first.workouts == 1)
+        #expect(WorkoutRepository(context: other.mainContext).finished().map(WorkoutRepository(context: other.mainContext).record(of:)) == [logged])
         let imported = TrainingRepository(context: other.mainContext, calendar: calendar)
         #expect(imported.profile().daysPerWeek == 4)
         #expect(imported.profile().modality == .mixed)
@@ -94,6 +103,7 @@ struct TrainingRepositoryTests {
         let again = try DataTransfer.importData(data, into: target)
         #expect(again.plans == 0)
         #expect(again.checkIns == 0)
+        #expect(again.workouts == 0)
     }
 
     @Test func editingSetsRepsAndRestClampsAndOrdersTheRange() throws {

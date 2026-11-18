@@ -4,8 +4,8 @@ import SwiftData
 /// Export / import of nutrition and body data as one JSON file (SPEC §4, phase 1A #8).
 /// Also the format used to bring in past logs (e.g. a month of daily macro totals).
 struct TransferFile: Codable, Equatable {
-    /// 2 adds the training section (SPEC §19); version 1 files still import.
-    static let currentVersion = 2
+    /// 2 adds the training section (SPEC §19); 3 adds logged workouts. Older files still import.
+    static let currentVersion = 3
 
     struct Profile: Codable, Equatable {
         var sex: String
@@ -110,6 +110,8 @@ struct TransferFile: Codable, Equatable {
         var profile: Profile?
         var plans: [Plan] = []
         var checkIns: [CheckInRecord] = []
+        /// Finished workouts (version 3).
+        var workouts: [LoggedWorkout]?
     }
 
     var version: Int = currentVersion
@@ -158,6 +160,7 @@ struct ImportSummary: Equatable {
     var waist = 0
     var plans = 0
     var checkIns = 0
+    var workouts = 0
     var skippedDuplicates = 0
 }
 
@@ -309,7 +312,11 @@ enum DataTransfer {
             profile: .init(daysPerWeek: p.daysPerWeek, preferredWeekdays: p.preferredWeekdays, modality: p.modalityRaw,
                            experience: p.experienceRaw, sessionMinutes: p.sessionMinutes, limitations: p.limitations),
             plans: training.plans().map { .init(createdAt: $0.createdAt, isActive: $0.isActive, plan: training.draft(of: $0)) },
-            checkIns: training.allCheckIns().map(training.record(of:)))
+            checkIns: training.allCheckIns().map(training.record(of:)),
+            workouts: {
+                let repo = WorkoutRepository(context: training.context)
+                return repo.finished().reversed().map(repo.record(of:))
+            }())
     }
 
     /// Plans are matched by creation time and name, check-ins by date and title, so a second import adds nothing.
@@ -334,6 +341,13 @@ enum DataTransfer {
         for c in file.checkIns where !knownCheckIns.contains("\(Int(c.date.timeIntervalSince1970))|\(c.title)") {
             training.checkIn(c)
             summary.checkIns += 1
+        }
+        // Workouts are matched by start time, to the second.
+        let workouts = WorkoutRepository(context: training.context)
+        let knownWorkouts = Set(workouts.all().map { Int($0.startedAt.timeIntervalSince1970) })
+        for w in file.workouts ?? [] where w.endedAt != nil && !knownWorkouts.contains(Int(w.startedAt.timeIntervalSince1970)) {
+            workouts.insert(w)
+            summary.workouts += 1
         }
     }
 

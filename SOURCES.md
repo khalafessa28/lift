@@ -106,6 +106,10 @@ Caps (≤ 6,000 extra steps, ≤ 45 min cardio, ≤ 150 kcal/day spread over ≤
 | Session minutes = sets × (40 s + rest) | `TrainingCatalog.minutes` | **Design choice** | |
 | Hand edits: 1–8 sets, 1–30 reps, rest 30–300 s; added exercises start from the starter prescription | `TrainingRepository.update`, `AppModel.addExercise` | **Design choice** | Bounds only stop typos; the volume and recovery checks still flag the plan. |
 | Templates by days per week (full body 2–3, upper/lower 4, PPL 5–6) | `StarterPlans` | **Design choice** | Common splits; fits the ACSM frequencies above. |
+| General warm-up: 5 min light cardio, then mobility moves for the day's muscles (10 reps each) | `Warmup.moves` | **Sourced, adapted** | Fradkin AJ, Zazryn TR, Smoliga JM. *Effects of warming-up on physical performance: a systematic review with meta-analysis.* J Strength Cond Res 2010;24(1):140–148 ([PubMed 19996770](https://pubmed.ncbi.nlm.nih.gov/19996770/)): warm-up improved performance in 79% of criteria, little evidence of harm. The minutes, moves and reps are picks. |
+| Warm-up sets: 50% × 8 then 80% × 4 of the working weight, snapped down to 2.5 kg; only before the first compound exercise of each muscle group | `Warmup.sets`, `Warmup.entriesNeedingWarmup` | **Sourced, adapted** | Crossover trial of a 40% then 80% warm-up before 3 × 6 at 80% 1RM ([PMC7558980](https://pmc.ncbi.nlm.nih.gov/articles/PMC7558980/)); a heavier last warm-up set beat a light one in several small studies ([Stronger by Science review](https://www.strongerbyscience.com/?p=61279)). Evidence is small and partly conflicting; our shares, reps and the first-compound rule are picks. |
+| Session reading: hit = every planned working set done with ≥ the bottom of the range; warm-ups and extra sets ignored | `WorkoutLog.reading` | **Design choice** | SPEC §5.1. |
+| Check-in from a finished workout: all planned working sets → done, some → partial, none → missed | `WorkoutLog.status` | **Design choice** | |
 
 ## 8. Recovery (SPEC §19.4)
 
