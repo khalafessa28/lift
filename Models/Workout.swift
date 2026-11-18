@@ -66,6 +66,8 @@ final class WorkoutSet {
     var weight: Double?
     var reps: Int?
     var done: Bool = false
+    /// Reps in reserve, 0–5, when the owner logs it.
+    var rir: Int?
     var completedAt: Date?
     var entry: WorkoutEntry?
 

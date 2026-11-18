@@ -116,6 +116,8 @@ struct SettingsView: View {
                     }
                 }
 
+                TrainingSettingsSection()
+
                 Section {
                     Toggle("Apple Health", isOn: Binding(
                         get: { profile.healthEnabled },

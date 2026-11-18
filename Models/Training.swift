@@ -20,6 +20,12 @@ final class TrainingProfile {
     /// and the coach must ask before proposing a plan.
     var intakeAt: Date?
     var createdAt: Date = Date.now
+    /// Bar used by the plate calculator, kg (SPEC §7).
+    var barWeightKg: Double = 20
+    /// Plates per side, "25x4,20x4,…"; empty = the standard set.
+    var platesRaw: String = ""
+    /// Show the RIR column while logging (SPEC phase 2 #8).
+    var showRIR: Bool = false
 
     init() {}
 
@@ -44,6 +50,11 @@ final class TrainingProfile {
     }
 
     var intakeDone: Bool { intakeAt != nil }
+
+    var plates: [PlateStock] {
+        get { PlateStock.decode(platesRaw) }
+        set { platesRaw = PlateStock.encode(newValue) }
+    }
 }
 
 /// A weekly training plan (SPEC §19.2). One is active at a time.

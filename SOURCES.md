@@ -117,6 +117,8 @@ Caps (≤ 6,000 extra steps, ≤ 45 min cardio, ≤ 150 kcal/day spread over ≤
 | Estimated 1RM: Epley w × (1 + r/30); one rep is its own max; none above 12 reps | `Strength.estimatedMax` | **Sourced, adapted** | Epley B. *Poundage chart.* Boyd Epley Workout, 1985. LeSuer DA et al. *The accuracy of prediction equations for estimating 1-RM performance in the bench press, squat, and deadlift.* J Strength Cond Res 1997;11(4):211–213: estimates are close at low reps and drift as reps rise. The 12-rep cut-off is SPEC §6. |
 | Records: heaviest weight, more reps at the same weight, best estimated max; none in the first session | `Strength.records` | **Design choice** | SPEC phase 2 #2. |
 | Progress charts: hard sets per week (done, not warm-ups); heatmap levels: logged workout > check-in (done/partial); planned weight pace = goal start weigh-in moving at the chosen kg a week until the target | `ProgressCharts` | **Design choice** | SPEC phase 2 #4–5. The weekly rate is the owner's own setting (§2). |
+| Plate calculator: nearest loadable weight with the owner's plates (fewest plates, biggest first on a tie); standard set 25/20/15/10/5/2.5/1.25 kg × 4 per side; bars 20/15/10 kg | `PlateCalculator` | **Design choice** | SPEC §7. Exact search instead of the spec's greedy so loads like 15+15+10+10 are found. |
+| RIR 0–5, colour: 0 red, 1–2 amber, 3+ green; optional, off by default | `RIRStyle`, `WorkoutSet.rir` | **Design choice** | SPEC phase 2 #8. Not used by the progression engine yet. |
 
 ## 8. Recovery (SPEC §19.4)
 

@@ -119,6 +119,7 @@ struct WorkoutRepositoryTests {
         let workout = workouts.start(from: gymDay(), title: "A", catalog: catalog, now: at(day: 15, hour: 18))
         workout.sortedEntries[0].sortedSets[0].weight = 60
         workouts.setDone(workout.sortedEntries[0].sortedSets[0], true)
+        workout.sortedEntries[0].sortedSets[0].rir = 2
         workout.endedAt = at(day: 15, hour: 19)
         let record = workouts.record(of: workout)
         let copy = workouts.insert(record)

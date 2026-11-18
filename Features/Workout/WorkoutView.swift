@@ -206,10 +206,13 @@ private struct EntryCard: View {
     var swap: () -> Void
     var show: () -> Void
     var celebrate: ([RecordKind]) -> Void
+    @State private var plateTarget: Double?
 
     var body: some View {
         let sets = entry.sortedSets
         let records = model.workouts.records(in: entry)
+        let showRIR = model.training.profile().showRIR
+        let equipment = model.exercises.exercise(id: entry.exerciseId)?.equipment
         let hasWarmups = sets.contains { $0.kind == .warmup }
         GlassCard(padding: 14) {
             HStack(alignment: .top) {
@@ -228,6 +231,12 @@ private struct EntryCard: View {
                     Button { add(.drop) } label: { Label("Add drop set", systemImage: "arrow.down.right") }
                     if !hasWarmups {
                         Button { addWarmups() } label: { Label("Add warm-up sets", systemImage: "flame") }
+                    }
+                    if equipment == .barbell || equipment == .ezBar {
+                        Button {
+                            plateTarget = sets.first { $0.kind == .working && !$0.done }?.weight
+                                ?? sets.first { $0.kind == .working }?.weight ?? 20
+                        } label: { Label("Plate calculator", systemImage: "circle.grid.2x1") }
                     }
                     if !workout.isFinished {
                         Button(action: swap) { Label("Swap exercise", systemImage: "arrow.triangle.swap") }
@@ -271,6 +280,7 @@ private struct EntryCard: View {
                     .accessibilityLabel(Text("Set"))
                 Text(model.profile.weightUnit.title).frame(maxWidth: .infinity)
                 Text("Reps").frame(maxWidth: .infinity)
+                if showRIR { Text(verbatim: "RIR").frame(width: 40) }
                 Image(systemName: "checkmark").frame(width: 40)
             }
             .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
@@ -278,13 +288,16 @@ private struct EntryCard: View {
             ForEach(Array(sets.enumerated()), id: \.element.persistentModelID) { index, set in
                 SetRow(set: set, label: label(for: set, in: sets), rest: entry.plannedRestSeconds,
                        live: !workout.isFinished, records: index < records.count ? records[index] : [],
-                       focused: focused, celebrate: celebrate)
+                       showRIR: showRIR, focused: focused, celebrate: celebrate)
             }
 
             Button { add(.working) } label: {
                 Label("Add set", systemImage: "plus").font(.callout).frame(maxWidth: .infinity)
             }
             .buttonStyle(.glass)
+        }
+        .sheet(isPresented: Binding(get: { plateTarget != nil }, set: { if !$0 { plateTarget = nil } })) {
+            PlateSheet(target: plateTarget ?? 20)
         }
     }
 
@@ -329,6 +342,7 @@ private struct SetRow: View {
     var live: Bool
     /// Records this set beats (shown once it is ticked).
     var records: [RecordKind]
+    var showRIR: Bool
     var focused: FocusState<Bool>.Binding
     var celebrate: ([RecordKind]) -> Void
 
@@ -356,6 +370,29 @@ private struct SetRow: View {
                 .padding(.vertical, 6)
                 .background(.white.opacity(0.06), in: .rect(cornerRadius: 8))
                 .accessibilityLabel(Text("Reps"))
+            if showRIR {
+                if set.kind == .warmup {
+                    Color.clear.frame(width: 40, height: 1)
+                } else {
+                    Menu {
+                        Picker("Reps in reserve", selection: Binding(get: { set.rir ?? -1 }, set: { value in
+                            set.rir = value < 0 ? nil : value
+                            model.workoutDidChange()
+                        })) {
+                            Text("Not set").tag(-1)
+                            ForEach(0...5, id: \.self) { Text(rirLabel($0)).tag($0) }
+                        }
+                    } label: {
+                        Text(set.rir.map(\.text) ?? "–")
+                            .font(.subheadline.weight(.semibold).monospacedDigit())
+                            .foregroundStyle(RIRStyle.color(set.rir))
+                            .frame(width: 40, height: 32)
+                            .background(RIRStyle.color(set.rir).opacity(set.rir == nil ? 0.06 : 0.18),
+                                        in: .rect(cornerRadius: 8))
+                    }
+                    .accessibilityLabel(Text("Reps in reserve"))
+                }
+            }
             Button(action: toggle) {
                 Image(systemName: set.done ? (records.isEmpty ? "checkmark.circle.fill" : "trophy.circle.fill") : "circle")
                     .font(.title2)
@@ -377,6 +414,14 @@ private struct SetRow: View {
             } label: {
                 Label("Remove set", systemImage: "trash")
             }
+        }
+    }
+
+    private func rirLabel(_ value: Int) -> String {
+        switch value {
+        case 0: String(localized: "0 — nothing left")
+        case 5: String(localized: "5 or more — easy")
+        default: String(localized: "\(value.text) more possible")
         }
     }
 

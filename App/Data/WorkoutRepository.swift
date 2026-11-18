@@ -195,7 +195,7 @@ struct WorkoutRepository {
         LoggedEntry(exerciseId: entry.exerciseId, plannedSets: entry.plannedSets, plannedRepsMin: entry.plannedRepsMin,
                     plannedReps: entry.plannedReps, plannedRestSeconds: entry.plannedRestSeconds,
                     excludeFromProgression: entry.excludeFromProgression,
-                    sets: entry.sortedSets.map { LoggedSet(kind: $0.kind, weight: $0.weight, reps: $0.reps, done: $0.done) })
+                    sets: entry.sortedSets.map { LoggedSet(kind: $0.kind, weight: $0.weight, reps: $0.reps, done: $0.done, rir: $0.rir) })
     }
 
     /// Inserts a workout from plain values (import).
@@ -211,7 +211,11 @@ struct WorkoutRepository {
                                      plannedRepsMin: e.plannedRepsMin, plannedReps: e.plannedReps,
                                      plannedRestSeconds: e.plannedRestSeconds)
             entry.excludeFromProgression = e.excludeFromProgression
-            entry.sets = e.sets.enumerated().map { WorkoutSet(order: $0, kind: $1.kind, weight: $1.weight, reps: $1.reps, done: $1.done) }
+            entry.sets = e.sets.enumerated().map { i, s in
+                let set = WorkoutSet(order: i, kind: s.kind, weight: s.weight, reps: s.reps, done: s.done)
+                set.rir = s.rir.map { min(max($0, 0), 5) }
+                return set
+            }
             return entry
         }
         return workout

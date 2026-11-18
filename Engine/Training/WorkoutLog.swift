@@ -11,6 +11,8 @@ struct LoggedSet: Codable, Equatable, Sendable {
     var weight: Double?
     var reps: Int?
     var done: Bool = false
+    /// Reps in reserve, 0–5 (optional).
+    var rir: Int?
 }
 
 /// One exercise in a workout, stamped with what the plan asked for at the time (SPEC §3).

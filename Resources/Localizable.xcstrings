@@ -431,6 +431,16 @@
         }
       }
     },
+    "%@ more possible": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكن %@ إضافية"
+          }
+        }
+      }
+    },
     "%@ of %@ kcal a day · days counted: %@": {
       "localizations": {
         "ar": {
@@ -447,6 +457,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ من %2$@ خطوة"
+          }
+        }
+      }
+    },
+    "%@ per side": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ لكل جانب"
           }
         }
       }
@@ -671,6 +691,16 @@
         }
       }
     },
+    "0 — nothing left": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "٠ — لا طاقة متبقية"
+          }
+        }
+      }
+    },
     "1 = very easy, 10 = nothing left.": {
       "localizations": {
         "ar": {
@@ -717,6 +747,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "30 يوماً"
+          }
+        }
+      }
+    },
+    "5 or more — easy": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "٥ أو أكثر — سهل"
           }
         }
       }
@@ -1367,6 +1407,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "أحزمة مطاطية"
+          }
+        }
+      }
+    },
+    "Bar": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البار"
           }
         }
       }
@@ -2461,6 +2511,16 @@
         }
       }
     },
+    "Each side": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل جانب"
+          }
+        }
+      }
+    },
     "Easy push-ups on a bench": {
       "localizations": {
         "ar": {
@@ -2627,6 +2687,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "وصلت كل المجموعات إلى أعلى المدى في المرة الماضية — زيادة %@، والتكرارات تعود إلى أسفل المدى."
+          }
+        }
+      }
+    },
+    "Exactly %@ can't be loaded with your plates; this is the nearest.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن تحميل %@ بالضبط بالأقراص المتاحة؛ هذا أقرب وزن."
           }
         }
       }
@@ -4071,6 +4141,16 @@
         }
       }
     },
+    "Load": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التحميل"
+          }
+        }
+      }
+    },
     "Log": {
       "localizations": {
         "ar": {
@@ -4861,6 +4941,16 @@
         }
       }
     },
+    "Not set": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير محدد"
+          }
+        }
+      }
+    },
     "Note": {
       "localizations": {
         "ar": {
@@ -5271,6 +5361,36 @@
         }
       }
     },
+    "Plate calculator": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حاسبة الأقراص"
+          }
+        }
+      }
+    },
+    "Plates": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأقراص"
+          }
+        }
+      }
+    },
+    "Plates in kg. Change your bar and plates in Settings → Training.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأقراص بالكيلوغرام. يمكن تغيير البار والأقراص من الإعدادات ← التمرين."
+          }
+        }
+      }
+    },
     "Point the camera at the barcode": {
       "localizations": {
         "ar": {
@@ -5461,6 +5581,16 @@
         }
       }
     },
+    "RIR: how many more reps were possible at the end of a set. 0 = nothing left, 1–2 = hard, 3 or more = easy.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RIR: كم تكراراً إضافياً كان ممكناً في نهاية المجموعة. ٠ = لا طاقة متبقية، ١–٢ = صعب، ٣ أو أكثر = سهل."
+          }
+        }
+      }
+    },
     "Raised to your resting burn (%@ kcal) — never lower": {
       "localizations": {
         "ar": {
@@ -5477,6 +5607,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "تقييم الجهد والألم"
+          }
+        }
+      }
+    },
+    "Rate reps in reserve (RIR)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تقييم التكرارات المتبقية (RIR)"
           }
         }
       }
@@ -5661,12 +5801,32 @@
         }
       }
     },
+    "Reps in reserve": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التكرارات المتبقية"
+          }
+        }
+      }
+    },
     "Reps: stop when one or two more would be possible with good form. When every set reaches the top of the range, add a little weight.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "التكرارات: التوقف حين يبقى تكرار أو اثنان ممكنان بأداء سليم. عند بلوغ أعلى المدى في كل المجموعات، تُضاف زيادة بسيطة في الوزن."
+          }
+        }
+      }
+    },
+    "Reset to the standard set": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العودة إلى المجموعة القياسية"
           }
         }
       }
@@ -6027,6 +6187,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "المجموعة"
+          }
+        }
+      }
+    },
+    "Set a plate to 0 if the gym doesn't have it.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جعل القرص ٠ إذا لم يكن متوفراً في الصالة."
           }
         }
       }
@@ -6737,6 +6907,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "يحسبها المساعد من الاسم وحجم الحصة، وتبقى قابلة للتعديل."
+          }
+        }
+      }
+    },
+    "The bar alone.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البار وحده."
           }
         }
       }

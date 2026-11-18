@@ -99,6 +99,9 @@ struct TransferFile: Codable, Equatable {
             var experience: String
             var sessionMinutes: Int
             var limitations: String
+            var barWeightKg: Double?
+            var plates: String?
+            var showRIR: Bool?
         }
 
         struct Plan: Codable, Equatable {
@@ -310,7 +313,8 @@ enum DataTransfer {
         let p = training.profile()
         return .init(
             profile: .init(daysPerWeek: p.daysPerWeek, preferredWeekdays: p.preferredWeekdays, modality: p.modalityRaw,
-                           experience: p.experienceRaw, sessionMinutes: p.sessionMinutes, limitations: p.limitations),
+                           experience: p.experienceRaw, sessionMinutes: p.sessionMinutes, limitations: p.limitations,
+                           barWeightKg: p.barWeightKg, plates: p.platesRaw, showRIR: p.showRIR),
             plans: training.plans().map { .init(createdAt: $0.createdAt, isActive: $0.isActive, plan: training.draft(of: $0)) },
             checkIns: training.allCheckIns().map(training.record(of:)),
             workouts: {
@@ -330,6 +334,9 @@ enum DataTransfer {
             profile.experienceRaw = p.experience
             profile.sessionMinutes = p.sessionMinutes
             profile.limitations = p.limitations
+            if let bar = p.barWeightKg { profile.barWeightKg = bar }
+            if let plates = p.plates { profile.platesRaw = plates }
+            if let rir = p.showRIR { profile.showRIR = rir }
         }
         let knownPlans = Set(training.plans().map { "\(Int($0.createdAt.timeIntervalSince1970))|\($0.name)" })
         let hasActive = training.activePlan() != nil
