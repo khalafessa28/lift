@@ -138,6 +138,8 @@ final class PlanExercise {
     var reps: Int = 12
     var restSeconds: Int = 90
     var note: String = ""
+    /// Exercises of a day sharing a number are a superset.
+    var supersetGroup: Int?
     var day: PlanDay?
 
     init(exerciseId: String, order: Int, sets: Int, repsMin: Int, reps: Int, restSeconds: Int, note: String = "") {

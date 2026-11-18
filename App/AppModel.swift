@@ -163,6 +163,11 @@ final class AppModel {
         didChange()
     }
 
+    func toggleSuperset(_ item: PlanExercise) {
+        training.toggleSuperset(item)
+        didChange()
+    }
+
     func removeExercise(_ item: PlanExercise) {
         training.remove(item)
         didChange()

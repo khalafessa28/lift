@@ -148,9 +148,24 @@ struct PlanDayView: View {
                 switch day.kind {
                 case .gym:
                     Section {
-                        ForEach(day.sortedItems, id: \.persistentModelID) { item in
+                        let items = day.sortedItems
+                        let labels = SetFlow.supersetLabels(items.map(\.supersetGroup))
+                        ForEach(Array(items.enumerated()), id: \.element.persistentModelID) { index, item in
+                            let isLast = index == items.count - 1
                             NavigationLink(value: CoachRoute.planExercise(dayId: day.dayId, order: item.order)) {
-                                PlanExerciseRow(item: item)
+                                PlanExerciseRow(item: item, superset: labels[index])
+                            }
+                            .swipeActions(edge: .leading) {
+                                if item.supersetGroup != nil || !isLast {
+                                    Button { model.toggleSuperset(item) } label: {
+                                        if item.supersetGroup != nil {
+                                            Label("Out of superset", systemImage: "link.badge.minus")
+                                        } else {
+                                            Label("Superset with next", systemImage: "link")
+                                        }
+                                    }
+                                    .tint(Theme.magenta)
+                                }
                             }
                             .swipeActions(edge: .trailing) {
                                 Button(role: .destructive) { model.removeExercise(item) } label: {
@@ -168,6 +183,15 @@ struct PlanDayView: View {
                             .contextMenu {
                                 Button { editing = item } label: {
                                     Label("Sets and reps", systemImage: "slider.horizontal.3")
+                                }
+                                if item.supersetGroup != nil {
+                                    Button { model.toggleSuperset(item) } label: {
+                                        Label("Out of superset", systemImage: "link.badge.minus")
+                                    }
+                                } else if !isLast {
+                                    Button { model.toggleSuperset(item) } label: {
+                                        Label("Superset with next", systemImage: "link")
+                                    }
                                 }
                                 Button { swapping = item } label: {
                                     Label("Swap exercise", systemImage: "arrow.triangle.swap")
@@ -202,7 +226,7 @@ struct PlanDayView: View {
                     } footer: {
                         VStack(alignment: .leading, spacing: 10) {
                             Text("Reps: stop when one or two more would be possible with good form. When every set reaches the top of the range, add a little weight.")
-                            Text("Swipe an exercise to change its sets and reps, swap it or remove it. Tap Edit to reorder.")
+                            Text("Swipe an exercise or press and hold it to change its sets and reps, swap it, remove it or pair it with the next as a superset. Tap Edit to reorder.")
                         }
                     }
                 case .class:
@@ -279,6 +303,8 @@ struct PlanExerciseDetailView: View {
 struct PlanExerciseRow: View {
     @Environment(AppModel.self) private var model
     var item: PlanExercise
+    /// Superset letter, when the exercise is paired.
+    var superset: String? = nil
 
     var body: some View {
         let exercise = model.exercises.exercise(id: item.exerciseId)
@@ -290,7 +316,23 @@ struct PlanExerciseRow: View {
                 Text(TrainingText.exerciseName(item.exerciseId, library: model.exercises))
                 Text("\(TrainingText.prescription(sets: item.sets, repsMin: item.repsMin, reps: item.reps)) · rest \(item.restSeconds.text) s")
                     .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                if let superset {
+                    SupersetTag(letter: superset)
+                }
             }
         }
+    }
+}
+
+/// "Superset A" tag.
+struct SupersetTag: View {
+    var letter: String
+
+    var body: some View {
+        Label { Text("Superset \(letter)") } icon: { Image(systemName: "link") }
+            .font(.caption2.weight(.semibold))
+            .foregroundStyle(Theme.magenta)
+            .padding(.horizontal, 7).padding(.vertical, 2)
+            .background(Theme.magenta.opacity(0.15), in: .capsule)
     }
 }

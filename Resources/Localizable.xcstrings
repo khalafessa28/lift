@@ -3211,6 +3211,16 @@
         }
       }
     },
+    "Go straight to the next exercise; rest after the last one.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الانتقال مباشرة إلى التمرين التالي، والراحة بعد آخر تمرين."
+          }
+        }
+      }
+    },
     "Goal": {
       "localizations": {
         "ar": {
@@ -3977,6 +3987,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "مدة النوم الليلة الماضية نحو %@ ساعة. جلسة اليوم شاقة: يُنصح بتقليل المجموعات بمقدار الثلث أو اختيار جلسة أخف."
+          }
+        }
+      }
+    },
+    "Last of the superset: rest after each round.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر تمرين في السوبرسِت: الراحة بعد كل جولة."
           }
         }
       }
@@ -5147,6 +5167,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "أخرى"
+          }
+        }
+      }
+    },
+    "Out of superset": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إخراج من السوبرسِت"
           }
         }
       }
@@ -6671,6 +6701,26 @@
         }
       }
     },
+    "Superset %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سوبرسِت %@"
+          }
+        }
+      }
+    },
+    "Superset with next": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سوبرسِت مع التالي"
+          }
+        }
+      }
+    },
     "Surplus of %@ kcal a day to gain about %@ kg a week": {
       "localizations": {
         "ar": {
@@ -6731,12 +6781,12 @@
         }
       }
     },
-    "Swipe an exercise to change its sets and reps, swap it or remove it. Tap Edit to reorder.": {
+    "Swipe an exercise or press and hold it to change its sets and reps, swap it, remove it or pair it with the next as a superset. Tap Edit to reorder.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "سحب التمرين جانباً يتيح تعديل المجموعات والتكرارات أو استبداله أو حذفه. زر «تعديل» يتيح إعادة الترتيب."
+            "value": "سحب التمرين جانباً أو الضغط عليه مطوّلاً يتيح تعديل المجموعات والتكرارات أو استبداله أو حذفه أو جعله سوبرسِت مع التالي. زر «تعديل» يتيح إعادة الترتيب."
           }
         }
       }

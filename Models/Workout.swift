@@ -39,6 +39,7 @@ final class WorkoutEntry {
     var plannedReps: Int = 0
     var plannedRestSeconds: Int = 90
     var excludeFromProgression: Bool = false
+    var supersetGroup: Int?
     var workout: Workout?
     @Relationship(deleteRule: .cascade, inverse: \WorkoutSet.entry)
     var sets: [WorkoutSet]? = []

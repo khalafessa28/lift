@@ -27,6 +27,8 @@ struct PlanDraft: Codable, Equatable, Sendable {
         var reps: Int
         var restSeconds: Int
         var note: String = ""
+        /// Exercises sharing a number are done as a superset (SPEC §3).
+        var supersetGroup: Int?
     }
 
     /// Days that are not rest.

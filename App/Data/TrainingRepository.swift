@@ -43,8 +43,10 @@ struct TrainingRepository {
             day.classId = d.classId
             day.cardioMinutes = d.cardioMinutes
             day.items = d.items.enumerated().map { i, item in
-                PlanExercise(exerciseId: item.exerciseId, order: i, sets: item.sets, repsMin: item.repsMin,
-                             reps: item.reps, restSeconds: item.restSeconds, note: item.note)
+                let row = PlanExercise(exerciseId: item.exerciseId, order: i, sets: item.sets, repsMin: item.repsMin,
+                                       reps: item.reps, restSeconds: item.restSeconds, note: item.note)
+                row.supersetGroup = item.supersetGroup
+                return row
             }
             return day
         }
@@ -73,7 +75,7 @@ struct TrainingRepository {
               classId: day.classId, cardioMinutes: day.cardioMinutes,
               items: day.sortedItems.map {
                   .init(exerciseId: $0.exerciseId, sets: $0.sets, repsMin: $0.repsMin, reps: $0.reps,
-                        restSeconds: $0.restSeconds, note: $0.note)
+                        restSeconds: $0.restSeconds, note: $0.note, supersetGroup: $0.supersetGroup)
               })
     }
 
@@ -107,11 +109,35 @@ struct TrainingRepository {
         return item
     }
 
+    /// Pairs an exercise with the next one in the day as a superset, joining its group if it has one;
+    /// on an exercise already in a superset, takes it out. A group left with one exercise dissolves.
+    func toggleSuperset(_ item: PlanExercise) {
+        guard let day = item.day else { return }
+        let items = day.sortedItems
+        if item.supersetGroup != nil {
+            let group = item.supersetGroup
+            item.supersetGroup = nil
+            let left = items.filter { $0.supersetGroup == group }
+            if left.count == 1 { left[0].supersetGroup = nil }
+            return
+        }
+        guard let index = items.firstIndex(where: { $0 === item }), index + 1 < items.count else { return }
+        let next = items[index + 1]
+        let group = next.supersetGroup ?? ((items.compactMap(\.supersetGroup).max() ?? 0) + 1)
+        item.supersetGroup = group
+        next.supersetGroup = group
+    }
+
     func remove(_ item: PlanExercise) {
         let day = item.day
+        let group = item.supersetGroup
         day?.items?.removeAll { $0 === item }
         context.delete(item)
-        if let day { renumber(day.sortedItems) }
+        if let day {
+            renumber(day.sortedItems)
+            let left = day.sortedItems.filter { group != nil && $0.supersetGroup == group }
+            if left.count == 1 { left[0].supersetGroup = nil }
+        }
     }
 
     /// Reorders a day's exercises like `List.onMove`.

@@ -126,8 +126,12 @@ struct WorkoutView: View {
                 }
                 let warm = Set(Warmup.entriesNeedingWarmup(workout.sortedEntries.map(\.exerciseId),
                                                            catalog: model.exercises.catalog))
+                let groups = workout.sortedEntries.map(\.supersetGroup)
+                let labels = SetFlow.supersetLabels(groups)
                 ForEach(Array(workout.sortedEntries.enumerated()), id: \.element.persistentModelID) { index, entry in
-                    EntryCard(entry: entry, workout: workout, suggestWarmup: warm.contains(index), focused: $focused,
+                    EntryCard(entry: entry, workout: workout, suggestWarmup: warm.contains(index),
+                              superset: labels[index], partnerFollows: SetFlow.partnerFollows(index: index, groups: groups),
+                              focused: $focused,
                               swap: { swapping = entry }, show: { showingExercise = entry.exerciseId },
                               celebrate: { kinds in withAnimation(.spring) { celebration = kinds } })
                 }
@@ -202,6 +206,9 @@ private struct EntryCard: View {
     var entry: WorkoutEntry
     var workout: Workout
     var suggestWarmup: Bool
+    /// Superset letter, and whether its partner comes next (no rest after this one's sets).
+    var superset: String?
+    var partnerFollows: Bool
     var focused: FocusState<Bool>.Binding
     var swap: () -> Void
     var show: () -> Void
@@ -246,6 +253,19 @@ private struct EntryCard: View {
                 }
             }
 
+            if let superset {
+                HStack(spacing: 6) {
+                    SupersetTag(letter: superset)
+                    Group {
+                        if partnerFollows {
+                            Text("Go straight to the next exercise; rest after the last one.")
+                        } else {
+                            Text("Last of the superset: rest after each round.")
+                        }
+                    }
+                    .font(.caption).foregroundStyle(.secondary)
+                }
+            }
             if let last = lastTime { Text(last).font(.caption).foregroundStyle(.secondary) }
             if !workout.isFinished {
                 let next = model.workouts.prescription(
@@ -287,6 +307,8 @@ private struct EntryCard: View {
 
             ForEach(Array(sets.enumerated()), id: \.element.persistentModelID) { index, set in
                 SetRow(set: set, label: label(for: set, in: sets), rest: entry.plannedRestSeconds,
+                       nextIsDrop: index + 1 < sets.count && sets[index + 1].kind == .drop,
+                       partnerFollows: partnerFollows && set.kind != .warmup,
                        live: !workout.isFinished, records: index < records.count ? records[index] : [],
                        showRIR: showRIR, focused: focused, celebrate: celebrate)
             }
@@ -339,6 +361,8 @@ private struct SetRow: View {
     @Bindable var set: WorkoutSet
     var label: String
     var rest: Int
+    var nextIsDrop: Bool
+    var partnerFollows: Bool
     var live: Bool
     /// Records this set beats (shown once it is ticked).
     var records: [RecordKind]
@@ -433,8 +457,8 @@ private struct SetRow: View {
         guard live else { return }
         if done, !records.isEmpty { celebrate(records) }
         if done {
-            // Warm-up sets need only a short breather.
-            model.restTimer.start(seconds: set.kind == .warmup ? min(60, rest) : rest)
+            model.restTimer.start(seconds: SetFlow.rest(after: set.kind, nextIsDrop: nextIsDrop,
+                                                        partnerFollows: partnerFollows, plannedRest: rest))
         } else {
             model.restTimer.stop()
         }

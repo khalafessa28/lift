@@ -83,6 +83,7 @@ struct WorkoutRepository {
             let entry = WorkoutEntry(exerciseId: item.exerciseId, order: index, plannedSets: item.sets,
                                      plannedRepsMin: item.repsMin, plannedReps: item.reps,
                                      plannedRestSeconds: item.restSeconds)
+            entry.supersetGroup = item.supersetGroup
             let next = prescription(for: item.exerciseId,
                                     plan: PlanTarget(sets: item.sets, repsMin: item.repsMin, reps: item.reps),
                                     catalog: catalog, before: now)
@@ -98,12 +99,14 @@ struct WorkoutRepository {
 
     // MARK: Editing
 
-    /// Adds a set at the end of an entry, copying the last set's weight and reps.
+    /// Adds a set at the end of an entry, copying the last set's weight and reps. A drop set is lighter
+    /// (SetFlow.dropShare) and its reps are left to fill in.
     @discardableResult
     func addSet(to entry: WorkoutEntry, kind: SetKind = .working) -> WorkoutSet {
         let last = entry.sortedSets.last { $0.kind != .warmup }
+        let weight = kind == .drop ? SetFlow.dropWeight(after: last?.weight) ?? last?.weight : last?.weight
         let set = WorkoutSet(order: (entry.sortedSets.last?.order ?? -1) + 1, kind: kind,
-                             weight: last?.weight, reps: last?.reps ?? entry.plannedRepsMin)
+                             weight: weight, reps: kind == .drop ? nil : last?.reps ?? entry.plannedRepsMin)
         insert(set, into: entry)
         return set
     }
@@ -195,7 +198,8 @@ struct WorkoutRepository {
         LoggedEntry(exerciseId: entry.exerciseId, plannedSets: entry.plannedSets, plannedRepsMin: entry.plannedRepsMin,
                     plannedReps: entry.plannedReps, plannedRestSeconds: entry.plannedRestSeconds,
                     excludeFromProgression: entry.excludeFromProgression,
-                    sets: entry.sortedSets.map { LoggedSet(kind: $0.kind, weight: $0.weight, reps: $0.reps, done: $0.done, rir: $0.rir) })
+                    sets: entry.sortedSets.map { LoggedSet(kind: $0.kind, weight: $0.weight, reps: $0.reps, done: $0.done, rir: $0.rir) },
+                    supersetGroup: entry.supersetGroup)
     }
 
     /// Inserts a workout from plain values (import).
@@ -211,6 +215,7 @@ struct WorkoutRepository {
                                      plannedRepsMin: e.plannedRepsMin, plannedReps: e.plannedReps,
                                      plannedRestSeconds: e.plannedRestSeconds)
             entry.excludeFromProgression = e.excludeFromProgression
+            entry.supersetGroup = e.supersetGroup
             entry.sets = e.sets.enumerated().map { i, s in
                 let set = WorkoutSet(order: i, kind: s.kind, weight: s.weight, reps: s.reps, done: s.done)
                 set.rir = s.rir.map { min(max($0, 0), 5) }

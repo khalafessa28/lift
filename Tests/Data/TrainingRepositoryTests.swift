@@ -132,6 +132,28 @@ struct TrainingRepositoryTests {
         #expect(day.sortedItems.map(\.order) == [0, 1])
     }
 
+    @Test func supersetsPairWithTheNextAndDissolveWhenAlone() throws {
+        let day = training.save(draft).sortedDays[0]
+        training.add("Wide-Grip_Lat_Pulldown", to: day, sets: 3, repsMin: 8, reps: 12, restSeconds: 90)
+        let items = day.sortedItems
+        training.toggleSuperset(items[0])
+        #expect(items.map(\.supersetGroup) == [1, 1, nil])
+        // The second joins with the third: all three in one group.
+        training.toggleSuperset(items[1])
+        #expect(items[1].supersetGroup == nil)
+        #expect(items[0].supersetGroup == nil)
+        training.toggleSuperset(items[1])
+        #expect(items.map(\.supersetGroup) == [nil, 1, 1])
+        // Round-trips through the draft.
+        #expect(training.draft(of: day).items.map(\.supersetGroup) == [nil, 1, 1])
+        // Removing one partner leaves the other on its own.
+        training.remove(items[2])
+        #expect(day.sortedItems.map(\.supersetGroup) == [nil, nil])
+        // The last exercise has nobody after it.
+        training.toggleSuperset(day.sortedItems[1])
+        #expect(day.sortedItems[1].supersetGroup == nil)
+    }
+
     @Test func movingADaySwapsWithTrainingAndReplacesRest() throws {
         let plan = training.save(draft)
         let gym = try #require(plan.sortedDays.first { $0.kind == .gym })

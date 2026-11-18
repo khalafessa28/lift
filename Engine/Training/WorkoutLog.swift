@@ -24,6 +24,7 @@ struct LoggedEntry: Codable, Equatable, Sendable {
     var plannedRestSeconds: Int
     var excludeFromProgression: Bool = false
     var sets: [LoggedSet] = []
+    var supersetGroup: Int?
 
     var workingSets: [LoggedSet] { sets.filter { $0.kind == .working } }
 }
@@ -139,5 +140,50 @@ enum Warmup {
             warmed.formUnion(groups)
         }
         return result
+    }
+}
+
+// MARK: - Supersets and drop sets (SPEC phase 2 #9)
+
+enum SetFlow {
+    /// A drop set takes this share of the set before it, rounded down to `Warmup.step`.
+    static let dropShare = 0.8
+
+    /// Seconds of rest to start after ticking a set. A drop set follows straight away; inside a superset
+    /// the partner exercise follows straight away and the rest comes after the last one; warm-ups get a
+    /// short breather.
+    static func rest(after kind: SetKind, nextIsDrop: Bool, partnerFollows: Bool, plannedRest: Int) -> Int {
+        if nextIsDrop || partnerFollows { return 0 }
+        if kind == .warmup { return min(60, plannedRest) }
+        return plannedRest
+    }
+
+    /// The weight for a new drop set after `previous` kg, or nil when there is nothing to drop from.
+    static func dropWeight(after previous: Double?) -> Double? {
+        guard let previous, previous > 0 else { return nil }
+        let lighter = (previous * dropShare / Warmup.step).rounded(.down) * Warmup.step
+        return lighter > 0 && lighter < previous ? lighter : nil
+    }
+
+    /// Letters for superset groups in order of first appearance ("A", "B", …); nil for exercises on their own.
+    /// A group with a single exercise left counts as on its own.
+    static func supersetLabels(_ groups: [Int?]) -> [String?] {
+        var counts: [Int: Int] = [:]
+        for g in groups.compactMap({ $0 }) { counts[g, default: 0] += 1 }
+        var letters: [Int: String] = [:]
+        let alphabet = Array("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+        return groups.map { g in
+            guard let g, (counts[g] ?? 0) > 1 else { return nil }
+            if letters[g] == nil { letters[g] = String(alphabet[min(letters.count, alphabet.count - 1)]) }
+            return letters[g]
+        }
+    }
+
+    /// Whether another exercise of the same superset comes after `index` (so no rest yet).
+    static func partnerFollows(index: Int, groups: [Int?]) -> Bool {
+        guard index < groups.count, let g = groups[index] else { return false }
+        let labels = supersetLabels(groups)
+        guard labels[index] != nil else { return false }
+        return groups[(index + 1)...].contains(g)
     }
 }

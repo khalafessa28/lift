@@ -104,6 +104,9 @@ struct WorkoutRepositoryTests {
         ext.sortedSets[1].weight = 25
         let added = workouts.addSet(to: ext)
         #expect(added.weight == 25 && added.reps == 10 && added.order == 2)
+        let drop = workouts.addSet(to: ext, kind: .drop)
+        #expect(drop.weight == 20 && drop.reps == nil)
+        workouts.remove(drop)
         workouts.remove(ext.sortedSets[0])
         #expect(ext.sortedSets.map(\.order) == [0, 1])
 
