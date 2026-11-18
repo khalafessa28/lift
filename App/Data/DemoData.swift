@@ -1,5 +1,6 @@
 #if DEBUG
 import Foundation
+import SwiftData
 
 /// Sample data for simulator checks and design screenshots (launch with `-demo`).
 /// Debug builds only; the database is in memory, so nothing is saved.
@@ -56,7 +57,32 @@ enum DemoData {
         prefs.favorites = ["lib:protein-milk"]
         prefs.allergens = [.shellfish]
         profile.preferences = prefs
+        seedTraining(repo.context, calendar: cal, now: now)
         try? repo.context.save()
+    }
+
+    /// A gym day today and three past squat sessions, for the workout, progression and record screens.
+    private static func seedTraining(_ context: ModelContext, calendar cal: Calendar, now: Date) {
+        let training = TrainingRepository(context: context, calendar: cal)
+        let profile = training.profile()
+        profile.intakeAt = now
+        profile.goal = .recomposition
+        let weekday = cal.component(.weekday, from: now)
+        training.save(PlanDraft(name: "Demo", source: .template, days: [
+            .init(weekday: weekday, kind: .gym, title: "Full body A", items: [
+                .init(exerciseId: "Barbell_Squat", sets: 3, repsMin: 8, reps: 12, restSeconds: 120),
+                .init(exerciseId: "Dumbbell_Bench_Press", sets: 3, repsMin: 8, reps: 12, restSeconds: 120),
+            ]),
+        ]), createdAt: cal.date(byAdding: .day, value: -30, to: now) ?? now)
+        let workouts = WorkoutRepository(context: context, calendar: cal)
+        let past: [(days: Int, weight: Double, reps: [Int])] = [(21, 55, [12, 12, 12]), (14, 60, [9, 8, 8]), (7, 60, [10, 9, 9])]
+        for session in past {
+            guard let date = cal.date(byAdding: .day, value: -session.days, to: now) else { continue }
+            workouts.insert(LoggedWorkout(startedAt: date, endedAt: date.addingTimeInterval(3000), title: "Full body A", entries: [
+                .init(exerciseId: "Barbell_Squat", plannedSets: 3, plannedRepsMin: 8, plannedReps: 12, plannedRestSeconds: 120,
+                      sets: session.reps.map { LoggedSet(kind: .working, weight: session.weight, reps: $0, done: true) }),
+            ]))
+        }
     }
 }
 #endif

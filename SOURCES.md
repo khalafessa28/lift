@@ -114,6 +114,8 @@ Caps (≤ 6,000 extra steps, ≤ 45 min cardio, ≤ 150 kcal/day spread over ≤
 | Increment 5 kg lower body and back, 2.5 kg everything else (dumbbells too, per hand) | `Progression.increment` | **Design choice** | SPEC §5.2. Kept in kg also when the display is lb. |
 | Three sessions in a row without beating the best total reps at a weight → deload to 90%, rounded down | `Progression.stallCount`, `deloadFactor` | **Design choice** | SPEC §5.3. |
 | Bodyweight: +1 rep per set; all at the top → +1 set, up to 6; then add weight or a harder variation | `Progression.bodyweight` | **Design choice** | SPEC §5.4. |
+| Estimated 1RM: Epley w × (1 + r/30); one rep is its own max; none above 12 reps | `Strength.estimatedMax` | **Sourced, adapted** | Epley B. *Poundage chart.* Boyd Epley Workout, 1985. LeSuer DA et al. *The accuracy of prediction equations for estimating 1-RM performance in the bench press, squat, and deadlift.* J Strength Cond Res 1997;11(4):211–213: estimates are close at low reps and drift as reps rise. The 12-rep cut-off is SPEC §6. |
+| Records: heaviest weight, more reps at the same weight, best estimated max; none in the first session | `Strength.records` | **Design choice** | SPEC phase 2 #2. |
 
 ## 8. Recovery (SPEC §19.4)
 

@@ -429,6 +429,16 @@ extension WarmupMove {
     }
 }
 
+extension RecordKind {
+    var title: LocalizedStringResource {
+        switch self {
+        case .heaviest: "Heaviest weight"
+        case .repsAtWeight: "Most reps at this weight"
+        case .estimatedMax: "Best estimated max"
+        }
+    }
+}
+
 extension SetKind {
     var title: LocalizedStringResource {
         switch self {
@@ -463,7 +473,7 @@ extension TrainingText {
         case .addReps:
             return String(localized: "Same weight; aim for one more rep per set than last time.")
         case .hold(let stalls):
-            return String(localized: "No progress in the last \(stalls.text) sessions — same weight, same goal. After \(Progression.stallsBeforeDeload.text) the weight drops a little.")
+            return String(localized: "Sessions without progress: \(stalls.text) of \(Progression.stallsBeforeDeload.text) — same weight, beat your best. At \(Progression.stallsBeforeDeload.text) the weight drops a little.")
         case .deload(let from, let to):
             return String(localized: "Stuck \(Progression.stallsBeforeDeload.text) sessions in a row at \(w(from)) — back off to \(w(to)) and build up again.")
         case .bodyweightAddRep:

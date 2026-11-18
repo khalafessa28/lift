@@ -39,12 +39,22 @@ struct ProgressionTests {
         let hold = Progression.next(plan: plan, history: history, increment: 5)
         #expect(hold.weight == 60)
         #expect(hold.reason == .hold(stalls: 2))
-        #expect(hold.reps == [11, 11, 10])
+        // One past the best session at this weight (10, 10, 10), not the last one.
+        #expect(hold.reps == [11, 11, 11])
 
         let stuck = [session(60, [9, 9, 9])] + history
         let deload = Progression.next(plan: plan, history: stuck, increment: 5)
         // 60 × 0.9 = 54 → rounded down to the 5 kg grid = 50.
         #expect(deload == Prescription(sets: 3, weight: 50, reps: [8, 8, 8], reason: .deload(from: 60, to: 50)))
+    }
+
+    @Test func aSessionThatFellApartAimsPastTheBestOne() {
+        // Only one set done last time: the target builds on the better session before it.
+        let history = [session(60, [11]), session(60, [10, 9, 9])]
+        let next = Progression.next(plan: plan, history: history, increment: 5)
+        #expect(next.reason == .hold(stalls: 1))
+        #expect(next.weight == 60)
+        #expect(next.reps == [11, 10, 10])
     }
 
     @Test func beatingTheBestAtAWeightResetsTheStalls() {

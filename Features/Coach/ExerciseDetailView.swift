@@ -57,6 +57,8 @@ struct ExerciseDetailView: View {
                         }
                     }
 
+                    StrengthCard(exerciseId: ex.id)
+
                     GlassCard {
                         Label("Muscles worked", systemImage: "figure.arms.open").font(.headline)
                         LabeledContent { Text(muscleList(ex.primaryMuscles)).multilineTextAlignment(.trailing) } label: {

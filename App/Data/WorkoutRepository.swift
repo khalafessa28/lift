@@ -46,6 +46,19 @@ struct WorkoutRepository {
         }
     }
 
+    /// This exercise's finished entries with their dates, newest first (for charts).
+    func sessions(for exerciseId: String) -> [(date: Date, entry: LoggedEntry)] {
+        finished().flatMap { workout in
+            workout.sortedEntries.filter { $0.exerciseId == exerciseId }.map { (workout.startedAt, record(of: $0)) }
+        }
+    }
+
+    /// Records each set of a workout entry sets, in set order (SPEC phase 2 #2).
+    func records(in entry: WorkoutEntry) -> [[RecordKind]] {
+        let before = entry.workout?.startedAt ?? .distantFuture
+        return Strength.records(in: record(of: entry), history: history(for: entry.exerciseId, before: before))
+    }
+
     /// The next target for an exercise (SPEC §5), from its history before `date`.
     func prescription(for exerciseId: String, plan: PlanTarget, catalog: TrainingCatalog,
                       before date: Date = .distantFuture) -> Prescription {

@@ -13,6 +13,7 @@ struct WorkoutView: View {
     @State private var confirmDiscard = false
     @State private var finished = false
     @State private var checkInDay: PlanDay?
+    @State private var celebration: [RecordKind]?
     @FocusState private var focused: Bool
 
     var body: some View {
@@ -44,6 +45,19 @@ struct WorkoutView: View {
                     RestTimerBar()
                 }
             }
+            .overlay(alignment: .top) {
+                if let celebration {
+                    RecordBanner(kinds: celebration)
+                        .padding(.top, 8)
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                }
+            }
+            .task(id: celebration) {
+                guard celebration != nil else { return }
+                try? await Task.sleep(for: .seconds(3))
+                withAnimation { celebration = nil }
+            }
+            .sensoryFeedback(.success, trigger: celebration) { _, new in new != nil }
             .sheet(item: $swapping) { SwapExerciseSheet(entry: $0) }
             .sheet(item: $checkInDay) { CheckInSheet(day: $0) }
             .sheet(isPresented: Binding(get: { showingExercise != nil }, set: { if !$0 { showingExercise = nil } })) {
@@ -114,7 +128,8 @@ struct WorkoutView: View {
                                                            catalog: model.exercises.catalog))
                 ForEach(Array(workout.sortedEntries.enumerated()), id: \.element.persistentModelID) { index, entry in
                     EntryCard(entry: entry, workout: workout, suggestWarmup: warm.contains(index), focused: $focused,
-                              swap: { swapping = entry }, show: { showingExercise = entry.exerciseId })
+                              swap: { swapping = entry }, show: { showingExercise = entry.exerciseId },
+                              celebrate: { kinds in withAnimation(.spring) { celebration = kinds } })
                 }
             }
             .padding(16)
@@ -190,9 +205,11 @@ private struct EntryCard: View {
     var focused: FocusState<Bool>.Binding
     var swap: () -> Void
     var show: () -> Void
+    var celebrate: ([RecordKind]) -> Void
 
     var body: some View {
         let sets = entry.sortedSets
+        let records = model.workouts.records(in: entry)
         let hasWarmups = sets.contains { $0.kind == .warmup }
         GlassCard(padding: 14) {
             HStack(alignment: .top) {
@@ -258,9 +275,10 @@ private struct EntryCard: View {
             }
             .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
 
-            ForEach(sets, id: \.persistentModelID) { set in
+            ForEach(Array(sets.enumerated()), id: \.element.persistentModelID) { index, set in
                 SetRow(set: set, label: label(for: set, in: sets), rest: entry.plannedRestSeconds,
-                       live: !workout.isFinished, focused: focused)
+                       live: !workout.isFinished, records: index < records.count ? records[index] : [],
+                       focused: focused, celebrate: celebrate)
             }
 
             Button { add(.working) } label: {
@@ -309,7 +327,10 @@ private struct SetRow: View {
     var label: String
     var rest: Int
     var live: Bool
+    /// Records this set beats (shown once it is ticked).
+    var records: [RecordKind]
     var focused: FocusState<Bool>.Binding
+    var celebrate: ([RecordKind]) -> Void
 
     var body: some View {
         let unit = model.profile.weightUnit
@@ -336,9 +357,9 @@ private struct SetRow: View {
                 .background(.white.opacity(0.06), in: .rect(cornerRadius: 8))
                 .accessibilityLabel(Text("Reps"))
             Button(action: toggle) {
-                Image(systemName: set.done ? "checkmark.circle.fill" : "circle")
+                Image(systemName: set.done ? (records.isEmpty ? "checkmark.circle.fill" : "trophy.circle.fill") : "circle")
                     .font(.title2)
-                    .foregroundStyle(set.done ? Theme.mint : .secondary)
+                    .foregroundStyle(set.done ? (records.isEmpty ? Theme.mint : Theme.amber) : .secondary)
             }
             .buttonStyle(.plain)
             .frame(width: 40)
@@ -365,6 +386,7 @@ private struct SetRow: View {
         model.workouts.setDone(set, done)
         model.workoutDidChange()
         guard live else { return }
+        if done, !records.isEmpty { celebrate(records) }
         if done {
             // Warm-up sets need only a short breather.
             model.restTimer.start(seconds: set.kind == .warmup ? min(60, rest) : rest)
@@ -434,6 +456,19 @@ private struct WorkoutSummary: View {
                     .font(.system(size: 54)).foregroundStyle(Theme.mint)
                     .padding(.top, 24)
                 (status == .done ? Text("Workout done") : Text("Workout saved")).font(.title2.weight(.semibold))
+                let found = newRecords
+                if !found.isEmpty {
+                    GlassCard {
+                        Label("New records", systemImage: "trophy.fill").font(.headline).foregroundStyle(Theme.amber)
+                        ForEach(Array(found.enumerated()), id: \.offset) { _, item in
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(TrainingText.exerciseName(item.exerciseId, library: model.exercises)).font(.subheadline.weight(.semibold))
+                                Text(item.kinds.map { String(localized: $0.title) }.formatted(.list(type: .and).locale(L10n.locale)))
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
                 GlassCard {
                     LabeledContent("Time", value: String(localized: "\(minutes.text) min"))
                     LabeledContent("Sets", value: WorkoutLog.doneHardSets(record).text)
@@ -454,5 +489,39 @@ private struct WorkoutSummary: View {
             }
             .padding(16)
         }
+    }
+
+    /// Exercises that set a record today, with the kinds (done sets only).
+    private var newRecords: [(exerciseId: String, kinds: [RecordKind])] {
+        workout.sortedEntries.compactMap { entry in
+            let sets = entry.sortedSets
+            let records = model.workouts.records(in: entry)
+            var kinds: [RecordKind] = []
+            for (i, set) in sets.enumerated() where set.done && i < records.count {
+                for kind in records[i] where !kinds.contains(kind) { kinds.append(kind) }
+            }
+            return kinds.isEmpty ? nil : (entry.exerciseId, RecordKind.allCases.filter(kinds.contains))
+        }
+    }
+}
+
+/// The short "new record" banner after ticking a set that beats a best.
+private struct RecordBanner: View {
+    var kinds: [RecordKind]
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "trophy.fill").font(.title2).foregroundStyle(Theme.amber)
+                .symbolEffect(.bounce, value: kinds)
+            VStack(alignment: .leading, spacing: 0) {
+                Text("New record!").font(.headline)
+                Text(kinds.map { String(localized: $0.title) }.formatted(.list(type: .and).locale(L10n.locale)))
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        .padding(.horizontal, 18)
+        .padding(.vertical, 12)
+        .glassEffect(.regular, in: .capsule)
+        .accessibilityElement(children: .combine)
     }
 }

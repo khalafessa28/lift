@@ -1381,6 +1381,16 @@
         }
       }
     },
+    "Best estimated max": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أفضل حدّ أقصى تقديري"
+          }
+        }
+      }
+    },
     "Beyond plan": {
       "localizations": {
         "ar": {
@@ -2211,6 +2221,16 @@
         }
       }
     },
+    "Date": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التاريخ"
+          }
+        }
+      }
+    },
     "Day": {
       "localizations": {
         "ar": {
@@ -2507,6 +2527,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "تقدير"
+          }
+        }
+      }
+    },
+    "Estimated max": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحدّ الأقصى التقديري"
+          }
+        }
+      }
+    },
+    "Estimated max over time": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحدّ الأقصى التقديري مع الوقت"
+          }
+        }
+      }
+    },
+    "Estimated max: the most you could lift once, worked out from your best set (weight × reps, up to 12 reps). A guide for progress, not a target to test.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحدّ الأقصى التقديري: أثقل وزن يمكن رفعه مرة واحدة، محسوباً من أفضل مجموعة (الوزن × التكرارات، حتى ١٢ تكراراً). مؤشر للتقدّم، وليس هدفاً للتجربة."
           }
         }
       }
@@ -3227,6 +3277,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "تمرين من تطبيق الصحة"
+          }
+        }
+      }
+    },
+    "Heaviest": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأثقل"
+          }
+        }
+      }
+    },
+    "Heaviest weight": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أثقل وزن"
           }
         }
       }
@@ -4361,6 +4431,16 @@
         }
       }
     },
+    "Most reps at this weight": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكثر تكرارات بهذا الوزن"
+          }
+        }
+      }
+    },
     "Mostly sitting": {
       "localizations": {
         "ar": {
@@ -4511,6 +4591,26 @@
         }
       }
     },
+    "New record!": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رقم قياسي جديد!"
+          }
+        }
+      }
+    },
+    "New records": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرقام قياسية جديدة"
+          }
+        }
+      }
+    },
     "New to the gym": {
       "localizations": {
         "ar": {
@@ -4617,16 +4717,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "لا توجد خطة بعد"
-          }
-        }
-      }
-    },
-    "No progress in the last %@ sessions — same weight, same goal. After %@ the weight drops a little.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لا تقدّم في آخر %1$@ حصص — الوزن نفسه والهدف نفسه. بعد %2$@ ينخفض الوزن قليلاً."
           }
         }
       }
@@ -5827,6 +5917,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "مدة الحصة"
+          }
+        }
+      }
+    },
+    "Sessions without progress: %@ of %@ — same weight, beat your best. At %@ the weight drops a little.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حصص بلا تقدّم: %1$@ من %2$@ — الوزن نفسه، والهدف تجاوز أفضل نتيجة. عند %3$@ ينخفض الوزن قليلاً."
           }
         }
       }
@@ -7777,6 +7877,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "الخطة المقترحة"
+          }
+        }
+      }
+    },
+    "Your strength": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قوتك"
           }
         }
       }

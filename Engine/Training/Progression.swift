@@ -104,7 +104,9 @@ enum Progression {
             let lighter = max(roundDown(weight * deloadFactor, step: increment), 0)
             return Prescription(sets: sets, weight: lighter, reps: bottom, reason: .deload(from: weight, to: lighter))
         }
-        let reps = nextReps(done, sets: sets, low: low, high: high)
+        // Stuck: aim one rep past the best session at this weight, not past a session that fell apart.
+        let base = stalls > 0 ? bestSession(sessions, weight: weight) ?? done : done
+        let reps = nextReps(base, sets: sets, low: low, high: high)
         return Prescription(sets: sets, weight: weight, reps: reps,
                             reason: stalls > 0 ? .hold(stalls: stalls) : .addReps)
     }
@@ -132,6 +134,15 @@ enum Progression {
             stalls += 1
         }
         return stalls
+    }
+
+    /// Done working sets of the session with the most total reps among the latest run at `weight`.
+    private static func bestSession(_ sessions: [LoggedEntry], weight: Double) -> [LoggedSet]? {
+        sessions.prefix { entry in
+            entry.workingSets.filter(\.done).compactMap(\.weight).first { $0 > 0 } == weight
+        }
+        .map { $0.workingSets.filter(\.done) }
+        .max { $0.reduce(0) { $0 + ($1.reps ?? 0) } < $1.reduce(0) { $0 + ($1.reps ?? 0) } }
     }
 
     /// SPEC §5.4: +1 rep per set; at the top → add a set (up to 6) and go back to the bottom.
