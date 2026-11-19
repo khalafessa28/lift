@@ -98,4 +98,18 @@ struct ProjectionTests {
         w.append(WeighIn(date: day(-60), kg: 120))
         #expect(WeightTrend.weeklySlope(w, asOf: day(0), calendar: utc) == 0)
     }
+
+    @Test func waistTrendUsesALongerWindowAndFewerPoints() {
+        // −0.5 cm a week, measured every 7 days for 3 weeks.
+        let m = (0...3).map { (date: day(-$0 * 7), cm: 94 + 0.5 * Double($0)) }
+        let slope = WaistTrend.weeklySlope(m, asOf: day(0), calendar: utc)!
+        #expect(abs(slope - -0.5) < 1e-6)
+        // Two measurements are not a trend; three within 10 days are too short.
+        #expect(WaistTrend.weeklySlope(Array(m.prefix(2)), asOf: day(0), calendar: utc) == nil)
+        let short = (0..<3).map { (date: day(-$0 * 5), cm: 94.0) }
+        #expect(WaistTrend.weeklySlope(short, asOf: day(0), calendar: utc) == nil)
+        // Older than 56 days is ignored.
+        let old = m + [(date: day(-70), cm: 110)]
+        #expect(abs(WaistTrend.weeklySlope(old, asOf: day(0), calendar: utc)! - -0.5) < 1e-6)
+    }
 }

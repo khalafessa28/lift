@@ -38,7 +38,10 @@ final class AppModel {
     var context: ModelContext { container.mainContext }
     var repository: NutritionRepository { NutritionRepository(context: context, calendar: calendar) }
     var coach: DailyCoach {
-        DailyCoach(repository: repository, library: library, dailySteps: dailySteps, dailyActive: activeEnergyByDay)
+        let plan = training.activePlan()
+        let weekdays = Set((plan?.sortedDays ?? []).filter { $0.kind != .rest }.map(\.weekday))
+        return DailyCoach(repository: repository, library: library, dailySteps: dailySteps, dailyActive: activeEnergyByDay,
+                          trainingWeekdays: weekdays, trainedToday: trainedToday())
     }
     var profile: UserProfile { repository.profile() }
     var training: TrainingRepository { TrainingRepository(context: context, calendar: calendar) }

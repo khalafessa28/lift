@@ -3061,6 +3061,16 @@
         }
       }
     },
+    "From %@ logged days and your weigh-ins. It checks the logs; your targets stay as they are.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "محسوب من %@ يوماً مسجّلاً ومن قياسات الوزن. هو للتحقق من السجل فقط، والأهداف تبقى كما هي."
+          }
+        }
+      }
+    },
     "From other apps (Health)": {
       "localizations": {
         "ar": {
@@ -4517,6 +4527,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "الحرق المُقاس، متوسط %1$@ يوماً من تطبيق الصحة: %2$@ سعرة"
+          }
+        }
+      }
+    },
+    "Measured maintenance: about %@ kcal a day (estimate: %@)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سعرات الثبات المقيسة: نحو %1$@ سعرة يومياً (التقدير: %2$@)"
           }
         }
       }
@@ -6651,6 +6671,16 @@
         }
       }
     },
+    "Strength: %@%% over %@ weeks (%@ of %@ exercises up)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القوة: %1$@٪ خلال %2$@ أسابيع (ارتفعت في %3$@ من %4$@ تمارين)"
+          }
+        }
+      }
+    },
     "Stuck %@ sessions in a row at %@ — back off to %@ and build up again.": {
       "localizations": {
         "ar": {
@@ -7221,6 +7251,16 @@
         }
       }
     },
+    "Today is a training day: the session is already part of your targets, so it doesn't cover the extra. Any cardio fits best after the session.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليوم يوم تمرين: الحصة محسوبة أصلاً ضمن الأهداف، فلا تعوّض الزيادة. والكارديو، إن وُجد، أنسب بعد الحصة."
+          }
+        }
+      }
+    },
     "Today is on track": {
       "localizations": {
         "ar": {
@@ -7657,6 +7697,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "الخصر: %@ سم"
+          }
+        }
+      }
+    },
+    "Waist: %@ cm a week": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخصر: %@ سم في الأسبوع"
           }
         }
       }
@@ -8107,6 +8157,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "يمكن تعديلها في أي وقت من الإعدادات. ومع الوزن المنتظم سأعايرها على نتائجك الفعلية."
+          }
+        }
+      }
+    },
+    "Your %@ training days this week keep their full calories.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أيام التمرين هذا الأسبوع (%@) تبقى بسعراتها كاملة."
           }
         }
       }

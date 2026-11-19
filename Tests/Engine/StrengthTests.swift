@@ -65,4 +65,22 @@ struct StrengthTests {
         #expect(points == [StrengthPoint(date: d1, estimatedMax: 80, heaviest: 60),
                            StrengthPoint(date: d2, estimatedMax: 82.3, heaviest: 65)])
     }
+
+    @Test func strengthTrendAveragesExercisesWithEnoughSpan() {
+        let now = Date(timeIntervalSince1970: 86_400 * 100)
+        func p(_ daysAgo: Double, _ max: Double) -> StrengthPoint {
+            StrengthPoint(date: now.addingTimeInterval(-86_400 * daysAgo), estimatedMax: max, heaviest: max)
+        }
+        let squat = [p(42, 100), p(21, 104), p(0, 110)]          // +10 %
+        let bench = [p(28, 80), p(0, 78)]                         // −2.5 %
+        let tooShort = [p(10, 50), p(0, 60)]                      // under 14 days: ignored
+        let tooOld = [p(90, 40), p(70, 50)]                       // outside 56 days: ignored
+        let t = Strength.trend([squat, bench, tooShort, tooOld], asOf: now)!
+        #expect(t.exercises == 2)
+        #expect(t.improved == 1)
+        #expect(t.averagePercent == 3.8)                          // (10 − 2.5) / 2 = 3.75
+        #expect(Strength.trend([tooShort, tooOld], asOf: now) == nil)
+        #expect(Strength.trend([], asOf: now) == nil)
+    }
 }
+

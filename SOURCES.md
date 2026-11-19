@@ -51,6 +51,8 @@ When a rule changes in code, update its row here in the same commit.
 |---|---|---|---|
 | 7-day average weight; 28-day least-squares slope; ≥ 4 weigh-ins over ≥ 14 days | `WeightTrend` | **Design choice** | Standard smoothing; thresholds are ours. |
 | Adaptive TDEE = intake − slope × 7,700 / 7; factor clamped 0.6–1.25; ≥ 10 complete days | `Calibration` | **Design choice** | Energy-balance arithmetic (inherits the 7,700 error above). Clamp and thresholds are ours. Since 2026-11-17 the factor only flags under/over-logging (outside 0.9–1.1); it never scales targets. |
+| Adaptive TDEE shown as "measured maintenance" once ≥ 14 complete days back it; display only | `CalibrationResult.showsAdaptiveTDEE` | **Design choice** | SPEC §4 phase 2 #10. Same arithmetic as the row above; never changes a target (owner's decision 2026-11-17). |
+| Waist trend: least-squares slope over 56 days, ≥ 3 measurements spanning ≥ 14 days | `WaistTrend` | **Design choice** | SPEC §13. Longer window than weight because waist is measured less often. |
 | Week judged on ≥ 3 logged days, month on ≥ 10; maintenance tolerance ±150 kcal | `Adherence` | **Design choice** | |
 
 ## 5. Compensation (cardio and steps)
@@ -65,6 +67,10 @@ Values from the **2024 Adult Compendium of Physical Activities** (Herrmann SD et
 | Elliptical, moderate | 5.0 | 5.0 | **Sourced** |
 | Rowing machine, moderate | 5.0 | 5.0 (< 100 W, moderate effort) | **Sourced** (was 7.0, the 2011 value; fixed 2026-11-17) |
 | Brisk walk | 4.8 | 4.8 (3.5–3.9 mph, brisk) | **Sourced** (was 4.3, the 2011 value; fixed 2026-11-17) |
+
+Training days (SPEC §4 phase 2 #11): the day's session is not counted against a surplus (targets already include the
+usual training), cardio is suggested after the session, and the spread over the coming days skips the plan's training
+days so they keep their full calories: **Design choice**.
 
 Caps (≤ 6,000 extra steps, ≤ 45 min cardio, ≤ 150 kcal/day spread over ≤ 7 days, never below BMR): **Design choice**.
 
@@ -119,6 +125,7 @@ Caps (≤ 6,000 extra steps, ≤ 45 min cardio, ≤ 150 kcal/day spread over ≤
 | Progress charts: hard sets per week (done, not warm-ups); heatmap levels: logged workout > check-in (done/partial); planned weight pace = goal start weigh-in moving at the chosen kg a week until the target | `ProgressCharts` | **Design choice** | SPEC phase 2 #4–5. The weekly rate is the owner's own setting (§2). |
 | Plate calculator: nearest loadable weight with the owner's plates (fewest plates, biggest first on a tie); standard set 25/20/15/10/5/2.5/1.25 kg × 4 per side; bars 20/15/10 kg | `PlateCalculator` | **Design choice** | SPEC §7. Exact search instead of the spec's greedy so loads like 15+15+10+10 are found. |
 | RIR 0–5, colour: 0 red, 1–2 amber, 3+ green; optional, off by default | `RIRStyle`, `WorkoutSet.rir` | **Design choice** | SPEC phase 2 #8. Not used by the progression engine yet. |
+| Strength trend: average change of the best estimated 1RM, first to last session in 56 days, per exercise with ≥ 2 sessions ≥ 14 days apart | `Strength.trend` | **Design choice** | SPEC §13. Uses the Epley estimate above, so it inherits its error at higher reps. |
 | Supersets: no rest between partner exercises, the planned rest after the last; drop set = 80% of the set before, rounded down to 2.5 kg, no rest before it | `SetFlow` | **Design choice** | SPEC phase 2 #9. |
 
 ## 8. Recovery (SPEC §19.4)

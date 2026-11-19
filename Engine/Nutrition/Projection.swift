@@ -25,14 +25,25 @@ enum WeightTrend {
     /// Least-squares slope in kg per week over the last 28 days.
     /// `nil` unless there are ≥ 4 weigh-ins spanning ≥ 14 days.
     static func weeklySlope(_ weighIns: [WeighIn], asOf now: Date, calendar: Calendar = .current) -> Double? {
-        guard let start = calendar.date(byAdding: .day, value: -slopeWindowDays, to: now) else { return nil }
-        let window = weighIns.filter { $0.date >= start && $0.date <= now }
-        guard window.count >= minWeighIns,
+        Trend.weeklySlope(weighIns.map { ($0.date, $0.kg) }, asOf: now, windowDays: slopeWindowDays,
+                          minPoints: minWeighIns, minSpanDays: minSpanDays, calendar: calendar)
+    }
+}
+
+/// Least-squares trend of dated values.
+enum Trend {
+    /// Slope in units per week over the last `windowDays`; `nil` unless there are `minPoints` values
+    /// spanning at least `minSpanDays`.
+    static func weeklySlope(_ points: [(date: Date, value: Double)], asOf now: Date, windowDays: Int,
+                            minPoints: Int, minSpanDays: Int, calendar: Calendar = .current) -> Double? {
+        guard let start = calendar.date(byAdding: .day, value: -windowDays, to: now) else { return nil }
+        let window = points.filter { $0.date >= start && $0.date <= now }
+        guard window.count >= minPoints,
               let first = window.map(\.date).min(), let last = window.map(\.date).max(),
               last.timeIntervalSince(first) >= Double(minSpanDays) * 86_400 else { return nil }
 
         let xs = window.map { $0.date.timeIntervalSince(first) / 86_400 }   // days
-        let ys = window.map(\.kg)
+        let ys = window.map(\.value)
         let n = Double(window.count)
         let meanX = xs.reduce(0, +) / n
         let meanY = ys.reduce(0, +) / n
@@ -43,6 +54,20 @@ enum WeightTrend {
         }
         guard den > 0 else { return nil }
         return num / den * 7
+    }
+}
+
+/// Waist trend — SPEC §13 (phase 2). Waist is measured less often than weight, so the window is longer.
+enum WaistTrend {
+    static let windowDays = 56
+    static let minMeasurements = 3
+    static let minSpanDays = 14
+
+    /// cm per week over the last 56 days; `nil` unless ≥ 3 measurements span ≥ 14 days.
+    static func weeklySlope(_ measurements: [(date: Date, cm: Double)], asOf now: Date,
+                            calendar: Calendar = .current) -> Double? {
+        Trend.weeklySlope(measurements.map { ($0.date, $0.cm) }, asOf: now, windowDays: windowDays,
+                          minPoints: minMeasurements, minSpanDays: minSpanDays, calendar: calendar)
     }
 }
 

@@ -24,7 +24,9 @@ enum DemoData {
                 repo.logWeight(kg: 86.4 - Double(21 - back) * 0.04, date: d)
             }
         }
-        repo.logWaist(cm: 94, date: now)
+        for (back, cm) in [(21, 95.0), (10, 94.5), (0, 94.0)] {
+            if let d = cal.date(byAdding: .day, value: -back, to: now) { repo.logWaist(cm: cm, date: d) }
+        }
 
         // Four weeks like the owner's log: protein short, fat high at the weekend, a few days unlogged.
         for back in 1...26 where back % 9 != 4 {

@@ -31,6 +31,20 @@ struct CalibrationTests {
         #expect(r.completeDays == 20)
     }
 
+    /// Phase 2 #10: the adaptive TDEE is shown as a number only once 14 complete days back it.
+    @Test func adaptiveTDEEShownFromFourteenCompleteDays() {
+        let weighIns = (0...21).filter { $0 % 3 == 0 }.map { WeighIn(date: day(-$0, hour: 7), kg: 85) }
+        let twelve = Calibration.status(completeDays: records(2400, days: 12), weighIns: weighIns,
+                                        formulaTDEE: 2500, asOf: day(0), calendar: utc)
+        guard case let .calibrated(early) = twelve else { Issue.record("expected calibrated"); return }
+        #expect(!early.showsAdaptiveTDEE)
+        let fourteen = Calibration.status(completeDays: records(2400, days: 14), weighIns: weighIns,
+                                          formulaTDEE: 2500, asOf: day(0), calendar: utc)
+        guard case let .calibrated(ready) = fourteen else { Issue.record("expected calibrated"); return }
+        #expect(ready.showsAdaptiveTDEE)
+        #expect(ready.adaptiveTDEE == 2400)      // flat weight: maintenance = what was logged
+    }
+
     /// The factor only checks the logging (SPEC §15.3): it never scales a target.
     @Test(arguments: [(0.7, LoggingCheck.under(percent: 70)), (0.89, .under(percent: 89)), (0.9, .matches),
                       (1.1, .matches), (1.2, .over(percent: 120))])

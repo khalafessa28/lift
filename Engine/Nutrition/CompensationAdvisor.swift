@@ -23,6 +23,10 @@ struct CompensationInput: Equatable, Sendable {
     var stepGoal: Int
     /// Meals still to come today.
     var mealsLeft: Int
+    /// Today is a training day (planned in the active plan, or a workout was logged).
+    var trainingToday = false
+    /// The coming days, tomorrow first: true where the plan has a training day. Empty = no plan.
+    var trainingDaysAhead: [Bool] = []
 }
 
 enum CompensationAction: Equatable, Sendable {
@@ -41,6 +45,11 @@ enum CompensationNote: Equatable, Sendable {
     case fatOverButCaloriesWithinTarget
     /// Most of the extra calories came from fat.
     case surplusMostlyFromFat(fatKcal: Double)
+    /// Today is a training day: the session is already part of the targets, so it is not counted
+    /// against the extra; any cardio goes after the session.
+    case trainingToday
+    /// Training days in the coming week keep their full calories; only the other days are reduced.
+    case spreadSkipsTrainingDays(trainingDays: Int)
 }
 
 struct CompensationPlan: Equatable, Sendable {
@@ -98,15 +107,19 @@ enum CompensationAdvisor {
         let cardioKcal = (Double(minutes) * kcalPerMinute).rounded()
         actions.append(.cardio(kind: cardio, minutes: minutes, kcal: cardioKcal))
 
-        // 4. Spread whatever is left over the coming days, never below BMR.
+        // 4. Spread whatever is left over the coming days, never below BMR, never on a training day.
         let rest = surplus - min(surplus, max(stepKcal, cardioKcal))
         if rest > 1 {
+            let horizon = Array(input.trainingDaysAhead.prefix(maxSpreadDays))
+            let trainingAhead = horizon.filter { $0 }.count
+            let openDays = maxSpreadDays - trainingAhead
             let allowedPerDay = min(maxDailyReductionKcal, max(0, input.target.kcal - input.bmr))
-            if allowedPerDay > 0 {
-                let days = min(maxSpreadDays, Int((rest / allowedPerDay).rounded(.up)))
+            if allowedPerDay > 0, openDays > 0 {
+                let days = min(openDays, Int((rest / allowedPerDay).rounded(.up)))
                 let perDay = min(allowedPerDay, rest / Double(days))
                 actions.append(.spreadOverDays(kcalPerDay: perDay, days: days))
                 uncovered = max(0, rest - perDay * Double(days))
+                if trainingAhead > 0 { notes.append(.spreadSkipsTrainingDays(trainingDays: trainingAhead)) }
             } else {
                 uncovered = rest
             }
@@ -118,6 +131,8 @@ enum CompensationAdvisor {
                 notes.append(.surplusMostlyFromFat(fatKcal: fatKcal.rounded()))
             }
         }
+
+        if input.trainingToday { notes.append(.trainingToday) }
 
         return CompensationPlan(surplusKcal: surplus, fatExcessGrams: fatExcess,
                                 actions: actions, notes: notes, uncoveredKcal: uncovered.rounded())

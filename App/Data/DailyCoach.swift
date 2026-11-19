@@ -46,6 +46,8 @@ struct CoachSnapshot: Equatable, Sendable {
     var lastWeek: PeriodSummary?
     var expectedWeeklyChangeKg: ClosedRange<Double>?
     var observedWeeklyChangeKg: Double?
+    /// Waist change in cm a week (SPEC §13, phase 2).
+    var waistWeeklyChangeCm: Double?
     var calibration: CalibrationStatus?
     var week: WeekBalance?
     var cumulative: CumulativeBalance?
@@ -72,6 +74,10 @@ struct DailyCoach {
     /// Health history by start of day, for the measured burn (SPEC §10.1) and the balance (§15.2).
     var dailySteps: [Date: Int] = [:]
     var dailyActive: [Date: Double] = [:]
+    /// `Calendar` weekdays the active plan trains on (gym, class or cardio) — for the compensation advisor.
+    var trainingWeekdays: Set<Int> = []
+    /// A workout was finished today (this app or Health).
+    var trainedToday = false
     var suggestionLimit = 4
 
     private var calendar: Calendar { repository.calendar }
@@ -142,7 +148,9 @@ struct DailyCoach {
                                            weightKg: weight, targetKcal: target.kcal, now: now)
         snapshot.compensation = CompensationAdvisor.plan(CompensationInput(
             eaten: eaten, target: target, bmr: targets.bmr, weightKg: weight,
-            stepsToday: stepsToday, stepGoal: profile.stepGoal, mealsLeft: mealsLeft))
+            stepsToday: stepsToday, stepGoal: profile.stepGoal, mealsLeft: mealsLeft,
+            trainingToday: trainedToday || trainingWeekdays.contains(calendar.component(.weekday, from: now)),
+            trainingDaysAhead: trainingDaysAhead(from: now)))
 
         // Streaks over the last 60 days (today included).
         let history = repository.dayRecords(days: 60, endingOn: now)
@@ -188,7 +196,18 @@ struct DailyCoach {
         let since = calendar.date(byAdding: .day, value: -WeightTrend.slopeWindowDays, to: now)
         snapshot.observedWeeklyChangeKg = WeightTrend.weeklySlope(
             repository.weights(since: since).map { WeighIn(date: $0.date, kg: $0.kg) }, asOf: now, calendar: calendar)
+        snapshot.waistWeeklyChangeCm = WaistTrend.weeklySlope(
+            repository.measurements().map { ($0.date, $0.waistCm) }, asOf: now, calendar: calendar)
         return snapshot
+    }
+
+    /// The next 7 days, tomorrow first: true where the plan trains. Empty without a plan.
+    private func trainingDaysAhead(from now: Date) -> [Bool] {
+        guard !trainingWeekdays.isEmpty else { return [] }
+        return (1...CompensationAdvisor.maxSpreadDays).map { ahead in
+            let date = calendar.date(byAdding: .day, value: ahead, to: now) ?? now
+            return trainingWeekdays.contains(calendar.component(.weekday, from: date))
+        }
     }
 
     func suggestions(remaining: Macros, slot: MealSlot, mealsLeft: Int, weightKg: Double? = nil,

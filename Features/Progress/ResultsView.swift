@@ -81,6 +81,19 @@ struct ResultsView: View {
                 Text("Your weigh-ins: \(unit.fromKg(slope).signed()) \(String(localized: unit.title)) a week")
                     .font(.callout).foregroundStyle(Theme.aqua)
             }
+            if case .calibrated(let r) = snapshot.calibration, r.showsAdaptiveTDEE {
+                Text("Measured maintenance: about \(r.adaptiveTDEE.whole) kcal a day (estimate: \(r.formulaTDEE.whole))")
+                    .font(.callout)
+                Text("From \(r.completeDays.text) logged days and your weigh-ins. It checks the logs; your targets stay as they are.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            if let waist = snapshot.waistWeeklyChangeCm {
+                Text("Waist: \(waist.signed()) cm a week").font(.callout).foregroundStyle(Theme.aqua)
+            }
+            if let strength = Strength.trend(model.workouts.strengthSeries(), asOf: .now, calendar: model.calendar) {
+                Text("Strength: \(strength.averagePercent.signed())% over \((strength.windowDays / 7).text) weeks (\(strength.improved.text) of \(strength.exercises.text) exercises up)")
+                    .font(.callout).foregroundStyle(Theme.mint)
+            }
             if model.profile.goal == .recomposition {
                 Text("With recomposition the scale can move slowly while fat drops and muscle grows — waist and strength tell the real story.")
                     .font(.footnote).foregroundStyle(.secondary)

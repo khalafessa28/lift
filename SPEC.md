@@ -403,6 +403,9 @@ In order:
    (MET 6.8) by default; minutes rounded up to 5. Max 45 min.
 4. **Spread over the coming days** — whatever the day caps cannot cover: reduce the next days by
    ≤ 150 kcal each (never below BMR), up to 7 days.
+Training days (phase 2): on a training day the session is not counted against the surplus (the targets already
+include the usual training) and any cardio goes after the session; the spread in step 4 uses only the coming days
+that are not training days in the active plan, so training days keep their full calories.
 Under 100 kcal surplus there is no activity advice. The advice text is explicit that it
 compensates the extra **calories** (most of which came from fat), it never suggests skipping
 meals, and it never goes below BMR.
@@ -439,8 +442,10 @@ meals, and it never goes below BMR.
   (slope of weigh-ins over the last 28 days, needs ≥ 4 weigh-ins over ≥ 14 days).
   For recomposition the text explains that the scale may move slowly and that waist and
   strength are the better signals.
-- **Phase 2**: adaptive TDEE (intake − 7,700 × observed weekly change / 7), strength trend
-  from the progression engine, waist trend.
+- **Phase 2**: adaptive TDEE (intake − 7,700 × observed weekly change / 7), shown as "measured
+  maintenance" next to the estimate once ≥ 14 complete days and the weigh-in trend exist (display only, §15.3);
+  strength trend = average change of each exercise's best e1RM over the last 8 weeks (≥ 2 sessions ≥ 14 days
+  apart); waist trend = slope over 8 weeks (≥ 3 measurements over ≥ 14 days).
 
 ## 15. Goal, cumulative deficit & calibration
 

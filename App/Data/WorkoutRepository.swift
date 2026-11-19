@@ -53,6 +53,12 @@ struct WorkoutRepository {
         }
     }
 
+    /// One strength series per exercise ever logged (for the strength trend, SPEC §13).
+    func strengthSeries() -> [[StrengthPoint]] {
+        let ids = Set(finished().flatMap { $0.sortedEntries.map(\.exerciseId) })
+        return ids.sorted().map { Strength.series(sessions(for: $0)) }.filter { !$0.isEmpty }
+    }
+
     /// Records each set of a workout entry sets, in set order (SPEC phase 2 #2).
     func records(in entry: WorkoutEntry) -> [[RecordKind]] {
         let before = entry.workout?.startedAt ?? .distantFuture

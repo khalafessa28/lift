@@ -206,6 +206,10 @@ enum ReasonText {
             String(localized: "Calories are still within target, so no extra activity is needed if the rest of the day stays lean.")
         case .surplusMostlyFromFat(let kcal):
             String(localized: "\(kcal.whole) kcal of the extra came from fat.")
+        case .trainingToday:
+            String(localized: "Today is a training day: the session is already part of your targets, so it doesn't cover the extra. Any cardio fits best after the session.")
+        case .spreadSkipsTrainingDays(let days):
+            String(localized: "Your \(days.text) training days this week keep their full calories.")
         }
     }
 

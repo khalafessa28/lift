@@ -10,6 +10,10 @@ struct CalibrationResult: Equatable, Sendable {
 
     static let matchRange: ClosedRange<Double> = 0.9...1.1
 
+    /// Adaptive TDEE is shown as a number once ≥ 14 complete days back it (SPEC §4, phase 2 #10);
+    /// the weigh-ins already span ≥ 14 days for any result. Display only: it never changes a target.
+    var showsAdaptiveTDEE: Bool { completeDays >= Calibration.minAdaptiveDays }
+
     /// What the factor says about the logging (SPEC §15.3) — it never changes a target.
     var loggingCheck: LoggingCheck {
         let percent = Int((factor * 100).rounded())
@@ -45,6 +49,7 @@ enum CalibrationStatus: Equatable, Sendable {
 enum Calibration {
     static let windowDays = 28
     static let minCompleteDays = 10
+    static let minAdaptiveDays = 14
     static let factorRange: ClosedRange<Double> = 0.6...1.25
 
     /// - Parameters:

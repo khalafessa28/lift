@@ -78,3 +78,36 @@ enum Strength {
         .sorted { $0.date < $1.date }
     }
 }
+
+/// How strength moved over the last weeks, across exercises — SPEC §13 (phase 2).
+struct StrengthTrend: Equatable, Sendable {
+    /// Average change of the best estimated 1RM, first session to last in the window, in percent.
+    var averagePercent: Double
+    /// Exercises with enough sessions to count.
+    var exercises: Int
+    /// Of those, how many went up.
+    var improved: Int
+    var windowDays: Int
+}
+
+extension Strength {
+    static let trendWindowDays = 56
+    static let trendMinSpanDays = 14
+
+    /// Strength trend over the last 56 days. An exercise counts when it has ≥ 2 sessions in the window
+    /// spanning ≥ 14 days; its change is last ÷ first estimated 1RM. `nil` when no exercise counts.
+    static func trend(_ series: [[StrengthPoint]], asOf now: Date, calendar: Calendar = .current) -> StrengthTrend? {
+        guard let start = calendar.date(byAdding: .day, value: -trendWindowDays, to: now) else { return nil }
+        let changes: [Double] = series.compactMap { points in
+            let window = points.filter { $0.date >= start && $0.date <= now && $0.estimatedMax > 0 }
+                .sorted { $0.date < $1.date }
+            guard let first = window.first, let last = window.last,
+                  last.date.timeIntervalSince(first.date) >= Double(trendMinSpanDays) * 86_400 else { return nil }
+            return (last.estimatedMax / first.estimatedMax - 1) * 100
+        }
+        guard !changes.isEmpty else { return nil }
+        let average = changes.reduce(0, +) / Double(changes.count)
+        return StrengthTrend(averagePercent: (average * 10).rounded() / 10, exercises: changes.count,
+                             improved: changes.filter { $0 > 0 }.count, windowDays: trendWindowDays)
+    }
+}
