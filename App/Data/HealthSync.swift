@@ -24,4 +24,11 @@ enum HealthSync {
     }
 
     static let minWorkoutSeconds: TimeInterval = 60
+
+    /// Whether a Health sample comes from this app or its watch app (`<own>.watchkitapp`), which saves the
+    /// workouts logged on the watch (SPEC phase 2W #4).
+    static func isOwnSource(_ bundleId: String?, own: String?) -> Bool {
+        guard let bundleId, let own else { return false }
+        return bundleId == own || bundleId.hasPrefix(own + ".")
+    }
 }

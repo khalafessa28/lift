@@ -141,6 +141,14 @@ struct WatchImportTests {
         #expect(training.checkIns(on: at(hour: 0)).count == 1)
     }
 
+    @Test func workoutsSavedByTheWatchCountAsOwn() {
+        #expect(HealthSync.isOwnSource("dev.personal.lift.63npnk.watchkitapp", own: "dev.personal.lift.63npnk"))
+        #expect(HealthSync.isOwnSource("dev.personal.lift.63npnk", own: "dev.personal.lift.63npnk"))
+        #expect(!HealthSync.isOwnSource("dev.personal.lift.63npnkx", own: "dev.personal.lift.63npnk"))
+        #expect(!HealthSync.isOwnSource("com.apple.health", own: "dev.personal.lift.63npnk"))
+        #expect(!HealthSync.isOwnSource(nil, own: "dev.personal.lift.63npnk"))
+    }
+
     @Test func replacesAnUntouchedPhoneWorkoutForTheSameSession() throws {
         let started = Workout(startedAt: at(hour: 17), planDayId: "A", title: "A")
         container.mainContext.insert(started)

@@ -81,7 +81,7 @@ final class HealthService {
                           duration: w.duration,
                           kcal: w.statistics(for: Self.activeEnergyType)?.sumQuantity()?.doubleValue(for: .kilocalorie()),
                           source: w.sourceRevision.source.name,
-                          writtenByThisApp: w.sourceRevision.source.bundleIdentifier == ownBundle)
+                          writtenByThisApp: HealthSync.isOwnSource(w.sourceRevision.source.bundleIdentifier, own: ownBundle))
         }
     }
 
