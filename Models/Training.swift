@@ -151,6 +151,12 @@ final class PlanExercise {
         self.restSeconds = restSeconds
         self.note = note
     }
+
+    /// The plain values the session rules use.
+    var planned: PlannedExercise {
+        PlannedExercise(exerciseId: exerciseId, sets: sets, repsMin: repsMin, reps: reps, restSeconds: restSeconds,
+                        supersetGroup: supersetGroup)
+    }
 }
 
 /// How a session went (SPEC §19.4). Kept as a log: changing the plan later never rewrites it.

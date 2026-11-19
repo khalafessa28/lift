@@ -68,36 +68,27 @@ struct WorkoutRepository {
     /// The next target for an exercise (SPEC §5), from its history before `date`.
     func prescription(for exerciseId: String, plan: PlanTarget, catalog: TrainingCatalog,
                       before date: Date = .distantFuture) -> Prescription {
-        let ex = catalog.exercises[exerciseId]
-        let groups = Set((ex?.primary ?? []).map(\.group))
-        return Progression.next(plan: plan, history: history(for: exerciseId, before: date),
-                                increment: Progression.increment(for: groups), isBodyweight: ex?.isBodyweight ?? false)
+        SessionBuilder.prescription(for: exerciseId, plan: plan, catalog: catalog,
+                                    history: history(for: exerciseId, before: date))
     }
 
     // MARK: Starting
 
-    /// Starts a workout from a plan day. Working sets get the progression engine's target (SPEC §5): weight
-    /// and reps per set, or the bottom of the range and an open weight the first time. Warm-up sets go
-    /// before the first compound exercise of each muscle group when its weight is known.
+    /// Starts a workout from a plan day with the sets `SessionBuilder` fills in (SPEC §5): the engine's
+    /// targets, and warm-up sets before the first compound exercise of each muscle group.
     @discardableResult
     func start(from day: PlanDay, title: String, catalog: TrainingCatalog, now: Date = .now) -> Workout {
         let workout = Workout(startedAt: now, planDayId: day.dayId, title: title)
         context.insert(workout)
-        let items = day.sortedItems
-        let warm = Set(Warmup.entriesNeedingWarmup(items.map(\.exerciseId), catalog: catalog))
-        workout.entries = items.enumerated().map { index, item in
-            let entry = WorkoutEntry(exerciseId: item.exerciseId, order: index, plannedSets: item.sets,
-                                     plannedRepsMin: item.repsMin, plannedReps: item.reps,
-                                     plannedRestSeconds: item.restSeconds)
-            entry.supersetGroup = item.supersetGroup
-            let next = prescription(for: item.exerciseId,
-                                    plan: PlanTarget(sets: item.sets, repsMin: item.repsMin, reps: item.reps),
-                                    catalog: catalog, before: now)
-            var sets: [LoggedSet] = next.reps.map { LoggedSet(kind: .working, weight: next.weight, reps: $0) }
-            if warm.contains(index) {
-                sets = Warmup.sets(beforeWorkingWeight: sets.first?.weight) + sets
-            }
-            entry.sets = sets.enumerated().map { WorkoutSet(order: $0, kind: $1.kind, weight: $1.weight, reps: $1.reps) }
+        let entries = SessionBuilder.entries(for: day.sortedItems.map(\.planned), catalog: catalog) {
+            history(for: $0, before: now)
+        }
+        workout.entries = entries.enumerated().map { index, e in
+            let entry = WorkoutEntry(exerciseId: e.exerciseId, order: index, plannedSets: e.plannedSets,
+                                     plannedRepsMin: e.plannedRepsMin, plannedReps: e.plannedReps,
+                                     plannedRestSeconds: e.plannedRestSeconds)
+            entry.supersetGroup = e.supersetGroup
+            entry.sets = e.sets.enumerated().map { WorkoutSet(order: $0, kind: $1.kind, weight: $1.weight, reps: $1.reps) }
             return entry
         }
         return workout
@@ -179,6 +170,11 @@ struct WorkoutRepository {
     /// Ends the workout and records the check-in it implies (kept if the owner already rated the session).
     func finish(_ workout: Workout, training: TrainingRepository, now: Date = .now) {
         workout.endedAt = now
+        recordCheckIn(for: workout, training: training)
+    }
+
+    /// The check-in a finished workout implies (kept if the owner already rated the session).
+    private func recordCheckIn(for workout: Workout, training: TrainingRepository) {
         let record = self.record(of: workout)
         let status = WorkoutLog.status(record)
         let existing = training.checkIns(on: workout.startedAt).first { $0.planDayId != nil && $0.planDayId == workout.planDayId }
@@ -186,6 +182,31 @@ struct WorkoutRepository {
             date: workout.startedAt, planDayId: workout.planDayId, kind: .gym, title: workout.title, status: status)
         checkIn.status = status
         training.checkIn(checkIn)
+    }
+
+    /// Stores a workout finished on the watch (SPEC phase 2W #5), once: a payload already stored is ignored
+    /// and nil comes back. A workout started on the phone for the same plan day that day, with nothing
+    /// ticked, was replaced by the watch and goes. The check-in follows like a workout finished here.
+    @discardableResult
+    func importFromWatch(_ payload: WatchWorkoutPayload, training: TrainingRepository) -> Workout? {
+        let id = payload.id.uuidString
+        guard !all().contains(where: { $0.watchWorkoutId == id }) else { return nil }
+        let record = payload.workout
+        for stale in all() where !stale.isFinished && stale.planDayId != nil && stale.planDayId == record.planDayId
+            && calendar.isDate(stale.startedAt, inSameDayAs: record.startedAt)
+            && !stale.sortedEntries.contains(where: { $0.sortedSets.contains(where: \.done) }) {
+            context.delete(stale)
+        }
+        let workout = insert(record)
+        workout.watchWorkoutId = id
+        workout.healthWorkoutId = payload.healthWorkoutId
+        for (entry, source) in zip(workout.sortedEntries, record.entries) {
+            for (set, value) in zip(entry.sortedSets, source.sets) where value.done {
+                set.completedAt = record.endedAt
+            }
+        }
+        recordCheckIn(for: workout, training: training)
+        return workout
     }
 
     func delete(_ workout: Workout) {

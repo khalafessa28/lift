@@ -20,7 +20,9 @@ struct LiftApp: App {
         }
         #endif
         let exercises = (try? ExerciseLibrary.loadBundled()) ?? .empty
-        _model = State(initialValue: AppModel(container: container, library: library, exercises: exercises))
+        let model = AppModel(container: container, library: library, exercises: exercises)
+        model.startWatchSync()
+        _model = State(initialValue: model)
     }
 
     var body: some Scene {

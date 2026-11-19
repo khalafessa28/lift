@@ -141,6 +141,16 @@
         }
       }
     },
+    "%@ exercises · %@ min": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمارين: %1$@، %2$@ دقيقة"
+          }
+        }
+      }
+    },
     "%@ exercises · about %@ min": {
       "localizations": {
         "ar": {
@@ -401,12 +411,32 @@
         }
       }
     },
+    "%@ kg": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ كغ"
+          }
+        }
+      }
+    },
     "%@ kg a week — %@ kcal a day": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ كغ أسبوعياً، أي %2$@ سعرة يومياً"
+          }
+        }
+      }
+    },
+    "%@ lb": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ رطل"
           }
         }
       }
@@ -1131,6 +1161,26 @@
         }
       }
     },
+    "All sets": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل المجموعات"
+          }
+        }
+      }
+    },
+    "All sets done": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتملت كل المجموعات"
+          }
+        }
+      }
+    },
     "Allergies and foods to avoid": {
       "localizations": {
         "ar": {
@@ -1421,6 +1471,16 @@
         }
       }
     },
+    "Bar: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البار: %@"
+          }
+        }
+      }
+    },
     "Barbell": {
       "localizations": {
         "ar": {
@@ -1447,6 +1507,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "أفضل حدّ أقصى تقديري"
+          }
+        }
+      }
+    },
+    "Best: %@ × %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأفضل: %1$@ × %2$@"
           }
         }
       }
@@ -2867,6 +2937,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "إنهاء على أي حال"
+          }
+        }
+      }
+    },
+    "Finish workout": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنهاء الحصة"
+          }
+        }
+      }
+    },
+    "Finish workout?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنهاء الحصة؟"
           }
         }
       }
@@ -4751,6 +4841,16 @@
         }
       }
     },
+    "Nearest: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأقرب: %@"
+          }
+        }
+      }
+    },
     "Neck": {
       "localizations": {
         "ar": {
@@ -4777,6 +4877,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "طعام جديد من الملصق الغذائي"
+          }
+        }
+      }
+    },
+    "New record": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رقم قياسي جديد"
           }
         }
       }
@@ -4821,12 +4931,32 @@
         }
       }
     },
+    "Next session": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحصة التالية"
+          }
+        }
+      }
+    },
     "Next session: %@": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "الحصة القادمة: %@"
+          }
+        }
+      }
+    },
+    "Next: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التالي: %@"
           }
         }
       }
@@ -5157,6 +5287,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "يتغيّر هذا التمرين في هذه الحصة فقط، وتبقى الخطة كما هي."
+          }
+        }
+      }
+    },
+    "Open Lift on your iPhone to update the plan.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح Lift على الآيفون لتحديث الخطة."
           }
         }
       }
@@ -6251,6 +6391,16 @@
         }
       }
     },
+    "Set %@ of %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المجموعة %1$@ من %2$@"
+          }
+        }
+      }
+    },
     "Set a plate to 0 if the gym doesn't have it.": {
       "localizations": {
         "ar": {
@@ -7311,6 +7461,26 @@
         }
       }
     },
+    "Today's session or the next one.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حصة اليوم أو الحصة التالية."
+          }
+        }
+      }
+    },
+    "Today's workout": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حصة اليوم"
+          }
+        }
+      }
+    },
     "Today's workout from your iPhone plan will appear here.": {
       "localizations": {
         "ar": {
@@ -7767,6 +7937,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "اكتمل الإحماء"
+          }
+        }
+      }
+    },
+    "Warm-up sets: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجموعات الإحماء: %@"
           }
         }
       }

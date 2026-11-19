@@ -48,6 +48,9 @@ final class AppModel {
     var workouts: WorkoutRepository { WorkoutRepository(context: context, calendar: calendar) }
     /// The rest timer between sets (SPEC §4, phase 2).
     let restTimer = RestTimer()
+    /// Sends today's session and the coming days to the watch (SPEC phase 2W #1).
+    let watchSync = WatchSync()
+    private var watchPush: Task<Void, Never>?
 
     // MARK: Workouts (SPEC §3, phase 2 #1)
 
@@ -64,6 +67,44 @@ final class AppModel {
     func workoutDidChange() {
         save()
         revision += 1
+        scheduleWatchPush()
+    }
+
+    // MARK: Watch (SPEC phase 2W)
+
+    /// What the watch is sent: the coming days of the plan with the sets a workout started now would get.
+    func watchPlan(now: Date = .now) -> WatchPlan {
+        let library = exercises
+        return WatchPlanBuilder(training: training, workouts: workouts, catalog: library.catalog,
+                                title: { TrainingText.title(of: $0, library: library) },
+                                name: { TrainingText.exerciseName($0, library: library) },
+                                unit: profile.weightUnit, barKg: training.profile().barWeightKg,
+                                plates: training.profile().plates, calendar: calendar)
+            .plan(now: now)
+    }
+
+    /// Starts talking to the watch: plans go out, finished workouts come in.
+    func startWatchSync() {
+        watchSync.onWorkout = { [weak self] payload in self?.receiveWatchWorkout(payload) }
+        watchSync.start()
+    }
+
+    /// Stores a workout finished on the watch once (SPEC phase 2W #5); the watch already saved it to Health.
+    func receiveWatchWorkout(_ payload: WatchWorkoutPayload) {
+        guard workouts.importFromWatch(payload, training: training) != nil else { return }
+        didChange()
+        Task { await refreshRecoveryReminder() }
+    }
+
+    /// Sends the watch a fresh plan a moment after the last change, so a burst of edits goes once.
+    func scheduleWatchPush() {
+        guard watchSync.isStarted else { return }
+        watchPush?.cancel()
+        watchPush = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(1))
+            guard !Task.isCancelled, let self else { return }
+            self.watchSync.send(self.watchPlan())
+        }
     }
 
     func finishWorkout(_ workout: Workout, now: Date = .now) {
@@ -347,6 +388,7 @@ final class AppModel {
     func recompute(now: Date = .now) {
         snapshot = coach.snapshot(now: now, stepsToday: stepsToday)
         revision += 1
+        scheduleWatchPush()
     }
 
     private func save() {

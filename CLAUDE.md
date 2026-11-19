@@ -29,6 +29,10 @@ update its row whenever such a rule changes.
 - `Features/Shared/` — shared views, formatters, reason → text
 - `Watch/` — the watchOS 26 companion app (phase 2W); its target also compiles `Engine/` and uses
   `Resources/` (strings, icon) minus the food and exercise catalogues
+- `WatchWidget/` — the watch face / Smart Stack card (widget extension); reads the plan the watch app
+  shares through the app group `group.dev.personal.lift.63npnk`
+- `WatchUITests/` — XCUITest walk-through of the watch app with `-demo -noHealth`; saves a screenshot per
+  screen (`TEST_RUNNER_LIFT_UI_LANGUAGE=ar` for Arabic)
 - `Health/` — HealthKit wrapper (steps, body mass)
 - `Network/` — the only place with networking: Anthropic and Gemini clients, meal AI, Open Food Facts, Keychain
 - `Resources/` — `Localizable.xcstrings` (ar + en), `Foods/foods.json`

@@ -15,6 +15,8 @@ final class Workout {
     var generalWarmupDone: Bool = false
     /// The `HKWorkout` this session was saved as in Health (SPEC phase 2 #6), so it is written once.
     var healthWorkoutId: String?
+    /// Set when the workout was logged on the watch: its id there, so it is stored once (SPEC phase 2W #5).
+    var watchWorkoutId: String?
     @Relationship(deleteRule: .cascade, inverse: \WorkoutEntry.workout)
     var entries: [WorkoutEntry]? = []
 

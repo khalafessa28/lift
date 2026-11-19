@@ -6,7 +6,7 @@ enum SetKind: String, Codable, Sendable, CaseIterable {
 }
 
 /// A set as plain values. Weight is in kg; nil until entered.
-struct LoggedSet: Codable, Equatable, Sendable {
+struct LoggedSet: Codable, Hashable, Sendable {
     var kind: SetKind = .working
     var weight: Double?
     var reps: Int?
@@ -16,7 +16,7 @@ struct LoggedSet: Codable, Equatable, Sendable {
 }
 
 /// One exercise in a workout, stamped with what the plan asked for at the time (SPEC §3).
-struct LoggedEntry: Codable, Equatable, Sendable {
+struct LoggedEntry: Codable, Hashable, Sendable {
     var exerciseId: String
     var plannedSets: Int
     var plannedRepsMin: Int
