@@ -126,6 +126,7 @@ Caps (≤ 6,000 extra steps, ≤ 45 min cardio, ≤ 150 kcal/day spread over ≤
 | Plate calculator: nearest loadable weight with the owner's plates (fewest plates, biggest first on a tie); standard set 25/20/15/10/5/2.5/1.25 kg × 4 per side; bars 20/15/10 kg | `PlateCalculator` | **Design choice** | SPEC §7. Exact search instead of the spec's greedy so loads like 15+15+10+10 are found. |
 | RIR 0–5, colour: 0 red, 1–2 amber, 3+ green; optional, off by default | `RIRStyle`, `WorkoutSet.rir` | **Design choice** | SPEC phase 2 #8. Not used by the progression engine yet. |
 | Strength trend: average change of the best estimated 1RM, first to last session in 56 days, per exercise with ≥ 2 sessions ≥ 14 days apart | `Strength.trend` | **Design choice** | SPEC §13. Uses the Epley estimate above, so it inherits its error at higher reps. |
+| Finished workouts go to Health as traditional strength training with start and end only (no estimated energy), once each, when at least 1 minute long and Health is on | `HealthSync.workoutToSave`, `HealthService.saveStrengthWorkout` | **Design choice** | SPEC phase 2 #6. No energy is written because the app has no measured burn for a session. |
 | Supersets: no rest between partner exercises, the planned rest after the last; drop set = 80% of the set before, rounded down to 2.5 kg, no rest before it | `SetFlow` | **Design choice** | SPEC phase 2 #9. |
 
 ## 8. Recovery (SPEC §19.4)

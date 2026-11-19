@@ -14,4 +14,14 @@ enum HealthSync {
         }
         return added
     }
+
+    /// Start and end of a workout that should be written to Health: finished, not written yet,
+    /// and at least a minute long (SPEC phase 2 #6).
+    static func workoutToSave(_ workout: Workout) -> (start: Date, end: Date)? {
+        guard let end = workout.endedAt, workout.healthWorkoutId == nil,
+              end.timeIntervalSince(workout.startedAt) >= minWorkoutSeconds else { return nil }
+        return (workout.startedAt, end)
+    }
+
+    static let minWorkoutSeconds: TimeInterval = 60
 }

@@ -13,6 +13,8 @@ final class Workout {
     var title: String = ""
     var notes: String = ""
     var generalWarmupDone: Bool = false
+    /// The `HKWorkout` this session was saved as in Health (SPEC phase 2 #6), so it is written once.
+    var healthWorkoutId: String?
     @Relationship(deleteRule: .cascade, inverse: \WorkoutEntry.workout)
     var entries: [WorkoutEntry]? = []
 

@@ -9,6 +9,8 @@ struct HealthWorkout: Equatable, Sendable, Identifiable {
     var duration: TimeInterval
     var kcal: Double?
     var source: String
+    /// True when this app wrote it (a finished workout already in the local log).
+    var writtenByThisApp = false
 }
 
 /// A body-mass sample read from Health.
@@ -27,6 +29,7 @@ final class HealthService {
 
     static let stepType = HKQuantityType(.stepCount)
     static let bodyMassType = HKQuantityType(.bodyMass)
+    static let workoutType = HKObjectType.workoutType()
 
     var isAvailable: Bool { HKHealthStore.isHealthDataAvailable() }
 
@@ -36,15 +39,16 @@ final class HealthService {
         HKQuantityType(.dietaryEnergyConsumed), HKQuantityType(.dietaryProtein),
         HKQuantityType(.dietaryCarbohydrates), HKQuantityType(.dietaryFatTotal),
     ]
-    /// Bump when the read set grows so existing users are asked again (SPEC §16).
-    static let permissionsVersion = 2
+    /// Bump when the read or write set grows so existing users are asked again (SPEC §16).
+    /// 3: workouts are written (phase 2 #6).
+    static let permissionsVersion = 3
 
     func requestAuthorization() async throws {
         guard isAvailable else { return }
         var read: Set<HKObjectType> = [Self.stepType, Self.bodyMassType, Self.activeEnergyType,
-                                       HKObjectType.workoutType(), Self.sleepType]
+                                       Self.workoutType, Self.sleepType]
         Self.dietaryTypes.forEach { read.insert($0) }
-        try await store.requestAuthorization(toShare: [Self.bodyMassType], read: read)
+        try await store.requestAuthorization(toShare: [Self.bodyMassType, Self.workoutType], read: read)
     }
 
     private var ownBundle: String? { Bundle.main.bundleIdentifier }
@@ -76,7 +80,8 @@ final class HealthService {
             HealthWorkout(id: w.uuid.uuidString, activity: w.workoutActivityType.rawValue, start: w.startDate,
                           duration: w.duration,
                           kcal: w.statistics(for: Self.activeEnergyType)?.sumQuantity()?.doubleValue(for: .kilocalorie()),
-                          source: w.sourceRevision.source.name)
+                          source: w.sourceRevision.source.name,
+                          writtenByThisApp: w.sourceRevision.source.bundleIdentifier == ownBundle)
         }
     }
 
@@ -164,5 +169,17 @@ final class HealthService {
                                       start: date, end: date)
         try await store.save(sample)
         return sample.uuid.uuidString
+    }
+
+    /// Saves a finished gym session as a traditional strength training workout and returns its id
+    /// (SPEC phase 2 #6). Start and end only: no energy is estimated, Health computes nothing from it.
+    func saveStrengthWorkout(start: Date, end: Date) async throws -> String? {
+        let configuration = HKWorkoutConfiguration()
+        configuration.activityType = .traditionalStrengthTraining
+        configuration.locationType = .indoor
+        let builder = HKWorkoutBuilder(healthStore: store, configuration: configuration, device: .local())
+        try await builder.beginCollection(at: start)
+        try await builder.endCollection(at: end)
+        return try await builder.finishWorkout()?.uuid.uuidString
     }
 }

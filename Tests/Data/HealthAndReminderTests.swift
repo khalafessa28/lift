@@ -65,4 +65,18 @@ struct HealthSyncTests {
         #expect(HealthSync.importWeights(samples, into: repo) == 0)
         #expect(repo.weights().first?.source == .health)
     }
+
+    @Test func writesEachFinishedWorkoutOnce() {
+        let start = Date(timeIntervalSince1970: 1_000_000)
+        let workout = Workout(startedAt: start, title: "Full body A")
+        #expect(HealthSync.workoutToSave(workout) == nil)                 // still in progress
+        workout.endedAt = start.addingTimeInterval(30)
+        #expect(HealthSync.workoutToSave(workout) == nil)                 // under a minute: started by mistake
+        workout.endedAt = start.addingTimeInterval(3_000)
+        let span = HealthSync.workoutToSave(workout)
+        #expect(span?.start == start)
+        #expect(span?.end == start.addingTimeInterval(3_000))
+        workout.healthWorkoutId = "hk-1"
+        #expect(HealthSync.workoutToSave(workout) == nil)                 // already in Health
+    }
 }

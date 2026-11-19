@@ -70,7 +70,19 @@ final class AppModel {
         workouts.finish(workout, training: training, now: now)
         restTimer.stop()
         didChange()
-        Task { await refreshRecoveryReminder() }
+        Task {
+            await saveToHealth(workout)
+            await refreshRecoveryReminder()
+        }
+    }
+
+    /// Writes a finished workout to Health once, when Health is on (SPEC phase 2 #6).
+    private func saveToHealth(_ workout: Workout) async {
+        guard profile.healthEnabled, health.isAvailable, let span = HealthSync.workoutToSave(workout) else { return }
+        // Like weigh-ins: a refused write permission is the owner's choice, not an error to show.
+        guard let id = try? await health.saveStrengthWorkout(start: span.start, end: span.end) else { return }
+        workout.healthWorkoutId = id
+        save()
     }
 
     func deleteWorkout(_ workout: Workout) {
@@ -317,7 +329,8 @@ final class AppModel {
             stepsToday = try? await health.steps(on: now, calendar: calendar)
             dailySteps = (try? await health.dailySteps(days: 60, endingOn: now, calendar: calendar)) ?? [:]
             activeEnergyByDay = (try? await health.dailyActiveEnergy(days: 60, endingOn: now, calendar: calendar)) ?? [:]
-            workoutsToday = (try? await health.workouts(on: now, calendar: calendar)) ?? []
+            // This app's own workouts are already in the log (and linked to their check-in).
+            workoutsToday = ((try? await health.workouts(on: now, calendar: calendar)) ?? []).filter { !$0.writtenByThisApp }
             sleepLastNight = try? await health.sleepLastNight(now: now)
             otherAppsToday = try? await health.dietaryFromOtherApps(on: now, calendar: calendar)
             if let since = calendar.date(byAdding: .day, value: -90, to: now),

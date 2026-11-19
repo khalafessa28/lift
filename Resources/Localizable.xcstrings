@@ -7981,6 +7981,16 @@
         }
       }
     },
+    "With Apple Health on, your weigh-ins and finished workouts are saved to Health too. Either can be switched off in the Health app.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عند تفعيل صحتي، يُحفظ الوزن المسجَّل وكل حصة تمرين مكتملة في تطبيق صحتي أيضاً. ويمكن إيقاف أيٍّ منهما من تطبيق صحتي."
+          }
+        }
+      }
+    },
     "With few days, training the whole body each session works every muscle often enough to grow while fat comes down.": {
       "localizations": {
         "ar": {

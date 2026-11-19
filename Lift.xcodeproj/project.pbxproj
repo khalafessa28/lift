@@ -379,8 +379,8 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Lift;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Lift uses the camera to scan barcodes and nutrition labels, and to photograph a meal you want to log.";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Lift reads your step count and body weight to show your daily activity and progress. Nothing leaves your device.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Lift saves the body weight you log so it appears in the Health app.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Lift reads steps, active energy, workouts, sleep, body weight and food saved by other apps to show your activity and progress. Nothing leaves your device.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Lift saves the body weight you log and each finished workout so they appear in the Health app.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Lift listens only while the mic button is on, to understand requests like log a meal. Speech is turned into text on this iPhone.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Speech is recognized on this iPhone only, so the assistant can understand what you say.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -414,8 +414,8 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Lift;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Lift uses the camera to scan barcodes and nutrition labels, and to photograph a meal you want to log.";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Lift reads your step count and body weight to show your daily activity and progress. Nothing leaves your device.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Lift saves the body weight you log so it appears in the Health app.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Lift reads steps, active energy, workouts, sleep, body weight and food saved by other apps to show your activity and progress. Nothing leaves your device.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Lift saves the body weight you log and each finished workout so they appear in the Health app.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Lift listens only while the mic button is on, to understand requests like log a meal. Speech is turned into text on this iPhone.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Speech is recognized on this iPhone only, so the assistant can understand what you say.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

@@ -58,13 +58,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يقرأ Lift عدد الخطوات والوزن لعرض نشاطك اليومي وتقدّمك. لا يغادر شيء جهازك."
+            "value" : "يقرأ Lift الخطوات والطاقة النشطة والتمارين والنوم والوزن والطعام المحفوظ من تطبيقات أخرى لعرض نشاطك وتقدّمك. لا يغادر شيء جهازك."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lift reads your step count and body weight to show your daily activity and progress. Nothing leaves your device."
+            "value" : "Lift reads steps, active energy, workouts, sleep, body weight and food saved by other apps to show your activity and progress. Nothing leaves your device."
           }
         }
       }
@@ -75,13 +75,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يحفظ Lift الوزن المسجَّل ليظهر في تطبيق صحتي."
+            "value" : "يحفظ Lift الوزن المسجَّل وكل حصة تمرين مكتملة لتظهر في تطبيق صحتي."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lift saves the body weight you log so it appears in the Health app."
+            "value" : "Lift saves the body weight you log and each finished workout so they appear in the Health app."
           }
         }
       }

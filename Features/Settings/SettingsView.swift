@@ -137,7 +137,10 @@ struct SettingsView: View {
                 } header: {
                     Text("Health and reminders")
                 } footer: {
-                    Text("The reminder only appears when some of the day's calories, protein, carbs or fat is still left that evening.")
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("With Apple Health on, your weigh-ins and finished workouts are saved to Health too. Either can be switched off in the Health app.")
+                        Text("The reminder only appears when some of the day's calories, protein, carbs or fat is still left that evening.")
+                    }
                 }
 
                 Section {
