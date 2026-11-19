@@ -27,11 +27,14 @@ update its row whenever such a rule changes.
 - `Library/` — bundled read-only catalogues (foods now, exercises in phase 1B) loading & search
 - `Features/<Name>/` — one folder per area (Assistant, Onboarding, Nutrition, Progress, Settings; Workout later)
 - `Features/Shared/` — shared views, formatters, reason → text
+- `Watch/` — the watchOS 26 companion app (phase 2W); its target also compiles `Engine/` and uses
+  `Resources/` (strings, icon) minus the food and exercise catalogues
 - `Health/` — HealthKit wrapper (steps, body mass)
 - `Network/` — the only place with networking: Anthropic and Gemini clients, meal AI, Open Food Facts, Keychain
 - `Resources/` — `Localizable.xcstrings` (ar + en), `Foods/foods.json`
 - `Scripts/` — dev-time tools: `foods/build_foods.py` (foods.csv → foods.json), `strings/build_catalog.py`
-  (compiler-extracted keys + `strings/ar.json` → Localizable.xcstrings; run after a build), `gen_pbxproj.py`
+  (compiler-extracted keys + `strings/ar.json` → Localizable.xcstrings; run after a build), `gen_pbxproj.py` (first bootstrap only — the project file is now
+  edited in place; re-running it would drop the watch target)
 - `Tests/` — Swift Testing; Engine coverage first
 
 The Xcode project uses folder-synchronized groups: new files inside these folders are picked up

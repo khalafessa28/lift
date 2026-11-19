@@ -4931,6 +4931,16 @@
         }
       }
     },
+    "No workout yet": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد حصة بعد"
+          }
+        }
+      }
+    },
     "No workouts yet": {
       "localizations": {
         "ar": {
@@ -7297,6 +7307,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "اكتمل بروتين اليوم. والهدف نوم ٧–٩ ساعات الليلة."
+          }
+        }
+      }
+    },
+    "Today's workout from your iPhone plan will appear here.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستظهر هنا حصة اليوم من خطتك على الآيفون."
           }
         }
       }
