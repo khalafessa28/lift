@@ -279,6 +279,7 @@ struct LiveMetrics: View {
             }
             .font(.caption2.monospacedDigit())
             .labelStyle(.titleAndIcon)
+            .accessibilityIdentifier("liveMetrics")
         }
     }
 }

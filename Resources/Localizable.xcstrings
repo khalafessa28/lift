@@ -6211,6 +6211,16 @@
         }
       }
     },
+    "Saved to Health": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حُفظت في صحتي"
+          }
+        }
+      }
+    },
     "Saved: %@ %@.": {
       "localizations": {
         "ar": {

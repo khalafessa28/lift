@@ -94,6 +94,7 @@ struct WatchRootView: View {
 
 /// A session in the list: title, how many exercises and minutes, and whether it is already logged.
 struct SessionRow: View {
+    @Environment(WatchStore.self) private var store
     var session: WatchPlan.Session
 
     var body: some View {
@@ -103,6 +104,11 @@ struct SessionRow: View {
                 Label("Workout logged", systemImage: "checkmark.seal.fill")
                     .font(.caption).foregroundStyle(.tint)
                     .accessibilityIdentifier("loggedBadge")
+                if let last = store.lastFinished, last.workout.planDayId == session.planDayId, last.healthWorkoutId != nil {
+                    Label("Saved to Health", systemImage: "heart.fill")
+                        .font(.caption2).foregroundStyle(.secondary)
+                        .accessibilityIdentifier("savedToHealth")
+                }
             } else if session.kind == .gym {
                 Text(summary).font(.caption).foregroundStyle(.secondary)
             } else if let minutes = session.minutes {
