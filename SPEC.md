@@ -193,6 +193,27 @@ Moved to the next stage: guided set-by-set logging, rest timer, history editing,
 12. **On-device meal ideas** with FoundationModels (only where available; the rule-based
     engine of §11 stays the default and the fallback).
 
+### Phase 2W — Apple Watch (owner's decision, 2026-11-19: before phase 3)
+A watchOS 26 companion app for training from the wrist. The iPhone stays the source of truth (plan, history,
+progression); the watch works on its own when the phone is away. Plan details: `docs/reports/apple-watch-plan.md`.
+1. **Today's session on the watch** — the phone sends today's plan day with each exercise's prescription (§5),
+   warm-up sets, supersets and the best past sets per exercise, over WatchConnectivity (device to device, no
+   internet), and re-sends it whenever the plan or the log changes. Rest days show the next session.
+2. **Logging sets** — one screen per set with the target weight and reps filled in; the Digital Crown changes weight
+   (2.5 kg steps) and reps (1); ✓ completes the set. Warm-up, superset and drop-set rules are the phone's (`SetFlow`,
+   `Warmup`), shared code from `Engine`.
+3. **Rest timer** — starts on ✓; a haptic 10 s before the end and at the end; ±15 s.
+4. **Workout session** — an `HKWorkoutSession` (traditional strength training) runs during the session: live heart
+   rate and active energy, the app stays active when the wrist is down, and the workout with its energy and heart
+   rate is saved to Health at the end. The phone then does not save the same workout again.
+5. **Back to the phone** — the finished workout is sent to the phone and stored like one logged there (history,
+   check-in, records, charts), exactly once. Without the phone nearby it waits on the watch and is sent later.
+6. **Records and plates** — a haptic and a short note on a record (§6, phase 2 #2); tap the weight for the plate
+   calculator (§7) with the owner's bar and plates.
+7. **Watch face** — a complication / Smart Stack card: today's session or the next one.
+8. Arabic + English, RTL checked on the watch.
+Not in 2W: editing the plan on the watch, logging food, live mirroring of the session to the phone.
+
 ### Phase 3 — Native polish
 1. **iPad layout** — `NavigationSplitView`: routines/history in the sidebar, workout or detail
    on the right; keyboard shortcuts for completing sets.
@@ -205,7 +226,6 @@ Moved to the next stage: guided set-by-set logging, rest timer, history editing,
 7. **Barcode** — scan a barcode with VisionKit and link it to a user food (local only, no lookup).
 
 ### Later (optional)
-- Apple Watch companion for logging sets from the wrist.
 - AI coach using the user's own API key stored in the Keychain; suggestions only,
   the user approves every change; clearly labelled as sending training history to the provider.
 - Structural-balance ratios between lifts.
