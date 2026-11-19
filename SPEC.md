@@ -213,6 +213,12 @@ progression); the watch works on its own when the phone is away. Plan details: `
 7. **Watch face** — a complication / Smart Stack card: today's session or the next one.
 8. Arabic + English, RTL checked on the watch.
 Not in 2W: editing the plan on the watch, logging food, live mirroring of the session to the phone.
+Implementation notes (2026-11-20): the phone sends the next 7 days, not only today, so a watch away from
+the phone still knows the week; the sets come from the same `SessionBuilder` the phone starts a workout with.
+A workout from the watch replaces a workout started on the phone for the same session that day only when
+nothing in it was ticked; otherwise both are kept. Records on the watch use the past sets that decide them
+(per weight: most reps, and most reps within the 1RM range). The watch face card reads the plan through the
+app group `group.dev.personal.lift.63npnk`.
 
 ### Phase 3 — Native polish
 1. **iPad layout** — `NavigationSplitView`: routines/history in the sidebar, workout or detail
