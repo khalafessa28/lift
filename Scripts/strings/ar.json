@@ -892,5 +892,15 @@
   "Strength: %@ over %@ weeks (%@ of %@ exercises up)": "القوة: %1$@ خلال %2$@ أسابيع (ارتفعت في %3$@ من %4$@ تمارين)",
   "Something went wrong": "حدث خطأ",
   "The model took too long to answer.": "تأخّر النموذج في الرد.",
-  "Last set done — finish the workout in Lift.": "انتهت آخر مجموعة، وإنهاء الحصة من تطبيق Lift."
+  "Last set done — finish the workout in Lift.": "انتهت آخر مجموعة، وإنهاء الحصة من تطبيق Lift.",
+  "Squat": "سكوات",
+  "Bench press": "بنش برس",
+  "Barbell row": "تجديف بالبار",
+  "Overhead press": "ضغط فوق الرأس",
+  "Plank": "بلانك",
+  "+%@ more": "+%@ أخرى",
+  "No session planned": "لا حصة مخطَّطة",
+  "Nice work.": "عمل رائع.",
+  "Enjoy the rest.": "وقت للراحة.",
+  "Open Lift to set up a plan.": "افتح Lift لإعداد خطة."
 }
