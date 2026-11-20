@@ -1,0 +1,1909 @@
+{
+ "version": 1,
+ "source": "free-exercise-db@f00c92c7dcf1 (Unlicense)",
+ "exercises": [
+  {
+   "id": "Barbell_Squat",
+   "nameEn": "Barbell back squat",
+   "nameAr": "سكوات بالبار الخلفي",
+   "equipment": "barbell",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings",
+    "lower back"
+   ],
+   "howToEn": [
+    "Set the bar on the upper back, feet shoulder-width apart",
+    "Brace the core and sit the hips back and down",
+    "Go down until the thighs are at least parallel",
+    "Drive up through the whole foot"
+   ],
+   "howToAr": [
+    "وضع البار على أعلى الظهر والقدمان بعرض الكتفين",
+    "شدّ البطن ثم نزول الورك للخلف وللأسفل",
+    "النزول حتى يصبح الفخذ موازياً للأرض على الأقل",
+    "الصعود بالضغط على القدم كاملة"
+   ],
+   "cuesEn": [
+    "Knees track over the toes",
+    "Chest stays up",
+    "Heels stay down"
+   ],
+   "cuesAr": [
+    "الركبتان باتجاه أصابع القدم",
+    "الصدر مرفوع",
+    "الكعبان ثابتان على الأرض"
+   ],
+   "goalEn": "A big compound lift: works the largest muscles at once, so it builds leg muscle and burns more energy per session.",
+   "goalAr": "تمرين مركّب كبير يشغّل أكبر عضلات الجسم معاً، فيبني عضل الساقين ويحرق طاقة أكثر في الحصة.",
+   "images": [
+    "ex-Barbell_Squat-0.jpg",
+    "ex-Barbell_Squat-1.jpg"
+   ]
+  },
+  {
+   "id": "Goblet_Squat",
+   "nameEn": "Goblet squat",
+   "nameAr": "سكوات الكأس",
+   "equipment": "kettlebells",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings",
+    "shoulders"
+   ],
+   "howToEn": [
+    "Hold a dumbbell or kettlebell at the chest",
+    "Sit down between the knees with the torso upright",
+    "Pause at the bottom, then stand up"
+   ],
+   "howToAr": [
+    "حمل دمبل أو كيتل بل أمام الصدر",
+    "النزول بين الركبتين مع بقاء الجذع مستقيماً",
+    "توقف قصير في الأسفل ثم الصعود"
+   ],
+   "cuesEn": [
+    "Elbows inside the knees",
+    "Upright torso"
+   ],
+   "cuesAr": [
+    "المرفقان داخل الركبتين",
+    "الجذع مستقيم"
+   ],
+   "goalEn": "The easiest way to learn the squat pattern; good for beginners before the barbell squat.",
+   "goalAr": "أسهل طريقة لتعلّم حركة السكوات، مناسب للمبتدئين قبل السكوات بالبار.",
+   "images": [
+    "ex-Goblet_Squat-0.jpg",
+    "ex-Goblet_Squat-1.jpg"
+   ]
+  },
+  {
+   "id": "Leg_Press",
+   "nameEn": "Leg press",
+   "nameAr": "مكبس الأرجل",
+   "equipment": "machine",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings"
+   ],
+   "howToEn": [
+    "Sit with the back flat on the pad, feet shoulder-width on the platform",
+    "Release the safety and lower the platform toward the chest",
+    "Push back up without locking the knees"
+   ],
+   "howToAr": [
+    "الجلوس مع التصاق الظهر بالمسند والقدمان بعرض الكتفين على المنصة",
+    "فك القفل ثم إنزال المنصة نحو الصدر",
+    "الدفع للأعلى دون قفل الركبتين تماماً"
+   ],
+   "cuesEn": [
+    "Lower back stays on the pad",
+    "Controlled descent"
+   ],
+   "cuesAr": [
+    "أسفل الظهر ملتصق بالمسند",
+    "نزول متحكَّم به"
+   ],
+   "goalEn": "Loads the quads heavily with little technique or back strain; a safe way to add leg volume.",
+   "goalAr": "يحمّل عضلة الفخذ الأمامية بوزن عالٍ دون حاجة لتقنية معقدة أو ضغط على الظهر، وسيلة آمنة لزيادة حجم تمرين الساقين.",
+   "images": [
+    "ex-Leg_Press-0.jpg",
+    "ex-Leg_Press-1.jpg"
+   ]
+  },
+  {
+   "id": "Hack_Squat",
+   "nameEn": "Hack squat (machine)",
+   "nameAr": "هاك سكوات بالجهاز",
+   "equipment": "machine",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings"
+   ],
+   "howToEn": [
+    "Stand on the platform with the back against the pad",
+    "Lower by bending the knees until the thighs are parallel",
+    "Press back up"
+   ],
+   "howToAr": [
+    "الوقوف على المنصة مع إسناد الظهر",
+    "النزول بثني الركبتين حتى يوازي الفخذ المنصة",
+    "الدفع للأعلى"
+   ],
+   "cuesEn": [
+    "Full foot on the platform",
+    "Knees follow the toes"
+   ],
+   "cuesAr": [
+    "القدم كاملة على المنصة",
+    "الركبتان تتبعان أصابع القدم"
+   ],
+   "goalEn": "A guided squat that targets the quads; useful when the barbell squat is not yet comfortable.",
+   "goalAr": "سكوات موجَّه يركّز على الفخذ الأمامي، مفيد قبل إتقان السكوات بالبار.",
+   "images": [
+    "ex-Hack_Squat-0.jpg",
+    "ex-Hack_Squat-1.jpg"
+   ]
+  },
+  {
+   "id": "Dumbbell_Lunges",
+   "nameEn": "Dumbbell lunge",
+   "nameAr": "الطعن بالدمبل",
+   "equipment": "dumbbell",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings"
+   ],
+   "howToEn": [
+    "Hold a dumbbell in each hand",
+    "Step forward and lower until both knees are near 90°",
+    "Push back to the start and switch legs"
+   ],
+   "howToAr": [
+    "حمل دمبل في كل يد",
+    "خطوة للأمام ثم النزول حتى تقارب الركبتان زاوية قائمة",
+    "الدفع للعودة ثم تبديل الرجل"
+   ],
+   "cuesEn": [
+    "Front knee over the ankle",
+    "Torso upright"
+   ],
+   "cuesAr": [
+    "الركبة الأمامية فوق الكاحل",
+    "الجذع مستقيم"
+   ],
+   "goalEn": "Trains one leg at a time, fixes left–right imbalance and works the glutes as well as the quads.",
+   "goalAr": "يمرّن كل رجل وحدها فيعالج الفرق بين الجانبين، ويشغّل الأرداف مع الفخذ.",
+   "images": [
+    "ex-Dumbbell_Lunges-0.jpg",
+    "ex-Dumbbell_Lunges-1.jpg"
+   ]
+  },
+  {
+   "id": "Split_Squat_with_Dumbbells",
+   "nameEn": "Split squat",
+   "nameAr": "سبليت سكوات",
+   "equipment": "dumbbell",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "howToEn": [
+    "Stand in a long stride with dumbbells in hand",
+    "Lower straight down until the back knee nearly touches the floor",
+    "Rise and repeat, then switch legs"
+   ],
+   "howToAr": [
+    "الوقوف بخطوة طويلة مع الدمبلز",
+    "النزول عمودياً حتى تقترب الركبة الخلفية من الأرض",
+    "الصعود والتكرار ثم تبديل الرجل"
+   ],
+   "cuesEn": [
+    "Weight on the front foot",
+    "Slow on the way down"
+   ],
+   "cuesAr": [
+    "الوزن على القدم الأمامية",
+    "نزول بطيء"
+   ],
+   "goalEn": "A stable single-leg exercise with strong glute and quad work and little back load.",
+   "goalAr": "تمرين ثابت لرجل واحدة يشغّل الأرداف والفخذ بقوة مع حمل قليل على الظهر.",
+   "images": [
+    "ex-Split_Squat_with_Dumbbells-0.jpg",
+    "ex-Split_Squat_with_Dumbbells-1.jpg"
+   ]
+  },
+  {
+   "id": "Leg_Extensions",
+   "nameEn": "Leg extension",
+   "nameAr": "تمديد الأرجل",
+   "equipment": "machine",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [],
+   "howToEn": [
+    "Sit with the pad on the lower shins",
+    "Straighten the knees fully",
+    "Lower slowly"
+   ],
+   "howToAr": [
+    "الجلوس مع وضع الوسادة على أسفل الساق",
+    "مدّ الركبتين بالكامل",
+    "الإنزال ببطء"
+   ],
+   "cuesEn": [
+    "Pause at the top",
+    "No swinging"
+   ],
+   "cuesAr": [
+    "توقف قصير في الأعلى",
+    "دون تأرجح"
+   ],
+   "goalEn": "Isolates the quads; a finisher after the main leg lifts.",
+   "goalAr": "يعزل الفخذ الأمامية، تمرين ختامي بعد تمارين الساق الأساسية.",
+   "images": [
+    "ex-Leg_Extensions-0.jpg",
+    "ex-Leg_Extensions-1.jpg"
+   ]
+  },
+  {
+   "id": "Lying_Leg_Curls",
+   "nameEn": "Lying leg curl",
+   "nameAr": "ثني الأرجل منبطحاً",
+   "equipment": "machine",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [],
+   "howToEn": [
+    "Lie face down with the pad above the heels",
+    "Curl the heels toward the glutes",
+    "Lower under control"
+   ],
+   "howToAr": [
+    "الانبطاح مع وضع الوسادة فوق الكعبين",
+    "ثني الركبتين نحو الأرداف",
+    "الإنزال بتحكم"
+   ],
+   "cuesEn": [
+    "Hips stay on the bench",
+    "Full range"
+   ],
+   "cuesAr": [
+    "الورك ملتصق بالمقعد",
+    "مدى حركة كامل"
+   ],
+   "goalEn": "Builds the hamstrings, which balance the quads and protect the knees.",
+   "goalAr": "يبني العضلة الخلفية للفخذ التي توازن الأمامية وتحمي الركبة.",
+   "images": [
+    "ex-Lying_Leg_Curls-0.jpg",
+    "ex-Lying_Leg_Curls-1.jpg"
+   ]
+  },
+  {
+   "id": "Seated_Leg_Curl",
+   "nameEn": "Seated leg curl",
+   "nameAr": "ثني الأرجل جالساً",
+   "equipment": "machine",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [],
+   "howToEn": [
+    "Sit with the pad behind the lower legs and the thigh pad locked",
+    "Pull the heels down and back",
+    "Return slowly"
+   ],
+   "howToAr": [
+    "الجلوس مع الوسادة خلف أسفل الساق وتثبيت وسادة الفخذ",
+    "سحب الكعبين للأسفل وللخلف",
+    "العودة ببطء"
+   ],
+   "cuesEn": [
+    "Back against the seat",
+    "Squeeze at the end"
+   ],
+   "cuesAr": [
+    "الظهر على المسند",
+    "شدّ العضلة في نهاية الحركة"
+   ],
+   "goalEn": "Hamstring isolation in a stretched position, very effective for growth.",
+   "goalAr": "عزل للعضلة الخلفية في وضع ممدود، فعّال جداً للبناء.",
+   "images": [
+    "ex-Seated_Leg_Curl-0.jpg",
+    "ex-Seated_Leg_Curl-1.jpg"
+   ]
+  },
+  {
+   "id": "Romanian_Deadlift",
+   "nameEn": "Romanian deadlift",
+   "nameAr": "الرفعة الرومانية",
+   "equipment": "barbell",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "lower back"
+   ],
+   "howToEn": [
+    "Hold the bar at the hips, knees slightly bent",
+    "Push the hips back and slide the bar down the thighs",
+    "Stop when the hamstrings are stretched, then drive the hips forward"
+   ],
+   "howToAr": [
+    "حمل البار عند الورك مع ثني بسيط للركبتين",
+    "دفع الورك للخلف وإنزال البار بمحاذاة الفخذين",
+    "التوقف عند شدّ العضلة الخلفية ثم دفع الورك للأمام"
+   ],
+   "cuesEn": [
+    "Flat back",
+    "Bar close to the legs"
+   ],
+   "cuesAr": [
+    "الظهر مستقيم",
+    "البار قريب من الساقين"
+   ],
+   "goalEn": "Trains the hamstrings and glutes together and teaches the hip hinge used in daily lifting.",
+   "goalAr": "يمرّن الخلفية والأرداف معاً ويعلّم حركة ثني الورك المستخدمة في الحمل اليومي.",
+   "images": [
+    "ex-Romanian_Deadlift-0.jpg",
+    "ex-Romanian_Deadlift-1.jpg"
+   ]
+  },
+  {
+   "id": "Barbell_Deadlift",
+   "nameEn": "Deadlift",
+   "nameAr": "الرفعة الميتة",
+   "equipment": "barbell",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "primaryMuscles": [
+    "lower back"
+   ],
+   "secondaryMuscles": [
+    "calves",
+    "forearms",
+    "glutes",
+    "hamstrings",
+    "lats",
+    "middle back",
+    "quadriceps",
+    "traps"
+   ],
+   "howToEn": [
+    "Feet under the bar, grip just outside the legs",
+    "Brace, flatten the back and push the floor away",
+    "Stand tall, then lower the bar the same way"
+   ],
+   "howToAr": [
+    "القدمان تحت البار والقبضة خارج الساقين",
+    "شدّ البطن واستقامة الظهر ثم الدفع بالقدمين في الأرض",
+    "الوقوف كاملاً ثم إنزال البار بالطريقة نفسها"
+   ],
+   "cuesEn": [
+    "Bar touches the shins",
+    "Never round the back"
+   ],
+   "cuesAr": [
+    "البار ملامس للساق",
+    "الظهر لا يتقوّس أبداً"
+   ],
+   "goalEn": "Works almost every muscle at once; strong for overall strength. Start light and learn the form first.",
+   "goalAr": "يشغّل معظم عضلات الجسم معاً ويبني القوة العامة. البدء بوزن خفيف وإتقان الأداء أولاً.",
+   "images": [
+    "ex-Barbell_Deadlift-0.jpg",
+    "ex-Barbell_Deadlift-1.jpg"
+   ]
+  },
+  {
+   "id": "Barbell_Hip_Thrust",
+   "nameEn": "Hip thrust",
+   "nameAr": "دفع الورك",
+   "equipment": "barbell",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "primaryMuscles": [
+    "glutes"
+   ],
+   "secondaryMuscles": [
+    "calves",
+    "hamstrings"
+   ],
+   "howToEn": [
+    "Upper back on a bench, bar across the hips",
+    "Feet flat, knees bent",
+    "Drive the hips up until the body is straight from knees to shoulders",
+    "Lower slowly"
+   ],
+   "howToAr": [
+    "أعلى الظهر على مقعد والبار فوق الورك",
+    "القدمان على الأرض والركبتان مثنيتان",
+    "رفع الورك حتى يستقيم الجسم من الركبة إلى الكتف",
+    "الإنزال ببطء"
+   ],
+   "cuesEn": [
+    "Chin tucked",
+    "Squeeze the glutes at the top"
+   ],
+   "cuesAr": [
+    "الذقن للداخل",
+    "شدّ الأرداف في الأعلى"
+   ],
+   "goalEn": "The most direct glute builder; strong glutes support posture and lower-body strength.",
+   "goalAr": "أكثر تمرين مباشر لبناء الأرداف، وقوتها تدعم القوام وقوة الجزء السفلي.",
+   "images": [
+    "ex-Barbell_Hip_Thrust-0.jpg",
+    "ex-Barbell_Hip_Thrust-1.jpg"
+   ]
+  },
+  {
+   "id": "Barbell_Glute_Bridge",
+   "nameEn": "Glute bridge",
+   "nameAr": "جسر الأرداف",
+   "equipment": "barbell",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "primaryMuscles": [
+    "glutes"
+   ],
+   "secondaryMuscles": [
+    "calves",
+    "hamstrings"
+   ],
+   "howToEn": [
+    "Lie on the floor, knees bent, bar or plate on the hips",
+    "Push the hips up",
+    "Hold briefly and lower"
+   ],
+   "howToAr": [
+    "الاستلقاء على الأرض مع ثني الركبتين ووضع البار أو قرص على الورك",
+    "رفع الورك للأعلى",
+    "ثبات قصير ثم الإنزال"
+   ],
+   "cuesEn": [
+    "Push through the heels",
+    "Ribs down"
+   ],
+   "cuesAr": [
+    "الدفع بالكعبين",
+    "الأضلاع للأسفل"
+   ],
+   "goalEn": "A simple glute exercise that needs no bench; good for warming up or for beginners.",
+   "goalAr": "تمرين أرداف بسيط لا يحتاج مقعداً، مناسب للإحماء أو للمبتدئين.",
+   "images": [
+    "ex-Barbell_Glute_Bridge-0.jpg",
+    "ex-Barbell_Glute_Bridge-1.jpg"
+   ]
+  },
+  {
+   "id": "Thigh_Abductor",
+   "nameEn": "Hip abduction machine",
+   "nameAr": "جهاز إبعاد الفخذ",
+   "equipment": "machine",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "primaryMuscles": [
+    "abductors"
+   ],
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "howToEn": [
+    "Sit with the pads on the outside of the knees",
+    "Push the knees apart",
+    "Return slowly"
+   ],
+   "howToAr": [
+    "الجلوس مع الوسائد على الجهة الخارجية للركبتين",
+    "دفع الركبتين للخارج",
+    "العودة ببطء"
+   ],
+   "cuesEn": [
+    "Slight forward lean",
+    "Controlled return"
+   ],
+   "cuesAr": [
+    "ميل بسيط للأمام",
+    "عودة متحكَّم بها"
+   ],
+   "goalEn": "Works the side glutes that keep the hips and knees stable.",
+   "goalAr": "يشغّل الأرداف الجانبية التي تثبّت الورك والركبة.",
+   "images": [
+    "ex-Thigh_Abductor-0.jpg",
+    "ex-Thigh_Abductor-1.jpg"
+   ]
+  },
+  {
+   "id": "Standing_Calf_Raises",
+   "nameEn": "Standing calf raise",
+   "nameAr": "رفع السمانة واقفاً",
+   "equipment": "machine",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "primaryMuscles": [
+    "calves"
+   ],
+   "secondaryMuscles": [],
+   "howToEn": [
+    "Shoulders under the pads, balls of the feet on the step",
+    "Rise as high as possible",
+    "Lower until the heels stretch below the step"
+   ],
+   "howToAr": [
+    "الكتفان تحت الوسائد ومقدمة القدم على الحافة",
+    "الارتفاع لأعلى نقطة",
+    "النزول حتى ينخفض الكعب تحت الحافة"
+   ],
+   "cuesEn": [
+    "Pause at the top and bottom",
+    "Knees straight"
+   ],
+   "cuesAr": [
+    "توقف في الأعلى والأسفل",
+    "الركبتان مستقيمتان"
+   ],
+   "goalEn": "Builds the calves, which respond best to full stretch and higher reps.",
+   "goalAr": "يبني عضلة السمانة التي تستجيب أكثر للمدّ الكامل والتكرارات الأعلى.",
+   "images": [
+    "ex-Standing_Calf_Raises-0.jpg",
+    "ex-Standing_Calf_Raises-1.jpg"
+   ]
+  },
+  {
+   "id": "Barbell_Bench_Press_-_Medium_Grip",
+   "nameEn": "Bench press",
+   "nameAr": "ضغط البنش بالبار",
+   "equipment": "barbell",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "chest"
+   ],
+   "secondaryMuscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "howToEn": [
+    "Lie on the bench, eyes under the bar, feet flat",
+    "Grip slightly wider than the shoulders",
+    "Lower the bar to mid-chest",
+    "Press up until the arms are straight"
+   ],
+   "howToAr": [
+    "الاستلقاء على المقعد والعينان تحت البار والقدمان على الأرض",
+    "قبضة أعرض قليلاً من الكتفين",
+    "إنزال البار إلى منتصف الصدر",
+    "الدفع حتى تستقيم الذراعان"
+   ],
+   "cuesEn": [
+    "Shoulder blades pulled together",
+    "Elbows about 45° from the body"
+   ],
+   "cuesAr": [
+    "لوحا الكتف مضمومان",
+    "المرفقان بزاوية ٤٥ تقريباً عن الجسم"
+   ],
+   "goalEn": "The main upper-body push: chest, front shoulders and triceps together.",
+   "goalAr": "تمرين الدفع الأساسي للجزء العلوي: الصدر ومقدمة الكتف والترايسبس معاً.",
+   "images": [
+    "ex-Barbell_Bench_Press_-_Medium_Grip-0.jpg",
+    "ex-Barbell_Bench_Press_-_Medium_Grip-1.jpg"
+   ]
+  },
+  {
+   "id": "Dumbbell_Bench_Press",
+   "nameEn": "Dumbbell bench press",
+   "nameAr": "ضغط البنش بالدمبل",
+   "equipment": "dumbbell",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "chest"
+   ],
+   "secondaryMuscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "howToEn": [
+    "Lie on the bench with a dumbbell in each hand at chest level",
+    "Press up until the arms are straight",
+    "Lower slowly to a deep stretch"
+   ],
+   "howToAr": [
+    "الاستلقاء على المقعد مع دمبل في كل يد عند مستوى الصدر",
+    "الدفع حتى تستقيم الذراعان",
+    "الإنزال ببطء لمدّ عميق"
+   ],
+   "cuesEn": [
+    "Wrists stacked over the elbows",
+    "Control the bottom"
+   ],
+   "cuesAr": [
+    "الرسغ فوق المرفق",
+    "تحكم في أسفل الحركة"
+   ],
+   "goalEn": "Each arm works alone, so it evens out strength and allows a deeper stretch than the bar.",
+   "goalAr": "كل ذراع تعمل وحدها فيتوازن الجانبان، ويسمح بمدّ أعمق من البار.",
+   "images": [
+    "ex-Dumbbell_Bench_Press-0.jpg",
+    "ex-Dumbbell_Bench_Press-1.jpg"
+   ]
+  },
+  {
+   "id": "Incline_Dumbbell_Press",
+   "nameEn": "Incline dumbbell press",
+   "nameAr": "ضغط الصدر العلوي بالدمبل",
+   "equipment": "dumbbell",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "chest"
+   ],
+   "secondaryMuscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "howToEn": [
+    "Set the bench to 30–45°",
+    "Press the dumbbells up over the upper chest",
+    "Lower to the sides of the chest"
+   ],
+   "howToAr": [
+    "ضبط المقعد على زاوية ٣٠–٤٥ درجة",
+    "دفع الدمبلز فوق أعلى الصدر",
+    "الإنزال إلى جانبي الصدر"
+   ],
+   "cuesEn": [
+    "Low incline is enough",
+    "Shoulders down"
+   ],
+   "cuesAr": [
+    "زاوية منخفضة تكفي",
+    "الكتفان للأسفل"
+   ],
+   "goalEn": "Targets the upper chest for a fuller chest shape.",
+   "goalAr": "يستهدف أعلى الصدر فيعطي شكلاً أكمل للصدر.",
+   "images": [
+    "ex-Incline_Dumbbell_Press-0.jpg",
+    "ex-Incline_Dumbbell_Press-1.jpg"
+   ]
+  },
+  {
+   "id": "Machine_Bench_Press",
+   "nameEn": "Chest press machine",
+   "nameAr": "جهاز ضغط الصدر",
+   "equipment": "machine",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "chest"
+   ],
+   "secondaryMuscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "howToEn": [
+    "Sit with the handles at mid-chest",
+    "Press forward until the arms are straight",
+    "Return slowly"
+   ],
+   "howToAr": [
+    "الجلوس والمقابض عند منتصف الصدر",
+    "الدفع للأمام حتى تستقيم الذراعان",
+    "العودة ببطء"
+   ],
+   "cuesEn": [
+    "Back on the pad",
+    "Don't let the weights touch between reps"
+   ],
+   "cuesAr": [
+    "الظهر على المسند",
+    "الأوزان لا تتلامس بين التكرارات"
+   ],
+   "goalEn": "A safe chest press without a spotter; good for beginners and for extra volume.",
+   "goalAr": "ضغط صدر آمن دون حاجة لمساعد، مناسب للمبتدئين ولزيادة الحجم.",
+   "images": [
+    "ex-Machine_Bench_Press-0.jpg",
+    "ex-Machine_Bench_Press-1.jpg"
+   ]
+  },
+  {
+   "id": "Butterfly",
+   "nameEn": "Pec deck (machine fly)",
+   "nameAr": "جهاز الفراشة للصدر",
+   "equipment": "machine",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "primaryMuscles": [
+    "chest"
+   ],
+   "secondaryMuscles": [],
+   "howToEn": [
+    "Sit with the arms on the pads or handles at chest height",
+    "Bring the arms together in front",
+    "Open slowly to a stretch"
+   ],
+   "howToAr": [
+    "الجلوس والذراعان على الوسائد أو المقابض بمستوى الصدر",
+    "ضمّ الذراعين أمام الجسم",
+    "الفتح ببطء حتى الشعور بالمدّ"
+   ],
+   "cuesEn": [
+    "Slight bend in the elbows",
+    "Squeeze the chest"
+   ],
+   "cuesAr": [
+    "ثني خفيف في المرفقين",
+    "شدّ الصدر"
+   ],
+   "goalEn": "Isolates the chest with a strong squeeze; a finisher after pressing.",
+   "goalAr": "يعزل الصدر مع انقباض قوي، تمرين ختامي بعد تمارين الضغط.",
+   "images": [
+    "ex-Butterfly-0.jpg",
+    "ex-Butterfly-1.jpg"
+   ]
+  },
+  {
+   "id": "Cable_Crossover",
+   "nameEn": "Cable crossover",
+   "nameAr": "تقاطع الكيبل",
+   "equipment": "cable",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "primaryMuscles": [
+    "chest"
+   ],
+   "secondaryMuscles": [
+    "shoulders"
+   ],
+   "howToEn": [
+    "Stand between the pulleys holding the handles high",
+    "Bring the hands together in front of the hips",
+    "Return under control"
+   ],
+   "howToAr": [
+    "الوقوف بين البكرتين مع مسك المقابض من الأعلى",
+    "ضمّ اليدين أمام الورك",
+    "العودة بتحكم"
+   ],
+   "cuesEn": [
+    "Lean slightly forward",
+    "Constant tension"
+   ],
+   "cuesAr": [
+    "ميل بسيط للأمام",
+    "توتر مستمر"
+   ],
+   "goalEn": "Keeps tension on the chest through the whole movement.",
+   "goalAr": "يحافظ على شدّ الصدر طوال الحركة.",
+   "images": [
+    "ex-Cable_Crossover-0.jpg",
+    "ex-Cable_Crossover-1.jpg"
+   ]
+  },
+  {
+   "id": "Pushups",
+   "nameEn": "Push-up",
+   "nameAr": "الضغط",
+   "equipment": "body only",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "chest"
+   ],
+   "secondaryMuscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "howToEn": [
+    "Hands slightly wider than the shoulders, body straight",
+    "Lower the chest to just above the floor",
+    "Push back up"
+   ],
+   "howToAr": [
+    "اليدان أعرض قليلاً من الكتفين والجسم مستقيم",
+    "إنزال الصدر حتى يقترب من الأرض",
+    "الدفع للأعلى"
+   ],
+   "cuesEn": [
+    "Body in one line",
+    "Elbows not flared"
+   ],
+   "cuesAr": [
+    "الجسم خط واحد",
+    "المرفقان غير مفتوحين للخارج"
+   ],
+   "goalEn": "Needs no equipment: chest, shoulders, triceps and core. Can be done anywhere.",
+   "goalAr": "لا يحتاج أدوات: صدر وكتف وترايسبس وبطن، ويؤدّى في أي مكان.",
+   "images": [
+    "ex-Pushups-0.jpg",
+    "ex-Pushups-1.jpg"
+   ]
+  },
+  {
+   "id": "Dips_-_Chest_Version",
+   "nameEn": "Dips",
+   "nameAr": "المتوازي",
+   "equipment": "other",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "primaryMuscles": [
+    "chest"
+   ],
+   "secondaryMuscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "howToEn": [
+    "Support yourself on the bars, arms straight",
+    "Lean forward slightly and lower until the shoulders are just below the elbows",
+    "Press back up"
+   ],
+   "howToAr": [
+    "الارتكاز على المتوازي والذراعان مستقيمتان",
+    "ميل بسيط للأمام والنزول حتى ينخفض الكتف قليلاً عن المرفق",
+    "الدفع للأعلى"
+   ],
+   "cuesEn": [
+    "Shoulders down",
+    "Stop if the shoulder hurts"
+   ],
+   "cuesAr": [
+    "الكتفان للأسفل",
+    "التوقف عند ألم الكتف"
+   ],
+   "goalEn": "A bodyweight push for chest and triceps; use the assisted machine at first.",
+   "goalAr": "تمرين دفع بوزن الجسم للصدر والترايسبس، ويمكن البدء بجهاز المساعدة.",
+   "images": [
+    "ex-Dips_-_Chest_Version-0.jpg",
+    "ex-Dips_-_Chest_Version-1.jpg"
+   ]
+  },
+  {
+   "id": "Wide-Grip_Lat_Pulldown",
+   "nameEn": "Lat pulldown",
+   "nameAr": "سحب علوي (لات)",
+   "equipment": "cable",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "lats"
+   ],
+   "secondaryMuscles": [
+    "biceps",
+    "middle back",
+    "shoulders"
+   ],
+   "howToEn": [
+    "Sit with the thighs under the pads, grip wider than the shoulders",
+    "Pull the bar to the upper chest",
+    "Let it rise slowly until the arms are straight"
+   ],
+   "howToAr": [
+    "الجلوس مع تثبيت الفخذين والقبضة أعرض من الكتفين",
+    "سحب البار إلى أعلى الصدر",
+    "إرجاعه ببطء حتى تستقيم الذراعان"
+   ],
+   "cuesEn": [
+    "Chest up",
+    "Pull with the elbows, not the hands"
+   ],
+   "cuesAr": [
+    "الصدر مرفوع",
+    "السحب بالمرفقين لا باليدين"
+   ],
+   "goalEn": "Builds the lats for a wider back; the main step toward pull-ups.",
+   "goalAr": "يبني عضلات الظهر الجانبية لظهر أعرض، وهو الخطوة الأساسية نحو العقلة.",
+   "images": [
+    "ex-Wide-Grip_Lat_Pulldown-0.jpg",
+    "ex-Wide-Grip_Lat_Pulldown-1.jpg"
+   ]
+  },
+  {
+   "id": "Close-Grip_Front_Lat_Pulldown",
+   "nameEn": "Close-grip pulldown",
+   "nameAr": "سحب علوي بقبضة ضيقة",
+   "equipment": "cable",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "lats"
+   ],
+   "secondaryMuscles": [
+    "biceps",
+    "middle back",
+    "shoulders"
+   ],
+   "howToEn": [
+    "Grip the bar shoulder-width",
+    "Pull to the upper chest",
+    "Return slowly"
+   ],
+   "howToAr": [
+    "مسك البار بعرض الكتفين",
+    "السحب إلى أعلى الصدر",
+    "العودة ببطء"
+   ],
+   "cuesEn": [
+    "Lean back slightly",
+    "Full stretch at the top"
+   ],
+   "cuesAr": [
+    "ميل بسيط للخلف",
+    "مدّ كامل في الأعلى"
+   ],
+   "goalEn": "A longer range of motion for the lats with more biceps help.",
+   "goalAr": "مدى حركة أطول لعضلات الظهر مع مساعدة أكبر من البايسبس.",
+   "images": [
+    "ex-Close-Grip_Front_Lat_Pulldown-0.jpg",
+    "ex-Close-Grip_Front_Lat_Pulldown-1.jpg"
+   ]
+  },
+  {
+   "id": "Pullups",
+   "nameEn": "Pull-up",
+   "nameAr": "العقلة",
+   "equipment": "body only",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "lats"
+   ],
+   "secondaryMuscles": [
+    "biceps",
+    "middle back"
+   ],
+   "howToEn": [
+    "Hang from the bar, grip slightly wider than the shoulders",
+    "Pull until the chin is over the bar",
+    "Lower all the way"
+   ],
+   "howToAr": [
+    "التعلّق بالبار بقبضة أعرض قليلاً من الكتفين",
+    "السحب حتى يتجاوز الذقن البار",
+    "النزول كاملاً"
+   ],
+   "cuesEn": [
+    "No swinging",
+    "Use the assisted machine if needed"
+   ],
+   "cuesAr": [
+    "دون تأرجح",
+    "جهاز المساعدة عند الحاجة"
+   ],
+   "goalEn": "One of the best back builders; a clear strength milestone as body fat drops.",
+   "goalAr": "من أفضل تمارين الظهر، وتحسّنه علامة واضحة على القوة مع انخفاض الدهون.",
+   "images": [
+    "ex-Pullups-0.jpg",
+    "ex-Pullups-1.jpg"
+   ]
+  },
+  {
+   "id": "Seated_Cable_Rows",
+   "nameEn": "Seated cable row",
+   "nameAr": "سحب أرضي بالكيبل",
+   "equipment": "cable",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "middle back"
+   ],
+   "secondaryMuscles": [
+    "biceps",
+    "lats",
+    "shoulders"
+   ],
+   "howToEn": [
+    "Sit with the feet on the platform, knees slightly bent",
+    "Pull the handle to the belly",
+    "Let the arms extend forward slowly"
+   ],
+   "howToAr": [
+    "الجلوس والقدمان على المسند مع ثني بسيط للركبتين",
+    "سحب المقبض نحو البطن",
+    "مدّ الذراعين للأمام ببطء"
+   ],
+   "cuesEn": [
+    "Squeeze the shoulder blades",
+    "Torso still"
+   ],
+   "cuesAr": [
+    "ضمّ لوحي الكتف",
+    "الجذع ثابت"
+   ],
+   "goalEn": "Thickens the middle back and improves posture.",
+   "goalAr": "يقوّي منتصف الظهر ويحسّن القوام.",
+   "images": [
+    "ex-Seated_Cable_Rows-0.jpg",
+    "ex-Seated_Cable_Rows-1.jpg"
+   ]
+  },
+  {
+   "id": "One-Arm_Dumbbell_Row",
+   "nameEn": "One-arm dumbbell row",
+   "nameAr": "سحب الدمبل بذراع واحدة",
+   "equipment": "dumbbell",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "middle back"
+   ],
+   "secondaryMuscles": [
+    "biceps",
+    "lats",
+    "shoulders"
+   ],
+   "howToEn": [
+    "One hand and knee on a bench, the other foot on the floor",
+    "Pull the dumbbell to the hip",
+    "Lower to a full stretch"
+   ],
+   "howToAr": [
+    "يد وركبة على المقعد والقدم الأخرى على الأرض",
+    "سحب الدمبل نحو الورك",
+    "الإنزال حتى المدّ الكامل"
+   ],
+   "cuesEn": [
+    "Flat back",
+    "Elbow close to the body"
+   ],
+   "cuesAr": [
+    "الظهر مستقيم",
+    "المرفق قريب من الجسم"
+   ],
+   "goalEn": "Works each side of the back alone with the back supported.",
+   "goalAr": "يمرّن كل جانب من الظهر وحده مع إسناد الظهر.",
+   "images": [
+    "ex-One-Arm_Dumbbell_Row-0.jpg",
+    "ex-One-Arm_Dumbbell_Row-1.jpg"
+   ]
+  },
+  {
+   "id": "Bent_Over_Barbell_Row",
+   "nameEn": "Barbell row",
+   "nameAr": "سحب البار منحنياً",
+   "equipment": "barbell",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "middle back"
+   ],
+   "secondaryMuscles": [
+    "biceps",
+    "lats",
+    "shoulders"
+   ],
+   "howToEn": [
+    "Hinge forward with a flat back, bar hanging",
+    "Pull the bar to the lower ribs",
+    "Lower under control"
+   ],
+   "howToAr": [
+    "الانحناء للأمام مع استقامة الظهر والبار متدلٍّ",
+    "سحب البار نحو أسفل الأضلاع",
+    "الإنزال بتحكم"
+   ],
+   "cuesEn": [
+    "Torso stays still",
+    "No jerking"
+   ],
+   "cuesAr": [
+    "الجذع ثابت",
+    "دون اندفاع"
+   ],
+   "goalEn": "A heavy back builder that also trains the lower back to hold position.",
+   "goalAr": "تمرين ثقيل لبناء الظهر يقوّي أسفل الظهر أيضاً.",
+   "images": [
+    "ex-Bent_Over_Barbell_Row-0.jpg",
+    "ex-Bent_Over_Barbell_Row-1.jpg"
+   ]
+  },
+  {
+   "id": "Leverage_Iso_Row",
+   "nameEn": "Row machine",
+   "nameAr": "جهاز السحب",
+   "equipment": "machine",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "lats"
+   ],
+   "secondaryMuscles": [
+    "biceps",
+    "middle back"
+   ],
+   "howToEn": [
+    "Chest against the pad, grab the handles",
+    "Pull back until the elbows pass the body",
+    "Return slowly"
+   ],
+   "howToAr": [
+    "الصدر على المسند ومسك المقابض",
+    "السحب للخلف حتى يتجاوز المرفقان الجسم",
+    "العودة ببطء"
+   ],
+   "cuesEn": [
+    "Shoulders down",
+    "Squeeze the back"
+   ],
+   "cuesAr": [
+    "الكتفان للأسفل",
+    "شدّ الظهر"
+   ],
+   "goalEn": "A supported row that lets the back work without lower-back strain.",
+   "goalAr": "سحب مسنود يشغّل الظهر دون إجهاد أسفل الظهر.",
+   "images": [
+    "ex-Leverage_Iso_Row-0.jpg",
+    "ex-Leverage_Iso_Row-1.jpg"
+   ]
+  },
+  {
+   "id": "Face_Pull",
+   "nameEn": "Face pull",
+   "nameAr": "سحب للوجه",
+   "equipment": "cable",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "primaryMuscles": [
+    "shoulders"
+   ],
+   "secondaryMuscles": [
+    "middle back"
+   ],
+   "howToEn": [
+    "Set a rope at face height",
+    "Pull toward the face, hands apart",
+    "Return slowly"
+   ],
+   "howToAr": [
+    "ضبط الحبل بمستوى الوجه",
+    "السحب نحو الوجه مع إبعاد اليدين",
+    "العودة ببطء"
+   ],
+   "cuesEn": [
+    "Elbows high",
+    "Light weight"
+   ],
+   "cuesAr": [
+    "المرفقان مرتفعان",
+    "وزن خفيف"
+   ],
+   "goalEn": "Strengthens the rear shoulders and upper back; balances all the pressing and protects the shoulders.",
+   "goalAr": "يقوّي خلفية الكتف وأعلى الظهر، فيوازن تمارين الضغط ويحمي الكتف.",
+   "images": [
+    "ex-Face_Pull-0.jpg",
+    "ex-Face_Pull-1.jpg"
+   ]
+  },
+  {
+   "id": "Hyperextensions_Back_Extensions",
+   "nameEn": "Back extension",
+   "nameAr": "تمديد الظهر",
+   "equipment": "other",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "primaryMuscles": [
+    "lower back"
+   ],
+   "secondaryMuscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "howToEn": [
+    "Hips on the pad, feet locked",
+    "Lower the torso",
+    "Rise until the body is in a straight line"
+   ],
+   "howToAr": [
+    "الورك على الوسادة والقدمان مثبتتان",
+    "إنزال الجذع",
+    "الرفع حتى يستقيم الجسم"
+   ],
+   "cuesEn": [
+    "Don't overarch at the top",
+    "Slow tempo"
+   ],
+   "cuesAr": [
+    "دون تقوّس زائد في الأعلى",
+    "إيقاع بطيء"
+   ],
+   "goalEn": "Strengthens the lower back and glutes that protect the spine.",
+   "goalAr": "يقوّي أسفل الظهر والأرداف التي تحمي العمود الفقري.",
+   "images": [
+    "ex-Hyperextensions_Back_Extensions-0.jpg",
+    "ex-Hyperextensions_Back_Extensions-1.jpg"
+   ]
+  },
+  {
+   "id": "Dumbbell_Shoulder_Press",
+   "nameEn": "Dumbbell shoulder press",
+   "nameAr": "ضغط الكتف بالدمبل",
+   "equipment": "dumbbell",
+   "mechanic": "compound",
+   "level": "intermediate",
+   "primaryMuscles": [
+    "shoulders"
+   ],
+   "secondaryMuscles": [
+    "triceps"
+   ],
+   "howToEn": [
+    "Sit upright, dumbbells at shoulder height",
+    "Press overhead until the arms are straight",
+    "Lower to the shoulders"
+   ],
+   "howToAr": [
+    "الجلوس باستقامة والدمبلز بمستوى الكتف",
+    "الدفع فوق الرأس حتى تستقيم الذراعان",
+    "الإنزال إلى الكتفين"
+   ],
+   "cuesEn": [
+    "Ribs down",
+    "Don't arch the lower back"
+   ],
+   "cuesAr": [
+    "الأضلاع للأسفل",
+    "دون تقوّس أسفل الظهر"
+   ],
+   "goalEn": "Builds the shoulders, which make the upper body look broader.",
+   "goalAr": "يبني الكتفين فيبدو الجزء العلوي أعرض.",
+   "images": [
+    "ex-Dumbbell_Shoulder_Press-0.jpg",
+    "ex-Dumbbell_Shoulder_Press-1.jpg"
+   ]
+  },
+  {
+   "id": "Machine_Shoulder_Military_Press",
+   "nameEn": "Shoulder press machine",
+   "nameAr": "جهاز ضغط الكتف",
+   "equipment": "machine",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "shoulders"
+   ],
+   "secondaryMuscles": [
+    "triceps"
+   ],
+   "howToEn": [
+    "Sit with the handles at shoulder height",
+    "Press up",
+    "Return slowly"
+   ],
+   "howToAr": [
+    "الجلوس والمقابض بمستوى الكتف",
+    "الدفع للأعلى",
+    "العودة ببطء"
+   ],
+   "cuesEn": [
+    "Back on the pad",
+    "Full range"
+   ],
+   "cuesAr": [
+    "الظهر على المسند",
+    "مدى كامل"
+   ],
+   "goalEn": "A guided shoulder press; safe for beginners.",
+   "goalAr": "ضغط كتف موجَّه وآمن للمبتدئين.",
+   "images": [
+    "ex-Machine_Shoulder_Military_Press-0.jpg",
+    "ex-Machine_Shoulder_Military_Press-1.jpg"
+   ]
+  },
+  {
+   "id": "Side_Lateral_Raise",
+   "nameEn": "Lateral raise",
+   "nameAr": "رفرفة جانبية",
+   "equipment": "dumbbell",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "primaryMuscles": [
+    "shoulders"
+   ],
+   "secondaryMuscles": [],
+   "howToEn": [
+    "Stand with dumbbells at the sides",
+    "Raise the arms out to shoulder height",
+    "Lower slowly"
+   ],
+   "howToAr": [
+    "الوقوف والدمبلز على الجانبين",
+    "رفع الذراعين جانباً حتى مستوى الكتف",
+    "الإنزال ببطء"
+   ],
+   "cuesEn": [
+    "Lead with the elbows",
+    "Light weight, no swinging"
+   ],
+   "cuesAr": [
+    "القيادة بالمرفقين",
+    "وزن خفيف دون تأرجح"
+   ],
+   "goalEn": "Targets the side shoulders for width.",
+   "goalAr": "يستهدف الكتف الجانبي لعرض الكتفين.",
+   "images": [
+    "ex-Side_Lateral_Raise-0.jpg",
+    "ex-Side_Lateral_Raise-1.jpg"
+   ]
+  },
+  {
+   "id": "Reverse_Machine_Flyes",
+   "nameEn": "Reverse fly machine",
+   "nameAr": "جهاز الفراشة العكسي",
+   "equipment": "machine",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "primaryMuscles": [
+    "shoulders"
+   ],
+   "secondaryMuscles": [],
+   "howToEn": [
+    "Face the pad, grab the handles in front",
+    "Open the arms back",
+    "Return slowly"
+   ],
+   "howToAr": [
+    "مواجهة المسند ومسك المقابض أمام الجسم",
+    "فتح الذراعين للخلف",
+    "العودة ببطء"
+   ],
+   "cuesEn": [
+    "Arms nearly straight",
+    "Squeeze the rear shoulders"
+   ],
+   "cuesAr": [
+    "الذراعان شبه مستقيمتين",
+    "شدّ خلفية الكتف"
+   ],
+   "goalEn": "Rear shoulders and upper back for balanced shoulders and better posture.",
+   "goalAr": "خلفية الكتف وأعلى الظهر لتوازن الكتفين وقوام أفضل.",
+   "images": [
+    "ex-Reverse_Machine_Flyes-0.jpg",
+    "ex-Reverse_Machine_Flyes-1.jpg"
+   ]
+  },
+  {
+   "id": "Dumbbell_Bicep_Curl",
+   "nameEn": "Dumbbell curl",
+   "nameAr": "ثني الذراع بالدمبل",
+   "equipment": "dumbbell",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "primaryMuscles": [
+    "biceps"
+   ],
+   "secondaryMuscles": [
+    "forearms"
+   ],
+   "howToEn": [
+    "Stand with dumbbells, palms forward",
+    "Curl up without moving the elbows",
+    "Lower slowly"
+   ],
+   "howToAr": [
+    "الوقوف مع الدمبلز والكفان للأمام",
+    "الثني للأعلى دون تحريك المرفقين",
+    "الإنزال ببطء"
+   ],
+   "cuesEn": [
+    "Elbows by the sides",
+    "No swinging"
+   ],
+   "cuesAr": [
+    "المرفقان بجانب الجسم",
+    "دون تأرجح"
+   ],
+   "goalEn": "Direct work for the biceps.",
+   "goalAr": "تمرين مباشر للبايسبس.",
+   "images": [
+    "ex-Dumbbell_Bicep_Curl-0.jpg",
+    "ex-Dumbbell_Bicep_Curl-1.jpg"
+   ]
+  },
+  {
+   "id": "Hammer_Curls",
+   "nameEn": "Hammer curl",
+   "nameAr": "ثني المطرقة",
+   "equipment": "dumbbell",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "primaryMuscles": [
+    "biceps"
+   ],
+   "secondaryMuscles": [],
+   "howToEn": [
+    "Hold dumbbells with palms facing each other",
+    "Curl up",
+    "Lower slowly"
+   ],
+   "howToAr": [
+    "مسك الدمبلز والكفان متقابلتان",
+    "الثني للأعلى",
+    "الإنزال ببطء"
+   ],
+   "cuesEn": [
+    "Thumbs up",
+    "Elbows still"
+   ],
+   "cuesAr": [
+    "الإبهام للأعلى",
+    "المرفقان ثابتان"
+   ],
+   "goalEn": "Works the biceps and forearms; helps grip for pulling exercises.",
+   "goalAr": "يشغّل البايسبس والساعد ويقوّي القبضة لتمارين السحب.",
+   "images": [
+    "ex-Hammer_Curls-0.jpg",
+    "ex-Hammer_Curls-1.jpg"
+   ]
+  },
+  {
+   "id": "Triceps_Pushdown_-_Rope_Attachment",
+   "nameEn": "Rope pushdown",
+   "nameAr": "دفع الترايسبس بالحبل",
+   "equipment": "cable",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "primaryMuscles": [
+    "triceps"
+   ],
+   "secondaryMuscles": [],
+   "howToEn": [
+    "Hold the rope at a high pulley, elbows at the sides",
+    "Push down and spread the rope at the bottom",
+    "Return slowly"
+   ],
+   "howToAr": [
+    "مسك الحبل من البكرة العلوية والمرفقان بجانب الجسم",
+    "الدفع للأسفل وفتح الحبل في النهاية",
+    "العودة ببطء"
+   ],
+   "cuesEn": [
+    "Elbows don't move",
+    "Full lockout"
+   ],
+   "cuesAr": [
+    "المرفقان ثابتان",
+    "مدّ كامل"
+   ],
+   "goalEn": "The triceps are most of the upper-arm size; this isolates them safely.",
+   "goalAr": "الترايسبس يشكّل معظم حجم الذراع، وهذا التمرين يعزله بأمان.",
+   "images": [
+    "ex-Triceps_Pushdown_-_Rope_Attachment-0.jpg",
+    "ex-Triceps_Pushdown_-_Rope_Attachment-1.jpg"
+   ]
+  },
+  {
+   "id": "Cable_Rope_Overhead_Triceps_Extension",
+   "nameEn": "Overhead cable extension",
+   "nameAr": "تمديد الترايسبس فوق الرأس",
+   "equipment": "cable",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "primaryMuscles": [
+    "triceps"
+   ],
+   "secondaryMuscles": [],
+   "howToEn": [
+    "Face away from the pulley, rope behind the head",
+    "Extend the arms forward and up",
+    "Return to a deep stretch"
+   ],
+   "howToAr": [
+    "إعطاء الظهر للبكرة والحبل خلف الرأس",
+    "مدّ الذراعين للأمام وللأعلى",
+    "العودة لمدّ عميق"
+   ],
+   "cuesEn": [
+    "Elbows point forward",
+    "Slow stretch"
+   ],
+   "cuesAr": [
+    "المرفقان للأمام",
+    "مدّ بطيء"
+   ],
+   "goalEn": "Trains the long head of the triceps in a stretched position.",
+   "goalAr": "يمرّن الرأس الطويل للترايسبس في وضع ممدود.",
+   "images": [
+    "ex-Cable_Rope_Overhead_Triceps_Extension-0.jpg",
+    "ex-Cable_Rope_Overhead_Triceps_Extension-1.jpg"
+   ]
+  },
+  {
+   "id": "Plank",
+   "nameEn": "Plank",
+   "nameAr": "البلانك",
+   "equipment": "body only",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "primaryMuscles": [
+    "abdominals"
+   ],
+   "secondaryMuscles": [],
+   "howToEn": [
+    "Forearms on the floor, body straight from head to heels",
+    "Hold while breathing normally"
+   ],
+   "howToAr": [
+    "الساعدان على الأرض والجسم مستقيم من الرأس إلى الكعب",
+    "الثبات مع تنفس طبيعي"
+   ],
+   "cuesEn": [
+    "Squeeze the glutes",
+    "Don't let the hips sag"
+   ],
+   "cuesAr": [
+    "شدّ الأرداف",
+    "الورك لا يهبط"
+   ],
+   "goalEn": "Builds core stability that supports every other lift.",
+   "goalAr": "يبني ثبات الجذع الذي يدعم كل التمارين الأخرى.",
+   "images": [
+    "ex-Plank-0.jpg",
+    "ex-Plank-1.jpg"
+   ]
+  },
+  {
+   "id": "Cable_Crunch",
+   "nameEn": "Cable crunch",
+   "nameAr": "كرنش بالكيبل",
+   "equipment": "cable",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "primaryMuscles": [
+    "abdominals"
+   ],
+   "secondaryMuscles": [],
+   "howToEn": [
+    "Kneel facing the pulley, rope beside the head",
+    "Curl the torso down toward the knees",
+    "Return slowly"
+   ],
+   "howToAr": [
+    "الجثو مقابل البكرة والحبل بجانب الرأس",
+    "ثني الجذع نحو الركبتين",
+    "العودة ببطء"
+   ],
+   "cuesEn": [
+    "Move from the spine, not the hips",
+    "Exhale down"
+   ],
+   "cuesAr": [
+    "الحركة من العمود الفقري لا من الورك",
+    "الزفير عند النزول"
+   ],
+   "goalEn": "Loaded abdominal work; abs show more as body fat drops.",
+   "goalAr": "تمرين بطن بمقاومة، وتظهر عضلات البطن أكثر مع انخفاض الدهون.",
+   "images": [
+    "ex-Cable_Crunch-0.jpg",
+    "ex-Cable_Crunch-1.jpg"
+   ]
+  },
+  {
+   "id": "Hanging_Leg_Raise",
+   "nameEn": "Hanging leg raise",
+   "nameAr": "رفع الأرجل معلّقاً",
+   "equipment": "body only",
+   "mechanic": "isolation",
+   "level": "expert",
+   "primaryMuscles": [
+    "abdominals"
+   ],
+   "secondaryMuscles": [],
+   "howToEn": [
+    "Hang from a bar",
+    "Raise the knees or straight legs toward the chest",
+    "Lower without swinging"
+   ],
+   "howToAr": [
+    "التعلّق بالبار",
+    "رفع الركبتين أو الساقين نحو الصدر",
+    "الإنزال دون تأرجح"
+   ],
+   "cuesEn": [
+    "Tilt the pelvis up",
+    "Slow lowering"
+   ],
+   "cuesAr": [
+    "إمالة الحوض للأعلى",
+    "إنزال بطيء"
+   ],
+   "goalEn": "Strong lower-abs and grip work.",
+   "goalAr": "تمرين قوي لأسفل البطن والقبضة.",
+   "images": [
+    "ex-Hanging_Leg_Raise-0.jpg",
+    "ex-Hanging_Leg_Raise-1.jpg"
+   ]
+  },
+  {
+   "id": "Dead_Bug",
+   "nameEn": "Dead bug",
+   "nameAr": "الحشرة الميتة",
+   "equipment": "body only",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "abdominals"
+   ],
+   "secondaryMuscles": [],
+   "howToEn": [
+    "Lie on the back, arms up, knees at 90°",
+    "Lower one arm and the opposite leg",
+    "Return and switch sides"
+   ],
+   "howToAr": [
+    "الاستلقاء على الظهر والذراعان للأعلى والركبتان بزاوية قائمة",
+    "إنزال ذراع والرجل المقابلة",
+    "العودة ثم تبديل الجهة"
+   ],
+   "cuesEn": [
+    "Lower back pressed to the floor",
+    "Slow"
+   ],
+   "cuesAr": [
+    "أسفل الظهر ملتصق بالأرض",
+    "ببطء"
+   ],
+   "goalEn": "Teaches core control and is gentle on the back.",
+   "goalAr": "يعلّم التحكم في الجذع ولطيف على الظهر.",
+   "images": [
+    "ex-Dead_Bug-0.jpg",
+    "ex-Dead_Bug-1.jpg"
+   ]
+  },
+  {
+   "id": "Dumbbell_Squat",
+   "nameEn": "Dumbbell squat",
+   "nameAr": "سكوات بالدمبل",
+   "equipment": "dumbbell",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings",
+    "lower back"
+   ],
+   "howToEn": [
+    "Hold a dumbbell in each hand at the sides, feet shoulder-width apart",
+    "Sit the hips back and down with the chest up",
+    "Go down until the thighs are about parallel",
+    "Stand up through the whole foot"
+   ],
+   "howToAr": [
+    "حمل دمبل في كل يد على الجانبين والقدمان بعرض الكتفين",
+    "نزول الورك للخلف وللأسفل مع رفع الصدر",
+    "النزول حتى يقارب الفخذ الموازاة للأرض",
+    "الصعود بالضغط على القدم كاملة"
+   ],
+   "cuesEn": [
+    "Knees track over the toes",
+    "Heels stay down",
+    "Arms hang straight"
+   ],
+   "cuesAr": [
+    "الركبتان باتجاه أصابع القدم",
+    "الكعبان ثابتان",
+    "الذراعان متدليتان باستقامة"
+   ],
+   "goalEn": "The home version of the squat: trains the whole leg with only a pair of dumbbells.",
+   "goalAr": "النسخة المنزلية من السكوات: تشغّل الساق كاملة بزوج دمبل فقط.",
+   "images": [
+    "ex-Dumbbell_Squat-0.jpg",
+    "ex-Dumbbell_Squat-1.jpg"
+   ]
+  },
+  {
+   "id": "Stiff-Legged_Dumbbell_Deadlift",
+   "nameEn": "Dumbbell Romanian deadlift",
+   "nameAr": "رفعة رومانية بالدمبل",
+   "equipment": "dumbbell",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [
+    "glutes",
+    "lower back"
+   ],
+   "howToEn": [
+    "Stand with a dumbbell in each hand in front of the thighs",
+    "With a slight knee bend, push the hips back and lower the dumbbells along the legs",
+    "Stop when the back of the thighs is stretched, back still flat",
+    "Squeeze the glutes to stand up"
+   ],
+   "howToAr": [
+    "الوقوف مع دمبل في كل يد أمام الفخذين",
+    "مع ثني خفيف للركبتين، دفع الورك للخلف وإنزال الدمبل بمحاذاة الساقين",
+    "التوقف عند الإحساس بشدّ خلف الفخذ مع بقاء الظهر مستقيماً",
+    "شدّ عضلات المؤخرة للعودة إلى الوقوف"
+   ],
+   "cuesEn": [
+    "Flat back",
+    "Dumbbells close to the legs",
+    "Hips move back, not down"
+   ],
+   "cuesAr": [
+    "الظهر مستقيم",
+    "الدمبل قريب من الساقين",
+    "الورك يتحرك للخلف لا للأسفل"
+   ],
+   "goalEn": "Builds the back of the thighs and the glutes at home; strong hamstrings balance the quads and protect the knees.",
+   "goalAr": "يبني عضلات خلف الفخذ والمؤخرة في المنزل؛ قوة خلف الفخذ توازن الفخذ الأمامي وتحمي الركبة.",
+   "images": [
+    "ex-Stiff-Legged_Dumbbell_Deadlift-0.jpg",
+    "ex-Stiff-Legged_Dumbbell_Deadlift-1.jpg"
+   ]
+  },
+  {
+   "id": "Single_Leg_Glute_Bridge",
+   "nameEn": "Single-leg glute bridge",
+   "nameAr": "جسر المؤخرة برجل واحدة",
+   "equipment": "body only",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "primaryMuscles": [
+    "glutes"
+   ],
+   "secondaryMuscles": [
+    "hamstrings"
+   ],
+   "howToEn": [
+    "Lie on the back, one knee bent with the foot flat, the other leg straight",
+    "Push through the heel to lift the hips",
+    "Squeeze the glutes at the top, then lower slowly",
+    "Finish the reps, then switch legs"
+   ],
+   "howToAr": [
+    "الاستلقاء على الظهر مع ثني ركبة وتثبيت القدم على الأرض ومدّ الرجل الأخرى",
+    "الدفع بالكعب لرفع الورك",
+    "شدّ المؤخرة في الأعلى ثم النزول ببطء",
+    "إكمال التكرارات ثم تبديل الرجل"
+   ],
+   "cuesEn": [
+    "Hips stay level",
+    "Push through the heel",
+    "No arching of the lower back"
+   ],
+   "cuesAr": [
+    "الورك مستوٍ",
+    "الدفع بالكعب",
+    "دون تقوّس أسفل الظهر"
+   ],
+   "goalEn": "Trains the glutes with no equipment; strong glutes help posture and every lower-body lift.",
+   "goalAr": "يشغّل عضلات المؤخرة دون أي أداة؛ قوتها تحسّن القوام وكل تمارين الجزء السفلي.",
+   "images": [
+    "ex-Single_Leg_Glute_Bridge-0.jpg",
+    "ex-Single_Leg_Glute_Bridge-1.jpg"
+   ]
+  },
+  {
+   "id": "Bent_Over_Two-Dumbbell_Row",
+   "nameEn": "Bent-over dumbbell row",
+   "nameAr": "سحب الدمبل بانحناء",
+   "equipment": "dumbbell",
+   "mechanic": "compound",
+   "level": "beginner",
+   "primaryMuscles": [
+    "middle back"
+   ],
+   "secondaryMuscles": [
+    "biceps",
+    "lats",
+    "shoulders"
+   ],
+   "howToEn": [
+    "Hold a dumbbell in each hand, hinge forward with a flat back",
+    "Pull both dumbbells to the lower ribs",
+    "Squeeze the shoulder blades, then lower with control"
+   ],
+   "howToAr": [
+    "حمل دمبل في كل يد والانحناء للأمام مع ظهر مستقيم",
+    "سحب الدمبلين نحو أسفل الأضلاع",
+    "ضمّ لوحي الكتف ثم الإنزال بتحكم"
+   ],
+   "cuesEn": [
+    "Flat back",
+    "Elbows close to the body",
+    "No jerking"
+   ],
+   "cuesAr": [
+    "الظهر مستقيم",
+    "المرفقان قريبان من الجسم",
+    "دون اندفاع"
+   ],
+   "goalEn": "The main back exercise for home training: a strong back balances pressing and supports posture.",
+   "goalAr": "تمرين الظهر الأساسي في التدريب المنزلي: الظهر القوي يوازن تمارين الدفع ويدعم القوام.",
+   "images": [
+    "ex-Bent_Over_Two-Dumbbell_Row-0.jpg",
+    "ex-Bent_Over_Two-Dumbbell_Row-1.jpg"
+   ]
+  },
+  {
+   "id": "Standing_Dumbbell_Triceps_Extension",
+   "nameEn": "Overhead dumbbell triceps extension",
+   "nameAr": "تمديد الترايسبس بالدمبل فوق الرأس",
+   "equipment": "dumbbell",
+   "mechanic": "isolation",
+   "level": "beginner",
+   "primaryMuscles": [
+    "triceps"
+   ],
+   "secondaryMuscles": [],
+   "howToEn": [
+    "Hold one dumbbell overhead with both hands",
+    "Lower it behind the head by bending the elbows",
+    "Straighten the arms back up"
+   ],
+   "howToAr": [
+    "حمل دمبل واحد فوق الرأس باليدين",
+    "إنزاله خلف الرأس بثني المرفقين",
+    "فرد الذراعين للأعلى من جديد"
+   ],
+   "cuesEn": [
+    "Elbows point forward",
+    "Upper arms stay still",
+    "Core braced"
+   ],
+   "cuesAr": [
+    "المرفقان للأمام",
+    "العضد ثابت",
+    "البطن مشدود"
+   ],
+   "goalEn": "Isolates the triceps (the back of the arm) and supports every pressing movement.",
+   "goalAr": "يعزل الترايسبس (خلف الذراع) ويدعم كل تمارين الدفع.",
+   "images": [
+    "ex-Standing_Dumbbell_Triceps_Extension-0.jpg",
+    "ex-Standing_Dumbbell_Triceps_Extension-1.jpg"
+   ]
+  }
+ ]
+}

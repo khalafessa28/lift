@@ -87,9 +87,8 @@ enum EnergyBalance {
     /// 1. active energy from Health (Apple Watch, workouts from apps like GymNation): BMR × 1.1 + active;
     /// 2. steps: BMR × 1.2 + walking;
     /// 3. the activity-based TDEE.
-    /// Multiplied by the calibration factor so it is in the same units as logged intake.
-    static func burn(bmr: Double, tdee: Double, weightKg: Double, steps: Int?, activeEnergy: Double? = nil,
-                     calibration: Double = 1) -> Double {
+    /// Always in real kcal: calibration never scales it (SPEC §15.3).
+    static func burn(bmr: Double, tdee: Double, weightKg: Double, steps: Int?, activeEnergy: Double? = nil) -> Double {
         let base: Double
         if let activeEnergy, activeEnergy > 0 {
             base = bmr * 1.1 + activeEnergy
@@ -98,7 +97,7 @@ enum EnergyBalance {
         } else {
             base = tdee
         }
-        return base * calibration
+        return base
     }
 
     static func week(days: [BalanceDay], plannedDailyDeficit: Double, today: Date,
@@ -132,10 +131,10 @@ enum EnergyBalance {
         return avg / plannedDailyDeficit
     }
 
-    static func cumulative(days: [BalanceDay], since: Date, calibration: Double = 1) -> CumulativeBalance {
+    static func cumulative(days: [BalanceDay], since: Date) -> CumulativeBalance {
         let counted = days.filter { $0.date >= since }
         let delta = counted.map(\.delta).reduce(0, +)
-        let kg = -delta / (EnergyEngine.kcalPerKg * max(calibration, 0.01))
+        let kg = -delta / EnergyEngine.kcalPerKg
         return CumulativeBalance(since: since, delta: delta, countedDays: counted.count,
                                  expectedKgChange: (kg * 100).rounded() / 100)
     }

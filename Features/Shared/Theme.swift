@@ -88,6 +88,16 @@ extension Double {
         let sign = rounded > 0 ? "+" : rounded < 0 ? "−" : ""
         return "\u{2066}" + sign + text + "\u{2069}"
     }
+
+    /// A signed percentage with the locale's percent sign inside the same left-to-right run,
+    /// so Arabic shows "+٣٫٩٪" rather than the sign drifting to the far end.
+    func signedPercent(_ digits: Int = 1) -> String {
+        let scale = pow(10, Double(digits))
+        let rounded = (self * scale).rounded() / scale
+        let number = (abs(rounded) / 100).formatted(.percent.precision(.fractionLength(0...digits)).locale(L10n.locale))
+        let sign = rounded > 0 ? "+" : rounded < 0 ? "−" : ""
+        return "\u{2066}" + sign + number + "\u{2069}"
+    }
 }
 
 extension Int {

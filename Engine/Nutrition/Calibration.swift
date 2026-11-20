@@ -7,6 +7,28 @@ struct CalibrationResult: Equatable, Sendable {
     var formulaTDEE: Double
     var completeDays: Int
     var weighIns: Int
+
+    static let matchRange: ClosedRange<Double> = 0.9...1.1
+
+    /// Adaptive TDEE is shown as a number once ≥ 14 complete days back it (SPEC §4, phase 2 #10);
+    /// the weigh-ins already span ≥ 14 days for any result. Display only: it never changes a target.
+    var showsAdaptiveTDEE: Bool { completeDays >= Calibration.minAdaptiveDays }
+
+    /// What the factor says about the logging (SPEC §15.3) — it never changes a target.
+    var loggingCheck: LoggingCheck {
+        let percent = Int((factor * 100).rounded())
+        if factor < Self.matchRange.lowerBound { return .under(percent: percent) }
+        if factor > Self.matchRange.upperBound { return .over(percent: percent) }
+        return .matches
+    }
+}
+
+/// Logged intake compared with what the weight trend implies.
+enum LoggingCheck: Equatable, Sendable {
+    /// Logs come to `percent` % of the implied intake: portions are probably logged too small.
+    case under(percent: Int)
+    case over(percent: Int)
+    case matches
 }
 
 enum CalibrationStatus: Equatable, Sendable {
@@ -23,10 +45,11 @@ enum CalibrationStatus: Equatable, Sendable {
 /// from logged intake and the weigh-in trend — SPEC §15.3.
 ///
 /// adaptive TDEE = average logged intake − weekly weight change × 7,700 / 7.
-/// factor = adaptive TDEE ÷ formula TDEE, clamped to 0.6–1.25.
+/// factor = adaptive TDEE ÷ TDEE, clamped to 0.6–1.25. A check on the logging only.
 enum Calibration {
     static let windowDays = 28
     static let minCompleteDays = 10
+    static let minAdaptiveDays = 14
     static let factorRange: ClosedRange<Double> = 0.6...1.25
 
     /// - Parameters:

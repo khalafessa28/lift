@@ -84,16 +84,62 @@ struct EnergyEngineTests {
         #expect(fast.weeklyChangeKg == 0.5)
     }
 
-    @Test func calibrationScalesCaloriesNotProtein() {
+    /// The owner's case (2026-11-17): calibration used to scale the target to ≈ 1,150 kcal with 22 g carbs.
+    /// Now: measured burn 2,185 (10,000 steps a day), 0.4 kg a week, no scaling.
+    @Test func ownerTargetsFromMeasuredBurn() {
+        let owner = BodyProfile(sex: .male, ageYears: 36, heightCm: 170, weightKg: 70, activity: .light, goal: .fatLoss)
+        let bmr = EnergyEngine.bmr(owner)
+        #expect(bmr == 1587.5)                    // 700 + 1062.5 − 180 + 5
+        let days = (0..<14).map { _ in DayActivity(steps: 10_000, activeEnergy: nil) }
+        let measured = try! #require(EnergyEngine.measuredTDEE(days: days, bmr: bmr, weightKg: 70))
+        #expect(measured.kcal == 2185)            // 1587.5 × 1.2 + 10,000 × 0.0004 × 70
+        #expect(measured.days == 14)
+        let t = EnergyEngine.targets(for: owner, settings: TargetSettings(weeklyRateKg: 0.4), measured: measured)
+        #expect(t.tdee == 2185)
+        #expect(t.kcalReasons.contains(.measuredTDEE(kcal: 2185, days: 14)))
+        #expect(t.macros.kcal == 1750)            // 2185 − 440
+        #expect(t.macros.protein == 140)
+        #expect(t.macros.fat == 56)
+        #expect(t.macros.carbs == 172)            // (1750 − 560 − 504) / 4 = 171.5
+        #expect(t.weeklyChangeKg == -0.4)
+        #expect(t.plannedDailyDeficit == 435)
+    }
+
+    @Test func measuredBurnNeedsSevenDaysWithHealthData() {
+        let some = (0..<6).map { _ in DayActivity(steps: 8000, activeEnergy: nil) }
+        let empty = (0..<8).map { _ in DayActivity(steps: nil, activeEnergy: nil) }
+        #expect(EnergyEngine.measuredTDEE(days: some + empty, bmr: 1800, weightKg: 80) == nil)
+        // Active energy wins over steps; days without data are left out of the average.
+        let mixed = empty + (0..<7).map { i in DayActivity(steps: 9000, activeEnergy: i < 4 ? 500 : nil) }
+        let m = try! #require(EnergyEngine.measuredTDEE(days: mixed, bmr: 1800, weightKg: 80))
+        #expect(m.days == 7)
+        // 4 × (1980 + 500) + 3 × (2160 + 288) = 9920 + 7344 → / 7 = 2466.3
+        #expect(m.kcal == 2466)
+        // Only the last 14 days count (oldest first, yesterday last).
+        let old = (0..<20).map { _ in DayActivity(steps: 20_000, activeEnergy: nil) }
+        #expect(EnergyEngine.measuredTDEE(days: old + empty + empty, bmr: 1800, weightKg: 80) == nil)
+    }
+
+    @Test func factorTDEEWhenNothingMeasured() {
+        let t = EnergyEngine.targets(for: man)
+        #expect(t.tdee == 1830 * 1.55)
+        #expect(t.kcalReasons.contains(.tdee(kcal: 1830 * 1.55, activity: .moderate)))
+    }
+
+    @Test func bmrUsesLeanMassWhenBodyFatIsKnown() {
         var p = man
-        p.goal = .fatLoss
-        let t = EnergyEngine.targets(for: p, settings: TargetSettings(weeklyRateKg: 0.5), calibration: 0.8)
-        #expect(t.macros.kcal == 1830)            // 2286.5 × 0.8
-        #expect(t.macros.protein == 170)
-        #expect(t.macros.fat == 68)
-        #expect(t.macros.carbs == 135)            // (1830 − 680 − 612) / 4 = 134.5
-        #expect(t.kcalReasons.contains(.calibrated(percent: 80)))
-        #expect(t.weeklyChangeKg == -0.5)         // real-units pace is unchanged
+        p.weightKg = 70
+        p.bodyFatPercent = 20
+        #expect(abs(EnergyEngine.bmr(p) - 1579.6) < 0.001)   // 370 + 21.6 × 56
+        #expect(EnergyEngine.targets(for: p).kcalReasons.first == .bmrLeanMass(kcal: 1579.6, leanKg: 56))
+        for implausible in [0.0, 2, 70] {
+            p.bodyFatPercent = implausible
+            #expect(EnergyEngine.bmr(p) == 1680)             // Mifflin: 700 + 1125 − 150 + 5
+        }
+    }
+
+    @Test func paceOffersFourHundredGrams() {
+        #expect(NutritionGoal.fatLoss.paceOptions == [0.25, 0.4, 0.5, 0.75, 1.0])
     }
 
     @Test func caloriesNeverBelowBMR() {

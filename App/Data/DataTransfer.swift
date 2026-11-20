@@ -4,7 +4,8 @@ import SwiftData
 /// Export / import of nutrition and body data as one JSON file (SPEC §4, phase 1A #8).
 /// Also the format used to bring in past logs (e.g. a month of daily macro totals).
 struct TransferFile: Codable, Equatable {
-    static let currentVersion = 1
+    /// 2 adds the training section (SPEC §19); 3 adds logged workouts. Older files still import.
+    static let currentVersion = 3
 
     struct Profile: Codable, Equatable {
         var sex: String
@@ -38,6 +39,10 @@ struct TransferFile: Codable, Equatable {
         var fat: Double
         /// The AI model that read it, when one did (SPEC §18.3).
         var aiModel: String?
+        /// What was typed or said, where the values came from, and the grams (since 2026-11-17).
+        var inputText: String?
+        var reader: String?
+        var grams: Double?
     }
 
     struct Food: Codable, Equatable {
@@ -85,6 +90,33 @@ struct TransferFile: Codable, Equatable {
         var waistCm: Double
     }
 
+    /// Training data (SPEC §19).
+    struct Training: Codable, Equatable {
+        struct Profile: Codable, Equatable {
+            var daysPerWeek: Int
+            var preferredWeekdays: [Int]
+            var modality: String
+            var experience: String
+            var sessionMinutes: Int
+            var limitations: String
+            var barWeightKg: Double?
+            var plates: String?
+            var showRIR: Bool?
+        }
+
+        struct Plan: Codable, Equatable {
+            var createdAt: Date
+            var isActive: Bool
+            var plan: PlanDraft
+        }
+
+        var profile: Profile?
+        var plans: [Plan] = []
+        var checkIns: [CheckInRecord] = []
+        /// Finished workouts (version 3).
+        var workouts: [LoggedWorkout]?
+    }
+
     var version: Int = currentVersion
     var exportedAt: Date?
     var profile: Profile?
@@ -93,9 +125,10 @@ struct TransferFile: Codable, Equatable {
     var meals: [Meal] = []
     var weights: [Weight] = []
     var waist: [Waist] = []
+    var training: Training?
 
     init(version: Int = currentVersion, exportedAt: Date? = nil, profile: Profile? = nil, entries: [Entry] = [],
-         foods: [Food] = [], meals: [Meal] = [], weights: [Weight] = [], waist: [Waist] = []) {
+         foods: [Food] = [], meals: [Meal] = [], weights: [Weight] = [], waist: [Waist] = [], training: Training? = nil) {
         self.version = version
         self.exportedAt = exportedAt
         self.profile = profile
@@ -104,6 +137,7 @@ struct TransferFile: Codable, Equatable {
         self.meals = meals
         self.weights = weights
         self.waist = waist
+        self.training = training
     }
 
     /// Every section is optional, so a hand-made file with only `entries` imports fine.
@@ -117,6 +151,7 @@ struct TransferFile: Codable, Equatable {
         meals = try c.decodeIfPresent([Meal].self, forKey: .meals) ?? []
         weights = try c.decodeIfPresent([Weight].self, forKey: .weights) ?? []
         waist = try c.decodeIfPresent([Waist].self, forKey: .waist) ?? []
+        training = try c.decodeIfPresent(Training.self, forKey: .training)
     }
 }
 
@@ -126,6 +161,9 @@ struct ImportSummary: Equatable {
     var meals = 0
     var weights = 0
     var waist = 0
+    var plans = 0
+    var checkIns = 0
+    var workouts = 0
     var skippedDuplicates = 0
 }
 
@@ -157,7 +195,7 @@ enum DataTransfer {
                 .init(date: $0.date, slot: $0.slotRaw, foodId: $0.foodId, title: $0.title, titleAr: $0.titleAr,
                       servings: $0.servings, servingLabel: $0.servingLabel, servingLabelAr: $0.servingLabelAr,
                       source: $0.sourceRaw, kcal: $0.kcal, protein: $0.protein, carbs: $0.carbs, fat: $0.fat,
-                      aiModel: $0.aiModelRaw)
+                      aiModel: $0.aiModelRaw, inputText: $0.inputText, reader: $0.readerRaw, grams: $0.grams)
             },
             foods: repo.customFoods(includeArchived: true).map {
                 .init(foodId: $0.foodId, nameEn: $0.nameEn, nameAr: $0.nameAr, servingName: $0.servingName,
@@ -172,7 +210,8 @@ enum DataTransfer {
                 })
             },
             weights: repo.weights().map { .init(date: $0.date, kg: $0.kg, source: $0.sourceRaw) },
-            waist: repo.measurements().map { .init(date: $0.date, waistCm: $0.waistCm) })
+            waist: repo.measurements().map { .init(date: $0.date, waistCm: $0.waistCm) },
+            training: trainingSection(TrainingRepository(context: repo.context)))
         return try encoder().encode(file)
     }
 
@@ -213,6 +252,9 @@ enum DataTransfer {
                                      servingLabel: e.servingLabel ?? "", servingLabelAr: e.servingLabelAr ?? "",
                                      source: e.source.flatMap(LogSource.init(rawValue:)) ?? .import, macros: macros)
             entry.aiModelRaw = e.aiModel
+            entry.inputText = e.inputText
+            entry.readerRaw = e.reader
+            entry.grams = e.grams
             if existing.contains(entryKey(entry)) {
                 summary.skippedDuplicates += 1
                 continue
@@ -259,7 +301,61 @@ enum DataTransfer {
             repo.logWaist(cm: w.waistCm, date: w.date)
             summary.waist += 1
         }
+
+        if let training = file.training {
+            importTraining(training, into: TrainingRepository(context: context), applyProfile: applyProfile,
+                           summary: &summary)
+        }
         return summary
+    }
+
+    private static func trainingSection(_ training: TrainingRepository) -> TransferFile.Training {
+        let p = training.profile()
+        return .init(
+            profile: .init(daysPerWeek: p.daysPerWeek, preferredWeekdays: p.preferredWeekdays, modality: p.modalityRaw,
+                           experience: p.experienceRaw, sessionMinutes: p.sessionMinutes, limitations: p.limitations,
+                           barWeightKg: p.barWeightKg, plates: p.platesRaw, showRIR: p.showRIR),
+            plans: training.plans().map { .init(createdAt: $0.createdAt, isActive: $0.isActive, plan: training.draft(of: $0)) },
+            checkIns: training.allCheckIns().map(training.record(of:)),
+            workouts: {
+                let repo = WorkoutRepository(context: training.context)
+                return repo.finished().reversed().map(repo.record(of:))
+            }())
+    }
+
+    /// Plans are matched by creation time and name, check-ins by date and title, so a second import adds nothing.
+    private static func importTraining(_ file: TransferFile.Training, into training: TrainingRepository,
+                                       applyProfile: Bool, summary: inout ImportSummary) {
+        if applyProfile, let p = file.profile {
+            let profile = training.profile()
+            profile.daysPerWeek = p.daysPerWeek
+            profile.preferredWeekdays = p.preferredWeekdays
+            profile.modalityRaw = p.modality
+            profile.experienceRaw = p.experience
+            profile.sessionMinutes = p.sessionMinutes
+            profile.limitations = p.limitations
+            if let bar = p.barWeightKg { profile.barWeightKg = bar }
+            if let plates = p.plates { profile.platesRaw = plates }
+            if let rir = p.showRIR { profile.showRIR = rir }
+        }
+        let knownPlans = Set(training.plans().map { "\(Int($0.createdAt.timeIntervalSince1970))|\($0.name)" })
+        let hasActive = training.activePlan() != nil
+        for p in file.plans where !knownPlans.contains("\(Int(p.createdAt.timeIntervalSince1970))|\(p.plan.name)") {
+            training.save(p.plan, activate: p.isActive && !hasActive, createdAt: p.createdAt)
+            summary.plans += 1
+        }
+        let knownCheckIns = Set(training.allCheckIns().map { "\(Int($0.date.timeIntervalSince1970))|\($0.title)" })
+        for c in file.checkIns where !knownCheckIns.contains("\(Int(c.date.timeIntervalSince1970))|\(c.title)") {
+            training.checkIn(c)
+            summary.checkIns += 1
+        }
+        // Workouts are matched by start time, to the second.
+        let workouts = WorkoutRepository(context: training.context)
+        let knownWorkouts = Set(workouts.all().map { Int($0.startedAt.timeIntervalSince1970) })
+        for w in file.workouts ?? [] where w.endedAt != nil && !knownWorkouts.contains(Int(w.startedAt.timeIntervalSince1970)) {
+            workouts.insert(w)
+            summary.workouts += 1
+        }
     }
 
     private static func entryKey(_ e: FoodLogEntry) -> String {

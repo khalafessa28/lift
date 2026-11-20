@@ -1,6 +1,7 @@
 # Lift — Personal Nutrition, Activity & Workout Tracker for iPhone
 
 > Product & technical specification. This is the single source of truth for what the app does.
+> Where each health rule and number comes from: `SOURCES.md`.
 > It describes **behaviour**, not code. Implement everything from this document.
 >
 > v1 is built for one person (the owner) on iPhone. The owner's goal is **body recomposition**
@@ -58,6 +59,8 @@
 - Source: **free-exercise-db** (github.com/yuhonas/free-exercise-db), public domain (Unlicense),
   876 exercises, each with: `id`, `name`, `force`, `level`, `mechanic`, `equipment`,
   `primaryMuscles`, `secondaryMuscles`, `instructions[]`, `category`, `images[]` (2 JPGs).
+- **Curated** (owner's decision, 2026-11-17): about 120 common gym exercises are bundled, each with an
+  Arabic name, how-to and cues (written for the app, AR + EN) and a note on how it serves the goal.
 - Bundle `exercises.json` and the images **inside the app** (no runtime download).
   Provide a small script (`Scripts/import-exercises.swift` or shell) that pulls a pinned
   commit, converts to the app's format, and drops it into the asset folder.
@@ -152,23 +155,25 @@ Each `WorkoutEntry` stamps the plan it was built from (`planned*` fields) so the
 9. Arabic + English, full RTL check. A visible note that targets are general estimates,
    not medical advice.
 
-### Phase 1B — Workout MVP (usable in the gym)
-1. **Library** — browse, search, view exercise detail (images + instructions).
-2. **Routines** — create/edit routines, assign to weekdays, reorder items, set sets/reps/rest.
-3. **Starter plans** — Push/Pull/Legs, Upper/Lower, Full Body 3×, 5×5. Loading one creates
-   ordinary editable routines.
-4. **Today screen** — today's routine (by weekday) with a big "Start" button; on a rest day,
-   say when the next session is. Latest body weight + quick "log weight".
-5. **Guided workout** — one exercise at a time (swipe/next), sets as rows:
-   weight & reps pre-filled from the engine's prescription, tap ✓ to complete a set,
-   rest timer starts automatically, add/remove set, swap exercise, notes. Screen stays awake.
-6. **Rest timer** — countdown with ±15 s, haptic + local notification at the end
-   (works when the app is backgrounded).
-7. **History** — list of workouts; open, edit any set, change the date, delete;
-   "log a past workout" manually.
-8. **Unit toggle** kg/lb with correct conversion of stored data on display (store kg internally).
-9. **Arabic + English**, full RTL layout check.
-10. **Export / import** all data as one JSON file (Share sheet / Files). This is the backup.
+### Phase 1B — Personal coach (owner's decision, 2026-11-17; details in §19)
+1. **Training profile** — days a week, preferred weekdays, gym (machines & free weights), group classes or
+   a mix, experience, session length, limitations.
+2. **Plan building by conversation** — the coach interviews the owner (like the meal assistant) and
+   proposes a weekly plan; the app validates it and the owner approves it. Offline: a fixed interview and
+   starter templates (full body, upper/lower, push/pull/legs, gym + classes).
+3. **Plan** — a week of days (gym, class, cardio, rest); each gym day holds exercises with sets, rep range
+   and rest. Everything editable; swap an exercise for one that works the same muscles.
+4. **Exercise library** — about 120 curated exercises (§2) with Arabic names, how-to, cues, target
+   muscles and how the exercise serves the goal; a catalogue of group classes.
+5. **Coach Q&A** — questions about exercises, terms and the plan, answered in the chat.
+6. **Attendance & check-in** — per session: done / partial / missed, effort 1–10, soreness, a note;
+   workouts from Health (Apple Watch, GymNation …) are linked to the plan day.
+7. **Recovery** — after a workout, a recovery notification (protein left today, sleep); warnings when the
+   same muscle is trained hard with no rest day between, or after a short night before a hard session.
+8. Arabic + English, full RTL check; export / import includes the training data.
+
+Moved to the next stage: guided set-by-set logging, rest timer, history editing, the progression engine
+(§5), PRs and 1RM — the former 1B items 5–7 and phase 2 items 1–3.
 
 ### Phase 2 — Progress
 1. **Progression engine** (section 5) with a visible "why this number?" line per exercise.
@@ -187,11 +192,44 @@ Each `WorkoutEntry` stamps the plan it was built from (`planned*` fields) so the
     the compensation advisor.
 12. **On-device meal ideas** with FoundationModels (only where available; the rule-based
     engine of §11 stays the default and the fallback).
+    The model only combines 1–3 of the rule-based suggestions and words the idea; every number comes from the food
+    list, and an idea that runs over what's left by more than 10 % (or 100 kcal) is dropped.
+
+### Phase 2W — Apple Watch (owner's decision, 2026-11-19: before phase 3)
+A watchOS 26 companion app for training from the wrist. The iPhone stays the source of truth (plan, history,
+progression); the watch works on its own when the phone is away. Plan details: `docs/reports/apple-watch-plan.md`.
+1. **Today's session on the watch** — the phone sends today's plan day with each exercise's prescription (§5),
+   warm-up sets, supersets and the best past sets per exercise, over WatchConnectivity (device to device, no
+   internet), and re-sends it whenever the plan or the log changes. Rest days show the next session.
+2. **Logging sets** — one screen per set with the target weight and reps filled in; the Digital Crown changes weight
+   (2.5 kg steps) and reps (1); ✓ completes the set. Warm-up, superset and drop-set rules are the phone's (`SetFlow`,
+   `Warmup`), shared code from `Engine`.
+3. **Rest timer** — starts on ✓; a haptic 10 s before the end and at the end; ±15 s.
+4. **Workout session** — an `HKWorkoutSession` (traditional strength training) runs during the session: live heart
+   rate and active energy, the app stays active when the wrist is down, and the workout with its energy and heart
+   rate is saved to Health at the end. The phone then does not save the same workout again.
+5. **Back to the phone** — the finished workout is sent to the phone and stored like one logged there (history,
+   check-in, records, charts), exactly once. Without the phone nearby it waits on the watch and is sent later.
+6. **Records and plates** — a haptic and a short note on a record (§6, phase 2 #2); tap the weight for the plate
+   calculator (§7) with the owner's bar and plates.
+7. **Watch face** — a complication / Smart Stack card: today's session or the next one.
+8. Arabic + English, RTL checked on the watch.
+Not in 2W: editing the plan on the watch, logging food, live mirroring of the session to the phone.
+Implementation notes (2026-11-20): the phone sends the next 7 days, not only today, so a watch away from
+the phone still knows the week; the sets come from the same `SessionBuilder` the phone starts a workout with.
+A workout from the watch replaces a workout started on the phone for the same session that day only when
+nothing in it was ticked; otherwise both are kept. Records on the watch use the past sets that decide them
+(per weight: most reps, and most reps within the 1RM range). The watch face card reads the plan through the
+app group `group.dev.personal.lift.63npnk`.
 
 ### Phase 3 — Native polish
 1. **iPad layout** — `NavigationSplitView`: routines/history in the sidebar, workout or detail
    on the right; keyboard shortcuts for completing sets.
 2. **Live Activity** — rest timer + current exercise on the lock screen and Dynamic Island.
+   Implementation notes (2026-11-20): one activity per rest, started when a set is ticked, updated by ±15 s,
+   ended by skip, finish or delete; it shows the countdown, a progress bar, the next set (same order as the
+   watch: `NextSet` over `WorkoutCursor`) and the session's name. Local only (no push token); stale at the
+   end of the rest. Widget extension target "Lift Widgets" (`Widgets/`), attributes shared in `LiveActivity/`.
 3. **Widget** — today's workout / next session.
 4. **App lock** with Face ID.
 5. **iCloud sync** verified between iPhone and iPad (enable CloudKit container last,
@@ -200,7 +238,6 @@ Each `WorkoutEntry` stamps the plan it was built from (`planned*` fields) so the
 7. **Barcode** — scan a barcode with VisionKit and link it to a user food (local only, no lookup).
 
 ### Later (optional)
-- Apple Watch companion for logging sets from the wrist.
 - AI coach using the user's own API key stored in the Keychain; suggestions only,
   the user approves every change; clearly labelled as sending training history to the provider.
 - Structural-balance ratios between lifts.
@@ -311,9 +348,12 @@ if the exact target isn't possible. Show as a simple visual bar.
 ## 10. Daily targets
 
 ### 10.1 Energy & macros
-- **BMR** — Mifflin-St Jeor: `10·kg + 6.25·cm − 5·age + 5` (male) / `− 161` (female).
-- **TDEE** = BMR × activity factor: sedentary 1.2, light 1.375, moderate 1.55, active 1.725,
-  very active 1.9.
+- **BMR** — Katch-McArdle `370 + 21.6 × lean kg` when a body-fat % is entered (lean kg = kg × (1 − bf%));
+  otherwise Mifflin-St Jeor: `10·kg + 6.25·cm − 5·age + 5` (male) / `− 161` (female).
+- **TDEE, measured first** (owner's decision, 2026-11-17): the average daily burn of §15.2 over the last 14 days,
+  counting only days with Health data (active energy or steps), once there are ≥ 7 such days. Otherwise
+  TDEE = BMR × activity factor: sedentary 1.2, light 1.375, moderate 1.55, active 1.725, very active 1.9.
+  The same TDEE drives the target and the planned deficit, so the two never disagree.
 - **Calories** by goal — see §15 (pace-based loss/gain, maintenance = TDEE,
   recomposition = TDEE × 0.90). Never below BMR (if it would be, use BMR and say so).
 - **Protein** = proteinPerKg × weight (default 2.0, allowed 1.6–2.2).
@@ -335,6 +375,17 @@ if the exact target isn't possible. Show as a simple visual bar.
   from `Scripts/foods/foods.csv`.
 - Search by Arabic or English name; Arabic search ignores diacritics and treats
   أ/إ/آ = ا, ة = ه, ى = ي.
+- **Rebuild (owner's decision, 2026-11-17; plan in `docs/reports/rebuild-plan.md`)** — the library is the only
+  source of numbers for foods it has:
+  - Grows to ~800–1,500 foods: everyday drinks as separate foods (plain tea, tea with sugar, tea with milk, karak,
+    Arabic coffee…), Gulf breakfast, common Saudi packaged products (label or Open Food Facts, with barcode) and
+    USDA generics. Every non-approximate row keeps its FoodData Central id.
+  - **Recipes**: Gulf dishes are stored as ingredient lists (grams per portion of verified foods) instead of one
+    approximate number; the draft shows the components and each can be changed.
+  - **Portion table**: each food lists its household servings (cup, spoon, piece, slice, can, small / medium /
+    large plate) with the gram weight and its source in `SOURCES.md`.
+- **Accuracy test**: a golden set of the owner's real phrases with reference values (food, grams, kcal) runs as a
+  test. Target: the right food in ≥ 95 % of phrases and kcal within ±10 % for foods the library has.
 
 ## 11. Gaps, suggestions & compensation
 
@@ -384,6 +435,9 @@ In order:
    (MET 6.8) by default; minutes rounded up to 5. Max 45 min.
 4. **Spread over the coming days** — whatever the day caps cannot cover: reduce the next days by
    ≤ 150 kcal each (never below BMR), up to 7 days.
+Training days (phase 2): on a training day the session is not counted against the surplus (the targets already
+include the usual training) and any cardio goes after the session; the spread in step 4 uses only the coming days
+that are not training days in the active plan, so training days keep their full calories.
 Under 100 kcal surplus there is no activity advice. The advice text is explicit that it
 compensates the extra **calories** (most of which came from fat), it never suggests skipping
 meals, and it never goes below BMR.
@@ -420,15 +474,17 @@ meals, and it never goes below BMR.
   (slope of weigh-ins over the last 28 days, needs ≥ 4 weigh-ins over ≥ 14 days).
   For recomposition the text explains that the scale may move slowly and that waist and
   strength are the better signals.
-- **Phase 2**: adaptive TDEE (intake − 7,700 × observed weekly change / 7), strength trend
-  from the progression engine, waist trend.
+- **Phase 2**: adaptive TDEE (intake − 7,700 × observed weekly change / 7), shown as "measured
+  maintenance" next to the estimate once ≥ 14 complete days and the weigh-in trend exist (display only, §15.3);
+  strength trend = average change of each exercise's best e1RM over the last 8 weeks (≥ 2 sessions ≥ 14 days
+  apart); waist trend = slope over 8 weeks (≥ 3 measurements over ≥ 14 days).
 
 ## 15. Goal, cumulative deficit & calibration
 
 ### 15.1 Goal and pace (asked during onboarding, editable in Settings)
 | Goal | Daily calories |
 |---|---|
-| Lose weight | TDEE − pace × 7,700 / 7 (pace 0.25 / 0.5 / 0.75 / 1 kg a week) |
+| Lose weight | TDEE − pace × 7,700 / 7 (pace 0.25 / 0.4 / 0.5 / 0.75 / 1 kg a week) |
 | Maintain | TDEE |
 | Gain (muscle) | TDEE + pace × 7,700 / 7 (pace 0.25 / 0.5 kg a week) |
 | Recomposition | TDEE × 0.90 |
@@ -443,12 +499,11 @@ never below BMR. Each cap adds a "why this number?" reason. Optional target weig
   also mark a day incomplete. From 21:00 an incomplete day with something logged triggers
   "Is today's log complete?".
 - Burn per day, best source first: active energy from Health, BMR × 1.1 + active; steps,
-  BMR × 1.2 + steps × 0.0004 × kg; otherwise TDEE. Scaled by the calibration factor so it is in
-  the units the owner logs in.
-- **Week** (calendar week, locale's first weekday): planned = (TDEE × factor − target) × 7;
+  BMR × 1.2 + steps × 0.0004 × kg; otherwise TDEE. Always in real kcal (never scaled by calibration).
+- **Week** (calendar week, locale's first weekday): planned = (TDEE − target) × 7;
   actual = Σ(burn − intake) over complete days; remaining days = days not yet counted (today
   included until complete); "about N kcal a day keeps you on plan" = (planned − actual) ÷ remaining.
-- **Cumulative** since the goal start: Σ(burn − intake); expected kg = −Σ ÷ (7,700 × factor).
+- **Cumulative** since the goal start: Σ(burn − intake); expected kg = −Σ ÷ 7,700.
 - **Commitment** (progress screen): the last four calendar weeks and the last 30 days, each judged on
   the average daily (burn − intake) over its complete days ÷ the planned daily deficit:
   ≥ 150% beyond plan, ≥ 80% on plan, ≥ 50% close, below that off plan. A week needs 3 complete
@@ -459,9 +514,12 @@ never below BMR. Each cap adds a "why this number?" reason. Optional target weig
 Portions are estimated, so logged calories are systematically off. Over the last 28 days, with
 ≥ 10 complete days and ≥ 4 weigh-ins spanning ≥ 14 days:
 adaptive TDEE = average logged intake − weekly weight change × 7,700 / 7;
-factor = adaptive ÷ formula TDEE, clamped to 0.6–1.25. When calibration is on, the calorie target,
-BMR floor and burn are multiplied by the factor (protein and fat stay in grams; carbs absorb the
-change). The UI shows the factor ("logs ≈ 82 % of the formula") or what data is still needed.
+factor = adaptive ÷ TDEE, clamped to 0.6–1.25.
+**The factor never changes a target or the burn** (owner's decision, 2026-11-17): scaling the calorie target
+while protein and fat stayed in grams pushed the target below BMR and carbs toward zero (≈ 1,150 kcal and
+22 g carbs for the owner). It is a check on the logging instead: below 0.9 the UI says the logs come to about
+N % of what the weight trend implies, so portions are probably logged smaller than they are; above 1.1, larger;
+in between, that the logs match the weight trend. Otherwise it shows what data is still needed.
 
 ## 16. Faster logging, preferences & Health sources (step 1, phase 1)
 
@@ -573,6 +631,11 @@ lookup or the AI, in that order of trust.
 - Units: g, kg, ml, cup, spoon, piece, slice, plate, bowl, can, loaf, sandwich; sizes small / medium / large.
 - Matching uses the §10.2 normalization over the library and my foods; the portion is the matching
   serving × the amount, or grams when given.
+- **Honest matching (rebuild, 2026-11-17)**: each match carries a confidence. A weak match, or two close
+  candidates, is never picked silently: the draft shows the choices ("plain tea? with sugar? karak?"). Known traps
+  are explicit rules (tea is not karak; "a slice of cheese" is sliced cheese).
+- **Learned portions**: when the owner changes the serving of a food, that serving becomes the default for that
+  food next time. Frequent combinations can be saved as a meal and logged again with one tap.
 
 ### 18.3 AI service
 - Two providers, so the owner can compare them (owner's decision, 2026-11-10); each has its own key and
@@ -600,6 +663,11 @@ lookup or the AI, in that order of trust.
   nothing is logged from there.
 - Photos are downscaled to at most 1280 px and re-encoded as JPEG (metadata dropped) before sending.
 - Offline, a wrong key or a quota error never blocks logging: the local draft and manual entry work.
+- **The AI reads, the library counts (rebuild, 2026-11-17)**: the catalogue sent to the model holds ids and names
+  only, no values. The model splits a plate into its components (a known dish maps to its recipe) and picks a
+  library or my-food id for each; the app takes the values from the library. Only a food with no fitting id gets
+  the model's estimate, shown with an "estimate" badge, and it is saved to my foods only after the owner confirms
+  it. With web search off, Claude is forced to call `record_meal`.
 
 ### 18.4 Camera
 - **Barcode** (VisionKit) → Open Food Facts (no key) → per-100 g values → the owner gives the amount;
@@ -607,3 +675,63 @@ lookup or the AI, in that order of trust.
 - **Label photo** → the AI reads the per-100 g (or per-serving) values.
 - **Meal photo** → the AI lists the items with estimated portions; the owner confirms before logging.
 
+
+## 19. Personal coach (phase 1B — owner's decision, 2026-11-17)
+
+### 19.1 Training profile
+Days per week (1–7), preferred weekdays (optional), modality (gym | classes | mixed), experience
+(new | some | experienced), session length in minutes, limitations (free text, e.g. "lower back").
+Asked by the coach's interview, editable in Settings.
+
+### 19.2 Plan
+- A plan is a week of days; each day is gym, class (one class type from the catalogue), cardio or rest.
+  Gym days list exercises from the library with sets, rep range (`repsMin`–`reps`), rest seconds and a note.
+- One plan is active. Plans come from the AI, a template or manual editing; each keeps its rationale
+  ("why this split").
+- **Validation** (Engine, offline; returns reasons the UI shows on the proposal):
+  - every exercise id exists in the library;
+  - the number of training days matches the profile;
+  - weekly hard sets per major muscle (chest, back, shoulders, quads, hamstrings, glutes): 10–20;
+    6–20 for a new trainee — below or above is flagged, not blocked. A set counts fully for the
+    exercise's primary muscles; for the minimum, its secondary muscles count half a set; the maximum
+    counts primary sets only (so pressing doesn't inflate the shoulders);
+  - the same major muscle trained hard (≥ 4 primary sets, or a hard class) on two consecutive days is
+    flagged (Saturday → Sunday counts);
+  - an estimated session length (sets × (work 40 s + rest)) above the profile's length is flagged.
+- Classes count toward weekly volume by intensity: hard 4, moderate 2, light 0 sets per loaded muscle group.
+- **Templates** (offline): 1–3 days full body; 4 upper/lower; 5–6 push/pull/legs; mixed modality gives
+  half the days (rounded down) to classes, alternating with gym days. Classes are picked from a rotation,
+  skipping any that would train a muscle hard the day before or after another hard day. Compound lifts
+  first; new trainees 3 × 8–12 (compound) and 2 × 10–15 (isolation). Sets are then balanced into the
+  weekly range (one set at a time, 2–5 per exercise) and trailing exercises dropped while a session is
+  longer than the owner's session length (at least three stay).
+
+### 19.3 Coach conversation (online, with limits)
+- Uses the provider and key of §18.3, with a separate "Coach uses AI" switch in Settings.
+- Sent upstream, and nothing else: the training profile, goal, sex, age, weight rounded to the kg, the
+  current plan, check-ins of the last 4 weeks and the library's exercise ids and names. Never the food
+  diary, Health samples or the name.
+- Both providers answer in one JSON format (Claude: `output_config.format` JSON schema; Gemini: the same
+  schema as its response format): a short message, the library exercise ids it mentions (shown as buttons),
+  an optional plan using library ids only, and the training profile the interview learned. The app checks the
+  proposal (§19.2) and shows it with its notes; nothing changes until the owner accepts it. On accepting,
+  exercises and classes missing from the library are left out and the learned profile is saved.
+- Claude's history is replayed exactly as sent and received (append-only, thinking blocks included); Gemini
+  gets earlier turns as text because interactions aren't stored.
+- Interview: one question at a time — days, goals, gym/classes, experience, session length, limitations.
+- No medical advice; pain or injury questions are referred to a professional. Arabic is gender-neutral.
+- The conversation lasts for the session only. Offline or without a key: the fixed interview and templates.
+
+### 19.4 Attendance & recovery
+- Check-in per plan day: done | partial | missed, effort 1–10, soreness 0–3, note; linked to a Health
+  workout of that day when there is one.
+- Adherence: sessions done ÷ planned, for this week and each of the last 4 weeks; one missed day never
+  decides a week.
+- **Recovery advisor** (Engine, offline), in order:
+  1. After a workout (check-in or a new Health workout today): protein left today and a sleep target of
+     7–9 h; one local notification per day.
+  2. **Same muscle, no rest**: tomorrow's plan trains hard a major muscle trained hard today → suggest a
+     lighter version or swapping days.
+  3. **Short sleep before a hard session**: under 6 h last night and today is a gym day or a hard class →
+     suggest lowering the sets by a third or a lighter session.
+  4. **Soreness**: soreness 3 on two check-ins in a row → suggest an extra rest day.

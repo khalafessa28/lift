@@ -86,6 +86,13 @@ final class FoodLogEntry {
     var fat: Double = 0
     /// The AI model that read this item (SPEC §18.3), so readings can be compared over time; nil otherwise.
     var aiModelRaw: String?
+    /// What the owner typed or said for this meal (or "photo: …", "barcode: …"), so a wrong reading can be
+    /// traced later (SPEC §18.1). Nil for entries logged before 2026-11-17 and for quick adds.
+    var inputText: String?
+    /// Where the values came from: library, myFood, estimate, web, label or barcode (`DraftSource`).
+    var readerRaw: String?
+    /// The weight logged, in grams, when known.
+    var grams: Double?
 
     init(date: Date = .now, slot: MealSlot, foodId: String? = nil, title: String, titleAr: String = "",
          servings: Double = 1, servingLabel: String = "", servingLabelAr: String = "",

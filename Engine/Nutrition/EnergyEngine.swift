@@ -27,7 +27,7 @@ enum NutritionGoal: String, CaseIterable, Codable, Sendable {
     /// Pace choices offered in the UI, kg per week.
     var paceOptions: [Double] {
         switch self {
-        case .fatLoss: [0.25, 0.5, 0.75, 1.0]
+        case .fatLoss: [0.25, 0.4, 0.5, 0.75, 1.0]
         case .muscleGain: [0.25, 0.5]
         case .maintain, .recomposition: []
         }
@@ -41,6 +41,30 @@ struct BodyProfile: Equatable, Sendable {
     var weightKg: Double
     var activity: ActivityLevel
     var goal: NutritionGoal
+    /// From a body-composition scan; when plausible, BMR uses lean mass (SPEC §10.1).
+    var bodyFatPercent: Double? = nil
+
+    static let plausibleBodyFat: ClosedRange<Double> = 3...60
+
+    /// Lean (fat-free) mass, when a plausible body-fat % is known.
+    var leanKg: Double? {
+        guard let bf = bodyFatPercent, Self.plausibleBodyFat.contains(bf) else { return nil }
+        return weightKg * (1 - bf / 100)
+    }
+}
+
+/// One past day's activity from Health (SPEC §10.1, §15.2).
+struct DayActivity: Equatable, Sendable {
+    var steps: Int?
+    var activeEnergy: Double?
+
+    var hasData: Bool { (activeEnergy ?? 0) > 0 || (steps ?? 0) > 0 }
+}
+
+/// The average measured daily burn and how many days it rests on.
+struct MeasuredTDEE: Equatable, Sendable {
+    var kcal: Double
+    var days: Int
 }
 
 struct TargetSettings: Equatable, Sendable {
@@ -63,7 +87,9 @@ struct TargetOverrides: Equatable, Sendable {
 /// Why a target has its value — localized by the UI ("why this number?").
 enum TargetReason: Equatable, Sendable {
     case bmr(kcal: Double)
+    case bmrLeanMass(kcal: Double, leanKg: Double)
     case tdee(kcal: Double, activity: ActivityLevel)
+    case measuredTDEE(kcal: Double, days: Int)
     case maintain
     case goalAdjustment(goal: NutritionGoal, percent: Int)
     case lossPace(kgPerWeek: Double, kcalPerDay: Double)
@@ -71,7 +97,6 @@ enum TargetReason: Equatable, Sendable {
     case rateCapped(kgPerWeek: Double)
     case deficitCapped(percent: Int)
     case bmrFloor(kcal: Double)
-    case calibrated(percent: Int)
     case proteinPerKg(gramsPerKg: Double)
     case fatPerKg(gramsPerKg: Double)
     case fatReducedToFit(gramsPerKg: Double)
@@ -90,23 +115,37 @@ struct NutritionTargets: Equatable, Sendable {
     var fatReasons: [TargetReason]
     /// Planned body-weight change in real kg per week (negative = loss).
     var weeklyChangeKg: Double = 0
-    /// Calibration factor applied to calories (1 = none). See `Calibration`.
-    var calibration: Double = 1
 
-    /// Planned daily energy balance in logged units: burn − target (positive = deficit).
-    var plannedDailyDeficit: Double { tdee * calibration - macros.kcal }
+    /// Planned daily energy balance: burn − target (positive = deficit).
+    var plannedDailyDeficit: Double { tdee - macros.kcal }
 }
 
 /// Daily energy and macro targets — SPEC §10.1.
 enum EnergyEngine {
-    /// Mifflin-St Jeor.
+    /// Katch-McArdle from lean mass when body fat is known, otherwise Mifflin-St Jeor.
     static func bmr(_ p: BodyProfile) -> Double {
+        if let lean = p.leanKg { return 370 + 21.6 * lean }
         let base = 10 * p.weightKg + 6.25 * p.heightCm - 5 * Double(p.ageYears)
         return p.sex == .male ? base + 5 : base - 161
     }
 
+    /// The activity-factor estimate — the fallback when Health has too little data.
     static func tdee(_ p: BodyProfile) -> Double {
         bmr(p) * p.activity.factor
+    }
+
+    static let measuredWindowDays = 14
+    static let measuredMinDays = 7
+
+    /// Average burn (§15.2) over the days with Health data among the last 14 (`days` oldest first,
+    /// yesterday last; today's partial day is left out by the caller). Nil below 7 such days.
+    static func measuredTDEE(days: [DayActivity], bmr: Double, weightKg: Double) -> MeasuredTDEE? {
+        let counted = days.suffix(measuredWindowDays).filter(\.hasData)
+        guard counted.count >= measuredMinDays else { return nil }
+        let total = counted.map {
+            EnergyBalance.burn(bmr: bmr, tdee: 0, weightKg: weightKg, steps: $0.steps, activeEnergy: $0.activeEnergy)
+        }.reduce(0, +)
+        return MeasuredTDEE(kcal: (total / Double(counted.count)).rounded(), days: counted.count)
     }
 
     static let kcalPerKg = 7700.0
@@ -118,17 +157,20 @@ enum EnergyEngine {
 
     private static func round2(_ x: Double) -> Double { (x * 100).rounded() / 100 }
 
-    /// `calibration` scales calories into the units the owner actually logs in (SPEC §15.3).
+    /// `measured`: the measured burn from Health, used instead of the activity factor when present.
     static func targets(for p: BodyProfile,
                         settings: TargetSettings = TargetSettings(),
                         overrides: TargetOverrides = TargetOverrides(),
-                        calibration: Double = 1) -> NutritionTargets {
+                        measured: MeasuredTDEE? = nil) -> NutritionTargets {
         let bmr = bmr(p)
-        let tdee = tdee(p)
+        let tdee = measured?.kcal ?? tdee(p)
         let weight = p.weightKg
 
         // Calories from the goal (pace-based for loss/gain), never below BMR — SPEC §15.
-        var kcalReasons: [TargetReason] = [.bmr(kcal: bmr), .tdee(kcal: tdee, activity: p.activity)]
+        var kcalReasons: [TargetReason] = [
+            p.leanKg.map { .bmrLeanMass(kcal: round2(bmr), leanKg: round2($0)) } ?? .bmr(kcal: bmr),
+            measured.map { .measuredTDEE(kcal: $0.kcal, days: $0.days) } ?? .tdee(kcal: tdee, activity: p.activity),
+        ]
         var delta = 0.0   // real kcal per day; negative = deficit
         switch p.goal {
         case .maintain:
@@ -164,11 +206,6 @@ enum EnergyEngine {
         if goalKcal < bmr {
             goalKcal = bmr
             kcalReasons.append(.bmrFloor(kcal: bmr))
-        }
-        let k = calibration
-        goalKcal *= k
-        if abs(k - 1) > 0.005 {
-            kcalReasons.append(.calibrated(percent: Int((k * 100).rounded())))
         }
         goalKcal = (goalKcal / 10).rounded() * 10
 
@@ -229,7 +266,6 @@ enum EnergyEngine {
             bmr: bmr, tdee: tdee,
             kcalReasons: kcalReasons, proteinReasons: proteinReasons,
             carbsReasons: carbsReasons, fatReasons: fatReasons,
-            weeklyChangeKg: round2((kcal / max(k, 0.01) - tdee) * 7 / kcalPerKg),
-            calibration: k)
+            weeklyChangeKg: round2((kcal - tdee) * 7 / kcalPerKg))
     }
 }

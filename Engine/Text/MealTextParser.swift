@@ -267,6 +267,34 @@ enum MealTextParser {
         return MealPhrase(foodWords: food, tokens: all, quantity: quantity, unit: unit, size: size)
     }
 
+    /// A weight typed by hand: "150", "١٥٠", "٢٥٫٥", "25,5", "1,000", "1٬000", "150 غ", "150g".
+    /// Nil when there is no positive number.
+    static func typedGrams(_ text: String) -> Double? {
+        var digits = ""
+        for ch in westernDigits(text) {
+            if ch.isASCII, ch.isNumber { digits.append(ch) }
+            else if ch == "." || ch == "," { digits.append(ch) }
+            else if ch == "\u{066C}" || ch == "'" { continue }          // Arabic thousands separator
+            else if ch.isWhitespace || ch.unicodeScalars.allSatisfy({ $0.properties.generalCategory == .format }) {
+                if !digits.isEmpty, digits.last?.isNumber == true { continue }
+            } else if !digits.isEmpty {
+                break                                                    // a unit after the number
+            }
+        }
+        // A comma with exactly three digits after it groups thousands; otherwise it is the decimal point.
+        if let comma = digits.firstIndex(of: ","), !digits.contains(".") {
+            let after = digits[digits.index(after: comma)...]
+            digits = after.count == 3 && !after.contains(",")
+                ? digits.replacingOccurrences(of: ",", with: "")
+                : digits.replacingOccurrences(of: ",", with: ".")
+        } else {
+            digits = digits.replacingOccurrences(of: ",", with: "")
+        }
+        while digits.last == "." { digits.removeLast() }
+        guard let value = Double(digits), value > 0, value.isFinite else { return nil }
+        return value
+    }
+
     /// Arabic-Indic and Persian digits → ASCII, Arabic decimal separator → ".".
     static func westernDigits(_ text: String) -> String { IntentParser.westernDigits(text) }
 }

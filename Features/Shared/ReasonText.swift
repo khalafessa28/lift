@@ -142,6 +142,10 @@ enum ReasonText {
         switch reason {
         case .bmr(let kcal):
             String(localized: "Resting burn (BMR): \(kcal.whole) kcal")
+        case .bmrLeanMass(let kcal, let lean):
+            String(localized: "Resting burn from \(lean.whole) kg lean mass: \(kcal.whole) kcal")
+        case .measuredTDEE(let kcal, let days):
+            String(localized: "Measured burn, average of \(days.text) days from Health: \(kcal.whole) kcal")
         case .tdee(let kcal, let activity):
             String(localized: "With your activity (\(String(localized: activity.title))): \(kcal.whole) kcal")
         case .goalAdjustment(let goal, let p):
@@ -156,8 +160,6 @@ enum ReasonText {
             String(localized: "Pace limited to \(kg.decimals(2)) kg a week for safety")
         case .deficitCapped(let p):
             String(localized: "Deficit limited to \(p.text)% of your daily burn")
-        case .calibrated(let p):
-            String(localized: "Calibrated from your weigh-ins: your logs come to about \(p.text)% of the formula")
         case .bmrFloor(let kcal):
             String(localized: "Raised to your resting burn (\(kcal.whole) kcal) — never lower")
         case .proteinPerKg(let g), .fatPerKg(let g):
@@ -204,6 +206,10 @@ enum ReasonText {
             String(localized: "Calories are still within target, so no extra activity is needed if the rest of the day stays lean.")
         case .surplusMostlyFromFat(let kcal):
             String(localized: "\(kcal.whole) kcal of the extra came from fat.")
+        case .trainingToday:
+            String(localized: "Today is a training day: the session is already part of your targets, so it doesn't cover the extra. Any cardio fits best after the session.")
+        case .spreadSkipsTrainingDays(let days):
+            String(localized: "Your \(days.text) training days this week keep their full calories.")
         }
     }
 
@@ -280,6 +286,24 @@ enum AdherenceText {
         case .close: Theme.sky
         case .offPlan, .beyondPlan: Theme.amber
         case .notEnoughDays: .secondary
+        }
+    }
+}
+
+/// Why an estimate needs a second look (SPEC §18.3).
+extension ValueIssue {
+    var text: String {
+        switch self {
+        case .kcalMismatch(let stated, let fromMacros):
+            String(localized: "Check these values: \(stated.text) kcal per 100 g, but the macros add up to \(fromMacros.text).")
+        case .tooDense:
+            String(localized: "Check these values: more than 900 kcal per 100 g isn't possible for food.")
+        case .macrosOver100g:
+            String(localized: "Check these values: protein, carbs and fat add up to more than 100 g per 100 g.")
+        case .negative:
+            String(localized: "Check these values: a value is below zero.")
+        case .portionTooLarge(let grams):
+            String(localized: "Check the amount: \(grams.text) g is a very large portion.")
         }
     }
 }

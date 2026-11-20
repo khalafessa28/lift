@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Generate Lift.xcodeproj/project.pbxproj with folder-synchronized groups."""
+"""Generate Lift.xcodeproj/project.pbxproj with folder-synchronized groups.
+
+Bootstrap only: the project now carries Xcode 27.2 settings and the watch target (phase 2W) and is
+edited in place. Do not re-run it on the real project.
+"""
 import sys, pathlib
 
 root = pathlib.Path(sys.argv[1])

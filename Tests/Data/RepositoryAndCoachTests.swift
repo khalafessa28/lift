@@ -144,6 +144,26 @@ struct RepositoryAndCoachTests {
         #expect(s.expectedWeeklyChangeKg != nil)
     }
 
+    /// SPEC §10.1: ≥ 7 of the last 14 days with steps → the target uses the measured burn, and body fat → lean-mass BMR.
+    @Test func targetsUseMeasuredBurnAndLeanMass() throws {
+        setUpOwner()
+        let p = repo.profile()
+        p.bodyFatPercent = 20
+        // Nov 1–7 (yesterday back), 10,000 steps a day; today's partial steps never count.
+        var steps: [Date: Int] = [:]
+        for d in 1...7 { steps[calendar.startOfDay(for: at(day: d, hour: 12))] = 10_000 }
+        steps[calendar.startOfDay(for: at(day: 8, hour: 12))] = 500
+        let coach = DailyCoach(repository: repo, library: library, dailySteps: steps)
+        let t = try #require(coach.targets(asOf: at(day: 8, hour: 12))?.0)
+        let bmr = 370 + 21.6 * 68.0                                // 85 kg × 0.8 lean
+        #expect(abs(t.bmr - bmr) < 0.001)
+        #expect(abs(t.tdee - (bmr * 1.2 + 10_000 * 0.0004 * 85)) < 1)
+        #expect(t.kcalReasons.contains { if case .measuredTDEE(_, 7) = $0 { true } else { false } })
+        // Without Health data the activity factor is the fallback.
+        let plain = try #require(DailyCoach(repository: repo, library: library).targets(asOf: at(day: 8, hour: 12))?.0)
+        #expect(plain.tdee == bmr * 1.55)
+    }
+
     @Test func weekBalanceCountsOnlyCompleteDays() {
         setUpOwner()
         let p = repo.profile()
@@ -247,6 +267,35 @@ struct RepositoryAndCoachTests {
 
         let plain = repo.logCustomFood(food, quantity: 1, slot: .lunch, date: at(day: 8, hour: 13))
         #expect(plain.aiModel == nil)
+    }
+
+    /// What the owner typed, where the values came from and the grams travel with the entry (SPEC §18.1).
+    @Test func loggedItemsKeepWhatWasTyped() throws {
+        setUpOwner()
+        let food = FoodItem(nameEn: "Tea", nameAr: "شاي", servingName: "1 cup", servingGrams: 240,
+                            macros: Macros(kcal: 2, protein: 0, carbs: 0.7, fat: 0))
+        repo.context.insert(food)
+        let entry = repo.logCustomFood(food, quantity: 2, slot: .breakfast, date: at(day: 7, hour: 8))
+        entry.inputText = "كوبين شاي"
+        entry.readerRaw = DraftSource.myFood.rawValue
+        entry.grams = 480
+
+        let copied = repo.copyDay(from: at(day: 7, hour: 0), to: at(day: 8, hour: 0))
+        #expect(copied.first?.inputText == "كوبين شاي")
+
+        let data = try DataTransfer.export(repo, now: at(day: 8, hour: 22))
+        let other = try Persistence.makeContainer(inMemory: true)
+        let target = NutritionRepository(context: other.mainContext, calendar: calendar)
+        _ = try DataTransfer.importData(data, into: target)
+        let imported = target.entries(from: .distantPast, to: .distantFuture)
+        #expect(imported.count == 2)
+        #expect(imported.allSatisfy { $0.inputText == "كوبين شاي" && $0.readerRaw == "myFood" && $0.grams == 480 })
+
+        // Files from before these fields still import, with nothing filled in.
+        let old = #"{"entries":[{"date":"2026-11-01T08:00:00Z","slot":"breakfast","title":"Eggs","protein":12,"carbs":1,"fat":10}]}"#
+        _ = try DataTransfer.importData(Data(old.utf8), into: target)
+        let eggs = target.entries(from: .distantPast, to: .distantFuture).first { $0.title == "Eggs" }
+        #expect(eggs?.inputText == nil && eggs?.grams == nil)
     }
 
     @Test func importsDailyTotalsWithoutCalories() throws {

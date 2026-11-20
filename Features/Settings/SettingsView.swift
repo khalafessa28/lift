@@ -28,6 +28,7 @@ struct SettingsView: View {
                     Picker("Activity", selection: $profile.activity) {
                         ForEach(ActivityLevel.allCases, id: \.self) { Text($0.title).tag($0) }
                     }
+                    OverrideField(title: "Body fat (%)", value: $profile.bodyFatPercent)
                 }
 
                 Section {
@@ -49,11 +50,10 @@ struct SettingsView: View {
                         }
                         OverrideField(title: "Target weight (kg)", value: $profile.targetWeightKg)
                     }
-                    Toggle("Calibrate from weigh-ins", isOn: $profile.calibrationEnabled)
                 } header: {
                     Text("Goal")
                 } footer: {
-                    Text("The cumulative deficit restarts when the goal or pace changes. Calibration compares what you log with your weight trend, so approximate portions still add up.")
+                    Text("The cumulative deficit restarts when the goal or pace changes. With a week of steps or active energy from Health, your burn is measured instead of estimated from the activity level. Your weight trend is used to check whether portions are logged accurately; it never lowers your targets.")
                 }
 
                 Section {
@@ -116,6 +116,8 @@ struct SettingsView: View {
                     }
                 }
 
+                TrainingSettingsSection()
+
                 Section {
                     Toggle("Apple Health", isOn: Binding(
                         get: { profile.healthEnabled },
@@ -135,7 +137,10 @@ struct SettingsView: View {
                 } header: {
                     Text("Health and reminders")
                 } footer: {
-                    Text("The reminder only appears when some of the day's calories, protein, carbs or fat is still left that evening.")
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("With Apple Health on, your weigh-ins and finished workouts are saved to Health too. Either can be switched off in the Health app.")
+                        Text("The reminder only appears when some of the day's calories, protein, carbs or fat is still left that evening.")
+                    }
                 }
 
                 Section {

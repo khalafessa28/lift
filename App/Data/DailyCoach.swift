@@ -46,6 +46,8 @@ struct CoachSnapshot: Equatable, Sendable {
     var lastWeek: PeriodSummary?
     var expectedWeeklyChangeKg: ClosedRange<Double>?
     var observedWeeklyChangeKg: Double?
+    /// Waist change in cm a week (SPEC §13, phase 2).
+    var waistWeeklyChangeCm: Double?
     var calibration: CalibrationStatus?
     var week: WeekBalance?
     var cumulative: CumulativeBalance?
@@ -69,6 +71,13 @@ struct TargetContext: Equatable {
 struct DailyCoach {
     let repository: NutritionRepository
     let library: FoodLibrary
+    /// Health history by start of day, for the measured burn (SPEC §10.1) and the balance (§15.2).
+    var dailySteps: [Date: Int] = [:]
+    var dailyActive: [Date: Double] = [:]
+    /// `Calendar` weekdays the active plan trains on (gym, class or cardio) — for the compensation advisor.
+    var trainingWeekdays: Set<Int> = []
+    /// A workout was finished today (this app or Health).
+    var trainedToday = false
     var suggestionLimit = 4
 
     private var calendar: Calendar { repository.calendar }
@@ -77,12 +86,16 @@ struct DailyCoach {
         targetContext(asOf: now).map { ($0.targets, $0.weightKg) }
     }
 
-    /// Formula targets, then calibrated from weigh-ins vs logged intake when enabled (SPEC §15.3).
+    /// Targets from the measured burn when Health has enough days (SPEC §10.1). The calibration status only
+    /// checks the logging; it never changes the targets (SPEC §15.3).
     func targetContext(asOf now: Date = .now) -> TargetContext? {
         guard let weight = repository.targetWeightKg(asOf: now) else { return nil }
         let profile = repository.profile()
         let body = profile.bodyProfile(weightKg: weight, on: now, calendar: calendar)
-        let formula = EnergyEngine.targets(for: body, settings: profile.targetSettings, overrides: profile.targetOverrides)
+        let measured = EnergyEngine.measuredTDEE(days: pastActivity(before: now), bmr: EnergyEngine.bmr(body),
+                                                 weightKg: weight)
+        let formula = EnergyEngine.targets(for: body, settings: profile.targetSettings, overrides: profile.targetOverrides,
+                                           measured: measured)
         let since = calendar.date(byAdding: .day, value: -Calibration.windowDays, to: now)
         let status = Calibration.status(
             completeDays: repository.completeDayRecords(days: Calibration.windowDays, endingOn: now,
@@ -90,17 +103,20 @@ struct DailyCoach {
                 .filter { !calendar.isDate($0.date, inSameDayAs: now) },
             weighIns: repository.weights(since: since).map { WeighIn(date: $0.date, kg: $0.kg) },
             formulaTDEE: formula.tdee, asOf: now, calendar: calendar)
-        guard profile.calibrationEnabled, let k = status.factor else {
-            return TargetContext(targets: formula, weightKg: weight, calibration: status)
+        return TargetContext(targets: formula, weightKg: weight, calibration: status)
+    }
+
+    /// The last 14 days before today, oldest first.
+    private func pastActivity(before now: Date) -> [DayActivity] {
+        let today = calendar.startOfDay(for: now)
+        return (1...EnergyEngine.measuredWindowDays).reversed().compactMap { back in
+            guard let day = calendar.date(byAdding: .day, value: -back, to: today) else { return nil }
+            return DayActivity(steps: dailySteps[day], activeEnergy: dailyActive[day])
         }
-        let calibrated = EnergyEngine.targets(for: body, settings: profile.targetSettings,
-                                              overrides: profile.targetOverrides, calibration: k)
-        return TargetContext(targets: calibrated, weightKg: weight, calibration: status)
     }
 
     /// `dailySteps` keys are start-of-day dates.
-    func snapshot(now: Date = .now, stepsToday: Int? = nil, dailySteps: [Date: Int] = [:],
-                  dailyActive: [Date: Double] = [:]) -> CoachSnapshot {
+    func snapshot(now: Date = .now, stepsToday: Int? = nil) -> CoachSnapshot {
         let profile = repository.profile()
         let todayEntries = repository.entries(on: now)
         let mealsLeft = MealTime.occasionsLeft(now: now, calendar: calendar)
@@ -119,7 +135,6 @@ struct DailyCoach {
         guard let context = targetContext(asOf: now) else { return snapshot }
         let targets = context.targets
         let weight = context.weightKg
-        let k = targets.calibration
         let target = targets.macros
         let eaten = todayEntries.map(\.macros).sum()
         let status = GapAnalyzer.status(eaten: eaten, target: target)
@@ -132,8 +147,10 @@ struct DailyCoach {
         snapshot.suggestions = suggestions(remaining: status.remaining, slot: slot, mealsLeft: max(1, mealsLeft),
                                            weightKg: weight, targetKcal: target.kcal, now: now)
         snapshot.compensation = CompensationAdvisor.plan(CompensationInput(
-            eaten: eaten, target: target, bmr: targets.bmr * k, weightKg: weight,
-            stepsToday: stepsToday, stepGoal: profile.stepGoal, mealsLeft: mealsLeft))
+            eaten: eaten, target: target, bmr: targets.bmr, weightKg: weight,
+            stepsToday: stepsToday, stepGoal: profile.stepGoal, mealsLeft: mealsLeft,
+            trainingToday: trainedToday || trainingWeekdays.contains(calendar.component(.weekday, from: now)),
+            trainingDaysAhead: trainingDaysAhead(from: now)))
 
         // Streaks over the last 60 days (today included).
         let history = repository.dayRecords(days: 60, endingOn: now)
@@ -144,43 +161,53 @@ struct DailyCoach {
             achievedDays: Set(history.filter { DayAchievement.logged(eaten: $0.eaten, target: target) }.map(\.date)),
             today: now, calendar: calendar)
 
-        // Energy balance: complete days only, burn adjusted by steps and calibration (SPEC §15.2).
+        // Energy balance: complete days only, burn from Health in real kcal (SPEC §15.2).
         let goalStart = calendar.startOfDay(for: profile.goalStartDate ?? profile.createdAt)
         let spanDays = max(35, min(366, (calendar.dateComponents([.day], from: goalStart, to: now).day ?? 0) + 1))
         let balanceDays = repository.completeDayRecords(days: spanDays, endingOn: now, targetKcal: target.kcal).map { record in
             let steps = calendar.isDate(record.date, inSameDayAs: now) ? stepsToday : dailySteps[record.date]
             return BalanceDay(date: record.date, intake: record.eaten.kcal,
                               burn: EnergyBalance.burn(bmr: targets.bmr, tdee: targets.tdee, weightKg: weight,
-                                                       steps: steps, activeEnergy: dailyActive[record.date],
-                                                       calibration: k))
+                                                       steps: steps, activeEnergy: dailyActive[record.date]))
         }
         snapshot.week = EnergyBalance.week(days: balanceDays, plannedDailyDeficit: targets.plannedDailyDeficit,
                                            today: now, calendar: calendar)
-        snapshot.cumulative = EnergyBalance.cumulative(days: balanceDays, since: goalStart, calibration: k)
+        snapshot.cumulative = EnergyBalance.cumulative(days: balanceDays, since: goalStart)
         snapshot.recentWeeks = EnergyBalance.weeks(days: balanceDays, plannedDailyDeficit: targets.plannedDailyDeficit,
                                                    count: 4, today: now, calendar: calendar)
         if let monthStart = calendar.date(byAdding: .day, value: -29, to: calendar.startOfDay(for: now)) {
-            snapshot.month = EnergyBalance.cumulative(days: balanceDays, since: monthStart, calibration: k)
+            snapshot.month = EnergyBalance.cumulative(days: balanceDays, since: monthStart)
         }
         let goalWeight = WeightUnit.isPlausible(kg: profile.targetWeightKg) ? profile.targetWeightKg : nil
         snapshot.targetDate = GoalPlan.targetDate(currentKg: weight, targetKg: goalWeight,
                                                   weeklyChangeKg: targets.weeklyChangeKg, from: now, calendar: calendar)
 
-        // Last 7 days and expected results (complete days, calibrated burn).
+        // Last 7 days and expected results (complete days).
         if let yesterday = calendar.date(byAdding: .day, value: -1, to: now) {
             let week = repository.dayRecords(days: 7, endingOn: yesterday)
             snapshot.lastWeek = PeriodAnalyzer.summarize(days: week, target: target, calendar: calendar)
             let fortnight = repository.completeDayRecords(days: 14, endingOn: yesterday, targetKcal: target.kcal)
             if fortnight.count >= PeriodAnalyzer.minimumDays {
                 let intake = fortnight.map(\.eaten.kcal).reduce(0, +) / Double(fortnight.count)
-                snapshot.expectedWeeklyChangeKg = Projection.expectedWeeklyChange(averageIntakeKcal: intake / k,
+                snapshot.expectedWeeklyChangeKg = Projection.expectedWeeklyChange(averageIntakeKcal: intake,
                                                                                 tdee: targets.tdee)
             }
         }
         let since = calendar.date(byAdding: .day, value: -WeightTrend.slopeWindowDays, to: now)
         snapshot.observedWeeklyChangeKg = WeightTrend.weeklySlope(
             repository.weights(since: since).map { WeighIn(date: $0.date, kg: $0.kg) }, asOf: now, calendar: calendar)
+        snapshot.waistWeeklyChangeCm = WaistTrend.weeklySlope(
+            repository.measurements().map { ($0.date, $0.waistCm) }, asOf: now, calendar: calendar)
         return snapshot
+    }
+
+    /// The next 7 days, tomorrow first: true where the plan trains. Empty without a plan.
+    private func trainingDaysAhead(from now: Date) -> [Bool] {
+        guard !trainingWeekdays.isEmpty else { return [] }
+        return (1...CompensationAdvisor.maxSpreadDays).map { ahead in
+            let date = calendar.date(byAdding: .day, value: ahead, to: now) ?? now
+            return trainingWeekdays.contains(calendar.component(.weekday, from: date))
+        }
     }
 
     func suggestions(remaining: Macros, slot: MealSlot, mealsLeft: Int, weightKg: Double? = nil,

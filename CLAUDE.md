@@ -2,10 +2,13 @@
 
 Personal nutrition, activity & workout tracker for iPhone (v1, one user, goal: body recomposition).
 The full product spec is in `SPEC.md` — read it before any task and treat it as the source of truth.
+`SOURCES.md` maps every health rule and number to its source (or marks it a design choice);
+update its row whenever such a rule changes.
 
 ## Hard rules
 - **Clean-room**: never open, fetch or copy code from the openGym project (AGPL). Build from `SPEC.md` only.
-- **Apple frameworks only.** No Swift packages, no SDKs, no analytics. Ask before adding any dependency.
+- **Apple frameworks first.** Third-party SDKs/packages are allowed when they clearly improve the app
+  (owner's decision, 2026-11-17), but ask before adding each one and say what it sends off-device. No analytics.
 - **Network only in `Network/`** (owner's decision, 2026-11-09; Gemini added 2026-11-10): the AI meal assistant
   (Anthropic Messages API or Google Gemini Interactions API, raw `URLSession`, one key per provider in the
   Keychain) and nutrition lookups (Open Food Facts). Nothing else goes online:
@@ -24,11 +27,20 @@ The full product spec is in `SPEC.md` — read it before any task and treat it a
 - `Library/` — bundled read-only catalogues (foods now, exercises in phase 1B) loading & search
 - `Features/<Name>/` — one folder per area (Assistant, Onboarding, Nutrition, Progress, Settings; Workout later)
 - `Features/Shared/` — shared views, formatters, reason → text
+- `Watch/` — the watchOS 26 companion app (phase 2W); its target also compiles `Engine/` and uses
+  `Resources/` (strings, icon) minus the food and exercise catalogues
+- `WatchWidget/` — the watch face / Smart Stack card (widget extension); reads the plan the watch app
+  shares through the app group `group.dev.personal.lift.63npnk`
+- `LiveActivity/` — `RestActivityAttributes`, shared by the app and the iPhone widget extension
+- `Widgets/` — the iPhone widget extension "Lift Widgets" (phase 3): the rest Live Activity
+- `WatchUITests/` — XCUITest walk-through of the watch app with `-demo -noHealth`; saves a screenshot per
+  screen (`TEST_RUNNER_LIFT_UI_LANGUAGE=ar` for Arabic)
 - `Health/` — HealthKit wrapper (steps, body mass)
 - `Network/` — the only place with networking: Anthropic and Gemini clients, meal AI, Open Food Facts, Keychain
 - `Resources/` — `Localizable.xcstrings` (ar + en), `Foods/foods.json`
 - `Scripts/` — dev-time tools: `foods/build_foods.py` (foods.csv → foods.json), `strings/build_catalog.py`
-  (compiler-extracted keys + `strings/ar.json` → Localizable.xcstrings; run after a build), `gen_pbxproj.py`
+  (compiler-extracted keys + `strings/ar.json` → Localizable.xcstrings; run after a build), `gen_pbxproj.py` (first bootstrap only — the project file is now
+  edited in place; re-running it would drop the watch target)
 - `Tests/` — Swift Testing; Engine coverage first
 
 The Xcode project uses folder-synchronized groups: new files inside these folders are picked up

@@ -9,6 +9,8 @@ struct MatchableFood: Sendable, Identifiable, Equatable {
     var servings: [LibraryServing]
     var approximate = false
     var allergens: Set<Allergen> = []
+    /// Other names people use, matched like the name itself.
+    var aliases: [String] = []
 
     var id: String { ref }
     var defaultServing: LibraryServing {
@@ -19,7 +21,7 @@ struct MatchableFood: Sendable, Identifiable, Equatable {
 extension LibraryFood {
     var matchable: MatchableFood {
         MatchableFood(ref: ref, nameEn: nameEn, nameAr: nameAr, per100g: per100g, servings: servings,
-                      approximate: approximate, allergens: allergenSet)
+                      approximate: approximate, allergens: allergenSet, aliases: aliases ?? [])
     }
 }
 
@@ -56,6 +58,8 @@ struct MealMatcher: Sendable {
     private let mainNames: [String: [[String]]]
     /// Words that start some food's name — food nouns, as opposed to descriptors like "white" or "cooked".
     private let headWords: Set<String>
+    /// Per food, the English words before the first comma ("Rice cakes" → rice, cakes): nouns, not descriptors.
+    private let coreWords: [String: Set<String>]
     private let vocabulary: Set<String>
 
     /// Gulf and spelling variants mapped to the library's words.
@@ -70,11 +74,13 @@ struct MealMatcher: Sendable {
         self.boosts = boosts
         var sets: [String: Set<String>] = [:]
         var names: [String: [[String]]] = [:]
+        var cores: [String: Set<String>] = [:]
         var vocab = Set(Self.synonyms.keys)
         for food in candidates {
             var set = Set<String>()
             let idWords = food.ref.split(separator: ":").last.map { $0.replacingOccurrences(of: "-", with: " ") } ?? ""
-            for text in [food.nameAr, food.nameEn, idWords] + food.servings.flatMap({ [$0.nameAr, $0.nameEn] }) {
+            for text in [food.nameAr, food.nameEn, idWords] + food.aliases
+                + food.servings.flatMap({ [$0.nameAr, $0.nameEn] }) {
                 for token in MealTextParser.tokens(text) where Double(token) == nil {
                     // "وزيت" in "بيضتان وزيت قليل" is "and oil": as a known word it would stop
                     // "لبنة وزيت زيتون" from splitting before the oil.
@@ -83,7 +89,10 @@ struct MealMatcher: Sendable {
                 }
             }
             sets[food.ref] = set
-            names[food.ref] = [food.nameAr, food.nameEn].map { name in
+            let coreEn = food.nameEn.split(whereSeparator: { ",(".contains($0) }).first.map(String.init) ?? ""
+            cores[food.ref] = Set(MealTextParser.tokens(coreEn).map { Self.synonyms[$0] ?? $0 })
+            // Arabic name, English name, then the aliases (each one a name of its own).
+            names[food.ref] = ([food.nameAr, food.nameEn] + food.aliases).map { name in
                 let main = name.split(separator: "(").first.map(String.init) ?? name
                 return MealTextParser.tokens(main).filter { Double($0) == nil }.map { token in
                     let plain = token.hasPrefix("و") && token.count >= 4
@@ -94,7 +103,10 @@ struct MealMatcher: Sendable {
         }
         tokenSets = sets
         mainNames = names
-        headWords = Set(names.values.flatMap { $0.compactMap(\.first) })
+        coreWords = cores
+        // Arabic names start with the food ("أرز أبيض"); English ones may not ("White toast"), so English
+        // nouns come from `coreWords` instead.
+        headWords = Set(names.values.compactMap { $0.first?.first })
         vocabulary = vocab.union(sets.values.joined().filter { !Self.isAndPrefixed($0) })
     }
 
@@ -171,8 +183,8 @@ struct MealMatcher: Sendable {
     func rank(_ phrase: MealPhrase, limit: Int = 4) -> [Ranked] {
         let query = phrase.foodWords.map { Self.synonyms[$0] ?? $0 }
         guard !query.isEmpty else { return [] }
-        var ranked: [Ranked] = []
-        for food in candidates {
+        var ranked: [(Ranked, Int)] = []
+        for (index, food) in candidates.enumerated() {
             guard let tokens = tokenSets[food.ref] else { continue }
             var covered = 0.0
             for word in query {
@@ -183,25 +195,37 @@ struct MealMatcher: Sendable {
             guard coverage >= Self.minimumCoverage else { continue }
             // Share of the name that was said; unsaid food words ("chicken" in "rice with chicken")
             // weigh more than unsaid descriptors ("white", "cooked").
-            let nameShare = (mainNames[food.ref] ?? []).map { name -> Double in
+            // Unsaid descriptors count once however many there are: "Milk, full fat" and "Milk, skim"
+            // are equally plain "milk", and the list's order (most usual first) decides.
+            let core = coreWords[food.ref] ?? []
+            let nameShare = (mainNames[food.ref] ?? []).enumerated().map { language, name -> Double in
+                let nouns = language == 1 ? core : headWords
                 var hit = 0.0
-                var missed = 0.0
+                var missedNouns = 0.0
+                var missedDescriptor = false
                 for token in name {
                     if query.contains(where: { Self.similar($0, token) }) { hit += 1 }
-                    else { missed += headWords.contains(token) ? 1.5 : 0.5 }
+                    else if nouns.contains(token) { missedNouns += 1.5 }
+                    else { missedDescriptor = true }
                 }
+                let missed = missedNouns + (missedDescriptor ? 0.5 : 0)
                 return hit > 0 ? hit / (hit + missed) : 0
             }.max() ?? 0
             let servingNamed = food.servings.contains { servingNamedIn(phrase, $0) } ? 2.0 : 0
+            // A household unit said ("شريحة", "can") favours foods that come in it: a slice is never half a cup.
+            let unitFits = phrase.unit.map { unit in
+                unit.gramsPerUnit == nil && food.servings.contains { Self.serving($0, isIn: unit) } ? 2.0 : 0
+            } ?? 0
             // The name's head word is the food itself: "أرز أبيض" is rice, "كعك الأرز" is a cake.
             let head = (mainNames[food.ref] ?? []).contains { name in
                 name.first.map { Self.similar($0, query[0]) } ?? false
             } ? 2.0 : 0
-            let score = coverage * 10 + nameShare * 3 + servingNamed + head + (boosts[food.ref] ?? 0)
-            ranked.append(Ranked(food: food, coverage: coverage, nameShare: nameShare, score: score))
+            let score = coverage * 10 + nameShare * 3 + servingNamed + unitFits + head + (boosts[food.ref] ?? 0)
+            ranked.append((Ranked(food: food, coverage: coverage, nameShare: nameShare, score: score), index))
         }
-        ranked.sort { $0.score > $1.score }
-        return Array(ranked.prefix(limit))
+        // Ties keep the list's order, so the same words always give the same food.
+        ranked.sort { $0.0.score != $1.0.score ? $0.0.score > $1.0.score : $0.1 < $1.1 }
+        return ranked.prefix(limit).map(\.0)
     }
 
     private func item(for phrase: MealPhrase, ranked: [Ranked]) -> MatchedItem {
@@ -236,6 +260,13 @@ struct MealMatcher: Sendable {
         return false
     }
 
+    /// The serving is measured in this unit ("1 slice" for `.slice`).
+    static func serving(_ serving: LibraryServing, isIn unit: PortionUnit) -> Bool {
+        let words = Set((MealTextParser.tokens(serving.nameAr) + MealTextParser.tokens(serving.nameEn))
+            .filter { Double($0) == nil })
+        return unit.servingWords.contains { entry in entry.split(separator: " ").allSatisfy { words.contains(String($0)) } }
+    }
+
     static func gramServing(_ grams: Double) -> LibraryServing {
         let text = Int(grams.rounded()).formatted(.number.locale(Locale(identifier: "en")))
         return LibraryServing(nameEn: "\(text) g", nameAr: "\(text) غ", grams: grams)
@@ -252,6 +283,25 @@ struct MealMatcher: Sendable {
         -> (serving: LibraryServing, quantity: Double, assumed: Bool) {
         if let grams = phrase.grams { return (gramServing(grams), 1, false) }
 
+        guard let chosen = bestServing(for: food, phrase: phrase) else {
+            return (food.defaultServing, phrase.quantity ?? 1, phrase.amountIsMissing || phrase.unit != nil)
+        }
+        var quantity = phrase.quantity ?? 1
+        // "ربع دجاجة": the fraction is part of the serving's name, not a multiplier.
+        let servingWords = MealTextParser.tokens(chosen.nameAr) + MealTextParser.tokens(chosen.nameEn)
+        if servingWords.contains(where: { fractionWords.contains($0) && phrase.tokens.contains($0) }) {
+            quantity = 1
+        }
+        let count = unitCount(chosen)
+        if count > 1, phrase.quantity != nil {
+            return (gramServing(chosen.grams / count * quantity), 1, false)
+        }
+        return (chosen, quantity, phrase.amountIsMissing && !namesOne(chosen, in: phrase))
+    }
+
+    /// The food's serving that the unit, size or name in the phrase points to; nil when none does.
+    /// `named`: only a serving the phrase actually names (not a medium one picked by default).
+    static func bestServing(for food: MatchableFood, phrase: MealPhrase, named: Bool = false) -> LibraryServing? {
         var best: (serving: LibraryServing, score: Double)?
         for serving in food.servings {
             let words = Set((MealTextParser.tokens(serving.nameAr) + MealTextParser.tokens(serving.nameEn))
@@ -271,21 +321,8 @@ struct MealMatcher: Sendable {
             if unitCount(serving) > 1, phrase.quantity != nil { score -= 0.5 }
             if best == nil || score > best!.score { best = (serving, score) }
         }
-
-        guard let chosen = best, chosen.score > 0 else {
-            return (food.defaultServing, phrase.quantity ?? 1, phrase.amountIsMissing || phrase.unit != nil)
-        }
-        var quantity = phrase.quantity ?? 1
-        // "ربع دجاجة": the fraction is part of the serving's name, not a multiplier.
-        let servingWords = MealTextParser.tokens(chosen.serving.nameAr) + MealTextParser.tokens(chosen.serving.nameEn)
-        if servingWords.contains(where: { fractionWords.contains($0) && phrase.tokens.contains($0) }) {
-            quantity = 1
-        }
-        let count = unitCount(chosen.serving)
-        if count > 1, phrase.quantity != nil {
-            return (gramServing(chosen.serving.grams / count * quantity), 1, false)
-        }
-        return (chosen.serving, quantity, phrase.amountIsMissing && !namesOne(chosen.serving, in: phrase))
+        guard let best, best.score >= (named ? 1 : 0.01) else { return nil }
+        return best.serving
     }
 
     /// The unit's singular said on its own: "بيضة" and "egg" are one, "بيض" and "eggs" are no amount.

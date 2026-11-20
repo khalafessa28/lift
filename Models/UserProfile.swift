@@ -17,9 +17,11 @@ final class UserProfile {
     /// Pace for fat loss / muscle gain, kg per week (SPEC §15.1).
     var weeklyRateKg: Double = 0.5
     var targetWeightKg: Double?
+    /// Body fat % from a scan (InBody…); BMR then uses lean mass (SPEC §10.1).
+    var bodyFatPercent: Double?
     /// When the current goal / pace started — the cumulative balance counts from here.
     var goalStartDate: Date?
-    /// Calibrate calories from weigh-ins (SPEC §15.3).
+    /// Unused since 2026-11-17: calibration no longer scales targets (SPEC §15.3). Kept for CloudKit compatibility.
     var calibrationEnabled: Bool = true
     /// Food preferences (SPEC §16), stored as comma-separated text.
     var allergensRaw: String = ""
@@ -137,6 +139,6 @@ final class UserProfile {
 
     func bodyProfile(weightKg: Double, on date: Date, calendar: Calendar = .current) -> BodyProfile {
         BodyProfile(sex: sex, ageYears: ageYears(on: date), heightCm: heightCm,
-                    weightKg: weightKg, activity: activity, goal: goal)
+                    weightKg: weightKg, activity: activity, goal: goal, bodyFatPercent: bodyFatPercent)
     }
 }

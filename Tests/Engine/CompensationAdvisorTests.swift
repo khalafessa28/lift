@@ -99,6 +99,42 @@ struct CompensationAdvisorTests {
         #expect(p.uncoveredKcal > 0)
     }
 
+    /// Phase 2 #11: training days keep their calories; the spread uses the other days only.
+    @Test func spreadSkipsTrainingDays() {
+        var i = input(kcal: 3500, fat: 120)
+        // Tomorrow, the day after and day 5 are training days → 4 open days in the coming week.
+        i.trainingDaysAhead = [true, true, false, false, true, false, false]
+        let p = CompensationAdvisor.plan(i)
+        guard case let .cardio(_, _, cardioKcal) = p.actions[1],
+              case let .spreadOverDays(perDay, days) = p.actions[2] else {
+            Issue.record("expected cardio and spread"); return
+        }
+        #expect(days == 4)                                    // 612 / 150 → 5 wanted, only 4 open
+        #expect(perDay == 150)
+        #expect(abs(p.uncoveredKcal - (1000 - cardioKcal - 600).rounded()) <= 1)
+        #expect(p.notes.contains(.spreadSkipsTrainingDays(trainingDays: 3)))
+    }
+
+    @Test func everyDayTrainingLeavesNothingToSpread() {
+        var i = input(kcal: 3500, fat: 120)
+        i.trainingDaysAhead = Array(repeating: true, count: 7)
+        let p = CompensationAdvisor.plan(i)
+        #expect(!p.actions.contains { if case .spreadOverDays = $0 { true } else { false } })
+        #expect(p.uncoveredKcal > 0)
+    }
+
+    @Test func trainingTodayIsNotedOnlyWithActivityAdvice() {
+        var over = input(kcal: 2800, fat: 90)
+        over.trainingToday = true
+        #expect(CompensationAdvisor.plan(over).notes.contains(.trainingToday))
+        var onTarget = input(kcal: 2400, fat: 65)
+        onTarget.trainingToday = true
+        #expect(CompensationAdvisor.plan(onTarget).notes.isEmpty)
+        // Without a plan the spread is unchanged (no note).
+        #expect(!CompensationAdvisor.plan(input(kcal: 3500, fat: 120)).notes
+            .contains { if case .spreadSkipsTrainingDays = $0 { true } else { false } })
+    }
+
     @Test func noSpreadWhenTargetIsAlreadyAtBmr() {
         let atBmr = CompensationInput(eaten: Macros(kcal: 3830, protein: 150, carbs: 400, fat: 120),
                                       target: Macros(kcal: 1830, protein: 170, carbs: 150, fat: 70),

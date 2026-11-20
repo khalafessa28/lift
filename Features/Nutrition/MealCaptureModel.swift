@@ -32,6 +32,8 @@ final class MealCaptureModel {
     private(set) var readBy: AIModel?
     /// The model reading right now, while the AI works.
     private(set) var readingWith: AIModel?
+    /// What the owner described for the items being added, saved on each logged entry.
+    private var input: String?
 
     init(date: Date, slot: MealSlot) {
         self.date = date
@@ -54,11 +56,13 @@ final class MealCaptureModel {
         // An answer to the AI's question: read the whole description again with it.
         if question != nil, app.aiReady {
             described.append(trimmed)
+            input = described.joined(separator: "\n")
             await askAI(text: described.joined(separator: "\n"), photo: nil, mode: .meal, app: app, replacing: true)
             return
         }
 
         described = [trimmed]
+        input = trimmed
         let own = app.repository.customFoods()
         let matcher = MealMatcher(library: app.library, extra: own.map(MealDraftBuilder.matchable),
                                   boosts: boosts(app))
@@ -67,14 +71,14 @@ final class MealCaptureModel {
 
         if match.isComplete {
             withAnimation(.smooth) {
-                items += match.items.compactMap(MealDraftBuilder.item(from:))
+                items += tagged(match.items.compactMap(MealDraftBuilder.item(from:)))
                 phase = .ready
             }
             return
         }
         if app.aiReady {
             // Foods found in the list keep the list's values; only the rest goes to the AI.
-            let found = match.items.compactMap(MealDraftBuilder.item(from:))
+            let found = tagged(match.items.compactMap(MealDraftBuilder.item(from:)))
             let rest = found.isEmpty ? trimmed : Self.unmatchedText(match)
             if !found.isEmpty {
                 withAnimation(.smooth) { items += found }
@@ -83,11 +87,20 @@ final class MealCaptureModel {
             await askAI(text: rest, photo: nil, mode: .meal, app: app, replacing: false)
         } else {
             withAnimation(.smooth) {
-                items += match.items.compactMap(MealDraftBuilder.item(from:))
+                items += tagged(match.items.compactMap(MealDraftBuilder.item(from:)))
                 notFound += match.unmatched.map(\.text)
                 if match.items.isEmpty { problem = String(localized: "I couldn't find that. Try other words, or search the list.") }
                 phase = .ready
             }
+        }
+    }
+
+    /// Items carry what the owner described, so the logged entry keeps it.
+    private func tagged(_ new: [DraftItem], input: String? = nil) -> [DraftItem] {
+        new.map { item in
+            var item = item
+            item.inputText = input ?? self.input
+            return item
         }
     }
 
@@ -105,6 +118,7 @@ final class MealCaptureModel {
             return
         }
         described = [note]
+        input = note.isEmpty ? "photo" : "photo: \(note)"
         await askAI(text: note, photo: jpeg, mode: mode, app: app, replacing: false)
     }
 
@@ -112,7 +126,7 @@ final class MealCaptureModel {
         problem = nil
         if let food = app.repository.customFoods().first(where: { $0.barcode == barcode }) {
             withAnimation(.smooth) {
-                items.append(MealDraftBuilder.item(from: food))
+                items += tagged([MealDraftBuilder.item(from: food)], input: "barcode: \(barcode)")
                 phase = .ready
             }
             return
@@ -121,7 +135,7 @@ final class MealCaptureModel {
         do {
             let product = try await OpenFoodFacts().product(barcode: barcode)
             withAnimation(.smooth) {
-                items.append(MealDraftBuilder.item(from: product))
+                items += tagged([MealDraftBuilder.item(from: product)], input: "barcode: \(barcode)")
                 phase = .ready
             }
         } catch OpenFoodFacts.LookupError.offline {
@@ -162,6 +176,7 @@ final class MealCaptureModel {
             let ownMatchable = own.map(MealDraftBuilder.matchable)
             var new = result.items.map { MealDraftBuilder.item(from: $0, library: app.library, ownFoods: ownMatchable) }
             for i in new.indices { new[i].aiModel = ai.model }   // kept on the logged entries, to compare models
+            new = tagged(new)
             withAnimation(.smooth) {
                 if replacing { items.removeAll { lastAIItems.contains($0.id) } }
                 items += new
@@ -222,6 +237,7 @@ final class MealCaptureModel {
             lastAIItems = []
             lastAIRequest = nil
             readBy = nil
+            input = nil
             phase = .idle
         }
         return count

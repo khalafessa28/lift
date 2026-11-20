@@ -89,13 +89,18 @@ enum MealPrompt {
 
         Amounts:
         - Use what was said. Household sizes (small / medium / large plate, cup, piece, loaf, spoon) mean typical \
-        Gulf home portions; give quantity, the unit in both languages and grams_per_unit.
+        Gulf home portions; give quantity, the unit in both languages and grams_per_unit (the weight of ONE unit). \
+        For a catalogue food, use one of its servings as the unit when one fits.
+        - A weight or volume ("200 g rice", "٣٠٠ مل"): unit "g" / "غ" (or "ml" / "مل"), quantity = the number said, \
+        grams_per_unit = 1. Never put the total in grams_per_unit.
         - For a photo, estimate the visible portions.
         - Never guess an amount. When none was said ("eggs", "بيض", "كبسة"), set quantity to 0 and still give \
         the usual unit and its grams_per_unit (e.g. 1 egg = 50 g, medium plate = 350 g); the app asks the person. \
         A singular names one ("بيضة", "an egg" = 1).
-        - question: only when the food itself is unclear, one short question in the person's language without \
-        gendered verb forms; never about amounts. Otherwise null.
+        - grams_per_unit is always above 0, also when quantity is 0.
+        - question: almost always null. For a common food with variants (milk, bread, rice, coffee) pick the usual \
+        Saudi home version and say so in note instead of asking. Ask only when no food can be named at all, \
+        one short question in the person's language without gendered verb forms; never about amounts.
 
         Other fields:
         - name_ar in Arabic, name_en in English, both short.
@@ -165,7 +170,7 @@ enum MealPrompt {
                         "quantity": ["type": "number", "description": "How many units; 0 when no amount was said"],
                         "unit_en": ["type": "string", "description": "One unit, e.g. piece, medium plate, cup, g"],
                         "unit_ar": ["type": "string"],
-                        "grams_per_unit": ["type": "number"],
+                        "grams_per_unit": ["type": "number", "description": "Grams of ONE unit (1 for g or ml)"],
                         "per_100g": [
                             "type": "object",
                             "additionalProperties": false,

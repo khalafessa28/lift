@@ -1,0 +1,152 @@
+{
+ "version": 1,
+ "classes": [
+  {
+   "id": "spinning",
+   "nameEn": "Spinning (indoor cycling)",
+   "nameAr": "سبينينغ (دراجة داخلية)",
+   "intensity": "hard",
+   "muscles": [
+    "quadriceps",
+    "hamstrings",
+    "glutes",
+    "calves"
+   ],
+   "descriptionEn": "A music-led ride on a stationary bike with intervals of speed and resistance. Strong cardio; legs work hard but with no impact on the joints.",
+   "descriptionAr": "حصة على دراجة ثابتة مع الموسيقى وفترات من السرعة والمقاومة. تمرين قلبي قوي يُجهد الساقين دون صدمات على المفاصل."
+  },
+  {
+   "id": "bodypump",
+   "nameEn": "Barbell group class (pump)",
+   "nameAr": "حصة البار الجماعية (بمب)",
+   "intensity": "moderate",
+   "muscles": [
+    "quadriceps",
+    "glutes",
+    "chest",
+    "shoulders",
+    "lats",
+    "triceps",
+    "biceps",
+    "abdominals"
+   ],
+   "descriptionEn": "Light barbell and plates, many reps, every muscle group in one class. Builds muscular endurance more than strength.",
+   "descriptionAr": "بار وأقراص خفيفة مع تكرارات كثيرة لكل عضلات الجسم في حصة واحدة. يبني التحمّل العضلي أكثر من القوة."
+  },
+  {
+   "id": "hiit",
+   "nameEn": "HIIT",
+   "nameAr": "تمارين متقطعة عالية الشدة (HIIT)",
+   "intensity": "hard",
+   "muscles": [
+    "quadriceps",
+    "glutes",
+    "hamstrings",
+    "calves",
+    "abdominals",
+    "shoulders"
+   ],
+   "descriptionEn": "Short all-out bursts with short rests. Burns a lot of energy in little time; needs good recovery between sessions.",
+   "descriptionAr": "دفعات قصيرة بأقصى جهد مع راحة قصيرة. تحرق طاقة كبيرة في وقت قليل وتحتاج استشفاءً جيداً بين الحصص."
+  },
+  {
+   "id": "circuit",
+   "nameEn": "Circuit training",
+   "nameAr": "تمارين الدائرة",
+   "intensity": "moderate",
+   "muscles": [
+    "quadriceps",
+    "glutes",
+    "chest",
+    "lats",
+    "shoulders",
+    "abdominals"
+   ],
+   "descriptionEn": "Stations one after another with little rest: strength and cardio mixed.",
+   "descriptionAr": "محطات متتالية مع راحة قليلة تجمع القوة والتمرين القلبي."
+  },
+  {
+   "id": "crossfit",
+   "nameEn": "Functional / CrossFit-style",
+   "nameAr": "تمارين وظيفية (نمط كروس فت)",
+   "intensity": "hard",
+   "muscles": [
+    "quadriceps",
+    "glutes",
+    "hamstrings",
+    "lower back",
+    "shoulders",
+    "lats",
+    "abdominals"
+   ],
+   "descriptionEn": "Varied, intense workouts with lifts, gymnastics and conditioning. Technique matters; heavy on the legs and back.",
+   "descriptionAr": "تمارين متنوعة وشديدة تجمع الرفعات والجمباز واللياقة. التقنية مهمة والحمل كبير على الساقين والظهر."
+  },
+  {
+   "id": "boxing",
+   "nameEn": "Boxing / kickboxing",
+   "nameAr": "ملاكمة / كيك بوكسينغ",
+   "intensity": "moderate",
+   "muscles": [
+    "shoulders",
+    "abdominals",
+    "calves"
+   ],
+   "descriptionEn": "Pad work, bag work and footwork. Strong cardio, coordination and core rotation.",
+   "descriptionAr": "عمل على القفازات والكيس والحركة. تمرين قلبي قوي مع تناسق ودوران للجذع."
+  },
+  {
+   "id": "yoga",
+   "nameEn": "Yoga",
+   "nameAr": "يوغا",
+   "intensity": "light",
+   "muscles": [],
+   "descriptionEn": "Poses, breathing and stretching. Improves mobility and helps recovery; counts as an active rest day.",
+   "descriptionAr": "وضعيات وتنفس وإطالة. تحسّن المرونة وتساعد الاستشفاء، وتُحسب يوم راحة نشطة."
+  },
+  {
+   "id": "pilates",
+   "nameEn": "Pilates",
+   "nameAr": "بيلاتس",
+   "intensity": "light",
+   "muscles": [
+    "abdominals",
+    "glutes"
+   ],
+   "descriptionEn": "Controlled movements for the core and posture. Low impact; fits between strength days.",
+   "descriptionAr": "حركات متحكَّم بها للجذع والقوام. منخفضة الصدمات وتناسب الأيام بين تمارين القوة."
+  },
+  {
+   "id": "zumba",
+   "nameEn": "Zumba / dance fitness",
+   "nameAr": "زومبا / رقص رياضي",
+   "intensity": "moderate",
+   "muscles": [
+    "calves"
+   ],
+   "descriptionEn": "Dance-based cardio to music. Fun and steady energy burn, light on the muscles.",
+   "descriptionAr": "تمرين قلبي بالرقص مع الموسيقى. حرق طاقة منتظم وحمل خفيف على العضلات."
+  },
+  {
+   "id": "aqua",
+   "nameEn": "Aqua fitness",
+   "nameAr": "تمارين مائية",
+   "intensity": "light",
+   "muscles": [],
+   "descriptionEn": "Exercises in the pool. Water supports the body, so it is very gentle on joints; good for recovery days.",
+   "descriptionAr": "تمارين في المسبح يدعم فيها الماءُ الجسم، فهي لطيفة جداً على المفاصل ومناسبة لأيام الاستشفاء."
+  },
+  {
+   "id": "core",
+   "nameEn": "Core / abs class",
+   "nameAr": "حصة البطن والجذع",
+   "intensity": "moderate",
+   "muscles": [
+    "abdominals",
+    "lower back"
+   ],
+   "descriptionEn": "Short class of planks, crunches and stability work for the abs and lower back.",
+   "descriptionAr": "حصة قصيرة من البلانك والكرنش وتمارين الثبات للبطن وأسفل الظهر."
+  }
+ ]
+}

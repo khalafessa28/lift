@@ -31,6 +31,28 @@ struct CalibrationTests {
         #expect(r.completeDays == 20)
     }
 
+    /// Phase 2 #10: the adaptive TDEE is shown as a number only once 14 complete days back it.
+    @Test func adaptiveTDEEShownFromFourteenCompleteDays() {
+        let weighIns = (0...21).filter { $0 % 3 == 0 }.map { WeighIn(date: day(-$0, hour: 7), kg: 85) }
+        let twelve = Calibration.status(completeDays: records(2400, days: 12), weighIns: weighIns,
+                                        formulaTDEE: 2500, asOf: day(0), calendar: utc)
+        guard case let .calibrated(early) = twelve else { Issue.record("expected calibrated"); return }
+        #expect(!early.showsAdaptiveTDEE)
+        let fourteen = Calibration.status(completeDays: records(2400, days: 14), weighIns: weighIns,
+                                          formulaTDEE: 2500, asOf: day(0), calendar: utc)
+        guard case let .calibrated(ready) = fourteen else { Issue.record("expected calibrated"); return }
+        #expect(ready.showsAdaptiveTDEE)
+        #expect(ready.adaptiveTDEE == 2400)      // flat weight: maintenance = what was logged
+    }
+
+    /// The factor only checks the logging (SPEC §15.3): it never scales a target.
+    @Test(arguments: [(0.7, LoggingCheck.under(percent: 70)), (0.89, .under(percent: 89)), (0.9, .matches),
+                      (1.1, .matches), (1.2, .over(percent: 120))])
+    func loggingCheck(factor: Double, check: LoggingCheck) {
+        let r = CalibrationResult(factor: factor, adaptiveTDEE: 2000, formulaTDEE: 2200, completeDays: 12, weighIns: 5)
+        #expect(r.loggingCheck == check)
+    }
+
     @Test func factorIsClamped() {
         let flat = (0...21).filter { $0 % 3 == 0 }.map { WeighIn(date: day(-$0, hour: 7), kg: 85) }
         let low = Calibration.status(completeDays: records(800, days: 15), weighIns: flat,
@@ -59,7 +81,6 @@ struct EnergyBalanceTests {
         // BMR 1830 × 1.2 + 9,000 × 0.0004 × 85 = 2196 + 306
         #expect(abs(EnergyBalance.burn(bmr: 1830, tdee: 2500, weightKg: 85, steps: 9000) - 2502) < 0.001)
         #expect(EnergyBalance.burn(bmr: 1830, tdee: 2500, weightKg: 85, steps: nil) == 2500)
-        #expect(EnergyBalance.burn(bmr: 1830, tdee: 2500, weightKg: 85, steps: nil, calibration: 0.8) == 2000)
     }
 
     @Test func weekCountsCompleteDaysAgainstPlan() {
@@ -88,8 +109,6 @@ struct EnergyBalanceTests {
         let all = EnergyBalance.cumulative(days: days, since: day(-13, hour: 0))
         #expect(all.delta == 7700)
         #expect(all.expectedKgChange == -1)
-        let calibrated = EnergyBalance.cumulative(days: days, since: day(-13, hour: 0), calibration: 0.8)
-        #expect(calibrated.expectedKgChange == -1.25)   // logged units ÷ 0.8 = real
         let recent = EnergyBalance.cumulative(days: days, since: day(-1, hour: 0))
         #expect(recent.countedDays == 2)
     }
