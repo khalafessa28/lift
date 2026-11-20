@@ -690,7 +690,6 @@
   "Streak: %@ days": "أيام متتالية: %@",
   "Streaks": "الأيام المتتالية",
   "Strength training": "تمارين القوة",
-  "Strength: %@%% over %@ weeks (%@ of %@ exercises up)": "القوة: %1$@٪ خلال %2$@ أسابيع (ارتفعت في %3$@ من %4$@ تمارين)",
   "Stuck %@ sessions in a row at %@ — back off to %@ and build up again.": "توقّف التقدّم %1$@ حصص متتالية عند %2$@ — تخفيف إلى %3$@ ثم البناء من جديد.",
   "Suggested": "مقترحات",
   "Suggested for the rest of today": "مقترحات لبقية اليوم",
@@ -881,5 +880,7 @@
   "—": "—",
   "“%@” is not in the exercise library.": "«%@» غير موجود في مكتبة التمارين.",
   "−15": "−١٥",
-  "≈ %@ kg from the logged balance": "≈ %@ كغ حسب الرصيد المسجّل"
+  "≈ %@ kg from the logged balance": "≈ %@ كغ حسب الرصيد المسجّل",
+  "Strength: %@ over %@ weeks (%@ of %@ exercises up)": "القوة: %1$@ خلال %2$@ أسابيع (ارتفعت في %3$@ من %4$@ تمارين)",
+  "Something went wrong": "حدث خطأ"
 }

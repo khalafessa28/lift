@@ -91,7 +91,7 @@ struct ResultsView: View {
                 Text("Waist: \(waist.signed()) cm a week").font(.callout).foregroundStyle(Theme.aqua)
             }
             if let strength = Strength.trend(model.workouts.strengthSeries(), asOf: .now, calendar: model.calendar) {
-                Text("Strength: \(strength.averagePercent.signed())% over \((strength.windowDays / 7).text) weeks (\(strength.improved.text) of \(strength.exercises.text) exercises up)")
+                Text("Strength: \(strength.averagePercent.signedPercent()) over \((strength.windowDays / 7).text) weeks (\(strength.improved.text) of \(strength.exercises.text) exercises up)")
                     .font(.callout).foregroundStyle(Theme.mint)
             }
             if model.profile.goal == .recomposition {

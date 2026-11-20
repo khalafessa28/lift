@@ -61,7 +61,7 @@ struct TrainingView: View {
             }
             .sheet(isPresented: $showSetup) { TrainingSetupView() }
             .sheet(isPresented: $showCoach) { CoachChatView() }
-            .fullScreenCover(item: $resuming) { WorkoutView(workout: $0) }
+            .workoutCover($resuming)
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button { showCoach = true } label: {
@@ -163,7 +163,7 @@ struct TodaySessionCard: View {
             }
         }
         .sheet(item: $checkInDay) { CheckInSheet(day: $0) }
-        .fullScreenCover(item: $openWorkout) { WorkoutView(workout: $0) }
+        .workoutCover($openWorkout)
     }
 
     /// Check-ins recorded today for plan days that are not today's (a session moved to another day),

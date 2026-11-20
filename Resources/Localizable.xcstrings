@@ -6661,6 +6661,16 @@
         }
       }
     },
+    "Something went wrong": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدث خطأ"
+          }
+        }
+      }
+    },
     "Sore two sessions in a row": {
       "localizations": {
         "ar": {
@@ -6841,12 +6851,12 @@
         }
       }
     },
-    "Strength: %@%% over %@ weeks (%@ of %@ exercises up)": {
+    "Strength: %@ over %@ weeks (%@ of %@ exercises up)": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "القوة: %1$@٪ خلال %2$@ أسابيع (ارتفعت في %3$@ من %4$@ تمارين)"
+            "value": "القوة: %1$@ خلال %2$@ أسابيع (ارتفعت في %3$@ من %4$@ تمارين)"
           }
         }
       }
