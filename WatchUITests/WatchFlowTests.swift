@@ -169,3 +169,45 @@ final class WatchHealthTests: XCTestCase {
         shot("h3-saved")
     }
 }
+
+/// Phone ↔ watch (SPEC phase 2W #1, #5). Needs the iPhone app running with `-demo` on the paired phone;
+/// skipped unless `LIFT_PAIRED_TEST=1`.
+@MainActor
+final class WatchPairedTests: XCTestCase {
+    lazy var app = XCUIApplication()
+
+    func shot(_ name: String) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    func testPlanArrivesAndWorkoutGoesBack() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["LIFT_PAIRED_TEST"] == "1", "needs the paired iPhone")
+        continueAfterFailure = false
+        app.launchArguments = ["-noHealth", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        // Today's session from the phone's demo plan.
+        let session = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'session-'")).firstMatch
+        XCTAssertTrue(session.waitForExistence(timeout: 90), "the phone's plan reached the watch")
+        shot("p1-from-phone")
+        session.tap()
+        let start = app.buttons["startWorkout"].firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 5))
+        shot("p2-session-from-phone")
+        start.tap()
+        let done = app.buttons["completeSet"].firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 5))
+        done.tap()
+        app.buttons["allSets"].firstMatch.tap()
+        app.buttons["finishFromList"].firstMatch.tap()
+        let confirm = app.buttons["Finish workout"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["loggedBadge"].firstMatch.waitForExistence(timeout: 15))
+        shot("p3-finished-on-watch")
+        // Give the system time to hand the workout to the phone.
+        sleep(20)
+    }
+}
