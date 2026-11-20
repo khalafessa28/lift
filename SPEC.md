@@ -226,6 +226,10 @@ app group `group.dev.personal.lift.63npnk`.
 1. **iPad layout** — `NavigationSplitView`: routines/history in the sidebar, workout or detail
    on the right; keyboard shortcuts for completing sets.
 2. **Live Activity** — rest timer + current exercise on the lock screen and Dynamic Island.
+   Implementation notes (2026-11-20): one activity per rest, started when a set is ticked, updated by ±15 s,
+   ended by skip, finish or delete; it shows the countdown, a progress bar, the next set (same order as the
+   watch: `NextSet` over `WorkoutCursor`) and the session's name. Local only (no push token); stale at the
+   end of the rest. Widget extension target "Lift Widgets" (`Widgets/`), attributes shared in `LiveActivity/`.
 3. **Widget** — today's workout / next session.
 4. **App lock** with Face ID.
 5. **iCloud sync** verified between iPhone and iPad (enable CloudKit container last,

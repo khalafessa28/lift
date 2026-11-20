@@ -458,7 +458,8 @@ private struct SetRow: View {
         if done, !records.isEmpty { celebrate(records) }
         if done {
             model.restTimer.start(seconds: SetFlow.rest(after: set.kind, nextIsDrop: nextIsDrop,
-                                                        partnerFollows: partnerFollows, plannedRest: rest))
+                                                        partnerFollows: partnerFollows, plannedRest: rest),
+                                  info: model.restInfo(after: set))
         } else {
             model.restTimer.stop()
         }

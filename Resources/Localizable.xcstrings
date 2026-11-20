@@ -4111,6 +4111,16 @@
         }
       }
     },
+    "Last set done — finish the workout in Lift.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهت آخر مجموعة، وإنهاء الحصة من تطبيق Lift."
+          }
+        }
+      }
+    },
     "Last time: %@%@": {
       "localizations": {
         "ar": {

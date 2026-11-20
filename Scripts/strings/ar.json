@@ -891,5 +891,6 @@
   "≈ %@ kg from the logged balance": "≈ %@ كغ حسب الرصيد المسجّل",
   "Strength: %@ over %@ weeks (%@ of %@ exercises up)": "القوة: %1$@ خلال %2$@ أسابيع (ارتفعت في %3$@ من %4$@ تمارين)",
   "Something went wrong": "حدث خطأ",
-  "The model took too long to answer.": "تأخّر النموذج في الرد."
+  "The model took too long to answer.": "تأخّر النموذج في الرد.",
+  "Last set done — finish the workout in Lift.": "انتهت آخر مجموعة، وإنهاء الحصة من تطبيق Lift."
 }

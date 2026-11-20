@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		AA00000000000000000000AC /* Lift Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000A0 /* Lift Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		AA00000000000000000000BC /* Lift Watch Widget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000B0 /* Lift Watch Widget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AA00000000000000000000DC /* Lift Widgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000D0 /* Lift Widgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -40,6 +41,13 @@
 			remoteGlobalIDString = AA00000000000000000000A1;
 			remoteInfo = "Lift Watch App";
 		};
+		AA00000000000000000000D6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA00000000000000000000D1;
+			remoteInfo = "Lift Widgets";
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -65,26 +73,38 @@
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AA00000000000000000000D5 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				AA00000000000000000000DC /* Lift Widgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		AA000000000000000000000A /* Lift.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lift.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA000000000000000000000B /* LiftTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LiftTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		AA00000000000000000000AD /* LiftWatch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LiftWatch.entitlements; sourceTree = "<group>"; };
-		AA00000000000000000000AE /* LiftWatch-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "LiftWatch-Info.plist"; sourceTree = "<group>"; };
 		AA000000000000000000000C /* Lift.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Lift.entitlements; sourceTree = "<group>"; };
 		AA00000000000000000000A0 /* Lift Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Lift Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA00000000000000000000AD /* LiftWatch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LiftWatch.entitlements; sourceTree = "<group>"; };
+		AA00000000000000000000AE /* LiftWatch-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "LiftWatch-Info.plist"; sourceTree = "<group>"; };
 		AA00000000000000000000B0 /* Lift Watch Widget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Lift Watch Widget.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA00000000000000000000BD /* LiftWatchWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LiftWatchWidget.entitlements; sourceTree = "<group>"; };
 		AA00000000000000000000BE /* LiftWatchWidget-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "LiftWatchWidget-Info.plist"; sourceTree = "<group>"; };
 		AA00000000000000000000C0 /* LiftWatchUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LiftWatchUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA00000000000000000000D0 /* Lift Widgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Lift Widgets.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA00000000000000000000DE /* LiftWidgets-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "LiftWidgets-Info.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
 		AA00000000000000000000AB /* Exceptions for "Resources" folder in "Lift Watch App" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				InfoPlist.xcstrings,
 				Exercises/classes.json,
 				"Exercises/ex-Barbell_Bench_Press_-_Medium_Grip-0.jpg",
 				"Exercises/ex-Barbell_Bench_Press_-_Medium_Grip-1.jpg",
@@ -186,13 +206,13 @@
 				"Exercises/ex-Wide-Grip_Lat_Pulldown-1.jpg",
 				Exercises/exercises.json,
 				Foods/foods.json,
+				InfoPlist.xcstrings,
 			);
 			target = AA00000000000000000000A1 /* Lift Watch App */;
 		};
 		AA00000000000000000000BB /* Exceptions for "Resources" folder in "Lift Watch Widget" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				InfoPlist.xcstrings,
 				Exercises/classes.json,
 				"Exercises/ex-Barbell_Bench_Press_-_Medium_Grip-0.jpg",
 				"Exercises/ex-Barbell_Bench_Press_-_Medium_Grip-1.jpg",
@@ -294,8 +314,117 @@
 				"Exercises/ex-Wide-Grip_Lat_Pulldown-1.jpg",
 				Exercises/exercises.json,
 				Foods/foods.json,
+				InfoPlist.xcstrings,
 			);
 			target = AA00000000000000000000B1 /* Lift Watch Widget */;
+		};
+		AA00000000000000000000DB /* Exceptions for "Resources" folder in "Lift Widgets" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Exercises/classes.json,
+				"Exercises/ex-Barbell_Bench_Press_-_Medium_Grip-0.jpg",
+				"Exercises/ex-Barbell_Bench_Press_-_Medium_Grip-1.jpg",
+				"Exercises/ex-Barbell_Deadlift-0.jpg",
+				"Exercises/ex-Barbell_Deadlift-1.jpg",
+				"Exercises/ex-Barbell_Glute_Bridge-0.jpg",
+				"Exercises/ex-Barbell_Glute_Bridge-1.jpg",
+				"Exercises/ex-Barbell_Hip_Thrust-0.jpg",
+				"Exercises/ex-Barbell_Hip_Thrust-1.jpg",
+				"Exercises/ex-Barbell_Squat-0.jpg",
+				"Exercises/ex-Barbell_Squat-1.jpg",
+				"Exercises/ex-Bent_Over_Barbell_Row-0.jpg",
+				"Exercises/ex-Bent_Over_Barbell_Row-1.jpg",
+				"Exercises/ex-Bent_Over_Two-Dumbbell_Row-0.jpg",
+				"Exercises/ex-Bent_Over_Two-Dumbbell_Row-1.jpg",
+				"Exercises/ex-Butterfly-0.jpg",
+				"Exercises/ex-Butterfly-1.jpg",
+				"Exercises/ex-Cable_Crossover-0.jpg",
+				"Exercises/ex-Cable_Crossover-1.jpg",
+				"Exercises/ex-Cable_Crunch-0.jpg",
+				"Exercises/ex-Cable_Crunch-1.jpg",
+				"Exercises/ex-Cable_Rope_Overhead_Triceps_Extension-0.jpg",
+				"Exercises/ex-Cable_Rope_Overhead_Triceps_Extension-1.jpg",
+				"Exercises/ex-Close-Grip_Front_Lat_Pulldown-0.jpg",
+				"Exercises/ex-Close-Grip_Front_Lat_Pulldown-1.jpg",
+				"Exercises/ex-Dead_Bug-0.jpg",
+				"Exercises/ex-Dead_Bug-1.jpg",
+				"Exercises/ex-Dips_-_Chest_Version-0.jpg",
+				"Exercises/ex-Dips_-_Chest_Version-1.jpg",
+				"Exercises/ex-Dumbbell_Bench_Press-0.jpg",
+				"Exercises/ex-Dumbbell_Bench_Press-1.jpg",
+				"Exercises/ex-Dumbbell_Bicep_Curl-0.jpg",
+				"Exercises/ex-Dumbbell_Bicep_Curl-1.jpg",
+				"Exercises/ex-Dumbbell_Lunges-0.jpg",
+				"Exercises/ex-Dumbbell_Lunges-1.jpg",
+				"Exercises/ex-Dumbbell_Shoulder_Press-0.jpg",
+				"Exercises/ex-Dumbbell_Shoulder_Press-1.jpg",
+				"Exercises/ex-Dumbbell_Squat-0.jpg",
+				"Exercises/ex-Dumbbell_Squat-1.jpg",
+				"Exercises/ex-Face_Pull-0.jpg",
+				"Exercises/ex-Face_Pull-1.jpg",
+				"Exercises/ex-Goblet_Squat-0.jpg",
+				"Exercises/ex-Goblet_Squat-1.jpg",
+				"Exercises/ex-Hack_Squat-0.jpg",
+				"Exercises/ex-Hack_Squat-1.jpg",
+				"Exercises/ex-Hammer_Curls-0.jpg",
+				"Exercises/ex-Hammer_Curls-1.jpg",
+				"Exercises/ex-Hanging_Leg_Raise-0.jpg",
+				"Exercises/ex-Hanging_Leg_Raise-1.jpg",
+				"Exercises/ex-Hyperextensions_Back_Extensions-0.jpg",
+				"Exercises/ex-Hyperextensions_Back_Extensions-1.jpg",
+				"Exercises/ex-Incline_Dumbbell_Press-0.jpg",
+				"Exercises/ex-Incline_Dumbbell_Press-1.jpg",
+				"Exercises/ex-Leg_Extensions-0.jpg",
+				"Exercises/ex-Leg_Extensions-1.jpg",
+				"Exercises/ex-Leg_Press-0.jpg",
+				"Exercises/ex-Leg_Press-1.jpg",
+				"Exercises/ex-Leverage_Iso_Row-0.jpg",
+				"Exercises/ex-Leverage_Iso_Row-1.jpg",
+				"Exercises/ex-Lying_Leg_Curls-0.jpg",
+				"Exercises/ex-Lying_Leg_Curls-1.jpg",
+				"Exercises/ex-Machine_Bench_Press-0.jpg",
+				"Exercises/ex-Machine_Bench_Press-1.jpg",
+				"Exercises/ex-Machine_Shoulder_Military_Press-0.jpg",
+				"Exercises/ex-Machine_Shoulder_Military_Press-1.jpg",
+				"Exercises/ex-One-Arm_Dumbbell_Row-0.jpg",
+				"Exercises/ex-One-Arm_Dumbbell_Row-1.jpg",
+				"Exercises/ex-Plank-0.jpg",
+				"Exercises/ex-Plank-1.jpg",
+				"Exercises/ex-Pullups-0.jpg",
+				"Exercises/ex-Pullups-1.jpg",
+				"Exercises/ex-Pushups-0.jpg",
+				"Exercises/ex-Pushups-1.jpg",
+				"Exercises/ex-Reverse_Machine_Flyes-0.jpg",
+				"Exercises/ex-Reverse_Machine_Flyes-1.jpg",
+				"Exercises/ex-Romanian_Deadlift-0.jpg",
+				"Exercises/ex-Romanian_Deadlift-1.jpg",
+				"Exercises/ex-Seated_Cable_Rows-0.jpg",
+				"Exercises/ex-Seated_Cable_Rows-1.jpg",
+				"Exercises/ex-Seated_Leg_Curl-0.jpg",
+				"Exercises/ex-Seated_Leg_Curl-1.jpg",
+				"Exercises/ex-Side_Lateral_Raise-0.jpg",
+				"Exercises/ex-Side_Lateral_Raise-1.jpg",
+				"Exercises/ex-Single_Leg_Glute_Bridge-0.jpg",
+				"Exercises/ex-Single_Leg_Glute_Bridge-1.jpg",
+				"Exercises/ex-Split_Squat_with_Dumbbells-0.jpg",
+				"Exercises/ex-Split_Squat_with_Dumbbells-1.jpg",
+				"Exercises/ex-Standing_Calf_Raises-0.jpg",
+				"Exercises/ex-Standing_Calf_Raises-1.jpg",
+				"Exercises/ex-Standing_Dumbbell_Triceps_Extension-0.jpg",
+				"Exercises/ex-Standing_Dumbbell_Triceps_Extension-1.jpg",
+				"Exercises/ex-Stiff-Legged_Dumbbell_Deadlift-0.jpg",
+				"Exercises/ex-Stiff-Legged_Dumbbell_Deadlift-1.jpg",
+				"Exercises/ex-Thigh_Abductor-0.jpg",
+				"Exercises/ex-Thigh_Abductor-1.jpg",
+				"Exercises/ex-Triceps_Pushdown_-_Rope_Attachment-0.jpg",
+				"Exercises/ex-Triceps_Pushdown_-_Rope_Attachment-1.jpg",
+				"Exercises/ex-Wide-Grip_Lat_Pulldown-0.jpg",
+				"Exercises/ex-Wide-Grip_Lat_Pulldown-1.jpg",
+				Exercises/exercises.json,
+				Foods/foods.json,
+				InfoPlist.xcstrings,
+			);
+			target = AA00000000000000000000D1 /* Lift Widgets */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -340,6 +469,7 @@
 			exceptions = (
 				AA00000000000000000000AB /* Exceptions for "Resources" folder in "Lift Watch App" target */,
 				AA00000000000000000000BB /* Exceptions for "Resources" folder in "Lift Watch Widget" target */,
+				AA00000000000000000000DB /* Exceptions for "Resources" folder in "Lift Widgets" target */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -362,6 +492,16 @@
 		AA000000000000000000006F /* WatchUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = WatchUITests;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000070 /* LiveActivity */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LiveActivity;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000071 /* Widgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Widgets;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -402,6 +542,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AA00000000000000000000D3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -420,6 +567,9 @@
 				AA000000000000000000006D /* Watch */,
 				AA000000000000000000006E /* WatchWidget */,
 				AA000000000000000000006F /* WatchUITests */,
+				AA0000000000000000000070 /* LiveActivity */,
+				AA0000000000000000000071 /* Widgets */,
+				AA00000000000000000000DE /* LiftWidgets-Info.plist */,
 				AA000000000000000000000C /* Lift.entitlements */,
 				AA00000000000000000000AD /* LiftWatch.entitlements */,
 				AA00000000000000000000AE /* LiftWatch-Info.plist */,
@@ -437,6 +587,7 @@
 				AA00000000000000000000A0 /* Lift Watch App.app */,
 				AA00000000000000000000B0 /* Lift Watch Widget.appex */,
 				AA00000000000000000000C0 /* LiftWatchUITests.xctest */,
+				AA00000000000000000000D0 /* Lift Widgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -452,11 +603,13 @@
 				AA000000000000000000001F /* Frameworks */,
 				AA0000000000000000000020 /* Resources */,
 				AA00000000000000000000A5 /* Embed Watch Content */,
+				AA00000000000000000000D5 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				AA00000000000000000000A7 /* PBXTargetDependency */,
+				AA00000000000000000000D7 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				AA0000000000000000000064 /* App */,
@@ -467,6 +620,7 @@
 				AA0000000000000000000069 /* Health */,
 				AA000000000000000000006A /* Network */,
 				AA000000000000000000006B /* Resources */,
+				AA0000000000000000000070 /* LiveActivity */,
 			);
 			name = Lift;
 			packageProductDependencies = (
@@ -513,9 +667,9 @@
 				AA00000000000000000000B7 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				AA000000000000000000006D /* Watch */,
 				AA0000000000000000000066 /* Engine */,
 				AA000000000000000000006B /* Resources */,
+				AA000000000000000000006D /* Watch */,
 			);
 			name = "Lift Watch App";
 			packageProductDependencies = (
@@ -537,9 +691,9 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				AA000000000000000000006E /* WatchWidget */,
 				AA0000000000000000000066 /* Engine */,
 				AA000000000000000000006B /* Resources */,
+				AA000000000000000000006E /* WatchWidget */,
 			);
 			name = "Lift Watch Widget";
 			packageProductDependencies = (
@@ -571,6 +725,30 @@
 			productReference = AA00000000000000000000C0 /* LiftWatchUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		AA00000000000000000000D1 /* Lift Widgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA00000000000000000000D8 /* Build configuration list for PBXNativeTarget "Lift Widgets" */;
+			buildPhases = (
+				AA00000000000000000000D2 /* Sources */,
+				AA00000000000000000000D3 /* Frameworks */,
+				AA00000000000000000000D4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				AA000000000000000000006B /* Resources */,
+				AA0000000000000000000070 /* LiveActivity */,
+				AA0000000000000000000071 /* Widgets */,
+			);
+			name = "Lift Widgets";
+			packageProductDependencies = (
+			);
+			productName = "Lift Widgets";
+			productReference = AA00000000000000000000D0 /* Lift Widgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -598,6 +776,9 @@
 						CreatedOnToolsVersion = 27.2;
 						TestTargetID = AA00000000000000000000A1;
 					};
+					AA00000000000000000000D1 = {
+						CreatedOnToolsVersion = 27.2;
+					};
 				};
 			};
 			buildConfigurationList = AA0000000000000000000032 /* Build configuration list for PBXProject "Lift" */;
@@ -620,6 +801,7 @@
 				AA00000000000000000000A1 /* Lift Watch App */,
 				AA00000000000000000000B1 /* Lift Watch Widget */,
 				AA00000000000000000000C1 /* LiftWatchUITests */,
+				AA00000000000000000000D1 /* Lift Widgets */,
 			);
 		};
 /* End PBXProject section */
@@ -654,6 +836,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		AA00000000000000000000C4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA00000000000000000000D4 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -698,6 +887,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AA00000000000000000000D2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -720,6 +916,11 @@
 			isa = PBXTargetDependency;
 			target = AA00000000000000000000A1 /* Lift Watch App */;
 			targetProxy = AA00000000000000000000C6 /* PBXContainerItemProxy */;
+		};
+		AA00000000000000000000D7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA00000000000000000000D1 /* Lift Widgets */;
+			targetProxy = AA00000000000000000000D6 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -855,6 +1056,7 @@
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Lift saves the body weight you log and each finished workout so they appear in the Health app.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Lift listens only while the mic button is on, to understand requests like log a meal. Speech is turned into text on this iPhone.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Speech is recognized on this iPhone only, so the assistant can understand what you say.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -890,6 +1092,7 @@
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Lift saves the body weight you log and each finished workout so they appear in the Health app.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Lift listens only while the mic button is on, to understand requests like log a meal. Speech is turned into text on this iPhone.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Speech is recognized on this iPhone only, so the assistant can understand what you say.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -1090,6 +1293,56 @@
 			};
 			name = Release;
 		};
+		AA00000000000000000000D9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "LiftWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Lift;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.personal.lift.63npnk.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		AA00000000000000000000DA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "LiftWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Lift;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.personal.lift.63npnk.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1143,6 +1396,15 @@
 			buildConfigurations = (
 				AA00000000000000000000C9 /* Debug */,
 				AA00000000000000000000CA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA00000000000000000000D8 /* Build configuration list for PBXNativeTarget "Lift Widgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA00000000000000000000D9 /* Debug */,
+				AA00000000000000000000DA /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

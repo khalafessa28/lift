@@ -31,6 +31,8 @@ update its row whenever such a rule changes.
   `Resources/` (strings, icon) minus the food and exercise catalogues
 - `WatchWidget/` — the watch face / Smart Stack card (widget extension); reads the plan the watch app
   shares through the app group `group.dev.personal.lift.63npnk`
+- `LiveActivity/` — `RestActivityAttributes`, shared by the app and the iPhone widget extension
+- `Widgets/` — the iPhone widget extension "Lift Widgets" (phase 3): the rest Live Activity
 - `WatchUITests/` — XCUITest walk-through of the watch app with `-demo -noHealth`; saves a screenshot per
   screen (`TEST_RUNNER_LIFT_UI_LANGUAGE=ar` for Arabic)
 - `Health/` — HealthKit wrapper (steps, body mass)

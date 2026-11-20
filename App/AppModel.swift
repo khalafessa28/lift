@@ -107,6 +107,32 @@ final class AppModel {
         }
     }
 
+    /// The session and the set that follows `set`, for the rest Live Activity (phase 3 #2). The order is the
+    /// watch's: drop sets right away, supersets round by round (`WorkoutCursor`).
+    func restInfo(after set: WorkoutSet) -> RestTimer.Info? {
+        guard let entry = set.entry, let workout = entry.workout else { return nil }
+        let title = workout.title.isEmpty ? String(localized: "Workout") : workout.title
+        guard let e = workout.sortedEntries.firstIndex(where: { $0 === entry }),
+              let s = entry.sortedSets.firstIndex(where: { $0 === set }) else { return nil }
+        guard let next = NextSet.after(entry: e, set: s, in: workouts.record(of: workout)) else {
+            return RestTimer.Info(title: title)
+        }
+        let unit = profile.weightUnit
+        var parts: [String] = []
+        if next.kind == .warmup {
+            parts.append(String(localized: SetKind.warmup.title))
+        } else if let number = next.number {
+            parts.append(String(localized: "Set \(number.text) of \(next.count.text)"))
+        }
+        if let weight = next.weightKg, let reps = next.reps {
+            parts.append("\(unit.fromKg(weight).decimals(2)) \(String(localized: unit.title)) × \(reps.text)")
+        } else if let reps = next.reps {
+            parts.append("× \(reps.text)")
+        }
+        return RestTimer.Info(title: title, next: TrainingText.exerciseName(next.exerciseId, library: exercises),
+                              detail: parts.joined(separator: " · "))
+    }
+
     func finishWorkout(_ workout: Workout, now: Date = .now) {
         workouts.finish(workout, training: training, now: now)
         restTimer.stop()
