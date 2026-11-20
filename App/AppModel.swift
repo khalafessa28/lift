@@ -443,6 +443,15 @@ final class AppModel {
 
     func clearChat() { chat = [] }
 
+    /// Foods an on-device meal idea may combine: the rule-based suggestions, a longer list (phase 2 #12).
+    func mealIdeaCandidates() -> [SuggestionItem] {
+        guard let status = snapshot.status else { return [] }
+        var coach = self.coach
+        coach.suggestionLimit = 12
+        return coach.suggestions(remaining: status.remaining, slot: snapshot.slot, mealsLeft: max(1, snapshot.mealsLeft),
+                                 weightKg: snapshot.weightKg, targetKcal: snapshot.targets?.macros.kcal)
+    }
+
     func log(_ suggestion: SuggestionItem, slot: MealSlot? = nil) {
         coach.log(suggestion, slot: slot ?? snapshot.slot)
         didChange()

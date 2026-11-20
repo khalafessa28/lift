@@ -1281,6 +1281,16 @@
         }
       }
     },
+    "Another idea": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فكرة أخرى"
+          }
+        }
+      }
+    },
     "Any allergies or foods to avoid?": {
       "localizations": {
         "ar": {
@@ -4511,6 +4521,16 @@
         }
       }
     },
+    "Made on this iPhone by Apple Intelligence; the values come from the food list.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من إعداد Apple Intelligence على هذا الآيفون، والقيم من قائمة الأطعمة."
+          }
+        }
+      }
+    },
     "Main": {
       "localizations": {
         "ar": {
@@ -4587,6 +4607,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "الوجبة"
+          }
+        }
+      }
+    },
+    "Meal idea on this iPhone": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فكرة وجبة من هذا الآيفون"
           }
         }
       }
@@ -4997,6 +5027,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "لا يوجد تمرين مطابق."
+          }
+        }
+      }
+    },
+    "No idea this time — the suggestions above still fit what's left.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا فكرة هذه المرة، والاقتراحات أعلاه ما زالت تناسب المتبقي."
           }
         }
       }
@@ -5747,6 +5787,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "الدفع والسحب والأرجل في أيام منفصلة، فتتعمّق كل حصة بينما تستشفي العضلات الأخرى."
+          }
+        }
+      }
+    },
+    "Put a meal together": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تركيب وجبة"
+          }
+        }
+      }
+    },
+    "Puts two or three of today's suggestions together into one meal.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجمع اقتراحين أو ثلاثة من اقتراحات اليوم في وجبة واحدة."
           }
         }
       }
@@ -7271,6 +7331,16 @@
         }
       }
     },
+    "The model took too long to answer.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تأخّر النموذج في الرد."
+          }
+        }
+      }
+    },
     "The reminder only appears when some of the day's calories, protein, carbs or fat is still left that evening.": {
       "localizations": {
         "ar": {
@@ -7317,6 +7387,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "ثم تقليل نحو %1$@ سعرة يومياً، لمدة %2$@ من الأيام القادمة."
+          }
+        }
+      }
+    },
+    "Thinking…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ التفكير…"
           }
         }
       }
@@ -7527,6 +7607,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "اليوم: %@"
+          }
+        }
+      }
+    },
+    "Together: %@ kcal · P %@ · C %@ · F %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المجموع: %1$@ سعرة · بروتين %2$@ · كارب %3$@ · دهون %4$@"
           }
         }
       }

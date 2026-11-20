@@ -192,6 +192,8 @@ Moved to the next stage: guided set-by-set logging, rest timer, history editing,
     the compensation advisor.
 12. **On-device meal ideas** with FoundationModels (only where available; the rule-based
     engine of §11 stays the default and the fallback).
+    The model only combines 1–3 of the rule-based suggestions and words the idea; every number comes from the food
+    list, and an idea that runs over what's left by more than 10 % (or 100 kcal) is dropped.
 
 ### Phase 2W — Apple Watch (owner's decision, 2026-11-19: before phase 3)
 A watchOS 26 companion app for training from the wrist. The iPhone stays the source of truth (plan, history,

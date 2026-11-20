@@ -42,6 +42,12 @@ struct MealSuggestionsView: View {
                                 }
                             }
                             .padding(.horizontal, 16)
+
+                            // On-device ideas only where Apple Intelligence is available (phase 2 #12);
+                            // the rule-based tiles above stay the default and the fallback.
+                            if OnDeviceMealIdeas.isAvailable {
+                                OnDeviceMealIdeaCard { log($0) }.padding(.horizontal, 16)
+                            }
                         }
                     }
                     .padding(.bottom, 24)

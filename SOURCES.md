@@ -148,6 +148,11 @@ Caps (≤ 6,000 extra steps, ≤ 45 min cardio, ≤ 150 kcal/day spread over ≤
 - **AI coach and meal assistant answers**: from the model's own knowledge, uncited. Safeguards: every proposed plan
   passes `PlanValidator`, nothing is saved without the owner's tap, pain and injury questions are referred to a professional.
 
+- **On-device meal ideas** (phase 2 #12, Apple FoundationModels, only where Apple Intelligence is available and
+  supports the app language): the model only picks 1–3 foods from the rule-based suggestions and writes a title and a
+  reason; unknown ids are dropped and every value shown comes from the food list (`MealIdeaCheck`). An idea that runs
+  over what's left by more than 10 % or 100 kcal is not shown. **Design choice**. Nothing leaves the device.
+
 ## 10. Open items
 
 1. Check the 57 estimated foods against recipes or labels, starting with the most logged.
