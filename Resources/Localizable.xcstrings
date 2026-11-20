@@ -691,6 +691,16 @@
         }
       }
     },
+    "+%@ more": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%@ أخرى"
+          }
+        }
+      }
+    },
     "+15": {
       "localizations": {
         "ar": {
@@ -1501,12 +1511,32 @@
         }
       }
     },
+    "Barbell row": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجديف بالبار"
+          }
+        }
+      }
+    },
     "Barcode": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "باركود"
+          }
+        }
+      }
+    },
+    "Bench press": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بنش برس"
           }
         }
       }
@@ -2667,6 +2697,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "إليبتيكال"
+          }
+        }
+      }
+    },
+    "Enjoy the rest.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وقت للراحة."
           }
         }
       }
@@ -5011,6 +5051,16 @@
         }
       }
     },
+    "Nice work.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عمل رائع."
+          }
+        }
+      }
+    },
     "No alternatives": {
       "localizations": {
         "ar": {
@@ -5087,6 +5137,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "لا توجد خطة بعد"
+          }
+        }
+      }
+    },
+    "No session planned": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا حصة مخطَّطة"
           }
         }
       }
@@ -5351,6 +5411,16 @@
         }
       }
     },
+    "Open Lift to set up a plan.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح Lift لإعداد خطة."
+          }
+        }
+      }
+    },
     "Optional": {
       "localizations": {
         "ar": {
@@ -5407,6 +5477,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "جانب الورك"
+          }
+        }
+      }
+    },
+    "Overhead press": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضغط فوق الرأس"
           }
         }
       }
@@ -5597,6 +5677,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "الخطة: %1$@ %2$@ أسبوعياً"
+          }
+        }
+      }
+    },
+    "Plank": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بلانك"
           }
         }
       }
@@ -6787,6 +6877,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "الصويا"
+          }
+        }
+      }
+    },
+    "Squat": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سكوات"
           }
         }
       }

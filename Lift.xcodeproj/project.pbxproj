@@ -738,6 +738,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
+				AA0000000000000000000066 /* Engine */,
 				AA000000000000000000006B /* Resources */,
 				AA0000000000000000000070 /* LiveActivity */,
 				AA0000000000000000000071 /* Widgets */,
@@ -1298,6 +1299,7 @@
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_ENTITLEMENTS = LiftWidgets.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "LiftWidgets-Info.plist";
@@ -1323,6 +1325,7 @@
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_ENTITLEMENTS = LiftWidgets.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "LiftWidgets-Info.plist";

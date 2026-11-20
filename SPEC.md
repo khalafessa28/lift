@@ -231,6 +231,11 @@ app group `group.dev.personal.lift.63npnk`.
    watch: `NextSet` over `WorkoutCursor`) and the session's name. Local only (no push token); stale at the
    end of the rest. Widget extension target "Lift Widgets" (`Widgets/`), attributes shared in `LiveActivity/`.
 3. **Widget** — today's workout / next session.
+   Implementation notes (2026-11-20): Home Screen (small, medium) and lock screen (rectangular, circular,
+   inline) sizes in "Lift Widgets". The app writes the same 7-day `WatchPlan` it sends the watch to the app
+   group `group.dev.personal.lift.63npnk` a second after each change, and reloads the widget only when the
+   plan changed. `TodayCard` decides what shows: today's open session and its exercises; once it is logged,
+   the next session; on a rest day, the next session and its exercises. Redrawn at each midnight the plan covers.
 4. **App lock** with Face ID.
 5. **iCloud sync** verified between iPhone and iPad (enable CloudKit container last,
    once the schema is stable).

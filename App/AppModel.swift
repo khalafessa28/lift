@@ -96,14 +96,16 @@ final class AppModel {
         Task { await refreshRecoveryReminder() }
     }
 
-    /// Sends the watch a fresh plan a moment after the last change, so a burst of edits goes once.
+    /// Sends the watch a fresh plan a moment after the last change, so a burst of edits goes once. The same
+    /// plan feeds the iPhone's "Today's workout" widget through the app group (phase 3 #3).
     func scheduleWatchPush() {
-        guard watchSync.isStarted else { return }
         watchPush?.cancel()
         watchPush = Task { [weak self] in
             try? await Task.sleep(for: .seconds(1))
             guard !Task.isCancelled, let self else { return }
-            self.watchSync.send(self.watchPlan())
+            let plan = self.watchPlan()
+            if self.watchSync.isStarted { self.watchSync.send(plan) }
+            TodayWidget.update(plan)
         }
     }
 
